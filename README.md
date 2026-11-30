@@ -1,0 +1,38 @@
+# LaunchedToday USA
+
+Daily directory of newly formed US companies, built from public records:
+
+* SEC EDGAR daily form index and new Form D filings (public domain, US government)
+* Hacker News "Show HN" / "Launch HN" posts that name a US place (public Algolia API)
+
+Live site: https://launchedtoday-usa.pages.dev
+
+## How it updates
+
+`.github/workflows/daily.yml` runs every day at 11:17 UTC (6:17 AM Eastern standard time):
+
+1. `pipeline/fetch.py` checks the last 7 days and saves any newly published day to `data/days/YYYY-MM-DD.json`.
+2. `pipeline/build.py` turns all saved days (last 365 days, capped at 15,000 company pages) into a static site in `_site/`.
+3. `pipeline/check.py` stops the job if the build looks broken.
+4. New data is committed back to this repo (this also keeps the repo active).
+5. `wrangler pages deploy` publishes `_site/` to the Cloudflare Pages project `launchedtoday-usa`.
+6. A keepalive step re-enables the workflow so GitHub's 60-day inactivity rule cannot switch it off.
+
+Everything runs on free tiers. Standard-library Python only, no packages to install.
+
+Repo secrets needed: `CLOUDFLARE_API_TOKEN` (Account > Cloudflare Pages > Edit only) and `CLOUDFLARE_ACCOUNT_ID`.
+
+## Run locally
+
+```
+python3 pipeline/fetch.py --since 2026-11-17   # backfill
+python3 pipeline/build.py
+python3 -m http.server -d _site 8000
+```
+
+## Owner edits
+
+* Featured listing: `data/featured.json` (set `active` to true)
+* Ad slots: `data/ads.json` (set `enabled` to true)
+
+Fonts: Fraunces and Source Sans 3, SIL Open Font License.

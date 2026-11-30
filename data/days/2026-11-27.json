@@ -1,0 +1,749 @@
+{
+ "date": "2026-11-27",
+ "entries": [
+  {
+   "amount": "4800000",
+   "cik": "2163147",
+   "city": "Brooklyn",
+   "date": "2026-11-27",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2163147/000216314726000001/0002163147-26-000001-index.htm",
+   "first_sale": "2026-11-19",
+   "id": "formd-0002163147-26-000001",
+   "industry": "Business Services",
+   "jurisdiction": "Delaware",
+   "name": "ARKS Bespoke Holdings LLC",
+   "officers": [
+    {
+     "name": "N/A ARKS Legacy Holdings LLC",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Ryan Coleman",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Klevrin Sitohang",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Shyam Patel",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "(925) 351-6885",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "4800000",
+   "source": "formd",
+   "state": "NY",
+   "street": "1 Brooklyn Navy Yard, Building 33, Suite 201",
+   "url": "https://www.sec.gov/Archives/edgar/data/2163147/000216314726000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "11205"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166006",
+   "city": "New York",
+   "date": "2026-11-27",
+   "entity_type": "Limited Partnership",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166006/000216600626000001/0002166006-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002166006-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Ascend Parent Management Aggregator, L.P.",
+   "officers": [
+    {
+     "name": "N/A Ascend Parent Holdings GP, L.L.C.",
+     "roles": [
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Jared Hendricks",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Benjamin H. Jaffe",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "212-672-5000",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "NY",
+   "street": "375 Park Avenue, 11th Floor",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166006/000216600626000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "10152"
+  },
+  {
+   "amount": "50000",
+   "cik": "2166411",
+   "city": "Clarkston",
+   "date": "2026-11-27",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166411/000216641126000001/0002166411-26-000001-index.htm",
+   "first_sale": "2026-11-11",
+   "id": "formd-0002166411-26-000001",
+   "industry": "Other Health Care",
+   "jurisdiction": "Delaware",
+   "name": "Avectic Corp",
+   "officers": [
+    {
+     "name": "Ryan Keith Kamykowski",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Benjamin Adam Downs",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "312-560-7524",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "50000",
+   "source": "formd",
+   "state": "MI",
+   "street": "6751 Laurelton Street",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166411/000216641126000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "48346"
+  },
+  {
+   "amount": "300000",
+   "cik": "2166905",
+   "city": "Wilmington",
+   "date": "2026-11-27",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166905/000216690526000001/0002166905-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002166905-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Bible Bricks Studios LLC",
+   "officers": [
+    {
+     "name": "Sean Sutton",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "479.385.7782",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "DE",
+   "street": "1209 Orange Street",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166905/000216690526000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "19801"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2160491",
+   "city": "Columbia",
+   "date": "2026-11-27",
+   "entity_type": "Limited Partnership",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2160491/000216049126000001/0002160491-26-000001-index.htm",
+   "first_sale": "2026-11-12",
+   "id": "formd-0002160491-26-000001",
+   "industry": "Other Real Estate",
+   "jurisdiction": "Maryland",
+   "name": "Enterprise Housing Partners 51 Limited Partnership",
+   "officers": [
+    {
+     "name": "(none) EHP 51 GP, LLC",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "(none) Enterprise Community Housing Organization, Inc.",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Linda Schechter Manley",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Lori Chatman",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Kari Downes",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Jeff Connolly",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Dave Rands",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Joe Fusco",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Dan Cooper",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Danielle Hammann",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "212-284-7137",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "406500000",
+   "source": "formd",
+   "state": "MD",
+   "street": "11000 Broken Land Parkway, Suite 700",
+   "url": "https://www.sec.gov/Archives/edgar/data/2160491/000216049126000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "21044"
+  },
+  {
+   "amount": "150000",
+   "cik": "2167344",
+   "city": "Seattle",
+   "date": "2026-11-27",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167344/000216734426000001/0002167344-26-000001-index.htm",
+   "first_sale": "2026-11-24",
+   "id": "formd-0002167344-26-000001",
+   "industry": "Other Health Care",
+   "jurisdiction": "Delaware",
+   "name": "Lymphatix, Inc.",
+   "officers": [
+    {
+     "name": "Lee Broderick Bockus",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Joseph R. Armstrong",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "405-313-8070",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "25000",
+   "source": "formd",
+   "state": "WA",
+   "street": "1730 Lakeside Ave S",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167344/000216734426000001/primary_doc.xml",
+   "year": "2025",
+   "zip": "98144"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2165746",
+   "city": "Upland",
+   "date": "2026-11-27",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2165746/000216574626000001/0002165746-26-000001-index.htm",
+   "first_sale": "2025-12-23",
+   "id": "formd-0002165746-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Maclin Capital VI LLC",
+   "officers": [
+    {
+     "name": "Evan Maclin",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "(909) 294-6652",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "CA",
+   "street": "718 Mitchell Way",
+   "url": "https://www.sec.gov/Archives/edgar/data/2165746/000216574626000001/primary_doc.xml",
+   "year": "2025",
+   "zip": "91784"
+  },
+  {
+   "amount": "5000000",
+   "cik": "2166811",
+   "city": "Raleigh",
+   "date": "2026-11-27",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166811/000216681126000001/0002166811-26-000001-index.htm",
+   "first_sale": "2026-11-12",
+   "id": "formd-0002166811-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "South Carolina",
+   "name": "NC Sanford 87 INV, LLC",
+   "officers": [
+    {
+     "name": "John David Allen",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "919-302-6555",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "5000000",
+   "source": "formd",
+   "state": "NC",
+   "street": "2009 Fairview Road, #6684",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166811/000216681126000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "27628"
+  },
+  {
+   "amount": "2000000",
+   "cik": "2166688",
+   "city": "New York",
+   "date": "2026-11-27",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166688/000216668826000001/0002166688-26-000001-index.htm",
+   "first_sale": "2026-11-19",
+   "id": "formd-0002166688-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "PODGO, Inc.",
+   "officers": [
+    {
+     "name": "Tristan Capes-Davis",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Bradley Firestone",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Zach Steele",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "(631) 413-9871",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "150000",
+   "source": "formd",
+   "state": "NY",
+   "street": "321 E 43rd St #405",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166688/000216668826000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "10017"
+  },
+  {
+   "amount": "3000000",
+   "cik": "2128177",
+   "city": "Needham",
+   "date": "2026-11-27",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2128177/000212817726000002/0002128177-26-000002-index.htm",
+   "first_sale": "2026-11-12",
+   "id": "formd-0002128177-26-000002",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Platform Golf, Ltd.",
+   "officers": [
+    {
+     "name": "Thomas Hackett",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Rory Flanagan",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "James McElligott",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Keith Bank",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Michael Rossiter",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Brian Elliott",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "(877) 275-23676",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant"
+   ],
+   "sold": "975000",
+   "source": "formd",
+   "state": "MA",
+   "street": "20 Pickering Street",
+   "url": "https://www.sec.gov/Archives/edgar/data/2128177/000212817726000002/primary_doc.xml",
+   "year": "2025",
+   "zip": "02492"
+  },
+  {
+   "amount": "150000",
+   "cik": "2167390",
+   "city": "Sacramento",
+   "date": "2026-11-27",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167390/000216739026000002/0002167390-26-000002-index.htm",
+   "first_sale": "2026-11-05",
+   "id": "formd-0002167390-26-000002",
+   "industry": "Business Services",
+   "jurisdiction": "California",
+   "name": "Public Impact Partners, LLC",
+   "officers": [
+    {
+     "name": "Meir Shargal",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Nicole Howard",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Ken Floyd",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Sydney Cueva",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "214 929 8072",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "25000",
+   "source": "formd",
+   "state": "CA",
+   "street": "1104 Corporate Way, Suite #247",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167390/000216739026000002/primary_doc.xml",
+   "year": "2026",
+   "zip": "95831"
+  },
+  {
+   "amount": "28500",
+   "cik": "2166738",
+   "city": "Dover",
+   "date": "2026-11-27",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 504"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166738/000216673826000001/0002166738-26-000001-index.htm",
+   "first_sale": "2026-11-13",
+   "id": "formd-0002166738-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "RightHoldings Group Inc.",
+   "officers": [
+    {
+     "name": "Shreya Vohora",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Michelle Martin",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Kalin Harvey",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "1-650-374-0028",
+   "revenue": "No Revenues",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired",
+    "Other"
+   ],
+   "sold": "28500",
+   "source": "formd",
+   "state": "DE",
+   "street": "8 the Green, Suite R",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166738/000216673826000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "19901"
+  },
+  {
+   "amount": "440000",
+   "cik": "2166428",
+   "city": "Canonsburg",
+   "date": "2026-11-27",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166428/000216642826000002/0002166428-26-000002-index.htm",
+   "first_sale": "2026-11-11",
+   "id": "formd-0002166428-26-000002",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "SAFE. RIGHT. FAST. Tech, Inc.",
+   "officers": [
+    {
+     "name": "Jesse Mikec",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Anton Mikec",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Ron Kubera",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "724-873-3500",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "1000",
+   "source": "formd",
+   "state": "PA",
+   "street": "300 Woodcliff Dr, Suite 201b",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166428/000216642826000002/primary_doc.xml",
+   "year": "2026",
+   "zip": "15317"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2167271",
+   "city": "New York",
+   "date": "2026-11-27",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167271/000216727126000001/0002167271-26-000001-index.htm",
+   "first_sale": "2026-11-11",
+   "id": "formd-0002167271-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "SeatMate Social, Inc.",
+   "officers": [
+    {
+     "name": "Laura Beth Elkman",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "561-702-3310",
+   "revenue": "$1 - $1,000,000",
+   "securities": [
+    "Other"
+   ],
+   "sold": "90000",
+   "source": "formd",
+   "state": "NY",
+   "street": "105 Duane Street, Unit 47d",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167271/000216727126000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "10007"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2161800",
+   "city": "Wilmington",
+   "date": "2026-11-27",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2161800/000216180026000001/0002161800-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002161800-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Ube, Inc. /DE",
+   "officers": [
+    {
+     "name": "Orkun Duman",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "William Alan Krueger",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "510-289-5455",
+   "revenue": "$1 - $1,000,000",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "DE",
+   "street": "251 Little Falls Drive",
+   "url": "https://www.sec.gov/Archives/edgar/data/2161800/000216180026000001/primary_doc.xml",
+   "year": "2026",
+   "zip": "19808"
+  }
+ ],
+ "formd_published": true
+}

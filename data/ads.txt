@@ -1,0 +1,6 @@
+# ads.txt for https://launchedtoday-usa.pages.dev
+# Authorized Digital Sellers file (IAB Tech Lab). Served at /ads.txt.
+# This file authorizes no sellers until a real publisher ID is added.
+# After an ad network is approved, paste the line they give you below.
+# Example once you have a Google AdSense publisher ID (do not invent one):
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

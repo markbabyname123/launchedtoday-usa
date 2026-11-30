@@ -1,2 +1,22 @@
-{"home": {"enabled": false, "title": "", "text": "", "url": "", "image": ""},
- "company": {"enabled": false, "title": "", "text": "", "url": "", "image": ""}}
+{
+  "adsense_client": "",
+  "ethicalads_publisher": "",
+  "carbon_serve": "",
+  "carbon_placement": "",
+  "home": {
+    "adsense_slot": "",
+    "enabled": false,
+    "title": "",
+    "text": "",
+    "url": "",
+    "image": ""
+  },
+  "company": {
+    "adsense_slot": "",
+    "enabled": false,
+    "title": "",
+    "text": "",
+    "url": "",
+    "image": ""
+  }
+}

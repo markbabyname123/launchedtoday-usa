@@ -153,8 +153,8 @@ class Site:
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, cities, officers" aria-label="Search companies"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Not an offer of securities and not investment advice.</p></div>
-<div><p class="h">Directory</p><ul><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/about/">Sources and method</a></li></ul></div>
-<div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Featured placement and ads</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
+<div><p class="h">Directory</p><ul><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.companies)} companies in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
 </body></html>"""
         self.write(path, html)
@@ -186,12 +186,38 @@ class Site:
                 + (f'<p class="small">{" · ".join(bits)}</p>' if bits else "") + "</li>")
 
     def ad_slot(self, key):
-        ad = (self.ads or {}).get(key) or {}
+        """Render a labeled slot only when a direct placement or a network ID is set. Otherwise show nothing."""
+        ads = self.ads or {}
+        ad = ads.get(key) or {}
         if ad.get("enabled") and ad.get("url"):
             img = f'<img src="{h(ad["image"])}" alt="" style="max-width:100%">' if ad.get("image") else ""
             return (f'<aside class="ad-slot"><p class="lbl">Advertisement</p>{img}<p><a href="{h(ad["url"])}" rel="sponsored noopener">'
                     f'<strong>{h(ad.get("title", ""))}</strong></a><br>{h(ad.get("text", ""))}</p></aside>')
-        return '<aside class="ad-slot"><p class="lbl">Advertisement</p><p>This space is open. <a href="/advertise/">Advertise</a></p></aside>'
+        client = (ads.get("adsense_client") or "").strip()
+        slot = (ad.get("adsense_slot") or "").strip()
+        if client and slot:
+            return (
+                f'<aside class="ad-slot"><p class="lbl">Advertisement</p>'
+                f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={h(client)}" crossorigin="anonymous"></script>'
+                f'<ins class="adsbygoogle" style="display:block" data-ad-client="{h(client)}" data-ad-slot="{h(slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>'
+                f'<script>(adsbygoogle=window.adsbygoogle||[]).push({{}});</script></aside>'
+            )
+        pub = (ads.get("ethicalads_publisher") or "").strip()
+        if pub:
+            return (
+                f'<aside class="ad-slot"><p class="lbl">Advertisement</p>'
+                f'<div data-ea-publisher="{h(pub)}" data-ea-type="image"></div>'
+                f'<script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script></aside>'
+            )
+        serve = (ads.get("carbon_serve") or "").strip()
+        place = (ads.get("carbon_placement") or "").strip()
+        if serve and place:
+            src = h(f"https://cdn.carbonads.com/carbon.js?serve={serve}&placement={place}")
+            return (
+                f'<aside class="ad-slot"><p class="lbl">Advertisement</p>'
+                f'<script async src="{src}" id="_carbonads_js"></script></aside>'
+            )
+        return ""
 
     def featured_block(self):
         f = self.featured or {}
@@ -361,10 +387,42 @@ class Site:
 <h2>Contact details</h2><p>Phone numbers and business addresses are copied from the issuer block of Form D. Officer and director names are copied from the related-person list, with the role the filing states. Their street addresses are not published here, because those lines are often a home. Email addresses are included only when a generic company inbox, such as hello@ or info@, is written in the Hacker News post. The site does not guess an email from a person's name.</p>
 <h2>What a filing date means</h2><p>Form D is a notice that a company is raising money, not a birth announcement. The date on the listing is the day the filing became public, or the day of the launch post. The SEC daily index is published after the US business day, so a Tuesday filing usually appears here on Wednesday morning.</p>
 <h2>Fair access</h2><p>EDGAR is a public-domain record of the US government. Automated reads send the user agent LaunchedTodayUSA {CONTACT_EMAIL} and stay at or below 4 requests per second, under the SEC limit of 10. Hacker News is read through the public Algolia search API at hn.algolia.com/api.</p>""")
-        self.page("/advertise/", "Advertise", f"""<h1>Advertise</h1><p class="lead">Two spots are on the site. Both are labeled so a reader can tell them from the public-record listings. There is no payment form. {OWNER} quotes a rate by email.</p>
-<h2>Featured listing</h2><p>A company name, one line, and a link at the top of the daily page, marked paid placement. It is set in data/featured.json with active set to true.</p>
-<h2>Ad slots</h2><p>A rail slot on the home page and a second slot on company pages, set in data/ads.json with enabled set to true. Empty slots stay visible as open space.</p>
-<h2>Daily email</h2><p>The signup form collects addresses for a free weekday list. Signups arrive at {CONTACT_EMAIL}.</p><p><a class="btn" href="mailto:{CONTACT_EMAIL}?subject=LaunchedToday%20advertising">Email {OWNER}</a></p>""")
+        self.page("/advertise/", "Advertise or sponsor this site", f"""<h1>Advertise or sponsor this site</h1>
+<p class="lead">LaunchedToday USA is a daily directory of young US startups that just raised money or launched. If you want to reach founders and the people who work with them, email {OWNER} at {CONTACT_EMAIL}. There is no checkout on the site. He will quote a rate.</p>
+<h2>What you can buy now</h2>
+<h3>Featured listing</h3>
+<p>A company name, one short line, and a link at the top of the daily page. It is marked as a paid placement, so readers can tell it apart from the public-record list.</p>
+<h3>Sponsorship</h3>
+<p>A labeled mention or logo on the site, or a note in the daily email list once that list is sending. Terms are agreed by email.</p>
+<h3>Direct ad slot</h3>
+<p>A labeled slot on the home page, and a labeled slot on company pages. These stay blank until a placement is sold or an ad network ID is added in the site config. They do not show an empty box while they are unused.</p>
+<h2>How to get in touch</h2>
+<p>Email {CONTACT_EMAIL} with the subject line "LaunchedToday advertising". Say which placement you want and for how long.</p>
+<p><a class="btn" href="mailto:{CONTACT_EMAIL}?subject=LaunchedToday%20advertising">Email {OWNER}</a></p>""")
+        self.page("/privacy/", "Privacy", f"""<h1>Privacy</h1>
+<p class="lead">This page explains what this site collects and what it does not. It is written for visitors, and it also covers the disclosures ad networks ask publishers to post.</p>
+<h2>Who runs the site</h2>
+<p>LaunchedToday USA is a side project by {OWNER} of {BRAND}. Questions go to {CONTACT_EMAIL}.</p>
+<h2>What the site is</h2>
+<p>The site is a public directory of young US startups, built from SEC Form D filings and US launch posts on Hacker News. Listings repeat facts from those public records.</p>
+<h2>What we collect</h2>
+<p>You can read the directory without creating an account. We do not run a first-party analytics tool, and we do not set advertising cookies of our own.</p>
+<p>If you submit the email signup form, FormSubmit collects the address you type and sends it to {CONTACT_EMAIL} so we can send the daily list. Do not use the form if you do not want that.</p>
+<p>The site is hosted on Cloudflare Pages. Like most hosts, Cloudflare may process the IP address, browser, and time of each request in order to serve pages, keep the site up, and block abuse. We do not get a personal profile of you from that, and we have not turned on a separate analytics product.</p>
+<h2>Public records</h2>
+<p>Company names, business addresses, phone numbers, and officer names on the listings come from public SEC filings or from a public Hacker News post. We copy them. We do not sell a contact list from this site.</p>
+<h2>Ads and sponsorships</h2>
+<p>The site does not currently show third-party advertising network ads. Paid featured listings and sponsorships, if any, are sold by email and are labeled. Empty ad slots are left blank until a listing or a network ID is set.</p>
+<p>If third-party ads are added later, this policy will be updated before they go live, and the following will apply.</p>
+<p>Third party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to this site and/or other sites on the Internet. Users may opt out of personalized advertising by visiting <a href="https://adssettings.google.com">Google Ads Settings</a>, or by visiting <a href="https://www.aboutads.info">aboutads.info</a>.</p>
+<p>If other ad vendors serve ads here, their names and opt-out links will be added to this page.</p>
+<h2>Children</h2>
+<p>This site is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new text will be posted on this page. Last revised November 30, 2026.</p>
+<h2>Contact</h2>
+<p>Email {OWNER} at <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>""")
+        self.ads_txt()
         self.page("/subscribe/", "Daily list", f'<h1>Get the daily list by email</h1><p class="lead">A short weekday note of the companies that filed or announced. Free while the list is getting started.</p>{self.signup_form("subscribe-page")}')
         self.page("/subscribe/thanks/", "Thanks", '<h1>Thanks</h1><p class="lead">Your address was sent. You will get the daily list once it starts.</p><p><a class="btn" href="/">Back to today</a></p>')
         prev = self.companies[:5]
@@ -375,6 +433,17 @@ class Site:
         nf = self.page_html_404()
         self.write("/404.html", nf)
         self.write("/robots.txt", f"User-Agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+    def ads_txt(self):
+        src = os.path.join(DATA, "ads.txt")
+        if os.path.exists(src):
+            with open(src, encoding="utf-8") as f:
+                body = f.read()
+        else:
+            body = "# No authorized sellers yet.\n"
+        if not body.endswith("\n"):
+            body += "\n"
+        self.write("/ads.txt", body)
 
     def page_html_404(self):
         return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'

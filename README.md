@@ -33,6 +33,8 @@ python3 -m http.server -d _site 8000
 ## Owner edits
 
 * Featured listing: `data/featured.json` (set `active` to true)
-* Ad slots: `data/ads.json` (set `enabled` to true)
+* Direct ad slots: `data/ads.json` (set a slot's `enabled` to true and add `url`, `title`, and `text`)
+* Ad networks: in `data/ads.json`, set `adsense_client` plus a slot's `adsense_slot`, or `ethicalads_publisher`, or `carbon_serve` and `carbon_placement`. Leave them blank to show nothing. Use only one network at a time.
+* ads.txt: edit `data/ads.txt` and add the line your network gives you. Do not invent a publisher ID.
 
 Fonts: Fraunces and Source Sans 3, SIL Open Font License.

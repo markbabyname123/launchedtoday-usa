@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site")
 files = sum(len(f) for _, _, f in os.walk(OUT))
 errors = []
-for p in ["index.html", "about/index.html", "archive/index.html", "sitemap.xml", "search-index.json", "assets/site.css"]:
+for p in ["index.html", "about/index.html", "archive/index.html", "advertise/index.html", "privacy/index.html", "ads.txt", "sitemap.xml", "search-index.json", "assets/site.css"]:
     if not os.path.exists(os.path.join(OUT, p)):
         errors.append(f"missing {p}")
 companies = len(os.listdir(os.path.join(OUT, "company"))) if os.path.isdir(os.path.join(OUT, "company")) else 0

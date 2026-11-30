@@ -1,6 +1,6 @@
 # LaunchedToday USA
 
-Daily directory of newly formed US companies, built from public records:
+Daily directory of young US startups that just raised money or launched, built from public records:
 
 * SEC EDGAR daily form index and new Form D filings (public domain, US government)
 * Hacker News "Show HN" / "Launch HN" posts that name a US place (public Algolia API)

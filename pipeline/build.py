@@ -140,7 +140,7 @@ class Site:
 
     # ---------- layout ----------
     def page(self, path, title, body, desc=None):
-        desc = desc or ("A daily directory of newly formed US companies from SEC Form D filings and US launch "
+        desc = desc or ("A daily directory of young US startups that just raised money or launched, from SEC Form D filings and US launch "
                         "posts on Hacker News, with public business contacts and a link to each original record.")
         full_title = title if "LaunchedToday" in title else f"{title} · LaunchedToday USA"
         html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -148,7 +148,7 @@ class Site:
 <meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
-<p class="tagline">Newly formed US companies and launch announcements, every day.</p></div>
+<p class="tagline">Young US startups that just raised money or launched.</p></div>
 <div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/archive/">Archive</a><a href="/browse/">Browse</a><a href="/states/">States</a><a href="/about/">About</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, cities, officers" aria-label="Search companies"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
@@ -237,7 +237,7 @@ class Site:
 
     def home(self):
         if not self.days:
-            self.page("/", "LaunchedToday USA — newly formed US companies", "<h1>No data yet</h1>")
+            self.page("/", "LaunchedToday USA · young startups that just raised money or launched", "<h1>No data yet</h1>")
             return
         formd_days = [d for d, e in self.days.items() if any(c["source"] == "formd" for c in e)]
         latest = max(formd_days or self.days)
@@ -253,12 +253,12 @@ class Site:
             note = (f'<p class="small">The SEC has not published a Form D index for today yet. This page shows {fmt_date(latest)}, '
                     'the newest day already in the public record. The daily job checks again the next morning.</p>')
         body = (f'<p class="kicker">Latest published day</p><h1>{fmt_date(latest)}</h1>'
-                f'<p class="lead">{len(e)} newly formed US {"company" if len(e) == 1 else "companies"} with a public filing or a US launch post. '
+                f'<p class="lead">{len(e)} young US {"startup" if len(e) == 1 else "startups"} with a public filing or a US launch post. '
                 f'{nd} filed a Form D.</p>{note}{self.featured_block()}'
                 f'<div class="grid"><div>{self.grouped(e)}</div><div>{self.ad_slot("home")}'
-                f'<div class="card" style="margin-top:1rem"><strong>Get the daily list</strong><p class="small">A short weekday email of new companies.</p>'
+                f'<div class="card" style="margin-top:1rem"><strong>Get the daily list</strong><p class="small">A short weekday email of startups that just filed or launched.</p>'
                 f'<a class="btn" href="/subscribe/">Sign up free</a></div></div></div>')
-        self.page("/", "LaunchedToday USA — newly formed US companies", body)
+        self.page("/", "LaunchedToday USA · young startups that just raised money or launched", body)
 
     def archive(self):
         rows = "".join(f'<li><a href="/archive/{d}/">{fmt_date(d)}</a> <span class="small">{len(self.days[d])} companies</span></li>'
@@ -266,7 +266,7 @@ class Site:
         self.page("/archive/", "Archive", f'<h1>Archive</h1><p class="lead">{len(self.companies)} companies across {len(self.days)} days. '
                   f'Each date is the filing day or the day of the public announcement.</p><ul class="list">{rows}</ul>')
         for d, e in self.days.items():
-            self.page(f"/archive/{d}/", f"Newly formed companies, {fmt_date(d, False)}",
+            self.page(f"/archive/{d}/", f"Young startups, {fmt_date(d, False)}",
                       f'<p class="crumbs"><a href="/archive/">Archive</a></p><h1>{fmt_date(d)}</h1>'
                       f'<p class="lead">{len(e)} companies.</p>{self.grouped(e)}')
 
@@ -312,7 +312,7 @@ class Site:
                 f'<section style="margin-top:2rem"><h2>From the public record</h2><dl class="facts">{dl}</dl><p style="margin-top:1rem">{link}</p></section></div>'
                 f'<div>{"<h2>Also in this directory</h2><ul class=list>" + rel + "</ul>" if rel else ""}{self.ad_slot("company")}'
                 f'<p><a href="/industry/{slugify(c["industry"])}/">More in {h(c["industry"])}</a></p></div></div>')
-        self.page(f'/company/{c["slug"]}/', f'{c["name"]} — {place(c)}', body, desc=summary(c)[:300])
+        self.page(f'/company/{c["slug"]}/', f'{c["name"]} · {place(c)}', body, desc=summary(c)[:300])
 
     def states(self):
         by = {}
@@ -323,8 +323,8 @@ class Site:
         self.page("/states/", "States", f'<h1>States</h1><p class="lead">Business address state, as written on the filing or identified in the launch post.</p><ul class="cols">{rows}</ul>')
         for s, v in by.items():
             n = STATES.get(s, s)
-            self.page(f"/state/{s.lower()}/", f"Newly formed companies in {n}",
-                      f'<p class="crumbs"><a href="/states/">All states</a></p><h1>{h(n)}</h1><p class="lead">{len(v)} newly formed companies with a business address in {h(n)}.</p>'
+            self.page(f"/state/{s.lower()}/", f"Young startups in {n}",
+                      f'<p class="crumbs"><a href="/states/">All states</a></p><h1>{h(n)}</h1><p class="lead">{len(v)} young startups with a business address in {h(n)}.</p>'
                       f'<ul class="list">{"".join(self.item(c, True) for c in v)}</ul>')
 
     def industries(self):
@@ -335,8 +335,8 @@ class Site:
                        for i, v in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0])))
         self.page("/industries/", "Industries", f'<h1>Industries</h1><p class="lead">Industry group as stated on the Form D.</p><ul class="cols">{rows}</ul>')
         for i, v in by.items():
-            self.page(f"/industry/{slugify(i)}/", f"Newly formed {i} companies",
-                      f'<p class="crumbs"><a href="/industries/">All industries</a></p><h1>{h(i)}</h1><p class="lead">{len(v)} newly formed companies.</p>'
+            self.page(f"/industry/{slugify(i)}/", f"Young startups in {i}",
+                      f'<p class="crumbs"><a href="/industries/">All industries</a></p><h1>{h(i)}</h1><p class="lead">{len(v)} young startups.</p>'
                       f'<ul class="list">{"".join(self.item(c, True) for c in v)}</ul>')
 
     def signup_form(self, source):
@@ -351,7 +351,11 @@ class Site:
 
     def static_pages(self):
         self.page("/about/", "About the data", f"""<h1>About the data</h1>
-<p class="lead">LaunchedToday USA is a daily directory of newly formed US companies. {OWNER} of {BRAND} runs it as a side project. The pages are built from public records, and every listing links back to the record it came from. A scheduled job refreshes the site every morning.</p>
+<p class="lead">LaunchedToday USA is a daily directory of young US startups that just raised money or launched. {OWNER} of {BRAND} runs it as a side project. The pages are built from public records, and every listing links back to the record it came from. A scheduled job refreshes the site every morning.</p>
+<h2>What you'll find here</h2>
+<p>Most listings are young US companies, formed within the last five years or not yet formed, that just filed an SEC Form D notice saying they are raising money. The rest are US startups announcing a product launch on Hacker News, in a Show HN or Launch HN post.</p>
+<p>This is not a list of every newly registered company. States do not publish new business registrations in one free daily feed.</p>
+<p>A Form D means a company is raising money. It does not say the raise closed, or how much was actually raised, beyond what the filing states.</p>
 <h2>What gets included</h2><p>A Form D issuer is included when the filing is a new Form D, the business address is in a US state or the District of Columbia, and the issuer was formed within five years of the filing or is not yet formed. Pooled investment funds, REITs, names that are a fund or SPV, business-combination filings, mineral-rights programs, and tenant-in-common syndications are left out. Those are offerings, not operating companies.</p>
 <p>Hacker News Show HN and Launch HN posts are included when the post names a product and the text identifies a US place. A foreign place name keeps the post out, even if a US city is also mentioned.</p>
 <h2>Contact details</h2><p>Phone numbers and business addresses are copied from the issuer block of Form D. Officer and director names are copied from the related-person list, with the role the filing states. Their street addresses are not published here, because those lines are often a home. Email addresses are included only when a generic company inbox, such as hello@ or info@, is written in the Hacker News post. The site does not guess an email from a person's name.</p>

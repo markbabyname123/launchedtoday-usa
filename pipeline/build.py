@@ -7,7 +7,7 @@ from datetime import date
 from html import escape as h
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (CONTACT_EMAIL, DATA, ROOT, SITE_URL, STATES, load_all_days, load_json,  # noqa: E402
+from common import (CONTACT_EMAIL, FORMSUBMIT_ID, DATA, ROOT, SITE_URL, STATES, load_all_days, load_json,  # noqa: E402
                     now_et, slugify)
 
 OUT = os.path.join(ROOT, "_site")
@@ -366,14 +366,14 @@ class Site:
                       f'<ul class="list">{"".join(self.item(c, True) for c in v)}</ul>')
 
     def signup_form(self, source):
-        return (f'<form action="https://formsubmit.co/{CONTACT_EMAIL}" method="POST" style="max-width:28rem">'
+        return (f'<form action="https://formsubmit.co/{FORMSUBMIT_ID}" method="POST" style="max-width:28rem" referrerpolicy="origin">'
                 f'<input type="hidden" name="_subject" value="LaunchedToday signup ({source})"><input type="hidden" name="_template" value="table">'
                 f'<input type="hidden" name="_captcha" value="false"><input type="hidden" name="source" value="{source}">'
                 f'<input type="hidden" name="_next" value="{SITE_URL}/subscribe/thanks/">'
                 f'<div class="hidden" aria-hidden="true"><label>Leave this empty<input type="text" tabindex="-1" autocomplete="off" name="_honey"></label></div>'
                 f'<label for="email-{source}"><strong>Email</strong></label><input id="email-{source}" type="email" name="email" required autocomplete="email" placeholder="you@company.com">'
-                f'<p><button type="submit">Get the daily list</button></p><p class="small">Free. FormSubmit sends the signup to {CONTACT_EMAIL}. No account and no payment. '
-                f'The first signup asks {OWNER} to confirm the address, which is a one-time click and does not need a card.</p></form>')
+                f'<p><button type="submit">Get the daily list</button></p>'
+                f'<p class="small">Free. No account and no payment. The address you type is used only to send the daily list once it starts.</p></form>')
 
     def static_pages(self):
         self.page("/about/", "About the data", f"""<h1>About the data</h1>

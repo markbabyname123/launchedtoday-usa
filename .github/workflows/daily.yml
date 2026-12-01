@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch new public records (SEC Form D + Hacker News)
+      - name: Fetch new public records (SEC Form D + Hacker News and other launch feeds)
         run: python pipeline/fetch.py --lookback 7
 
       - name: Build static site

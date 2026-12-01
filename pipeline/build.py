@@ -259,6 +259,7 @@ class Site:
         self.static_pages()
         self.search_and_browse()
         self.sitemap()
+        self.copy_root_static()
         print(f"Built {len(self.companies)} companies across {len(self.days)} days; {self.files} files written to _site/")
 
     def home(self):
@@ -474,6 +475,25 @@ out.innerHTML='<p class="small">'+res.length+(res.length===300?'+':'')+' results
         ts = self.run.strftime("%Y-%m-%d")
         body = "".join(f"<url><loc>{SITE_URL}{u}</loc><lastmod>{ts}</lastmod></url>\n" for u in self.urls)
         self.write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
+
+    def copy_root_static(self):
+        """Copy static/ (GSC verification files, IndexNow key) into the site root."""
+        static_dir = os.path.join(ROOT, "static")
+        if os.path.isdir(static_dir):
+            for name in os.listdir(static_dir):
+                if name.startswith('.'):
+                    continue
+                src = os.path.join(static_dir, name)
+                if os.path.isfile(src):
+                    shutil.copy(src, os.path.join(OUT, name))
+        # IndexNow key file named <key>.txt if data/indexnow.key exists
+        key_path = os.path.join(DATA, "indexnow.key")
+        if os.path.isfile(key_path):
+            key = open(key_path, encoding="utf-8").read().strip()
+            if key:
+                dest = os.path.join(OUT, f"{key}.txt")
+                with open(dest, "w", encoding="utf-8") as f:
+                    f.write(key + "\n")
 
 
 def _strip_suffix(name):

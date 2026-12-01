@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 DAYS = os.path.join(DATA, "days")
-SITE_URL = os.environ.get("SITE_URL", "https://launchedtoday-usa.pages.dev").rstrip("/")
+SITE_URL = os.environ.get("SITE_URL", "https://launchedtodayusa.com").rstrip("/")
 CONTACT_EMAIL = "daniel@drvstaffing.com"
 # FormSubmit random-string alias from the activation email. Use this in form actions so the inbox is not in page source.
 FORMSUBMIT_ID = "cf348e39fbcfd35f41f0150665ae667e"

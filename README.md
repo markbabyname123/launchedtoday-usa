@@ -8,7 +8,7 @@ Daily directory of young US startups that just launched a product, and young US 
 * FoundrList official public product JSON feed and public product API
 * YStartUps official public product JSON feed
 
-Live site: https://launchedtoday-usa.pages.dev
+Live site: https://launchedtodayusa.com
 
 The homepage has separate Just launched and Just raised sections, a combined recent feed, and dedicated pages at `/launches/` and `/raises/`.
 

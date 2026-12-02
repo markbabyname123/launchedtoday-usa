@@ -6,7 +6,7 @@ const SITE_KEY = "launchedtoday-usa";
 
 async function forwardAlerts(request, env, url) {
   const headers = new Headers();
-  for (const h of ["content-type", "origin", "accept", "accept-language"]) { const v = request.headers.get(h); if (v) headers.set(h, v); }
+  for (const h of ["content-type", "origin", "referer", "sec-fetch-site", "accept", "accept-language"]) { const v = request.headers.get(h); if (v) headers.set(h, v); }
   headers.set("x-real-ip", request.headers.get("cf-connecting-ip") || "");
   const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.arrayBuffer();
   try {

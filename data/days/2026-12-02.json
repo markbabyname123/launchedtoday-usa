@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-02",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-02",
+   "description": "A puzzle programming language where programs look like Hávamál, in the specific metre with alliteration required. Designed as a fun way to do Advent of Code style puzzles. Make it work, make it a poem, make it beautiful.",
+   "email": "",
+   "id": "hn-50727375",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Code like a Viking (Hávamál programming language)",
+   "points": 16,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50727375",
+   "usa": false,
+   "website": "https://joisig.com/code-like-a-viking"
+  },
+  {
+   "city": "",
+   "date": "2026-12-02",
+   "description": "HeriBase is an AI-powered app designed to identify coins and banknotes from photos. Users can check reference values, manage their collections, and request expert appraisals. It serves collectors and enthusiasts who want to catalog and evaluate their currency finds with ease and accuracy.",
+   "email": "",
+   "id": "foundrlist-heribase",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "HeriBase",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI Coin Identifier and Banknote Scanner",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/heribase",
+   "usa": false,
+   "website": "https://www.heribase.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-02",
+   "description": "DiffFind is an AI document and text comparison tool. Traditional diff tools show which words changed but not whether the meaning changed. DiffFind pairs a deterministic, repeatable lexical comparison that finds every change with optional semantic analysis and AI that assess whether the meaning changed. AI adds to the precise diff and never replaces it. You can compare plain text, documents, PDFs…",
+   "email": "",
+   "id": "foundrlist-difffind",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "DiffFind",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "See what changed and understand what it means",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/difffind",
+   "usa": false,
+   "website": "https://difffind.com/"
+  }
+ ],
+ "formd_published": false
+}

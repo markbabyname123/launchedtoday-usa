@@ -638,9 +638,9 @@ class Site:
 <h2>What the site is</h2>
 <p>The site is a public directory of young US startups that just launched a product, and young US companies that just filed a Form D. Listings repeat facts from those public records. Form D filings are fundraising notices, not product launches.</p>
 <h2>What we collect</h2>
-<p>You can read the directory without creating an account. We do not run a first-party analytics tool, and we do not set advertising cookies of our own.</p>
+<p>You can read the directory without creating an account. We use Google Analytics (GA4) to measure aggregate traffic. It sets cookies or similar identifiers and collects anonymous usage data, such as the pages you view, your approximate location, and your device. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>, or by blocking cookies. We do not set advertising cookies of our own.</p>
 <p>If you submit the email signup form, FormSubmit collects the address you type and sends it to {CONTACT_EMAIL} so we can send the daily list. Do not use the form if you do not want that.</p>
-<p>The site is hosted on Cloudflare Pages. Like most hosts, Cloudflare may process the IP address, browser, and time of each request in order to serve pages, keep the site up, and block abuse. We do not get a personal profile of you from that, and we have not turned on a separate analytics product.</p>
+<p>The site is hosted on Cloudflare Pages. Like most hosts, Cloudflare may process the IP address, browser, and time of each request in order to serve pages, keep the site up, and block abuse. We do not get a personal profile of you from that.</p>
 <h2>Public records</h2>
 <p>Company names, business addresses, phone numbers, and officer names on the fundraising listings come from public SEC filings. Launch names, descriptions, and links come from public Hacker News, Lobsters, FoundrList, or YStartUps posts. We copy them. We do not sell a contact list from this site.</p>
 <h2>Ads and sponsorships</h2>
@@ -651,7 +651,7 @@ class Site:
 <h2>Children</h2>
 <p>This site is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
 <h2>Changes</h2>
-<p>If this policy changes, the new text will be posted on this page. Last revised December 1, 2026.</p>
+<p>If this policy changes, the new text will be posted on this page. Last revised December 3, 2026.</p>
 <h2>Contact</h2>
 <p>Email {OWNER} at <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>""")
         self.ads_txt()

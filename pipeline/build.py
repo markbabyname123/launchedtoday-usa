@@ -218,15 +218,27 @@ class Site:
         self.ads = load_json(os.path.join(DATA, "ads.json"), {})
 
     # ---------- layout ----------
-    def page(self, path, title, body, desc=None):
+    def page(self, path, title, body, desc=None, ld=None, crumbs_ld=None):
         desc = desc or ("A daily directory of young US startups that just launched a product or just raised money. "
                         "Product launches come from public launch posts. Fundraising notices come from new SEC Form D filings. "
                         "Form D is not a launch, and amounts appear only when a filing states them.")
         full_title = title if "LaunchedToday" in title else f"{title} · LaunchedToday USA"
+        graph = list(ld or [])
+        if path == "/":
+            graph += [{"@type": "WebSite", "@id": SITE_URL + "/#website", "name": "LaunchedToday USA", "url": SITE_URL + "/",
+                       "description": "A daily directory of young US startups that just launched a product or just raised money."},
+                      {"@type": "Organization", "name": "LaunchedToday USA", "url": SITE_URL + "/", "logo": SITE_URL + "/icon.svg"}]
+        if crumbs_ld:
+            graph.append({"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE_URL + u} for i, (n, u) in enumerate(crumbs_ld)]})
+        robots_meta = ("<meta name=\"robots\" content=\"noindex, follow\">" if path in ("/subscribe/thanks/", "/export/", "/search/") else "<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large\">")
+        ld_html = ""
+        if graph:
+            ld_html = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, separators=(",", ":")) + "</script>"
         html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(full_title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{SITE_URL}{path}">
-<meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{GA_TAG}</head><body>
+<meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{h(full_title)}"><meta name="twitter:description" content="{h(desc)}">{robots_meta}
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <p class="tagline">Young US startups that just launched, and young US companies that just raised money.</p></div>
 <div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Just raised</a><a href="/archive/">Archive</a><a href="/browse/">Browse</a><a href="/states/">States</a><a href="/about/">About</a><a href="/alerts/">Email alerts</a><a href="/advertise/" class="ad">Advertise</a></nav>
@@ -246,7 +258,7 @@ class Site:
         with open(fp, "w", encoding="utf-8") as f:
             f.write(content)
         self.files += 1
-        if fp.endswith("index.html"):
+        if fp.endswith("index.html") and path not in ("/subscribe/thanks/", "/export/", "/search/"):
             self.urls.append(path)
 
     # ---------- fragments ----------
@@ -421,7 +433,8 @@ class Site:
             f'<p class="small">A short weekday email of products that just launched and companies that just filed a Form D.</p>'
             f'<a class="btn" href="/subscribe/">Sign up free</a></div></div></div>'
         )
-        self.page("/", "LaunchedToday USA · just launched and just raised", body)
+        self.page("/", "New US Startup Launches and Funding Filings Today · LaunchedToday USA", body,
+                  desc="Daily directory of new US startups: products that just launched and companies that just filed an SEC Form D to raise money. Free, updated every day from public records.")
 
     def launches_page(self):
         n = len(self.launches)
@@ -432,8 +445,9 @@ class Site:
             "A USA tag appears only when the source text names a US place.</p>"
             + (self.dated_list(self.launches) if self.launches else "<p>No launches in the current directory.</p>")
         )
-        self.page("/launches/", "Just launched", body,
-                  desc="Public product launches from Hacker News, Lobsters, FoundrList, and YStartUps. Form D filings are not included here.")
+        self.page("/launches/", "New Startup Product Launches Today", body,
+                  desc=f"{n} recent US startup product launches from Hacker News Show HN, Lobsters, FoundrList and YStartUps. Updated daily. Form D filings are not included here.",
+                  crumbs_ld=[("Today", "/"), ("Just launched", "/launches/")])
 
     def raises_page(self):
         n = len(self.raises)
@@ -444,21 +458,26 @@ class Site:
             "Amounts appear only when the filing states them.</p>"
             + (self.dated_list(self.raises) if self.raises else "<p>No Form D filings in the current directory.</p>")
         )
-        self.page("/raises/", "Just raised · SEC Form D filings", body,
-                  desc="Young US companies with a new SEC Form D fundraising notice. Form D is not a product launch.")
+        self.page("/raises/", "Startups Raising Money: New SEC Form D Filings", body,
+                  desc=f"{n} young US companies with a new SEC Form D fundraising notice, updated daily. A Form D is not a product launch and does not mean a raise closed.",
+                  crumbs_ld=[("Today", "/"), ("Just raised", "/raises/")])
 
     def archive(self):
         rows = "".join(f'<li><a href="/archive/{d}/">{fmt_date(d)}</a> <span class="small">{len(self.days[d])} listings</span></li>'
                        for d in sorted(self.days, reverse=True))
         self.page("/archive/", "Archive", f'<h1>Archive</h1><p class="lead">{len(self.companies)} listings across {len(self.days)} days, mixing product launches and Form D filings. '
-                  f'Each date is the filing day or the day of the public launch announcement.</p><ul class="list">{rows}</ul>')
+                  f'Each date is the filing day or the day of the public launch announcement.</p><ul class="list">{rows}</ul>',
+                  desc=f"Archive of {len(self.companies)} US startup launches and SEC Form D filings across {len(self.days)} days, listed by date.",
+                  crumbs_ld=[("Today", "/"), ("Archive", "/archive/")])
         for d, e in self.days.items():
             nl = sum(1 for c in e if is_launch(c))
             nr = sum(1 for c in e if is_raise(c))
             self.page(f"/archive/{d}/", f"Launches and filings, {fmt_date(d, False)}",
                       f'<p class="crumbs"><a href="/archive/">Archive</a></p><h1>{fmt_date(d)}</h1>'
                       f'<p class="lead">{nl} {"launch" if nl == 1 else "launches"} and {nr} Form D {"filing" if nr == 1 else "filings"}.</p>'
-                      f'<ul class="list">{"".join(self.item(c) for c in e)}</ul>')
+                      f'<ul class="list">{"".join(self.item(c) for c in e)}</ul>',
+                      desc=f"US startup launches and SEC Form D filings for {fmt_date(d)}: {nl} {'launch' if nl == 1 else 'launches'} and {nr} Form D {'filing' if nr == 1 else 'filings'}.",
+                      crumbs_ld=[("Today", "/"), ("Archive", "/archive/"), (fmt_date(d, False), f"/archive/{d}/")])
 
     def company(self, c):
         st = STATES.get(c.get("state") or "", c.get("state") or "")
@@ -477,7 +496,10 @@ class Site:
         else:
             body = self._raise_company(c, crumbs, meta_bits, st)
         loc_title = loc or ("USA" if c.get("usa") else "public record")
-        self.page(f'/company/{c["slug"]}/', f'{c["name"]} · {loc_title}', body, desc=summary(c)[:300])
+        kind = "startup launch" if is_launch(c) else "SEC Form D filing"
+        self.page(f'/company/{c["slug"]}/', f'{c["name"]}: {kind}, {fmt_date(c["date"], False)} · {loc_title}', body, desc=summary(c)[:300],
+                  crumbs_ld=[("Today", "/"), ("Just launched" if is_launch(c) else "Just raised", "/launches/" if is_launch(c) else "/raises/"),
+                             (c["name"], f'/company/{c["slug"]}/')])
 
     def _launch_company(self, c, crumbs, meta_bits):
         facts = [("Name", c["name"]), ("Announced", fmt_date(c["date"])), ("Source", source_label(c))]
@@ -566,13 +588,17 @@ class Site:
         by = dict(self.by_state)
         rows = "".join(f'<li><a href="/state/{s.lower()}/">{h(STATES.get(s, s))}</a> <span class="small">{len(v)}</span></li>'
                        for s, v in sorted(by.items(), key=lambda kv: (-len(kv[1]), STATES.get(kv[0], kv[0]))))
-        self.page("/states/", "States", f'<h1>States</h1><p class="lead">Business address state as written on a Form D, or a US place named in a launch post. '
-                  "Launches without a stated US place are listed on Just launched and do not get a USA tag.</p><ul class=\"cols\">" + rows + "</ul>")
+        self.page("/states/", "US Startups by State: Launches and Funding Filings", f'<h1>States</h1><p class="lead">Business address state as written on a Form D, or a US place named in a launch post. '
+                  "Launches without a stated US place are listed on Just launched and do not get a USA tag.</p><ul class=\"cols\">" + rows + "</ul>",
+                  desc=f"Young US startups by state: launches and SEC Form D filings listed for {len(by)} states, updated daily.",
+                  crumbs_ld=[("Today", "/"), ("States", "/states/")])
         for s, v in by.items():
             n = STATES.get(s, s)
-            self.page(f"/state/{s.lower()}/", f"Young startups in {n}",
+            self.page(f"/state/{s.lower()}/", f"Startups in {n}: New Launches and Form D Filings",
                       f'<p class="crumbs"><a href="/states/">All states</a></p><h1>{h(n)}</h1><p class="lead">{len(v)} listings with a stated place in {h(n)}.</p>'
-                      f'<ul class="list">{"".join(self.item(c, True) for c in v)}</ul>')
+                      f'<ul class="list">{"".join(self.item(c, True) for c in v)}</ul>',
+                      desc=f"{len(v)} young startups in {n}: recent product launches and SEC Form D fundraising filings with a stated {n} place. Updated daily.",
+                      crumbs_ld=[("Today", "/"), ("States", "/states/"), (n, f"/state/{s.lower()}/")])
 
     def industries(self):
         by = {}
@@ -580,11 +606,15 @@ class Site:
             by.setdefault(c.get("industry") or "Other", []).append(c)
         rows = "".join(f'<li><a href="/industry/{slugify(i)}/">{h(i)}</a> <span class="small">{len(v)}</span></li>'
                        for i, v in sorted(by.items(), key=lambda kv: (-len(kv[1]), kv[0])))
-        self.page("/industries/", "Industries", f'<h1>Industries</h1><p class="lead">Industry group as stated on the Form D, or the category published by the launch source.</p><ul class="cols">{rows}</ul>')
+        self.page("/industries/", "US Startups by Industry: Launches and Funding Filings", f'<h1>Industries</h1><p class="lead">Industry group as stated on the Form D, or the category published by the launch source.</p><ul class="cols">{rows}</ul>',
+                  desc=f"Young US startups by industry: launches and SEC Form D filings grouped into {len(by)} industries, updated daily.",
+                  crumbs_ld=[("Today", "/"), ("Industries", "/industries/")])
         for i, v in by.items():
-            self.page(f"/industry/{slugify(i)}/", f"Young startups in {i}",
+            self.page(f"/industry/{slugify(i)}/", f"{i} Startups: New Launches and Form D Filings",
                       f'<p class="crumbs"><a href="/industries/">All industries</a></p><h1>{h(i)}</h1><p class="lead">{len(v)} listings.</p>'
-                      f'<ul class="list">{"".join(self.item(c, True) for c in v)}</ul>')
+                      f'<ul class="list">{"".join(self.item(c, True) for c in v)}</ul>',
+                      desc=f"{len(v)} young US startups in {i}: recent product launches and SEC Form D fundraising filings. Updated daily.",
+                      crumbs_ld=[("Today", "/"), ("Industries", "/industries/"), (i, f"/industry/{slugify(i)}/")])
 
     def signup_form(self, source):
         return (f'<form action="https://formsubmit.co/{FORMSUBMIT_ID}" method="POST" style="max-width:28rem" referrerpolicy="origin">'

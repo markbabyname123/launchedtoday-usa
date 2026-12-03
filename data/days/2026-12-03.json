@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-03",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-03",
+   "description": "",
+   "email": "",
+   "id": "hn-50742379",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "misa77",
+   "points": 112,
+   "source": "hn",
+   "state": "",
+   "tagline": "Up to 3x faster decompression than zstd, with better ratios",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50742379",
+   "usa": false,
+   "website": "https://github.com/welcome-to-the-sunny-side/misa77/tree/main"
+  },
+  {
+   "city": "",
+   "date": "2026-12-03",
+   "description": "",
+   "email": "",
+   "id": "hn-50744619",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "HyScribe",
+   "points": 18,
+   "source": "hn",
+   "state": "",
+   "tagline": "A drop-in replacement for WordPress, written in Rust",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50744619",
+   "usa": false,
+   "website": "https://github.com/hyscaler/HyScribe"
+  }
+ ],
+ "formd_published": false
+}

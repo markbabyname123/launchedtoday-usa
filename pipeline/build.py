@@ -16,6 +16,11 @@ LAUNCH_RETENTION_DAYS = int(os.environ.get("LAUNCH_RETENTION_DAYS", "120"))
 MAX_COMPANY_PAGES = int(os.environ.get("MAX_COMPANY_PAGES", "15000"))  # Pages free plan: 20,000 files
 OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
+GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
+GA_TAG = (
+    f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
+    f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_MEASUREMENT_ID}');</script>"
+)
 
 CSS = """
 @font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;src:url(/assets/fonts/source-sans-3-latin.woff2) format("woff2")}
@@ -221,7 +226,7 @@ class Site:
         html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(full_title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{SITE_URL}{path}">
 <meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head><body>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <p class="tagline">Young US startups that just launched, and young US companies that just raised money.</p></div>
 <div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Just raised</a><a href="/archive/">Archive</a><a href="/browse/">Browse</a><a href="/states/">States</a><a href="/about/">About</a><a href="/alerts/">Email alerts</a><a href="/advertise/" class="ad">Advertise</a></nav>
@@ -674,7 +679,7 @@ class Site:
 
     def page_html_404(self):
         return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-                '<title>Not found · LaunchedToday USA</title><link rel="stylesheet" href="/assets/site.css"></head><body><main><div class="wrap">'
+                '<title>Not found · LaunchedToday USA</title><link rel="stylesheet" href="/assets/site.css">' + GA_TAG + '</head><body><main><div class="wrap">'
                 '<h1>Page not found</h1><p class="lead">Older listings roll off after a year, and launches roll off sooner.</p><p><a class="btn" href="/">Go to today</a></p></div></main></body></html>')
 
     def search_and_browse(self):

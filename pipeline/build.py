@@ -50,7 +50,7 @@ header.site{border-bottom:2px solid var(--fg)}
 .logo{font-family:Fraunces,Georgia,serif;font-size:2.25rem;text-decoration:none}.logo span{color:var(--primary)}
 .tagline{max-width:20rem;font-size:.875rem;color:var(--muted);margin:0}
 .navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem;min-width:0;max-width:100%}
-.nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:.65rem;flex:1 1 100%;min-width:0;max-width:100%}
+.nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:1rem;flex:1 1 100%;min-width:0;max-width:100%}
 .nav-destinations a.btn{margin:0;min-height:2.5rem;height:auto;padding:.5rem 1.15rem;font-weight:700;font-size:.95rem;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex:0 1 auto}
 .nav-destinations a.dest-launch{background:var(--fg);color:var(--bg);border:1.5px solid var(--fg)}
 .nav-destinations a.dest-raise{background:var(--accent);color:var(--afg);border:1.5px solid var(--afg)}
@@ -62,7 +62,7 @@ nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-
 .nav-actions a.btn:hover{filter:brightness(1.08);color:var(--pfg)}
 @media(max-width:720px){
 .nav-actions{border-left:0;padding-left:0;margin-left:0;width:100%;padding-top:.75rem;border-top:2px solid var(--fg);gap:.85rem}
-.nav-destinations{width:100%}
+.nav-destinations{width:100%;gap:.875rem}
 .nav-destinations a.btn{min-height:2.75rem;flex:1 1 100%}
 form.search{max-width:100%}
 .logo{font-size:1.85rem}

@@ -118,6 +118,8 @@ if '<nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">' in hom
     errors.append("Just launched is still a text nav link instead of a primary button")
 if '<nav aria-label="Primary">' in home_nav and 'href="/raises/">Form D filings (Just Raised)</a>' in home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0]:
     errors.append("Form D filings is still a text nav link instead of a primary button")
+if "site.css?v=" not in home_nav:
+    errors.append("stylesheet is missing a cache-busting query string")
 css = read("assets/site.css")
 if ".navrow>nav" not in css or "white-space:nowrap" not in css:
     errors.append("header CSS is missing wrapping nav links with nowrap items")
@@ -125,6 +127,8 @@ if "overflow-x:hidden" not in css:
     errors.append("pages are missing overflow-x protection")
 if ".nav-destinations" not in css:
     errors.append("header CSS is missing the destination button pair")
+if "margin-left:1.5rem" not in css or "margin-top:1.25rem" not in css:
+    errors.append("destination buttons are missing an explicit spacing margin")
 if "Just Raised" not in read("index.html") or "Just Raised" not in read("raises/index.html"):
     errors.append("homepage or raises page is missing the (Just Raised) label")
 pricing = read("pricing/index.html")

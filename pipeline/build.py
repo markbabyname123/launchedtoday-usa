@@ -30,6 +30,8 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
+CSS_VERSION = "20261204-1"
+
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
     f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_MEASUREMENT_ID}');</script>"
@@ -39,8 +41,8 @@ CSS = """
 @font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;src:url(/assets/fonts/source-sans-3-latin.woff2) format("woff2")}
 @font-face{font-family:Fraunces;font-weight:500 700;font-display:swap;src:url(/assets/fonts/fraunces-latin.woff2) format("woff2")}
 :root{--bg:#f5f2ea;--fg:#251e15;--card:#fdfcf7;--primary:#204938;--pfg:#f7f5ee;--muted:#5c5449;--mutedbg:#eeebe2;--accent:#f9e3d5;--afg:#4c2817;--border:#d6d1c3}
-*{box-sizing:border-box}html{-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.5;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;max-width:100%}
+*{box-sizing:border-box}html{-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.5;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;overflow-x:clip;max-width:100%;width:100%}
 a{color:inherit}a:hover{color:var(--primary)}
 .wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem;width:100%}
 .serif,h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.01em}
@@ -50,10 +52,10 @@ header.site{border-bottom:2px solid var(--fg)}
 .logo{font-family:Fraunces,Georgia,serif;font-size:2.25rem;text-decoration:none}.logo span{color:var(--primary)}
 .tagline{max-width:20rem;font-size:.875rem;color:var(--muted);margin:0}
 .navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem;min-width:0;max-width:100%}
-.nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:1rem;flex:1 1 100%;min-width:0;max-width:100%}
+.nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:1.5rem;flex:1 1 100%;min-width:0;max-width:100%}
 .nav-destinations a.btn{margin:0;min-height:2.5rem;height:auto;padding:.5rem 1.15rem;font-weight:700;font-size:.95rem;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex:0 1 auto}
 .nav-destinations a.dest-launch{background:var(--fg);color:var(--bg);border:1.5px solid var(--fg)}
-.nav-destinations a.dest-raise{background:var(--accent);color:var(--afg);border:1.5px solid var(--afg)}
+.nav-destinations a.dest-raise{background:var(--accent);color:var(--afg);border:1.5px solid var(--afg);margin-left:1.5rem}
 .nav-destinations a.btn:hover{filter:brightness(1.08);color:inherit}
 .navrow>nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .95rem;flex:1 1 100%;min-width:0;max-width:100%}
 nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-space:nowrap}nav a.ad{color:var(--afg)}
@@ -62,14 +64,21 @@ nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-
 .nav-actions a.btn:hover{filter:brightness(1.08);color:var(--pfg)}
 @media(max-width:720px){
 .nav-actions{border-left:0;padding-left:0;margin-left:0;width:100%;padding-top:.75rem;border-top:2px solid var(--fg);gap:.85rem}
-.nav-destinations{width:100%;gap:.875rem}
+.nav-destinations{width:100%;gap:1.25rem}
 .nav-destinations a.btn{min-height:2.75rem;flex:1 1 100%}
+.nav-destinations a.dest-raise{margin-left:0;margin-top:1.25rem}
 form.search{max-width:100%}
 .logo{font-size:1.85rem}
 h1{font-size:2rem}
 }
-img,svg,video,iframe{max-width:100%;height:auto}
+img,svg,video,iframe,table,pre,code{max-width:100%;height:auto}
+table{display:block;overflow-x:auto}
+pre,code{overflow-x:auto;overflow-wrap:anywhere}
 main{min-width:0;max-width:100%;overflow-wrap:anywhere}
+header.site,.top,.navrow,.nav-actions,form.search,.grid,.card,.filters,.tabs,ul.list,ul.list>li,ul.list h3,footer,.fgrid,.hubs,.plans,.cols{min-width:0;max-width:100%}
+form.search input{flex:1 1 auto;min-width:0;width:auto;max-width:100%}
+form.search button{flex:0 0 auto}
+h1,h2,h3,p,li,td,dd{overflow-wrap:anywhere}
 form.search{display:flex;gap:.5rem;width:100%;max-width:24rem}
 input[type=search],input[type=email],select{height:2.5rem;border:1px solid var(--border);border-radius:.5rem;padding:0 .6rem;background:var(--card);font:inherit;width:100%}
 button,.btn{height:2.5rem;padding:0 1rem;border-radius:.5rem;border:0;background:var(--primary);color:var(--pfg);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -84,7 +93,7 @@ ul.list{list-style:none;padding:0;margin:0}ul.list>li{padding:1.25rem 0;border-b
 ul.list h3{font-size:1.5rem;margin:0;line-height:1.2}ul.list h3 a{text-decoration:none}
 .badge{display:inline-block;border:1px solid var(--border);border-radius:2rem;font-size:.75rem;font-weight:500;padding:.05rem .5rem;margin-left:.5rem;vertical-align:middle;font-family:"Source Sans 3",sans-serif}
 .meta{color:var(--muted);font-size:.9rem;margin:.25rem 0}
-dl.facts{display:grid;grid-template-columns:10rem 1fr;gap:.4rem 1rem;margin:0}dl.facts dt{font-weight:600}dl.facts dd{margin:0}
+dl.facts{display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:.4rem 1rem;margin:0;max-width:100%}dl.facts dt{font-weight:600}dl.facts dd{margin:0}
 .ad-slot{border:1px dashed var(--border);border-radius:.75rem;padding:1rem;font-size:.9rem}
 .ad-slot .lbl{font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .crumbs{font-size:.875rem;color:var(--muted)}
@@ -94,10 +103,10 @@ footer{border-top:2px solid var(--fg);padding:2rem 0;font-size:.9rem;margin-top:
 footer ul{list-style:none;padding:0;margin:.5rem 0}footer p.h{font-weight:600;margin:0}
 .hidden{display:none}
 
-.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0;min-width:0;max-width:100%}
 .tabs a{border:1px solid var(--border);border-radius:2rem;padding:.35rem .9rem;text-decoration:none;font-weight:600;background:var(--card)}
 .tabs a:hover{border-color:var(--primary);color:var(--primary)}
-.plans{display:grid;gap:1rem;margin-top:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.plans{display:grid;gap:1rem;margin-top:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
 .plan{background:var(--card);border:1px solid var(--border);border-radius:.75rem;padding:1.25rem}
 .plan.feat{border:2px solid var(--primary)}
 .plan .price{font-family:Fraunces,Georgia,serif;font-size:2rem;margin:.4rem 0}
@@ -113,8 +122,8 @@ footer ul{list-style:none;padding:0;margin:.5rem 0}footer p.h{font-weight:600;ma
 section.block{margin-top:2.5rem}
 section.block>h2{margin-bottom:.35rem}
 .more{margin-top:1rem}
-.filters{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin:1.25rem 0 .5rem}
-.hubs{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:1rem}
+.filters{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));margin:1.25rem 0 .5rem}
+.hubs{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin-top:1rem}
 .links a{margin-right:.75rem}
 @media(min-width:768px){footer .fgrid{grid-template-columns:2fr 1fr 1fr 1fr}}
 """
@@ -541,7 +550,7 @@ class Site:
         html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(full_title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{SITE_URL}{path}">
 <meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{h(full_title)}"><meta name="twitter:description" content="{h(desc)}">{robots_meta}
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{ld_html}{GA_TAG}</head><body>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p></div>
 <div class="navrow"><div class="nav-destinations" aria-label="Main destinations"><a class="btn dest dest-launch" href="/launches/">Just launched</a><a class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a></div>
@@ -647,7 +656,7 @@ class Site:
         else:
             inner = ('<strong>Put a company here</strong><p class="small">A paid spot at the top of the daily list. It is labeled as a placement, '
                      'sold by email, and there is no checkout on the site.</p><a class="btn outline" href="/advertise/">See how featuring works</a>')
-        return (f'<section style="margin-top:2rem"><div style="display:flex;justify-content:space-between;align-items:baseline">'
+        return (f'<section style="margin-top:2rem"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.5rem;min-width:0;max-width:100%">'
                 f'<h2 style="margin:0">Featured</h2><span class="ad-slot lbl" style="border:0;padding:0"><span class="lbl">Paid placement</span></span></div>'
                 f'<div class="card">{inner}</div></section>')
 
@@ -1577,7 +1586,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 
     def page_html_404(self):
         return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-                '<title>Not found · LaunchedToday USA</title><link rel="stylesheet" href="/assets/site.css">' + GA_TAG + '</head><body><main><div class="wrap">'
+                '<title>Not found · LaunchedToday USA</title><link rel="stylesheet" href="/assets/site.css?v=' + CSS_VERSION + '">' + GA_TAG + '</head><body><main><div class="wrap">'
                 '<h1>Page not found</h1><p class="lead">Older listings roll off after a year, and launches roll off sooner.</p><p><a class="btn" href="/">Go to today</a></p></div></main></body></html>')
 
     def search_and_browse(self):

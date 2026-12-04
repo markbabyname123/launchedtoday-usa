@@ -50,6 +50,11 @@ header.site{border-bottom:2px solid var(--fg)}
 .logo{font-family:Fraunces,Georgia,serif;font-size:2.25rem;text-decoration:none}.logo span{color:var(--primary)}
 .tagline{max-width:20rem;font-size:.875rem;color:var(--muted);margin:0}
 .navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem;min-width:0;max-width:100%}
+.nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:.65rem;flex:1 1 100%;min-width:0;max-width:100%}
+.nav-destinations a.btn{margin:0;min-height:2.5rem;height:auto;padding:.5rem 1.15rem;font-weight:700;font-size:.95rem;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex:0 1 auto}
+.nav-destinations a.dest-launch{background:var(--fg);color:var(--bg);border:1.5px solid var(--fg)}
+.nav-destinations a.dest-raise{background:var(--accent);color:var(--afg);border:1.5px solid var(--afg)}
+.nav-destinations a.btn:hover{filter:brightness(1.08);color:inherit}
 .navrow>nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .95rem;flex:1 1 100%;min-width:0;max-width:100%}
 nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-space:nowrap}nav a.ad{color:var(--afg)}
 .nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin-left:auto;padding-left:1.15rem;border-left:2px solid var(--fg)}
@@ -57,6 +62,8 @@ nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-
 .nav-actions a.btn:hover{filter:brightness(1.08);color:var(--pfg)}
 @media(max-width:720px){
 .nav-actions{border-left:0;padding-left:0;margin-left:0;width:100%;padding-top:.75rem;border-top:2px solid var(--fg);gap:.85rem}
+.nav-destinations{width:100%}
+.nav-destinations a.btn{min-height:2.75rem;flex:1 1 100%}
 form.search{max-width:100%}
 .logo{font-size:1.85rem}
 h1{font-size:2rem}
@@ -537,7 +544,8 @@ class Site:
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p></div>
-<div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Form D filings (Just Raised)</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<div class="navrow"><div class="nav-destinations" aria-label="Main destinations"><a class="btn dest dest-launch" href="/launches/">Just launched</a><a class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a></div>
+<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">
 <a class="btn" href="/pricing/">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>

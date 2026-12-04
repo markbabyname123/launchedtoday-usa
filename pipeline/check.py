@@ -108,11 +108,23 @@ for label, href in (("Pricing", "/pricing/"), ("Email alerts", "/alerts/"), ("Si
         errors.append(f"header is missing a solid {label} button")
 if "nav-chip" in home_nav:
     errors.append("header still uses outlined chips instead of solid buttons")
+if 'class="nav-destinations"' not in home_nav:
+    errors.append("header is missing the Just launched and Form D primary button pair")
+if 'class="btn dest dest-launch" href="/launches/">Just launched</a>' not in home_nav:
+    errors.append("header is missing the Just launched destination button")
+if 'class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a>' not in home_nav:
+    errors.append("header is missing the Form D filings destination button")
+if '<nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">' in home_nav:
+    errors.append("Just launched is still a text nav link instead of a primary button")
+if '<nav aria-label="Primary">' in home_nav and 'href="/raises/">Form D filings (Just Raised)</a>' in home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0]:
+    errors.append("Form D filings is still a text nav link instead of a primary button")
 css = read("assets/site.css")
 if ".navrow>nav" not in css or "white-space:nowrap" not in css:
     errors.append("header CSS is missing wrapping nav links with nowrap items")
 if "overflow-x:hidden" not in css:
     errors.append("pages are missing overflow-x protection")
+if ".nav-destinations" not in css:
+    errors.append("header CSS is missing the destination button pair")
 if "Just Raised" not in read("index.html") or "Just Raised" not in read("raises/index.html"):
     errors.append("homepage or raises page is missing the (Just Raised) label")
 pricing = read("pricing/index.html")

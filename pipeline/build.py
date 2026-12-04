@@ -49,8 +49,18 @@ header.site{border-bottom:2px solid var(--fg)}
 .kicker{font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin:0}
 .logo{font-family:Fraunces,Georgia,serif;font-size:2.25rem;text-decoration:none}.logo span{color:var(--primary)}
 .tagline{max-width:20rem;font-size:.875rem;color:var(--muted);margin:0}
-.navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding:.75rem 0 1rem}
+.navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem}
 nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:1rem}nav a.ad{color:var(--afg)}
+.nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-left:auto;padding-left:1rem;border-left:2px solid var(--fg)}
+.nav-actions a{margin:0;text-decoration:none;font-weight:600;font-size:.9rem;height:2.25rem;padding:0 .85rem;border-radius:.5rem;display:inline-flex;align-items:center;white-space:nowrap}
+.nav-actions a.nav-chip{background:var(--card);color:var(--fg);border:1.5px solid var(--fg)}
+.nav-actions a.nav-chip:hover{background:var(--mutedbg);color:var(--fg)}
+.nav-actions a.btn{background:var(--primary);color:var(--pfg);border:1.5px solid var(--primary);height:2.25rem}
+.nav-actions a.btn:hover{filter:brightness(1.08);color:var(--pfg)}
+@media(max-width:720px){
+.nav-actions{border-left:0;padding-left:0;margin-left:0;width:100%;padding-top:.65rem;border-top:2px solid var(--fg)}
+form.search{max-width:100%}
+}
 form.search{display:flex;gap:.5rem;width:100%;max-width:24rem}
 input[type=search],input[type=email],select{height:2.5rem;border:1px solid var(--border);border-radius:.5rem;padding:0 .6rem;background:var(--card);font:inherit;width:100%}
 button,.btn{height:2.5rem;padding:0 1rem;border-radius:.5rem;border:0;background:var(--primary);color:var(--pfg);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
@@ -525,7 +535,12 @@ class Site:
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p></div>
-<div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Form D filings (Just Raised)</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/pricing/">Pricing</a><a href="/app/">Sign in</a><a href="/alerts/">Email alerts</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Form D filings (Just Raised)</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<div class="nav-actions" aria-label="Account and plans">
+<a class="nav-chip" href="/pricing/">Pricing</a>
+<a class="nav-chip" href="/alerts/">Email alerts</a>
+<a class="btn" href="/app/">Sign in</a>
+</div>
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, products, cities" aria-label="Search companies and products"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>

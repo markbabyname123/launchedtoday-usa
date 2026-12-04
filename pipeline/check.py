@@ -100,6 +100,11 @@ if "Browse startup jobs" not in hiring_html or "startupjobsusa.com" not in hirin
     errors.append("hiring page is missing the Browse startup jobs CTA to Startup Jobs USA")
 if '<ul class="list">' in hiring_html:
     errors.append("hiring page still shows an in-house listings list")
+home_nav = read("index.html")
+if "nav-actions" not in home_nav or 'class="btn" href="/app/">Sign in</a>' not in home_nav:
+    errors.append("header is missing a prominent Sign in button in the account group")
+if 'href="/pricing/"' not in home_nav or 'href="/alerts/"' not in home_nav:
+    errors.append("header is missing Pricing or Email alerts")
 if "Just Raised" not in read("index.html") or "Just Raised" not in read("raises/index.html"):
     errors.append("homepage or raises page is missing the (Just Raised) label")
 pricing = read("pricing/index.html")

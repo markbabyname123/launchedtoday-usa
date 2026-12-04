@@ -1,0 +1,506 @@
+// LaunchedToday USA Pages worker.
+// 1) Redirect every *.pages.dev hostname to the canonical domain.
+// 2) Forward /alerts* to the shared alerts hub when it is on.
+// 3) /api/* — accounts, Stripe TEST billing, saved searches, export, alert prefs, API keys.
+// 4) Everything else is the static site, so SEO pages stay as built.
+const HUB = "https://site-alerts-hub.daniel-c52.workers.dev";
+const SITE_KEY = "launchedtoday-usa";
+const COOKIE = "ltu_session", SESSION_DAYS = 30, TRIAL_DAYS = 14;
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
+const enc = new TextEncoder();
+
+export const PLANS = {
+  free: { name: "Free", monthly: 0,  annual: 0,   saved_searches: 1,   export_rows: 0,    alerts: false, contacts: false, history: false, api: false, api_daily: 0 },
+  plus: { name: "Plus", monthly: 19, annual: 190, saved_searches: 25,  export_rows: 500,  alerts: true,  contacts: false, history: false, api: false, api_daily: 0 },
+  pro:  { name: "Pro",  monthly: 39, annual: 390, saved_searches: 100, export_rows: 5000, alerts: true,  contacts: true,  history: true,  api: true,  api_daily: 1000 },
+};
+const PAID = ["plus", "pro"];
+const ACTIVE = ["active", "trialing", "past_due"];
+const priceId = (env, plan, interval) => env[`STRIPE_PRICE_${plan.toUpperCase()}_${interval === "year" ? "ANNUAL" : "MONTHLY"}`];
+function planForPrice(env, id) {
+  for (const p of PAID) for (const iv of ["month", "year"]) if (priceId(env, p, iv) === id) return { plan: p, interval: iv };
+  return null;
+}
+
+const SEC_HEADERS = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY" };
+function withSec(res) { const h = new Headers(res.headers); for (const [k, v] of Object.entries(SEC_HEADERS)) h.set(k, v); return new Response(res.body, { status: res.status, headers: h }); }
+const nowIso = () => new Date().toISOString();
+const clip = (v, n) => String(v ?? "").trim().slice(0, n);
+const ipOf = (req) => req.headers.get("cf-connecting-ip") || "0";
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", ...headers } });
+}
+const err = (status, message) => json({ error: message }, status);
+function b64url(buf) { return btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, ""); }
+function randomToken(n = 32) { const a = new Uint8Array(n); crypto.getRandomValues(a); return b64url(a); }
+async function sha256(s) { return b64url(await crypto.subtle.digest("SHA-256", enc.encode(s))); }
+async function hashPassword(password, salt) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: enc.encode(salt), iterations: 100000 }, key, 256);
+  return b64url(bits);
+}
+function safeEqual(a, b) {
+  const x = String(a || ""), y = String(b || "");
+  if (x.length !== y.length) return false;
+  let d = 0; for (let i = 0; i < x.length; i++) d |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return d === 0;
+}
+function getCookie(req, name) {
+  const m = (req.headers.get("cookie") || "").match(new RegExp("(?:^|; )" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^;]*)"));
+  return m ? decodeURIComponent(m[1]) : "";
+}
+function cookieStr(tok, maxAge) {
+  return `${COOKIE}=${tok}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+const clearCookie = `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+async function hmacHex(secret, payload) {
+  const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(payload));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+async function verifyStripeSignature(payload, header, secret, toleranceSec = 300) {
+  if (!header || !secret) return false;
+  const parts = Object.fromEntries(header.split(",").map((x) => x.split("=").map((s) => s.trim())));
+  const t = parts.t, v1 = (header.split(",").filter((x) => x.trim().startsWith("v1=")).map((x) => x.trim().slice(3)));
+  if (!t || !v1.length) return false;
+  if (Math.abs(Date.now() / 1000 - Number(t)) > toleranceSec) return false;
+  const expected = await hmacHex(secret, `${t}.${payload}`);
+  return v1.some((s) => safeEqual(s, expected));
+}
+function csvCell(v) {
+  let s = v == null ? "" : String(v);
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function formEncode(obj, prefix, out = []) {
+  for (const [k, v] of Object.entries(obj)) {
+    if (v === undefined || v === null) continue;
+    const key = prefix ? `${prefix}[${k}]` : k;
+    if (typeof v === "object") formEncode(v, key, out);
+    else out.push(`${encodeURIComponent(key)}=${encodeURIComponent(v)}`);
+  }
+  return out.join("&");
+}
+async function stripe(env, method, path, params) {
+  const key = env.STRIPE_SECRET_KEY || "";
+  if ((env.STRIPE_MODE || "test") === "test" && !/^(sk|rk)_test_/.test(key)) throw new Error("Stripe test mode requires a test key");
+  const body = params ? formEncode(params) : undefined;
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method, headers: { authorization: `Bearer ${key}`, "content-type": "application/x-www-form-urlencoded", "stripe-version": "2024-06-20" },
+    body: method === "GET" ? undefined : body,
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(`Stripe ${res.status}: ${data.error && data.error.message}`);
+  return data;
+}
+const emailOn = (env) => env.EMAIL_SENDING_ENABLED === "true" && !!env.RESEND_API_KEY;
+async function sendMail(env, to, subject, text) {
+  if (!emailOn(env)) {
+    await env.DB.prepare("INSERT INTO outbox (to_email,subject,body,status) VALUES (?,?,?,?)").bind(to, subject, text, "not_sent_email_off").run();
+    await env.DB.prepare("DELETE FROM outbox WHERE created_at < datetime('now','-2 days')").run();
+    return { sent: false };
+  }
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST", headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, "content-type": "application/json" },
+    body: JSON.stringify({ from: env.EMAIL_FROM, to: [to], subject, text }),
+  });
+  await env.DB.prepare("INSERT INTO outbox (to_email,subject,body,status) VALUES (?,?,?,?)").bind(to, subject, "[sent via Resend, body not stored]", res.ok ? "sent" : "failed").run();
+  return { sent: res.ok };
+}
+async function readJson(req) { try { const t = await req.text(); if (t.length > 100000) return null; return t ? JSON.parse(t) : {}; } catch { return null; } }
+
+async function rateLimit(env, key, max, windowSec) {
+  const now = Math.floor(Date.now() / 1000);
+  const row = await env.DB.prepare("SELECT n, window_start FROM rate_limits WHERE k=?").bind(key).first();
+  if (!row || now - row.window_start > windowSec) { await env.DB.prepare("INSERT INTO rate_limits (k,n,window_start) VALUES (?,1,?) ON CONFLICT(k) DO UPDATE SET n=1, window_start=excluded.window_start").bind(key, now).run(); return true; }
+  if (row.n >= max) return false;
+  await env.DB.prepare("UPDATE rate_limits SET n=n+1 WHERE k=?").bind(key).run(); return true;
+}
+const limited = () => err(429, "Too many attempts. Please wait a few minutes and try again.");
+
+async function currentUser(env, req) {
+  const tok = getCookie(req, COOKIE); if (!tok) return null;
+  return await env.DB.prepare("SELECT u.* FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?").bind(await sha256(tok), nowIso()).first();
+}
+async function newSessionCookie(env, userId) {
+  const tok = randomToken(); const exp = new Date(Date.now() + SESSION_DAYS * 86400000).toISOString();
+  await env.DB.prepare("INSERT INTO sessions (token_hash,user_id,expires_at) VALUES (?,?,?)").bind(await sha256(tok), userId, exp).run();
+  return cookieStr(tok, SESSION_DAYS * 86400);
+}
+async function access(env, u) {
+  const sub = await env.DB.prepare("SELECT plan,interval,status,current_period_end,cancel_at_period_end FROM subscriptions WHERE user_id=? ORDER BY CASE WHEN status IN ('active','trialing','past_due') THEN 0 ELSE 1 END, updated_at DESC LIMIT 1").bind(u.id).first();
+  const subActive = !!(sub && ACTIVE.includes(sub.status) && PLANS[sub.plan]);
+  const trialActive = !subActive && u.trial_ends_at && Date.parse(u.trial_ends_at) > Date.now();
+  const plan = subActive ? sub.plan : trialActive ? "pro" : "free";
+  return { plan, plan_name: PLANS[plan].name, trial: !!trialActive, trial_ends_at: u.trial_ends_at, subscription: sub || null, subscribed: subActive, limits: PLANS[plan] };
+}
+function upgrade(feature, acc, msg) { return json({ error: msg, upgrade: true, feature, plan: acc.plan }, 402); }
+
+let DATA = null;
+async function loadData(env, req) {
+  if (DATA && DATA.companies) return DATA;
+  const base = env.APP_URL || "https://launchedtodayusa.com";
+  const res = await fetch(base + "/app-data.json", { headers: { "user-agent": "LaunchedTodayUSA-api daniel@drvstaffing.com" } });
+  if (!res.ok) return { companies: [], founders: [], generated: null };
+  DATA = await res.json();
+  return DATA;
+}
+function publicCompany(c, acc) {
+  const row = {
+    id: c.id, slug: c.slug, name: c.name, type: c.type, date: c.date, state: c.state, city: c.city,
+    industry: c.industry, source: c.source, cik: c.cik, year: c.year, entity_type: c.entity_type,
+    jurisdiction: c.jurisdiction, website: c.website, url: c.url, filing_index: c.filing_index,
+    officers: (c.officers || []).map((o) => ({ name: o.name, roles: o.roles, slug: o.slug })),
+  };
+  if (acc && acc.limits.history) {
+    row.amount = c.amount; row.sold = c.sold; row.exemptions = c.exemptions; row.securities = c.securities;
+    row.revenue = c.revenue; row.first_sale = c.first_sale;
+  } else if (c.type === "raise") {
+    row.has_offering_amount = !!(c.amount && String(c.amount).trim());
+    row.has_sold_amount = c.sold != null && c.sold !== "";
+  }
+  if (acc && acc.limits.contacts) {
+    row.phone = c.phone || ""; row.email = c.email || "";
+    if (c.phone) row.phone_source = "Issuer phone as listed on the SEC Form D";
+    if (c.email) row.email_source = "Email as listed in the public record";
+  } else {
+    row.has_phone = !!c.phone; row.has_email = !!c.email;
+  }
+  return row;
+}
+function matchCompany(c, q, industry, state, kind) {
+  if (industry && (c.industry || "") !== industry) return false;
+  if (state && (c.state || "") !== state) return false;
+  if (kind === "launch" && c.type !== "launch") return false;
+  if (kind === "raise" && c.type !== "raise") return false;
+  if (q) {
+    const hay = [c.name, c.city, c.state, c.industry, c.cik, ...(c.officers || []).map((o) => o.name)].join(" ").toLowerCase();
+    if (!hay.includes(q.toLowerCase())) return false;
+  }
+  return true;
+}
+
+async function forwardAlerts(request, env, url) {
+  const headers = new Headers();
+  for (const h of ["content-type", "origin", "referer", "sec-fetch-site", "accept", "accept-language"]) { const v = request.headers.get(h); if (v) headers.set(h, v); }
+  headers.set("x-real-ip", request.headers.get("cf-connecting-ip") || "");
+  const body = request.method === "GET" || request.method === "HEAD" ? undefined : await request.arrayBuffer();
+  try {
+    const res = await fetch(`${HUB}/h/${SITE_KEY}${url.pathname}${url.search}`, { method: request.method, headers, body, redirect: "manual" });
+    if (res.headers.get("x-alerts-off") !== "1" && res.status < 502) return res;
+  } catch { /* fall through to static */ }
+  return env.ASSETS.fetch(request);
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/health" || url.pathname.startsWith("/api/")) {
+      try { return withSec(await api(request, env, url)); }
+      catch (e) { console.log("error", url.pathname, e && e.message); return withSec(err(500, "Something went wrong. Please try again.")); }
+    }
+    return new Response("LaunchedToday USA API. Use https://launchedtodayusa.com/api/.", { status: 404, headers: { "content-type": "text/plain; charset=utf-8" } });
+  },
+};
+
+async function api(req, env, url) {
+  const p = url.pathname, m = req.method;
+  if (p === "/api/health" && m === "GET") return json({ ok: true, stripe_mode: env.STRIPE_MODE || "test", email_sending: emailOn(env) });
+  if (p === "/api/plans" && m === "GET") return json({ plans: PLANS, trial_days: TRIAL_DAYS, stripe_mode: env.STRIPE_MODE || "test", email_sending: emailOn(env), annual_note: "Annual = 10 months' price (2 months free)" });
+  if (p === "/api/stripe/webhook" && m === "POST") return webhook(req, env);
+
+  if (p.startsWith("/api/v1/")) return apiV1(req, env, url);
+
+  if (m !== "GET" && m !== "HEAD") {
+    const origin = req.headers.get("origin");
+    const allowed = new Set([url.origin, env.APP_URL, "https://launchedtodayusa.com"].filter(Boolean));
+    if (!origin || !allowed.has(origin)) return err(403, "Bad origin");
+  }
+  if (p.startsWith("/api/auth/")) return auth(req, env, url);
+
+  const u = await currentUser(env, req);
+  if (!u) return err(401, "Please sign in.");
+  const acc = await access(env, u);
+  const lim = acc.limits;
+
+  if (p === "/api/me" && m === "GET") return json({ user: { email: u.email, email_verified: !!u.email_verified, is_admin: !!u.is_admin, created_at: u.created_at, has_customer: !!u.stripe_customer_id }, access: acc, email_sending: emailOn(env), stripe_mode: env.STRIPE_MODE || "test" });
+  if (p === "/api/account" && m === "DELETE") {
+    const b = await readJson(req); if (!b) return err(400, "Bad request");
+    if (!(await rateLimit(env, "del:" + u.id, 5, 900))) return limited();
+    if (!safeEqual(await hashPassword(String(b.password || ""), u.salt), u.pw)) return err(400, "Password is incorrect.");
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM sessions WHERE user_id=?").bind(u.id),
+      env.DB.prepare("DELETE FROM tokens WHERE user_id=?").bind(u.id),
+      env.DB.prepare("DELETE FROM saved_searches WHERE user_id=?").bind(u.id),
+      env.DB.prepare("DELETE FROM alert_prefs WHERE user_id=?").bind(u.id),
+      env.DB.prepare("DELETE FROM api_keys WHERE user_id=?").bind(u.id),
+      env.DB.prepare("DELETE FROM api_usage WHERE user_id=?").bind(u.id),
+      env.DB.prepare("DELETE FROM subscriptions WHERE user_id=?").bind(u.id),
+      env.DB.prepare("DELETE FROM users WHERE id=?").bind(u.id),
+    ]);
+    return json({ ok: true, deleted: true }, 200, { "set-cookie": clearCookie });
+  }
+
+  if (p === "/api/search" && m === "GET") return searchApi(req, env, url, acc);
+  if (p === "/api/filings/history" && m === "GET") {
+    if (!lim.history) return upgrade("history", acc, "Full Form D details and filing history are on the Pro plan.");
+    const cik = clip(url.searchParams.get("cik"), 20);
+    if (!cik) return err(400, "Enter a CIK.");
+    const data = await loadData(env, req);
+    const rows = data.companies.filter((c) => c.cik && String(c.cik) === cik).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    return json({ cik, filings: rows.map((c) => publicCompany(c, acc)) });
+  }
+  if (p === "/api/founders/contacts" && m === "GET") {
+    if (!lim.contacts) return upgrade("contacts", acc, "Public founder and issuer contact fields are on the Pro plan.");
+    const slug = clip(url.searchParams.get("slug"), 200);
+    const data = await loadData(env, req);
+    const f = (data.founders || []).find((x) => x.slug === slug);
+    if (!f) return err(404, "Founder not found.");
+    const companies = (f.companies || []).map((fc) => {
+      const c = data.companies.find((x) => x.slug === fc.slug) || {};
+      return { slug: fc.slug, name: fc.name, date: fc.date, roles: fc.roles, state: fc.state, phone: c.phone || "", email: c.email || "", phone_source: c.phone ? "Issuer phone as listed on the SEC Form D" : "", email_source: c.email ? "Email as listed in the public record" : "" };
+    });
+    return json({ slug: f.slug, name: f.name, companies });
+  }
+
+  if (p === "/api/saved-searches" && m === "GET") {
+    const rows = (await env.DB.prepare("SELECT * FROM saved_searches WHERE user_id=? ORDER BY id DESC").bind(u.id).all()).results;
+    return json({ items: rows, limit: lim.saved_searches, plan: acc.plan });
+  }
+  if (p === "/api/saved-searches" && m === "POST") {
+    const b = await readJson(req); if (!b) return err(400, "Bad request");
+    const n = (await env.DB.prepare("SELECT COUNT(*) n FROM saved_searches WHERE user_id=?").bind(u.id).first()).n;
+    if (n >= lim.saved_searches) return upgrade("saved_searches", acc, `Your ${acc.plan_name} plan includes ${lim.saved_searches} saved ${lim.saved_searches === 1 ? "search" : "searches"}. Upgrade to save more.`);
+    const name = clip(b.name, 120) || "Untitled search";
+    const r = await env.DB.prepare("INSERT INTO saved_searches (user_id,name,query,industry,state,kind) VALUES (?,?,?,?,?,?)")
+      .bind(u.id, name, clip(b.query, 200), clip(b.industry, 80), clip(b.state, 2).toUpperCase(), clip(b.kind, 20)).run();
+    return json({ item: await env.DB.prepare("SELECT * FROM saved_searches WHERE id=?").bind(r.meta.last_row_id).first() }, 201);
+  }
+  let sm = p.match(/^\/api\/saved-searches\/(\d+)$/);
+  if (sm && m === "DELETE") {
+    const r = await env.DB.prepare("DELETE FROM saved_searches WHERE id=? AND user_id=?").bind(Number(sm[1]), u.id).run();
+    if (!r.meta.changes) return err(404, "Saved search not found.");
+    return json({ ok: true });
+  }
+
+  if (p === "/api/export" && m === "POST") {
+    if (!lim.export_rows) return upgrade("export", acc, "CSV export is on the Plus and Pro plans.");
+    const b = await readJson(req) || {};
+    const data = await loadData(env, req);
+    const q = clip(b.query, 200), industry = clip(b.industry, 80), state = clip(b.state, 2).toUpperCase(), kind = clip(b.kind, 20);
+    let rows = data.companies.filter((c) => matchCompany(c, q, industry, state, kind));
+    if (rows.length > lim.export_rows) rows = rows.slice(0, lim.export_rows);
+    const cols = ["name", "type", "date", "city", "state", "industry", "cik", "slug"];
+    if (lim.history) cols.push("amount", "sold", "exemptions", "securities");
+    if (lim.contacts) cols.push("phone", "email");
+    const header = cols.map(csvCell).join(",");
+    const body = rows.map((c) => cols.map((k) => {
+      let v = c[k];
+      if (Array.isArray(v)) v = v.join("; ");
+      return csvCell(v);
+    }).join(",")).join("\r\n");
+    return new Response(header + "\r\n" + body + "\r\n", { status: 200, headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="launchedtoday-usa.csv"', ...SEC_HEADERS } });
+  }
+
+  if (p === "/api/alerts" && m === "GET") {
+    const row = await env.DB.prepare("SELECT * FROM alert_prefs WHERE user_id=?").bind(u.id).first();
+    return json({ prefs: row || { industries: "", states: "", keywords: "", frequency: "daily", enabled: 1 }, email_sending: emailOn(env), allowed: !!lim.alerts });
+  }
+  if (p === "/api/alerts" && m === "POST") {
+    if (!lim.alerts) return upgrade("alerts", acc, "Digest preferences are on the Plus and Pro plans.");
+    const b = await readJson(req); if (!b) return err(400, "Bad request");
+    await env.DB.prepare("INSERT INTO alert_prefs (user_id,industries,states,keywords,frequency,enabled,updated_at) VALUES (?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET industries=excluded.industries, states=excluded.states, keywords=excluded.keywords, frequency=excluded.frequency, enabled=excluded.enabled, updated_at=excluded.updated_at")
+      .bind(u.id, clip(b.industries, 400), clip(b.states, 200), clip(b.keywords, 400), b.frequency === "weekly" ? "weekly" : "daily", b.enabled === 0 ? 0 : 1, nowIso()).run();
+    return json({ ok: true, email_sending: emailOn(env), note: emailOn(env) ? null : "Preferences are saved. Email delivery is off, so no digest will be sent yet." });
+  }
+
+  if (p === "/api/api-keys" && m === "GET") {
+    if (!lim.api) return upgrade("api", acc, "API access is on the Pro plan.");
+    const rows = (await env.DB.prepare("SELECT id,prefix,created_at,last_used_at FROM api_keys WHERE user_id=? ORDER BY id DESC").bind(u.id).all()).results;
+    return json({ items: rows, daily_limit: lim.api_daily });
+  }
+  if (p === "/api/api-keys" && m === "POST") {
+    if (!lim.api) return upgrade("api", acc, "API access is on the Pro plan.");
+    const n = (await env.DB.prepare("SELECT COUNT(*) n FROM api_keys WHERE user_id=?").bind(u.id).first()).n;
+    if (n >= 3) return err(400, "You can have up to 3 API keys. Delete one first.");
+    const raw = "ltu_" + randomToken(24);
+    const prefix = raw.slice(0, 10);
+    await env.DB.prepare("INSERT INTO api_keys (user_id,token_hash,prefix) VALUES (?,?,?)").bind(u.id, await sha256(raw), prefix).run();
+    return json({ key: raw, prefix, note: "Copy this key now. It will not be shown again." }, 201);
+  }
+  let km = p.match(/^\/api\/api-keys\/(\d+)$/);
+  if (km && m === "DELETE") {
+    if (!lim.api) return upgrade("api", acc, "API access is on the Pro plan.");
+    const r = await env.DB.prepare("DELETE FROM api_keys WHERE id=? AND user_id=?").bind(Number(km[1]), u.id).run();
+    if (!r.meta.changes) return err(404, "API key not found.");
+    return json({ ok: true });
+  }
+
+  if (p === "/api/billing/checkout" && m === "POST") {
+    const b = await readJson(req); if (!b) return err(400, "Bad request");
+    const plan = b.plan === "plus" || b.plan === "pro" ? b.plan : "";
+    const interval = b.interval === "year" ? "year" : "month";
+    const price = plan && priceId(env, plan, interval);
+    if (!price) return err(400, "Choose Plus or Pro, monthly or yearly.");
+    if (!(env.STRIPE_SECRET_KEY || "").startsWith("sk_test_")) return err(503, "Checkout is in test mode and is not ready yet.");
+    let cust = u.stripe_customer_id;
+    if (!cust) {
+      const c = await stripe(env, "POST", "customers", { email: u.email, metadata: { app: "launchedtoday-usa", user_id: String(u.id) } });
+      cust = c.id;
+      await env.DB.prepare("UPDATE users SET stripe_customer_id=? WHERE id=?").bind(cust, u.id).run();
+    }
+    const base = env.APP_URL || url.origin;
+    const s = await stripe(env, "POST", "checkout/sessions", {
+      mode: "subscription", customer: cust, client_reference_id: String(u.id),
+      "line_items[0][price]": price, "line_items[0][quantity]": 1, allow_promotion_codes: "true",
+      success_url: `${base}/app/?checkout=success`, cancel_url: `${base}/pricing/?checkout=cancel`,
+    });
+    return json({ url: s.url });
+  }
+  if (p === "/api/billing/portal" && m === "POST") {
+    if (!u.stripe_customer_id) return err(400, "No billing account yet. Choose a paid plan first.");
+    const base = env.APP_URL || url.origin;
+    const s = await stripe(env, "POST", "billingPortal/sessions", { customer: u.stripe_customer_id, return_url: `${base}/app/` });
+    return json({ url: s.url });
+  }
+
+  return err(404, "Not found.");
+}
+
+async function searchApi(req, env, url, acc) {
+  const data = await loadData(env, req);
+  const q = clip(url.searchParams.get("q"), 200);
+  const industry = clip(url.searchParams.get("industry"), 80);
+  const state = clip(url.searchParams.get("state"), 2).toUpperCase();
+  const kind = clip(url.searchParams.get("kind"), 20);
+  const page = Math.max(0, Math.min(50, Number(url.searchParams.get("page")) || 0));
+  const per = 25;
+  const rows = data.companies.filter((c) => matchCompany(c, q, industry, state, kind));
+  const slice = rows.slice(page * per, page * per + per).map((c) => publicCompany(c, acc));
+  return json({ results: slice, total: rows.length, page, per_page: per, plan: acc.plan });
+}
+
+async function apiV1(req, env, url) {
+  const raw = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "") || req.headers.get("x-api-key") || "";
+  if (!raw) return err(401, "Missing API key.");
+  const keyRow = await env.DB.prepare("SELECT k.*, u.email FROM api_keys k JOIN users u ON u.id=k.user_id WHERE k.token_hash=?").bind(await sha256(raw)).first();
+  if (!keyRow) return err(401, "Invalid API key.");
+  const u = await env.DB.prepare("SELECT * FROM users WHERE id=?").bind(keyRow.user_id).first();
+  const acc = await access(env, u);
+  if (!acc.limits.api) return upgrade("api", acc, "API access is on the Pro plan.");
+  const day = nowIso().slice(0, 10);
+  const used = await env.DB.prepare("SELECT n FROM api_usage WHERE user_id=? AND day=?").bind(u.id, day).first();
+  if ((used && used.n >= acc.limits.api_daily)) return err(429, `Daily API limit of ${acc.limits.api_daily} requests reached.`);
+  await env.DB.prepare("INSERT INTO api_usage (user_id,day,n) VALUES (?,?,1) ON CONFLICT(user_id,day) DO UPDATE SET n=n+1").bind(u.id, day).run();
+  await env.DB.prepare("UPDATE api_keys SET last_used_at=? WHERE id=?").bind(nowIso(), keyRow.id).run();
+  const p = url.pathname, m = req.method;
+  if (p === "/api/v1/search" && m === "GET") return searchApi(req, env, url, acc);
+  if (p === "/api/v1/filings/history" && m === "GET") {
+    const cik = clip(url.searchParams.get("cik"), 20);
+    if (!cik) return err(400, "Enter a CIK.");
+    const data = await loadData(env, req);
+    const rows = data.companies.filter((c) => c.cik && String(c.cik) === cik).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    return json({ cik, filings: rows.map((c) => publicCompany(c, acc)) });
+  }
+  return err(404, "Not found.");
+}
+
+async function sendVerify(env, u) {
+  const tok = randomToken(24);
+  await env.DB.prepare("INSERT INTO tokens (token_hash,user_id,purpose,expires_at) VALUES (?,?,?,?)").bind(await sha256(tok), u.id, "verify", new Date(Date.now() + 3 * 86400000).toISOString()).run();
+  await sendMail(env, u.email, "Confirm your LaunchedToday USA email", `Confirm your email for LaunchedToday USA:\n${env.APP_URL}/verify/?t=${tok}\n\nThis link expires in 3 days. If you did not sign up, ignore this email.`);
+}
+
+async function auth(req, env, url) {
+  const p = url.pathname, m = req.method;
+  if (m !== "POST") return err(405, "Method not allowed");
+  const b = await readJson(req); if (!b) return err(400, "Bad request");
+  const ip = ipOf(req);
+  if (p === "/api/auth/register") {
+    if (!(await rateLimit(env, "reg:" + ip, 20, 3600))) return limited();
+    const email = clip(b.email, 254).toLowerCase(), pw = String(b.password || "");
+    if (!EMAIL_RE.test(email)) return err(400, "Enter a valid email.");
+    if (pw.length < 10 || pw.length > 200) return err(400, "Password must be 10 to 200 characters.");
+    if (!b.accept_terms) return err(400, "Please accept the Terms and Privacy Policy.");
+    if (await env.DB.prepare("SELECT id FROM users WHERE email=?").bind(email).first()) return err(409, "That email already has an account. Sign in or reset your password.");
+    const salt = randomToken(16); const trial = new Date(Date.now() + TRIAL_DAYS * 86400000).toISOString();
+    const admins = String(env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
+    const verified = emailOn(env) ? 0 : 1;
+    const r = await env.DB.prepare("INSERT INTO users (email,pw,salt,trial_ends_at,is_admin,email_verified) VALUES (?,?,?,?,?,?)").bind(email, await hashPassword(pw, salt), salt, trial, admins.includes(email) ? 1 : 0, verified).run();
+    const u = { id: r.meta.last_row_id, email };
+    await sendVerify(env, u);
+    return json({ ok: true, trial_ends_at: trial, email_sending: emailOn(env) }, 201, { "set-cookie": await newSessionCookie(env, u.id) });
+  }
+  if (p === "/api/auth/login") {
+    const email = clip(b.email, 254).toLowerCase();
+    if (!(await rateLimit(env, "login:" + ip, 30, 900)) || !(await rateLimit(env, "loginu:" + email, 10, 900))) return limited();
+    const u = await env.DB.prepare("SELECT * FROM users WHERE email=?").bind(email).first();
+    const h = await hashPassword(String(b.password || ""), u ? u.salt : "x-no-user");
+    if (!u || !safeEqual(h, u.pw)) return err(401, "Email or password is incorrect.");
+    return json({ ok: true }, 200, { "set-cookie": await newSessionCookie(env, u.id) });
+  }
+  if (p === "/api/auth/logout") {
+    const tok = getCookie(req, COOKIE); if (tok) await env.DB.prepare("DELETE FROM sessions WHERE token_hash=?").bind(await sha256(tok)).run();
+    return json({ ok: true }, 200, { "set-cookie": clearCookie });
+  }
+  if (p === "/api/auth/forgot") {
+    if (!(await rateLimit(env, "fg:" + ip, 6, 3600))) return limited();
+    const email = clip(b.email, 254).toLowerCase();
+    const u = EMAIL_RE.test(email) ? await env.DB.prepare("SELECT id,email FROM users WHERE email=?").bind(email).first() : null;
+    if (u) {
+      const tok = randomToken(24);
+      await env.DB.prepare("INSERT INTO tokens (token_hash,user_id,purpose,expires_at) VALUES (?,?,?,?)").bind(await sha256(tok), u.id, "reset", new Date(Date.now() + 2 * 3600000).toISOString()).run();
+      await sendMail(env, u.email, "Reset your LaunchedToday USA password", `Reset your password:\n${env.APP_URL}/reset/?t=${tok}\n\nThis link expires in 2 hours. If you did not ask for it, ignore this email.`);
+    }
+    return json({ ok: true, email_sending: emailOn(env) });
+  }
+  if (p === "/api/auth/reset") {
+    const row = await env.DB.prepare("SELECT * FROM tokens WHERE token_hash=? AND purpose='reset' AND used=0 AND expires_at>?").bind(await sha256(String(b.token || "")), nowIso()).first();
+    if (!row) return err(400, "This link is invalid or has expired.");
+    const np = String(b.password || ""); if (np.length < 10 || np.length > 200) return err(400, "Password must be 10 to 200 characters.");
+    const salt = randomToken(16);
+    await env.DB.batch([
+      env.DB.prepare("UPDATE tokens SET used=1 WHERE token_hash=?").bind(row.token_hash),
+      env.DB.prepare("UPDATE users SET pw=?, salt=? WHERE id=?").bind(await hashPassword(np, salt), salt, row.user_id),
+      env.DB.prepare("DELETE FROM sessions WHERE user_id=?").bind(row.user_id),
+    ]);
+    return json({ ok: true });
+  }
+  if (p === "/api/auth/verify") {
+    const row = await env.DB.prepare("SELECT * FROM tokens WHERE token_hash=? AND purpose='verify' AND used=0 AND expires_at>?").bind(await sha256(String(b.token || "")), nowIso()).first();
+    if (!row) return err(400, "This link is invalid or has expired.");
+    await env.DB.batch([env.DB.prepare("UPDATE tokens SET used=1 WHERE token_hash=?").bind(row.token_hash), env.DB.prepare("UPDATE users SET email_verified=1 WHERE id=?").bind(row.user_id)]);
+    return json({ ok: true });
+  }
+  return err(404, "Not found.");
+}
+
+async function webhook(req, env) {
+  const payload = await req.text();
+  const ok = await verifyStripeSignature(payload, req.headers.get("stripe-signature"), env.STRIPE_WEBHOOK_SECRET || "");
+  if (!ok) return err(400, "Invalid signature.");
+  const ev = JSON.parse(payload);
+  if (ev.livemode) return err(400, "Live events are not accepted while Stripe is in test mode.");
+  const seen = await env.DB.prepare("SELECT id FROM stripe_events WHERE id=?").bind(ev.id).first();
+  if (seen) return json({ ok: true, duplicate: true });
+  await env.DB.prepare("INSERT INTO stripe_events (id,type) VALUES (?,?)").bind(ev.id, ev.type).run();
+  const o = ev.data && ev.data.object;
+  if (ev.type === "checkout.session.completed" && o && o.mode === "subscription" && o.subscription) await syncSub(env, o.subscription, o.client_reference_id);
+  if (ev.type === "customer.subscription.created" || ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") await syncSub(env, o.id || o, null);
+  return json({ ok: true });
+}
+
+async function syncSub(env, subId, userIdHint) {
+  const sub = typeof subId === "string" ? await stripe(env, "GET", `subscriptions/${subId}`) : subId;
+  const price = sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].price && sub.items.data[0].price.id;
+  const mapped = planForPrice(env, price) || { plan: "pro", interval: sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].price && sub.items.data[0].price.recurring && sub.items.data[0].price.recurring.interval || "month" };
+  let userId = userIdHint ? Number(userIdHint) : null;
+  if (!userId) {
+    const u = await env.DB.prepare("SELECT id FROM users WHERE stripe_customer_id=?").bind(sub.customer).first();
+    userId = u && u.id;
+  }
+  if (!userId) return;
+  const end = sub.current_period_end ? new Date(sub.current_period_end * 1000).toISOString() : null;
+  await env.DB.prepare("INSERT INTO subscriptions (id,user_id,customer_id,plan,interval,status,current_period_end,cancel_at_period_end,updated_at) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET user_id=excluded.user_id, customer_id=excluded.customer_id, plan=excluded.plan, interval=excluded.interval, status=excluded.status, current_period_end=excluded.current_period_end, cancel_at_period_end=excluded.cancel_at_period_end, updated_at=excluded.updated_at")
+    .bind(sub.id, userId, sub.customer, mapped.plan, mapped.interval, sub.status, end, sub.cancel_at_period_end ? 1 : 0, nowIso()).run();
+}

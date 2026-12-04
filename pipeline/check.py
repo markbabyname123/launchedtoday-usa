@@ -17,8 +17,8 @@ def read(rel):
 
 
 HUBS = ["recently-funded/", "startups-hiring/", "roundups/", "state/ny/", "state/ca/",
-        "healthcare-startups/", "fintech-startups/", "ai-startups/"]
-NOINDEX = ["search/", "export/", "subscribe/thanks/"]
+        "healthcare-startups/", "fintech-startups/", "ai-startups/", "founders/", "pricing/"]
+NOINDEX = ["search/", "export/", "subscribe/thanks/", "app/", "login/", "register/", "reset/", "verify/"]
 
 for p in ["index.html", "about/index.html", "archive/index.html", "launches/index.html",
           "raises/index.html", "advertise/index.html", "privacy/index.html", "ads.txt", "robots.txt",
@@ -85,7 +85,21 @@ if companies < 20:
     errors.append(f"only {companies} company pages")
 if files > 19500:
     errors.append(f"{files} files is too close to the Cloudflare Pages free limit of 20,000")
-print(f"{files} files, {companies} company pages, {len(locs)} sitemap URLs")
+founders_dir = os.path.join(OUT, "founders")
+founder_pages = len([n for n in os.listdir(founders_dir) if n != "index.html"]) if os.path.isdir(founders_dir) else 0
+if founder_pages < 10:
+    errors.append(f"only {founder_pages} founder pages")
+founders_html = read("founders/index.html")
+if "named as related persons" not in founders_html and "related person" not in founders_html:
+    errors.append("founders directory is missing its public-records explainer")
+if "Just Raised" not in read("index.html") or "Just Raised" not in read("raises/index.html"):
+    errors.append("homepage or raises page is missing the (Just Raised) label")
+pricing = read("pricing/index.html")
+if "$19" not in pricing or "$39" not in pricing:
+    errors.append("pricing page is missing the Plus or Pro price")
+if "noindex" in pricing:
+    errors.append("/pricing/ is noindex")
+print(f"{files} files, {companies} company pages, {founder_pages} founder pages, {len(locs)} sitemap URLs")
 if errors:
     print("CHECK FAILED:", "; ".join(errors))
     sys.exit(1)

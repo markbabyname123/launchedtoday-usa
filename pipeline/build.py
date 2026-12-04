@@ -20,7 +20,7 @@ LAUNCH_RETENTION_DAYS = int(os.environ.get("LAUNCH_RETENTION_DAYS", "120"))
 MAX_COMPANY_PAGES = int(os.environ.get("MAX_COMPANY_PAGES", "15000"))  # Pages free plan: 20,000 files
 STATE_INDEX_MIN = int(os.environ.get("STATE_INDEX_MIN", "5"))  # state pages with fewer listings stay noindex and out of the sitemap
 SITEMAP_MAX_URLS = 50000
-NOINDEX_PATHS = {"/subscribe/thanks/", "/export/", "/search/"}
+NOINDEX_PATHS = {"/subscribe/thanks/", "/export/", "/search/", "/app/", "/login/", "/register/", "/reset/", "/verify/"}
 TOPIC_HUBS = {
     "healthcare": ("/healthcare-startups/", "Healthcare", "Healthcare, Biotech and Health Tech Startups"),
     "fintech": ("/fintech-startups/", "Fintech", "Fintech and Financial Services Startups"),
@@ -77,6 +77,16 @@ footer ul{list-style:none;padding:0;margin:.5rem 0}footer p.h{font-weight:600;ma
 .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.25rem 0 0}
 .tabs a{border:1px solid var(--border);border-radius:2rem;padding:.35rem .9rem;text-decoration:none;font-weight:600;background:var(--card)}
 .tabs a:hover{border-color:var(--primary);color:var(--primary)}
+.plans{display:grid;gap:1rem;margin-top:1.5rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:.75rem;padding:1.25rem}
+.plan.feat{border:2px solid var(--primary)}
+.plan .price{font-family:Fraunces,Georgia,serif;font-size:2rem;margin:.4rem 0}
+.plan ul{padding-left:1.1rem;margin:.5rem 0 1rem}
+.letter{display:inline-flex;min-width:2rem;height:2rem;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:.4rem;text-decoration:none;margin:.15rem;padding:0 .35rem;font-weight:600}
+.authbox{max-width:28rem}
+.authbox label{display:block;font-weight:600;margin:0.8rem 0 0.25rem}
+.msg{color:#8a1c1c;font-size:.9rem;min-height:1.2rem}
+
 .badge.launch{background:var(--accent);border-color:transparent;color:var(--afg)}
 .badge.raise{background:var(--mutedbg)}
 .badge.usa{background:var(--primary);color:var(--pfg);border-color:transparent;margin-left:.35rem}
@@ -167,6 +177,26 @@ def clean_text(t):
 def person_name(n):
     n = re.sub(r"^(N/?A|None)\s+", "", (n or "").strip(), flags=re.I)
     return "" if n.upper() in ("N/A", "NA", "NONE") else n
+
+ENTITY_OFFICER_RE = re.compile(
+    r"(?ix)(?:(?:^|[\s,;(/])(?:l\.?l\.?c\.?|inc(?:orporated|\.)?|corp(?:oration|\.)?|ltd\.?|limited|"
+    r"l\.?l\.?p\.?|llp|lllp|l\.?p\.?|(?<![a-z])lp(?![a-z])|plc|p\.?l\.?l\.?c\.?|p\.?c\.?)(?=$|[\s,;)/])"
+    r"|(?:,?\s+)(?:company|holdings|partners(?:hip)?|(?:business\s+)?trust)\.?$)"
+)
+
+
+def is_entity_officer(name):
+    """True when a Form D related person is a company or placeholder, not a named individual."""
+    n = re.sub(r"^(N/?A\.?\s+)+", "", (name or "").strip(), flags=re.I)
+    n = re.sub(r"\s+", " ", n).strip(" ,")
+    n = re.sub(r"[\s,]+n/?a\.?$", "", n, flags=re.I).strip(" ,")
+    if not n or n.upper() in {"N/A", "NA", "NONE", "UNKNOWN", "TBD"}:
+        return True
+    return bool(ENTITY_OFFICER_RE.search(n))
+
+
+def officer_display_name(n):
+    return person_name(n) or re.sub(r"\s+", " ", (n or "").strip())
 
 
 def _variant(c, n, salt=""):
@@ -494,12 +524,12 @@ class Site:
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p></div>
-<div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Form D filings</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/startups-hiring/">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/alerts/">Email alerts</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Form D filings (Just Raised)</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/startups-hiring/">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/pricing/">Pricing</a><a href="/app/">Sign in</a><a href="/alerts/">Email alerts</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, products, cities" aria-label="Search companies and products"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
-<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
-<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Startups hiring</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
+<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Startups hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
 </body></html>"""
@@ -507,7 +537,7 @@ class Site:
 
     def write(self, path, content):
         rel = path.strip("/")
-        fp = os.path.join(OUT, rel, "index.html") if not rel.endswith((".html", ".xml", ".txt", ".json", ".csv", ".svg")) else os.path.join(OUT, rel)
+        fp = os.path.join(OUT, rel, "index.html") if not rel.endswith((".html", ".xml", ".txt", ".json", ".csv", ".svg", ".js", ".css")) else os.path.join(OUT, rel)
         os.makedirs(os.path.dirname(fp), exist_ok=True)
         with open(fp, "w", encoding="utf-8") as f:
             f.write(content)
@@ -518,7 +548,7 @@ class Site:
     # ---------- fragments ----------
     def badges(self, c):
         if is_raise(c):
-            src = '<span class="badge raise">Form D filed · SEC</span>'
+            src = '<span class="badge raise">Form D filed (Just Raised) · SEC</span>'
         else:
             src = f'<span class="badge launch">Just launched · {h(source_label(c))}</span>'
         if c.get("usa"):
@@ -636,9 +666,13 @@ class Site:
         self.topic_hubs()
         self.recently_funded()
         self.roundups()
+        self.collect_founders()
         self.hiring_page()
+        self.founders_pages()
         self.filters_js()
         self.static_pages()
+        self.app_pages()
+        self.write_app_data()
         self.search_and_browse()
         self.sitemap()
         self.copy_root_static()
@@ -656,7 +690,7 @@ class Site:
         today = self.run.date().isoformat()
         note = ""
         if latest_raise and latest_raise != today:
-            note = (f'<p class="small">The SEC has not published a Form D index for today yet. New Form D filings shows {fmt_date(latest_raise)}, '
+            note = (f'<p class="small">The SEC has not published a Form D index for today yet. New Form D filings (Just Raised) shows {fmt_date(latest_raise)}, '
                     "the newest filing day already in the public record. The daily job checks again the next morning.</p>")
         launch_body = (
             f'<p class="lead">{len(recent_launches)} public product {"launch" if len(recent_launches) == 1 else "launches"} from the last 14 days. '
@@ -674,7 +708,7 @@ class Site:
         raise_body = (
             raise_lead + note
             + (f'<ul class="list">{"".join(self.item(c) for c in sorted(latest_raises, key=lambda c: c["name"].lower()))}</ul>' if latest_raises else "")
-            + '<p class="more"><a class="btn outline" href="/raises/">All Form D filings</a></p>'
+            + '<p class="more"><a class="btn outline" href="/raises/">All Form D filings (Just Raised)</a></p>'
         )
         recent_body = (
             f'<p class="lead">The newest launches and fundraising notices together. Each item is labeled so the two are not mixed up.</p>'
@@ -682,16 +716,16 @@ class Site:
         )
         body = (
             f'<p class="kicker">Funding and launches · updated {fmt_date(today, False)}</p>'
-            f'<h1>Just launched and new Form D filings</h1>'
+            f'<h1>Just launched and new Form D filings (Just Raised)</h1>'
             f'<p class="lead">{n_l} product {"launch" if n_l == 1 else "launches"} and {n_r} Form D {"filing" if n_r == 1 else "filings"} in the current directory. '
             "Form D filings are not product launches.</p>"
             f'<nav class="tabs" aria-label="On this page">'
             f'<a href="#just-launched">Just launched ({len(recent_launches)})</a>'
-            f'<a href="#just-raised">New Form D filings ({len(latest_raises)})</a>'
+            f'<a href="#just-raised">New Form D filings (Just Raised) ({len(latest_raises)})</a>'
             f'<a href="#recent">Recent</a></nav>'
             f'<div class="grid"><div>'
             f'<section class="block" id="just-launched"><h2>Just launched</h2>{launch_body}</section>'
-            f'<section class="block" id="just-raised"><h2>New Form D filings</h2>{raise_body}</section>'
+            f'<section class="block" id="just-raised"><h2>New Form D filings (Just Raised)</h2>{raise_body}</section>'
             f'<section class="block" id="recent"><h2>Recent</h2>{recent_body}</section>'
             f'</div><div>{self.ad_slot("home")}{self.featured_block()}'
             f'<div class="card" style="margin-top:1rem"><strong>Get the daily list</strong>'
@@ -705,6 +739,7 @@ class Site:
             '<li style="padding:.3rem 0"><a href="/healthcare-startups/">Healthcare and biotech</a></li>'
             '<li style="padding:.3rem 0"><a href="/fintech-startups/">Fintech</a></li>'
             '<li style="padding:.3rem 0"><a href="/startups-hiring/">Startups hiring</a></li>'
+            '<li style="padding:.3rem 0"><a href="/founders/">Startup founders directory</a></li>'
             '<li style="padding:.3rem 0"><a href="/roundups/">Daily and weekly roundups</a></li></ul></div></div></div>'
         )
         self.page("/", "New US Startup Launches and Funding Filings Today · LaunchedToday USA", body,
@@ -726,7 +761,7 @@ class Site:
     def raises_page(self):
         n = len(self.raises)
         body = (
-            f'<h1>New Form D filings</h1>'
+            f'<h1>New Form D filings (Just Raised)</h1>'
             f'<p class="lead">{n} young US {"company" if n == 1 else "companies"} with a new SEC Form D filing. '
             "A Form D is a notice that a company is raising money, not a product launch, and not a statement that a raise closed. "
             "Amounts appear only when the filing states them.</p>"
@@ -734,7 +769,7 @@ class Site:
         )
         self.page("/raises/", "Startups Raising Money: New SEC Form D Filings", body,
                   desc=f"{n} young US companies with a new SEC Form D fundraising notice, updated daily. A Form D is not a product launch and does not mean a raise closed.",
-                  crumbs_ld=[("Today", "/"), ("Form D filings", "/raises/")])
+                  crumbs_ld=[("Today", "/"), ("Form D filings (Just Raised)", "/raises/")])
 
     def archive(self):
         rows = "".join(f'<li><a href="/archive/{d}/">{fmt_date(d)}</a> <span class="small">{len(self.days[d])} listings</span></li>'
@@ -762,7 +797,7 @@ class Site:
                       self.crumbs_html(crumbs) + f'<p class="kicker">Daily roundup</p><h1>{fmt_date(d)}</h1>'
                       f'<p class="lead">{h(summ)}</p><p class="links">{" ".join(nav)}</p>'
                       + (f'<h2>Product launches ({nl})</h2><ul class="list">{"".join(self.item(c) for c in launches)}</ul>' if launches else "")
-                      + (f'<h2>New Form D filings ({nr})</h2><p class="small">Form D is a notice of an exempt securities offering, not proof of a launch or of money raised.</p>'
+                      + (f'<h2>New Form D filings (Just Raised) ({nr})</h2><p class="small">Form D is a notice of an exempt securities offering, not proof of a launch or of money raised.</p>'
                          f'<ul class="list">{"".join(self.item(c) for c in raises)}</ul>' if raises else ""),
                       desc=summ[:300], crumbs_ld=crumbs, lastmod=d)
 
@@ -772,7 +807,7 @@ class Site:
         if is_launch(c):
             crumbs.append('<a href="/launches/">Just launched</a>')
         else:
-            crumbs.append('<a href="/raises/">Form D filings</a>')
+            crumbs.append('<a href="/raises/">Form D filings (Just Raised)</a>')
         if c.get("state"):
             crumbs.append(f'<a href="/state/{c["state"].lower()}/">{h(st)}</a>')
         crumbs.append(f'<a href="/archive/{c["date"]}/">{fmt_date(c["date"], False)}</a>')
@@ -785,7 +820,7 @@ class Site:
         loc_title = loc or ("USA" if c.get("usa") else "public record")
         kind = "startup launch" if is_launch(c) else "SEC Form D filing"
         self.page(f'/company/{c["slug"]}/', f'{c["name"]}: {kind}, {fmt_date(c["date"], False)} · {loc_title}', body, desc=summary(c)[:300], lastmod=c["date"],
-                  crumbs_ld=[("Today", "/"), ("Just launched" if is_launch(c) else "Form D filings", "/launches/" if is_launch(c) else "/raises/"),
+                  crumbs_ld=[("Today", "/"), ("Just launched" if is_launch(c) else "Form D filings (Just Raised)", "/launches/" if is_launch(c) else "/raises/"),
                              (c["name"], f'/company/{c["slug"]}/')])
 
     def _launch_company(self, c, crumbs, meta_bits):
@@ -843,10 +878,14 @@ class Site:
                        else '<dt>Website</dt><dd class="small">No company website was in the public record.</dd>')
         officers = ""
         if c.get("officers"):
+            def _officer_li(o):
+                nm = officer_display_name(o.get("name"))
+                label = h(nm or o.get("name") or "")
+                name_html = f'<a href="/founders/{h(o["slug"])}/">{label}</a>' if o.get("slug") else f"<strong>{label}</strong>"
+                return f'<li style="padding:.5rem 0">{name_html} <span class="small">{h(", ".join(o.get("roles") or []))} · from SEC Form D</span></li>'
             officers = ('<section style="margin-top:2rem"><h2>Officers named in the filing</h2><ul class="list">'
-                        + "".join(f'<li style="padding:.5rem 0"><strong>{h(person_name(o["name"]) or o["name"])}</strong> <span class="small">{h(", ".join(o["roles"]))} · from SEC Form D</span></li>'
-                                  for o in c["officers"])
-                        + '</ul><p class="small">Home addresses of officers are left off this page even when a filing includes them.</p></section>')
+                        + "".join(_officer_li(o) for o in c["officers"])
+                        + '</ul><p class="small">Home addresses of officers are left off this page even when a filing includes them. Company entities named as related persons are listed here but are not included in the founders directory.</p></section>')
         facts = [("Legal name", c["name"]), ("Date", fmt_date(c["date"])), ("Record type", "SEC Form D notice of an exempt securities offering, not a product launch")]
         if c.get("year", "").isdigit():
             facts.append(("Formed", f'Formed in {c["year"]}.'))
@@ -1143,7 +1182,7 @@ class Site:
                   crumbs_ld=crumbs)
 
     def robots(self):
-        self.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+        self.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /app/\nDisallow: /login/\nDisallow: /register/\nDisallow: /reset/\nDisallow: /verify/\nDisallow: /app-data.json\n\nSitemap: {SITE_URL}/sitemap.xml\n")
 
     def filters_js(self):
         js = r"""(function(){document.querySelectorAll('[data-filter-list]').forEach(function(box){
@@ -1189,6 +1228,240 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                 f'<p><button type="submit">Get the daily list</button></p>'
                 f'<p class="small">Free. No account and no payment. The address you type is used only to send the daily list once it starts.</p></form>')
 
+    def collect_founders(self):
+        """People named as related persons on Form D filings already in this build. No invented names."""
+        by_key = {}
+        for c in self.raises:
+            for o in c.get("officers") or []:
+                raw = o.get("name") or ""
+                if is_entity_officer(raw):
+                    continue
+                nm = officer_display_name(raw)
+                if not nm or len(nm) < 2:
+                    continue
+                key = re.sub(r"[^a-z0-9]+", " ", nm.lower()).strip()
+                if not key:
+                    continue
+                rec = by_key.setdefault(key, {"name": nm, "roles": set(), "companies": [], "last": c["date"], "key": key})
+                rec["roles"].update(o.get("roles") or [])
+                rec["companies"].append({
+                    "slug": c["slug"], "name": c["name"], "date": c["date"],
+                    "state": c.get("state") or "", "city": c.get("city") or "",
+                    "industry": c.get("industry") or "",
+                    "roles": list(o.get("roles") or []),
+                })
+                if c["date"] > rec["last"]:
+                    rec["last"] = c["date"]
+                    rec["name"] = nm
+        used = {}
+        founders = []
+        for key, rec in sorted(by_key.items(), key=lambda kv: kv[1]["name"].lower()):
+            base = slugify(rec["name"]) or "founder"
+            slug = base
+            n = 2
+            while slug in used:
+                slug = f"{base}-{n}"
+                n += 1
+            used[slug] = True
+            rec["slug"] = slug
+            rec["roles"] = sorted(rec["roles"])
+            rec["companies"].sort(key=lambda x: x["date"], reverse=True)
+            founders.append(rec)
+        key_to_slug = {rec["key"]: rec["slug"] for rec in founders}
+        for c in self.raises:
+            for o in c.get("officers") or []:
+                if is_entity_officer(o.get("name") or ""):
+                    continue
+                nm = officer_display_name(o.get("name"))
+                k = re.sub(r"[^a-z0-9]+", " ", (nm or "").lower()).strip()
+                if k in key_to_slug:
+                    o["slug"] = key_to_slug[k]
+        self.founders = founders
+
+    def founders_pages(self):
+        founders = getattr(self, "founders", [])
+        letters = sorted({(f["name"][:1] or "#").upper() if f["name"][:1].isalpha() else "#" for f in founders})
+        letter_nav = "".join(f'<a class="letter" href="#letter-{h(L)}">{h(L)}</a>' for L in letters)
+        groups = {}
+        for f in founders:
+            L = (f["name"][:1] or "#").upper() if f["name"][:1].isalpha() else "#"
+            groups.setdefault(L, []).append(f)
+        blocks = []
+        for L in letters:
+            lis = []
+            for f in groups[L]:
+                n = len(f["companies"])
+                roles = ", ".join(f["roles"])
+                first = f["companies"][0] if f["companies"] else {}
+                loc = place({"city": first.get("city"), "state": first.get("state")})
+                loc_bit = f" · {h(loc)}" if loc else ""
+                lis.append(
+                    f'<li data-state="{h(first.get("state") or "")}" data-role="{h(roles)}" data-letter="{h(L)}">'
+                    f'<h3><a href="/founders/{h(f["slug"])}/">{h(f["name"])}</a></h3>'
+                    f'<p class="meta">{h(roles)} · {n} {"filing" if n == 1 else "filings"} in this directory{loc_bit}</p></li>'
+                )
+            blocks.append(f'<h2 id="letter-{h(L)}">{h(L)}</h2><ul class="list">{"".join(lis)}</ul>')
+        crumbs = [("Today", "/"), ("Founders", "/founders/")]
+        body = (
+            self.crumbs_html(crumbs)
+            + f'<p class="kicker">Public records · {len(founders)} people</p>'
+            + "<h1>Startup Founders Directory</h1>"
+            + '<p class="lead">People named as related persons on SEC Form D filings already in this directory: executive officers, directors, and promoters, using the labels the filing itself uses. '
+            "Company entities named as related persons are left out. Names, roles, and companies are copied from those filings. Nothing here is invented. "
+            "Launch posts in this directory do not include a structured founder field, so they are not used as a source. Home addresses are not published, even when a filing includes them. "
+            "A Form D is a notice of an exempt securities offering, not proof that a raise closed.</p>"
+            + (f'<p class="links" aria-label="Jump to a letter">{letter_nav}</p>' if founders else "<p>No named individuals are in the current filings.</p>")
+            + "".join(blocks)
+        )
+        self.page("/founders/", "Startup Founders Directory: Officers Named on SEC Form D Filings", body,
+                  desc=f"{len(founders)} people named as executive officers, directors, or promoters on recent US SEC Form D filings, copied from the public record. Updated daily.",
+                  crumbs_ld=crumbs)
+        for f in founders:
+            self.founder_page(f)
+
+    def founder_page(self, f):
+        crumbs = [("Today", "/"), ("Founders", "/founders/"), (f["name"], f"/founders/{f['slug']}/")]
+        n = len(f["companies"])
+        roles = ", ".join(f["roles"])
+        states = sorted({STATES.get(c["state"], c["state"]) for c in f["companies"] if c.get("state")})
+        lead = (
+            f'{h(f["name"])} is named as {h(roles) or "a related person"} on {n} SEC Form D {"filing" if n == 1 else "filings"} in this directory. '
+            "The name, roles, and companies below are copied from those filings. This page does not add a biography, a job title beyond the filing, or a contact method."
+        )
+        lis = []
+        for c in f["companies"]:
+            loc = place({"city": c.get("city"), "state": c.get("state")})
+            role = ", ".join(c.get("roles") or [])
+            bits = [x for x in [role, loc, fmt_date(c["date"], False), c.get("industry") or ""] if x]
+            lis.append(f'<li><h3><a href="/company/{h(c["slug"])}/">{h(c["name"])}</a></h3><p class="meta">{h(" · ".join(bits))}</p></li>')
+        where = f" Filings in this list list business addresses in {_join(states)}." if states else ""
+        body = (
+            self.crumbs_html(crumbs)
+            + f'<p class="kicker">From SEC Form D</p><h1>{h(f["name"])}</h1>'
+            + f'<p class="lead">{lead}{h(where)}</p>'
+            + f'<h2>{"Filing" if n == 1 else "Filings"} in this directory</h2><ul class="list">{"".join(lis)}</ul>'
+            + '<p class="small">Issuer phone numbers, when a filing lists one, appear on the company page and, for signed-in Pro accounts, in the app. They are the issuer\'s number as filed, not a personal number we found elsewhere.</p>'
+        )
+        ld = [{
+            "@type": "Person",
+            "name": f["name"],
+            "url": f"{SITE_URL}/founders/{f['slug']}/",
+            "description": f'{f["name"]} is named as {roles or "a related person"} on {n} SEC Form D filing{"s" if n != 1 else ""} in the LaunchedToday USA directory.',
+            "affiliation": [{"@type": "Organization", "name": c["name"], "url": f"{SITE_URL}/company/{c['slug']}/"} for c in f["companies"][:20]],
+        }]
+        last = max((c["date"] for c in f["companies"]), default=None)
+        self.page(f"/founders/{f['slug']}/", f'{f["name"]}: Officer Named on SEC Form D Filings', body,
+                  desc=f'{f["name"]} is named as {roles or "a related person"} on {n} SEC Form D filing{"s" if n != 1 else ""} in this US directory. Names and roles come from the filings.',
+                  crumbs_ld=crumbs, ld=ld, lastmod=last)
+
+    def write_app_data(self):
+        companies = []
+        for c in self.companies:
+            companies.append({
+                "id": c.get("id"), "slug": c.get("slug"), "name": c.get("name"),
+                "type": "launch" if is_launch(c) else "raise", "date": c.get("date"),
+                "state": c.get("state") or "", "city": c.get("city") or "",
+                "industry": c.get("industry") or "", "source": c.get("source") or "",
+                "cik": c.get("cik") or "", "year": c.get("year") or "",
+                "entity_type": c.get("entity_type") or "", "jurisdiction": c.get("jurisdiction") or "",
+                "website": c.get("website") or "", "url": c.get("url") or "",
+                "filing_index": c.get("filing_index") or "",
+                "amount": c.get("amount") or "", "sold": c.get("sold") or "",
+                "exemptions": c.get("exemptions") or [], "securities": c.get("securities") or [],
+                "revenue": c.get("revenue") or "", "first_sale": c.get("first_sale") or "",
+                "phone": c.get("phone") or "", "email": c.get("email") or "",
+                "officers": [{"name": officer_display_name(o.get("name")) or o.get("name"), "roles": o.get("roles") or [], "slug": o.get("slug") or ""}
+                             for o in (c.get("officers") or [])],
+            })
+        founders = [{"slug": f["slug"], "name": f["name"], "roles": f["roles"], "companies": f["companies"]} for f in getattr(self, "founders", [])]
+        self.write("/app-data.json", json.dumps({"generated": self.run.strftime("%Y-%m-%d"), "companies": companies, "founders": founders}, separators=(",", ":")))
+
+    def pricing_body(self):
+        return (
+            '<p class="kicker">Plans</p>'
+            "<h1>Free to read, paid tools if you need them</h1>"
+            '<p class="lead">The public directory, including company pages and the founders directory, stays free and open to search engines. '
+            "Paid plans add saved searches, CSV export, digest preferences, full Form D details in the app, public contact fields from the filings, and API access on Pro. "
+            "New accounts get a 14-day Pro trial with no card. After the trial, the account stays free unless you upgrade. "
+            "Annual billing is 10 months' price (two months free). Stripe is in test mode until live payments are switched on. Email delivery of digests is off.</p>"
+            '<div class="plans">'
+            '<div class="plan"><h2>Free</h2><div class="price">$0</div><p class="small">The public site</p>'
+            "<ul><li>Read the launches, Form D filings (Just Raised), state and industry hubs, and founders directory</li>"
+            "<li>One saved search if you create an account</li><li>No CSV export, digest preferences, or API</li></ul>"
+            '<a class="btn outline" href="/register/">Create a free account</a></div>'
+            '<div class="plan"><h2>Plus</h2><div class="price">$19<span class="small">/month</span></div><p class="small">$190 a year</p>'
+            "<ul><li>Everything in Free</li><li>25 saved searches</li><li>CSV export, up to 500 rows</li>"
+            "<li>Daily or weekly digest preferences by industry, state, or keyword (email is off until delivery is turned on)</li></ul>"
+            '<a class="btn outline" href="/register/">Start a 14-day trial</a></div>'
+            '<div class="plan feat"><h2>Pro</h2><div class="price">$39<span class="small">/month</span></div><p class="small">$390 a year</p>'
+            "<ul><li>Everything in Plus</li><li>Full Form D details and filing history in the app and API</li>"
+            "<li>Issuer phone and email where the public record lists them, labeled as such</li>"
+            "<li>API access, 1,000 requests a day</li><li>CSV export up to 5,000 rows</li></ul>"
+            '<a class="btn" href="/register/">Start a 14-day trial</a></div></div>'
+            '<p class="small" style="margin-top:1.5rem">Prices are set below Crunchbase Pro, which was $49 per user per month when billed annually '
+            "($99 month-to-month) on Crunchbase's published pages as of September 2026. This directory covers only US public records "
+            "(SEC Form D and public launch posts), not a global commercial database, so Plus is $19 and Pro is $39. "
+            "PitchBook and CB Insights are enterprise tools with quote-only pricing, typically far higher, and are a different category. "
+            "These prices are a proposal until live payments are approved.</p>"
+            '<p class="small">A Form D is a notice of an exempt securities offering, not proof that a raise closed. '
+            "Contact fields are copied from the public filing or launch post when they are present. They are not skip-traced. "
+            "Not investment advice and not an offer of securities.</p>"
+        )
+
+    def app_pages(self):
+        crumbs = [("Today", "/"), ("Pricing", "/pricing/")]
+        self.page("/pricing/", "Pricing: Free, Plus and Pro", self.crumbs_html(crumbs) + self.pricing_body(),
+                  desc="LaunchedToday USA plans: the public US startup directory stays free. Plus is $19 a month for saved searches, CSV export and digest preferences. Pro is $39 a month for full Form D history, public contact fields, and API access. 14-day trial, no card.",
+                  crumbs_ld=crumbs)
+        self.page("/login/", "Sign in",
+                  '<h1>Sign in</h1><p class="lead">Use the email and password for your LaunchedToday USA account.</p>'
+                  '<form class="authbox" id="f">'
+                  '<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>'
+                  '<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>'
+                  '<p class="msg" id="msg"></p><p><button type="submit">Sign in</button></p>'
+                  '<p class="small"><a href="/register/">Create an account</a>. New accounts include a 14-day Pro trial, no card.</p></form>'
+                  '<script>const f=document.getElementById("f"),msg=document.getElementById("msg");'
+                  'f.onsubmit=async e=>{e.preventDefault();msg.textContent="";'
+                  'const r=await fetch("/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({email:f.email.value,password:f.password.value})});'
+                  'const d=await r.json().catch(()=>({}));if(!r.ok){msg.textContent=d.error||"Could not sign in.";return;}location.href="/app/";};</script>',
+                  noindex=True)
+        self.page("/register/", "Create an account",
+                  '<h1>Create an account</h1>'
+                  '<p class="lead">The public directory stays free to read. An account starts a 14-day trial of Pro with no card. After the trial, the account stays on the Free plan unless you upgrade.</p>'
+                  '<form class="authbox" id="f">'
+                  '<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>'
+                  '<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required>'
+                  '<p class="small">At least 10 characters.</p>'
+                  '<p><label><input type="checkbox" name="accept_terms" required> I agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</label></p>'
+                  '<p class="msg" id="msg"></p><p><button type="submit">Create account</button></p>'
+                  '<p class="small">Already have an account? <a href="/login/">Sign in</a>.</p></form>'
+                  '<script>const f=document.getElementById("f"),msg=document.getElementById("msg");'
+                  'f.onsubmit=async e=>{e.preventDefault();msg.textContent="";'
+                  'const r=await fetch("/api/auth/register",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({email:f.email.value,password:f.password.value,accept_terms:f.accept_terms.checked})});'
+                  'const d=await r.json().catch(()=>({}));if(!r.ok){msg.textContent=d.error||"Could not create the account.";return;}location.href="/app/";};</script>',
+                  noindex=True)
+        self.page("/app/", "Your workspace",
+                  '<h1>Your workspace</h1><p class="lead" id="status">Loading your account…</p><p class="links" id="nav"></p><div id="out"></div>'
+                  '<script src="/assets/app.js" defer></script>',
+                  noindex=True)
+        self.page("/reset/", "Reset password",
+                  '<h1>Reset your password</h1>'
+                  '<p class="lead">Email delivery is off, so a reset link cannot be sent yet. If you already have a token from a test, paste it below.</p>'
+                  '<form class="authbox" id="f"><label for="token">Reset token</label><input id="token" name="token">'
+                  '<label for="password">New password</label><input id="password" name="password" type="password" minlength="10">'
+                  '<p class="msg" id="msg"></p><p><button type="submit">Set new password</button></p></form>'
+                  '<script>const q=new URLSearchParams(location.search);if(q.get("t"))document.getElementById("token").value=q.get("t");'
+                  'const f=document.getElementById("f"),msg=document.getElementById("msg");'
+                  'f.onsubmit=async e=>{e.preventDefault();const r=await fetch("/api/auth/reset",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({token:f.token.value,password:f.password.value})});'
+                  'const d=await r.json().catch(()=>({}));msg.textContent=r.ok?"Password updated. You can sign in.":(d.error||"Could not reset the password.");};</script>',
+                  noindex=True)
+        self.page("/verify/", "Confirm email",
+                  '<h1>Confirm your email</h1><p class="lead" id="msg">Checking…</p>'
+                  '<script>(async()=>{const t=new URLSearchParams(location.search).get("t")||"";'
+                  'const r=await fetch("/api/auth/verify",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({token:t})});'
+                  'const d=await r.json().catch(()=>({}));document.getElementById("msg").textContent=r.ok?"Email confirmed. You can use your account.":(d.error||"This link is invalid or has expired.");})();</script>',
+                  noindex=True)
+
     def static_pages(self):
         self.page("/about/", "About the data", f"""<h1>About the data</h1>
 <p class="lead">LaunchedToday USA is a daily directory of young US startups that just launched a product, and young US companies that just filed to raise money. {OWNER} of {BRAND} runs it as a side project. The pages are built from public records, and every listing links back to the record it came from. A scheduled job refreshes the site every morning.</p>
@@ -1206,6 +1479,8 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <p>Product Hunt is not used. It offers a feed, but its terms are not a clear license to copy and republish listings, and its API requires a key. GitHub trending is not a launch source. LinkedIn, Crunchbase, Wellfound, Indeed, and Glassdoor are not used.</p>
 <h2>What gets included from Form D</h2>
 <p>A Form D issuer is included when the filing is a new Form D, the business address is in a US state or the District of Columbia, and the issuer was formed within five years of the filing or is not yet formed. Pooled investment funds, REITs, names that are a fund or SPV, business-combination filings, mineral-rights programs, and tenant-in-common syndications are left out. Those are offerings, not operating companies.</p>
+<h2>Startup Founders Directory</h2>
+<p>The founders directory lists people named as related persons on Form D filings already on this site, using the name and role the filing states (executive officer, director, or promoter). Company entities on that list are left out. Launch posts here do not include a structured founder field, so they are not used as a source. No biography is written, and home addresses are not published.</p>
 <h2>Contact details</h2>
 <p>Phone numbers and business addresses are copied from the issuer block of Form D. Officer and director names are copied from the related-person list, with the role the filing states. Their street addresses are not published here, because those lines are often a home. Email addresses are included only when a generic company inbox, such as hello@ or info@, is written in a launch post. The site does not guess an email from a person's name.</p>
 <h2>What a date means</h2>
@@ -1234,6 +1509,9 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <p>You can read the directory without creating an account. We use Google Analytics (GA4) to measure aggregate traffic. It sets cookies or similar identifiers and collects anonymous usage data, such as the pages you view, your approximate location, and your device. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out browser add-on</a>, or by blocking cookies. We do not set advertising cookies of our own.</p>
 <p>If you submit the email signup form, FormSubmit collects the address you type and sends it to {CONTACT_EMAIL} so we can send the daily list. Do not use the form if you do not want that.</p>
 <p>The site is hosted on Cloudflare Pages. Like most hosts, Cloudflare may process the IP address, browser, and time of each request in order to serve pages, keep the site up, and block abuse. We do not get a personal profile of you from that.</p>
+<h2>Accounts and paid plans</h2>
+<p>If you create an account, we store the email and a hashed password you choose, a session cookie, any saved searches or digest preferences you set, API key hashes, and billing status. Paid plans are billed by Stripe. Stripe sees the email and the payment details you enter on Stripe's checkout page. Card numbers are not stored on this site. Email delivery of digests is off until it is turned on; until then, preferences are stored but no digest is sent. You can delete your account from the signed-in workspace.</p>
+<p>The accounts service runs on Cloudflare Workers and stores account data in a Cloudflare D1 database.</p>
 <h2>Public records</h2>
 <p>Company names, business addresses, phone numbers, and officer names on the fundraising listings come from public SEC filings. Launch names, descriptions, and links come from public Hacker News, Lobsters, FoundrList, or YStartUps posts. We copy them. We do not sell a contact list from this site.</p>
 <h2>Ads and sponsorships</h2>
@@ -1244,9 +1522,24 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <h2>Children</h2>
 <p>This site is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
 <h2>Changes</h2>
-<p>If this policy changes, the new text will be posted on this page. Last revised December 3, 2026.</p>
+<p>If this policy changes, the new text will be posted on this page. Last revised December 4, 2026.</p>
 <h2>Contact</h2>
 <p>Email {OWNER} at <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>""")
+        self.page("/terms/", "Terms of use", f"""<h1>Terms of use</h1>
+<p class="lead">These terms apply to the LaunchedToday USA website and paid tools. They are not legal advice. They may change; the date below is the latest revision.</p>
+<h2>The service</h2>
+<p>The public directory lists young US companies from public product-launch posts and SEC Form D filings. A Form D is a notice of an exempt securities offering. It is not proof that a company just launched, that a raise closed, or that an amount was received, beyond what the filing itself states. Listings are not investment advice and are not an offer to sell securities.</p>
+<p>Names, roles, addresses, and phone numbers come from those public records. We do not invent facts. We may leave out a record, shorten a page, or correct an obvious copy error.</p>
+<h2>Accounts</h2>
+<p>You must be at least 18, and provide a real email and a password you keep private. A new account includes a 14-day trial of the Pro tools with no card. After the trial the account stays on the Free plan unless you buy Plus or Pro. You may delete your account at any time from the workspace.</p>
+<h2>Paid plans</h2>
+<p>Plus and Pro are billed by Stripe, monthly or yearly. Yearly billing is 10 months' price. Until live payments are switched on, checkout uses Stripe test mode and does not collect a real charge. Fees, if any, are non-refundable except where the law requires otherwise. You can cancel from the billing portal; access continues until the end of the paid period.</p>
+<h2>Acceptable use</h2>
+<p>Do not try to break the site, scrape it in a way that overloads it, share an account or API key, or use contact details from a filing to send unlawful marketing, including calls or texts that the federal Do Not Call rules or similar consent laws would not allow. Public-record phone numbers are issuer numbers as filed, not a license to contact someone.</p>
+<h2>No warranty</h2>
+<p>The site is provided as is. Filings can be late, incomplete, or amended. We are not liable for decisions you make from this information, or for downtime, to the extent the law allows.</p>
+<h2>Contact</h2>
+<p>Questions go to {OWNER} at <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. Last revised December 4, 2026.</p>""")
         self.ads_txt()
         self.page("/subscribe/", "Daily list", f'<h1>Get the daily list by email</h1><p class="lead">A short weekday note of the products that launched and the companies that filed a Form D. Free while the list is getting started.</p>{self.signup_form("subscribe-page")}')
         self.page("/subscribe/thanks/", "Thanks", '<h1>Thanks</h1><p class="lead">Your address was sent. You will get the daily list once it starts.</p><p><a class="btn" href="/">Back to today</a></p>')

@@ -1,0 +1,10 @@
+{
+ "product_plus": "prod_VkSJd7rHGehHHX",
+ "STRIPE_PRICE_PLUS_MONTHLY": "price_1UixPIA4lfLJgzXhn438QiI8",
+ "STRIPE_PRICE_PLUS_ANNUAL": "price_1UixPKA4lfLJgzXhsNdJrl4O",
+ "product_pro": "prod_VkSJHOOj3JSbju",
+ "STRIPE_PRICE_PRO_MONTHLY": "price_1UixPMA4lfLJgzXh6c4LfLIh",
+ "STRIPE_PRICE_PRO_ANNUAL": "price_1UixPMA4lfLJgzXh608Nqk65",
+ "webhook_endpoint": "we_1UixPNA4lfLJgzXhCLtU9OQ2",
+ "livemode": false
+}

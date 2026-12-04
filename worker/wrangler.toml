@@ -1,0 +1,22 @@
+name = "launchedtoday-usa-api"
+main = "index.js"
+compatibility_date = "2026-12-04"
+workers_dev = true
+preview_urls = false
+
+[vars]
+APP_URL = "https://launchedtodayusa.com"
+CONTACT_EMAIL = "daniel@drvstaffing.com"
+STRIPE_MODE = "test"
+EMAIL_SENDING_ENABLED = "false"
+EMAIL_FROM = "LaunchedToday USA <noreply@example.invalid>"
+ADMIN_EMAILS = "daniel@drvstaffing.com"
+STRIPE_PRICE_PLUS_MONTHLY = "price_1UixPIA4lfLJgzXhn438QiI8"
+STRIPE_PRICE_PLUS_ANNUAL = "price_1UixPKA4lfLJgzXhsNdJrl4O"
+STRIPE_PRICE_PRO_MONTHLY = "price_1UixPMA4lfLJgzXh6c4LfLIh"
+STRIPE_PRICE_PRO_ANNUAL = "price_1UixPMA4lfLJgzXh608Nqk65"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "launchedtoday-usa"
+database_id = "bcf851e1-8fef-4d8e-b4ba-04b7ce34ad28"

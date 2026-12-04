@@ -28,6 +28,7 @@ TOPIC_HUBS = {
 }
 OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
+JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -524,12 +525,12 @@ class Site:
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p></div>
-<div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Form D filings (Just Raised)</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/startups-hiring/">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/pricing/">Pricing</a><a href="/app/">Sign in</a><a href="/alerts/">Email alerts</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Form D filings (Just Raised)</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/pricing/">Pricing</a><a href="/app/">Sign in</a><a href="/alerts/">Email alerts</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, products, cities" aria-label="Search companies and products"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
 <div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
-<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Startups hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
+<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="{JOBS_BOARD_URL}">Startups hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
 </body></html>"""
@@ -738,7 +739,7 @@ class Site:
             '<li style="padding:.3rem 0"><a href="/ai-startups/">New AI startups</a></li>'
             '<li style="padding:.3rem 0"><a href="/healthcare-startups/">Healthcare and biotech</a></li>'
             '<li style="padding:.3rem 0"><a href="/fintech-startups/">Fintech</a></li>'
-            '<li style="padding:.3rem 0"><a href="/startups-hiring/">Startups hiring</a></li>'
+            f'<li style="padding:.3rem 0"><a href="{JOBS_BOARD_URL}">Startups hiring</a></li>'
             '<li style="padding:.3rem 0"><a href="/founders/">Startup founders directory</a></li>'
             '<li style="padding:.3rem 0"><a href="/roundups/">Daily and weekly roundups</a></li></ul></div></div></div>'
         )
@@ -1154,31 +1155,17 @@ class Site:
                   crumbs_ld=crumbs)
 
     def hiring_page(self):
-        with_site = [c for c in self.companies if hiring.own_host(c.get("website"))]
-        hosts = {hiring.own_host(c.get("website")) for c in with_site}
-        checked = {x for x in hosts if self.hiring_cache.get(x, {}).get("status") in ("verified", "none")}
-        v = [c for c in self.companies if c.get("careers")]
         crumbs = [("Today", "/"), ("Startups hiring", "/startups-hiring/")]
-        rows = "".join(
-            f'<li><h3><a href="/company/{c["slug"]}/">{h(clean_text(c["name"]))}</a> {self.badges(c)}</h3>'
-            f'<p>{h(summary(c))}</p><p class="links"><a class="btn" href="{h(c["careers"]["url"])}" rel="nofollow noopener">Careers page</a>'
-            + (f' <a class="btn outline" href="{h(c["website"])}" rel="nofollow noopener">Website</a>' if c.get("website") else "")
-            + f'</p><p class="small">Verified {h(c["careers"]["checked"][:10])}: {h(c["careers"].get("method", ""))}.</p></li>' for c in v)
-        if len(v) < 10:
-            honest = (f'<p><strong>Only {len(v)} {"company has" if len(v) == 1 else "companies have"} a careers page we could verify so far.</strong> '
-                      "Most launches here are early products or side projects without a jobs page, and SEC Form D filings do not include a website, so they cannot be checked. "
-                      "This page will grow only as real careers pages are found. It does not list companies just because they might be hiring.</p>")
-        else:
-            honest = ""
-        body = (self.crumbs_html(crumbs) + '<h1>Startups hiring</h1>'
-                '<p class="lead">Startups listed in this directory that have a verified careers or jobs page. A company appears here only when an automated HTTP check found a working careers page on its own domain, '
-                "or an applicant tracking system board (Greenhouse, Lever, Ashby and similar) linked from its own homepage.</p>"
-                + honest +
-                f'<p class="small">{len(checked)} of {len(hosts)} company websites in this build have been checked; checks are cached for 30 days and limited to a few per day, one request per second. '
-                "A verified careers page does not guarantee open roles today.</p>"
-                + (f'<ul class="list">{rows}</ul>' if v else ""))
-        self.page("/startups-hiring/", "Startups Hiring: Verified Careers Pages", body,
-                  desc=f"{len(v)} young startups with a careers page verified by a real HTTP check on their own site or a linked ATS board. No guesses.",
+        body = (
+            self.crumbs_html(crumbs)
+            + "<h1>Startups hiring</h1>"
+            + '<p class="lead">This directory does not keep its own jobs list. For current US startup roles, use Startup Jobs USA, a USA-only job board.</p>'
+            + f'<p><a class="btn" href="{JOBS_BOARD_URL}">Browse startup jobs</a></p>'
+            + f'<p class="small">The board is at <a href="{JOBS_BOARD_URL}">{JOBS_BOARD_URL.replace("https://", "")}</a>. It lists startup jobs in the United States only. '
+            "A listing in this directory, or a Form D filing, does not mean the company is hiring.</p>"
+        )
+        self.page("/startups-hiring/", "Startups Hiring: Browse US Startup Jobs", body,
+                  desc="Browse US startup jobs on Startup Jobs USA, a USA-only job board. LaunchedToday USA does not keep a separate jobs list.",
                   crumbs_ld=crumbs)
 
     def robots(self):
@@ -1402,7 +1389,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
             "($99 month-to-month) on Crunchbase's published pages as of September 2026. This directory covers only US public records "
             "(SEC Form D and public launch posts), not a global commercial database, so Plus is $19 and Pro is $39. "
             "PitchBook and CB Insights are enterprise tools with quote-only pricing, typically far higher, and are a different category. "
-            "These prices are a proposal until live payments are approved.</p>"
+            "Plus is $19 a month and Pro is $39 a month, with yearly billing at 10 months' price (two months free). Those prices are approved. Checkout stays in Stripe test mode until live payments are switched on.</p>"
             '<p class="small">A Form D is a notice of an exempt securities offering, not proof that a raise closed. '
             "Contact fields are copied from the public filing or launch post when they are present. They are not skip-traced. "
             "Not investment advice and not an offer of securities.</p>"

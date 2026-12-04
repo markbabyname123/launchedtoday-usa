@@ -77,7 +77,10 @@ for hub in HUBS:
         errors.append(f"/{hub} is noindex")
     if "BreadcrumbList" not in html:
         errors.append(f"/{hub} has no breadcrumb schema")
-    if f'href="/{hub}"' not in home:
+    if hub == "startups-hiring/":
+        if "startupjobsusa.com" not in home:
+            errors.append("homepage does not link to the Startup Jobs USA board")
+    elif f'href="/{hub}"' not in home:
         errors.append(f"homepage does not link to /{hub}")
 
 companies = len(os.listdir(os.path.join(OUT, "company"))) if os.path.isdir(os.path.join(OUT, "company")) else 0
@@ -92,6 +95,11 @@ if founder_pages < 10:
 founders_html = read("founders/index.html")
 if "named as related persons" not in founders_html and "related person" not in founders_html:
     errors.append("founders directory is missing its public-records explainer")
+hiring_html = read("startups-hiring/index.html")
+if "Browse startup jobs" not in hiring_html or "startupjobsusa.com" not in hiring_html:
+    errors.append("hiring page is missing the Browse startup jobs CTA to Startup Jobs USA")
+if '<ul class="list">' in hiring_html:
+    errors.append("hiring page still shows an in-house listings list")
 if "Just Raised" not in read("index.html") or "Just Raised" not in read("raises/index.html"):
     errors.append("homepage or raises page is missing the (Just Raised) label")
 pricing = read("pricing/index.html")

@@ -1,19 +1,31 @@
 """Build the static site into _site/ from data/days/*.json. Standard library only."""
+import hashlib
 import json
 import os
+import re
 import shutil
 import sys
 from datetime import date
-from html import escape as h
+from html import escape as h, unescape
+from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (CONTACT_EMAIL, FORMSUBMIT_ID, DATA, ROOT, SITE_URL, STATES, load_all_days, load_json,  # noqa: E402
                     now_et, slugify)
+import hiring  # noqa: E402
 
 OUT = os.path.join(ROOT, "_site")
 RETENTION_DAYS = int(os.environ.get("RETENTION_DAYS", "365"))
 LAUNCH_RETENTION_DAYS = int(os.environ.get("LAUNCH_RETENTION_DAYS", "120"))
 MAX_COMPANY_PAGES = int(os.environ.get("MAX_COMPANY_PAGES", "15000"))  # Pages free plan: 20,000 files
+STATE_INDEX_MIN = int(os.environ.get("STATE_INDEX_MIN", "5"))  # state pages with fewer listings stay noindex and out of the sitemap
+SITEMAP_MAX_URLS = 50000
+NOINDEX_PATHS = {"/subscribe/thanks/", "/export/", "/search/"}
+TOPIC_HUBS = {
+    "healthcare": ("/healthcare-startups/", "Healthcare", "Healthcare, Biotech and Health Tech Startups"),
+    "fintech": ("/fintech-startups/", "Fintech", "Fintech and Financial Services Startups"),
+    "ai": ("/ai-startups/", "AI", "New AI Startups and Companies"),
+}
 OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
@@ -48,7 +60,7 @@ h1{font-size:2.6rem;line-height:1.1;margin:.25rem 0}
 .grid{display:grid;gap:2rem;margin-top:2rem}@media(min-width:1024px){.grid{grid-template-columns:minmax(0,1fr) 18rem}}
 .card{background:var(--card);border-radius:.75rem;box-shadow:0 0 0 1px rgba(37,30,21,.1);padding:1rem}
 h2.ind{color:var(--primary);font-size:1.25rem;margin:1.5rem 0 0}
-ul.list{list-style:none;padding:0;margin:0}ul.list>li{padding:1.25rem 0;border-bottom:1px solid var(--border)}
+ul.list{list-style:none;padding:0;margin:0}ul.list>li{padding:1.25rem 0;border-bottom:1px solid var(--border)}ul.list>li[hidden]{display:none}
 ul.list h3{font-size:1.5rem;margin:0;line-height:1.2}ul.list h3 a{text-decoration:none}
 .badge{display:inline-block;border:1px solid var(--border);border-radius:2rem;font-size:.75rem;font-weight:500;padding:.05rem .5rem;margin-left:.5rem;vertical-align:middle;font-family:"Source Sans 3",sans-serif}
 .meta{color:var(--muted);font-size:.9rem;margin:.25rem 0}
@@ -71,6 +83,10 @@ footer ul{list-style:none;padding:0;margin:.5rem 0}footer p.h{font-weight:600;ma
 section.block{margin-top:2.5rem}
 section.block>h2{margin-bottom:.35rem}
 .more{margin-top:1rem}
+.filters{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(10rem,1fr));margin:1.25rem 0 .5rem}
+.hubs{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin-top:1rem}
+.links a{margin-right:.75rem}
+@media(min-width:768px){footer .fgrid{grid-template-columns:2fr 1fr 1fr 1fr}}
 """
 
 
@@ -141,36 +157,254 @@ def source_label(c):
     return c.get("kind") or SOURCE_LABEL.get(c.get("source"), c.get("source") or "")
 
 
-def summary(c):
+def clean_text(t):
+    """Unescape HTML entities, drop tags, and collapse whitespace. Text stays exactly what the source said."""
+    t = unescape(unescape(t or ""))
+    t = re.sub(r"<[^>]+>", " ", t)
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def person_name(n):
+    n = re.sub(r"^(N/?A|None)\s+", "", (n or "").strip(), flags=re.I)
+    return "" if n.upper() in ("N/A", "NA", "NONE") else n
+
+
+def _variant(c, n, salt=""):
+    return int(hashlib.md5((c.get("id", "") + salt).encode()).hexdigest(), 16) % n
+
+
+def amount_num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def offering_sentence(c):
+    """Careful Form D wording: an offering notice, not proof of a closed raise."""
+    raw = (c.get("amount") or "").strip()
+    sold = amount_num(c.get("sold"))
+    sold_txt = ""
+    if sold is not None:
+        sold_txt = (f"{money(sold)} sold as of the filing" if sold > 0 else "no securities sold yet as of the filing")
+    if raw.lower() == "indefinite":
+        s = "The Form D lists the total offering amount as indefinite"
+        return s + (f", with {sold_txt}." if sold_txt else ".")
+    amt = amount_num(raw)
+    if amt is not None:
+        return f"The Form D reports an offering of {money(amt)}" + (f", with {sold_txt}." if sold_txt else ".")
+    if sold_txt:
+        return f"The Form D does not state a total offering amount; it reports {sold_txt}."
+    return "The Form D does not state a dollar amount."
+
+
+EXEMPTION_NOTE = {
+    "Rule 506(b)": "Rule 506(b), which generally does not allow general solicitation",
+    "Rule 506(c)": "Rule 506(c), which allows general solicitation if every buyer is a verified accredited investor",
+    "Rule 504": "Rule 504, which covers offerings of up to $10 million in 12 months",
+    "Section 4(a)(5)": "Section 4(a)(5), for offerings sold only to accredited investors",
+}
+
+
+def _join(items):
+    items = [x for x in items if x]
+    if len(items) <= 1:
+        return "".join(items)
+    return ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def describe(c, short=False):
+    """A unique description built only from fields in the record. Sentence order and phrasing vary by the facts present."""
     if is_launch(c):
-        src = source_label(c)
-        loc = place(c)
-        s = f'{c["name"]} was listed as a product launch in a {src} post'
-        if loc:
-            s += f" that names {loc}"
-        s += f' on {fmt_date(c["date"], False)}.'
-        if c.get("tagline"):
-            s += f' {c["tagline"]}.'
-        elif c.get("description"):
-            s += f' {c["description"]}'
-        return s
+        return _describe_launch(c, short)
+    return _describe_formd(c, short)
+
+
+def _describe_formd(c, short):
+    name = c["name"]
     ent = ENTITY.get(c.get("entity_type"), "a company")
-    s = f'{c["name"]} is {ent}'
-    if c.get("industry"):
-        s += f' in {c["industry"]}'
-    if c.get("city") and c.get("state"):
-        s += f' with a business address in {c["city"]}, {c["state"]}'
-    s += "."
-    if c.get("year", "").isdigit():
-        s += f' Formed in {c["year"]}.'
-    elif c.get("year"):
-        s += " Not yet formed at filing."
-    if c.get("jurisdiction"):
-        s += f' Incorporated in {c["jurisdiction"]}.'
-    off = offering_text(c, for_summary=True)
-    if off:
-        s += " " + off
-    return s + " This is an SEC Form D fundraising notice, not a product launch. Contact details are copied from the public SEC filing."
+    loc = place(c)
+    ind = c.get("industry") or ""
+    ind_phrase = "" if ind in ("", "Other") else f" in the {ind} industry group"
+    d = fmt_date(c["date"], False)
+    v = _variant(c, 3)
+    if v == 0:
+        s1 = f"{name} is {ent}" + (f" based in {loc}" if loc else "") + f" that filed a Form D notice{ind_phrase} with the SEC on {d}."
+    elif v == 1:
+        s1 = f"On {d}, {name}, {ent}" + (f" with a business address in {loc}," if loc else "") + f" filed a Form D notice of an exempt securities offering{ind_phrase}."
+    else:
+        s1 = (f"{loc}-based " if loc else "") + f"{name} filed a Form D{ind_phrase} on {d}, telling the SEC it is offering securities under an exemption from registration."
+    s_off = offering_sentence(c)
+    if short:
+        return f"{s1} {s_off}"
+    extra = []
+    secs = [x for x in c.get("securities", []) if x]
+    exs = [EXEMPTION_NOTE.get(x, x) for x in c.get("exemptions", []) if x and x != "04.2"]
+    if secs or exs:
+        extra.append(("The offering covers " + _join([x.lower() if x != "Equity" else "equity" for x in secs]) if secs else "The filing claims")
+                     + (f" under {_join(exs)}" if exs else "") + ".")
+    fs = c.get("first_sale") or ""
+    if fs:
+        extra.append(f"It reports a first sale date of {fmt_date(fs, False)}.")
+    else:
+        extra.append("The filing says the first sale has yet to occur.")
+    yr = c.get("year") or ""
+    jur = c.get("jurisdiction") or ""
+    if yr.isdigit():
+        extra.append(f"The entity was formed in {yr}" + (f" under {jur} law." if jur else "."))
+    elif yr:
+        extra.append("The filing says the entity was not yet formed" + (f"; it is to be organized in {jur}." if jur else "."))
+    elif jur:
+        extra.append(f"It is organized in {jur}.")
+    people = []
+    for o in c.get("officers", []):
+        n = person_name(o.get("name"))
+        if n:
+            people.append(f'{n} ({", ".join(o.get("roles", [])).lower() or "related person"})')
+    if people:
+        if len(people) == 1:
+            extra.append(f"The only related person named on the filing is {people[0]}.")
+        elif _variant(c, 2, "p"):
+            extra.append(f"Related persons named on the filing include {_join(people[:3])}" + (f", plus {len(people) - 3} more." if len(people) > 3 else "."))
+        else:
+            extra.append(f"The filing names {len(people)} related persons, among them {_join(people[:3])}.")
+    rev = c.get("revenue") or ""
+    if rev == "No Revenues":
+        extra.append("It reports no revenues.")
+    elif rev.startswith("$") or rev.startswith("Over"):
+        extra.append(f"It reports a revenue range of {rev}.")
+    elif rev == "Decline to Disclose" and _variant(c, 2, "r"):
+        extra.append("It declined to disclose a revenue range.")
+    # vary the order of the supporting facts, but keep the offering sentence near the top
+    k = _variant(c, 4, "o")
+    extra = extra[k % max(1, len(extra)):] + extra[:k % max(1, len(extra))] if extra else []
+    return " ".join([s1, s_off] + extra)
+
+
+HN_KIND = {"Show HN": "a Show HN post on Hacker News", "Launch HN": "a Launch HN post (the Hacker News format for Y Combinator company launches)"}
+
+
+def _describe_launch(c, short):
+    name = clean_text(c["name"])
+    d = fmt_date(c["date"], False)
+    kind = c.get("kind") or source_label(c)
+    tag = clean_text(c.get("tagline"))
+    desc = clean_text(c.get("description"))
+    cat = c.get("industry") if c.get("industry") not in ("", "Product launch", None) else ""
+    where = HN_KIND.get(kind) or (f"a {kind} post" if c.get("source") == "lobsters" else f"a {kind} listing")
+    v = _variant(c, 3)
+    if v == 0:
+        s1 = f"{name} appeared as {where} on {d}" + (f" in the {cat} category." if cat else ".")
+    elif v == 1:
+        s1 = f"On {d}, {name} was introduced in {where}" + (f", filed under {cat}." if cat else ".")
+    else:
+        s1 = f"{name} was announced through {where} dated {d}" + (f" ({cat})." if cat else ".")
+    s2 = ""
+    if tag and tag.lower() != name.lower():
+        s2 = f'The post sums it up as "{tag.rstrip(".")}."' if _variant(c, 2, "t") else f'Its one-line pitch: "{tag.rstrip(".")}."'
+    if short:
+        return " ".join(x for x in [s1, s2] if x)
+    extra = []
+    if desc and desc != tag:
+        ex = desc if len(desc) <= 320 else desc[:317].rsplit(" ", 1)[0] + "…"
+        extra.append(f'From the launch text: "{ex}"')
+    if c.get("points") and c.get("source") in ("hn", "lobsters"):
+        extra.append(f'The post had {c["points"]} points when this site recorded it.')
+    if c.get("usa") and place(c):
+        extra.append(f"The source text names {place(c)}.")
+    host = urlparse(c.get("website") or "").hostname or ""
+    if host:
+        extra.append(f"The listing links to {host[4:] if host.startswith('www.') else host}.")
+    return " ".join(x for x in [s1, s2] + extra if x)
+
+
+def summary(c):
+    return describe(c, short=True)
+
+
+# ---------- topic hubs: classification from real signals only ----------
+HEALTH_INDUSTRIES = {"Biotechnology", "Other Health Care", "Pharmaceuticals", "Hospitals and Physicians", "Health Insurance",
+                     "Health & Wellness", "Healthcare", "Health", "Medical"}
+HEALTH_RE = re.compile(r"\b(health ?care|health ?tech|healthtech|medical|medicine|clinic|clinics|clinical|clinician\w*|patients?|"
+                       r"biotech\w*|bio-?pharma\w*|pharma\w*|therapeutics?|hospitals?|telehealth|telemedicine|diagnostics?|"
+                       r"oncology|genomics?|medtech|physicians?|nursing|dental)\b", re.I)
+FIN_INDUSTRIES = {"Other Banking and Financial Services", "Commercial Banking", "Insurance", "Finance", "Fintech", "Payments"}
+FIN_RE = re.compile(r"\b(fintech|payments?|banking|neobank|lending|lenders?|loans?|credit cards?|invoic\w+|bookkeeping|accounting|"
+                    r"payroll|stablecoins?|crypto\w*|insurtech|brokerage|wealth management|personal finance|budgeting|"
+                    r"expense management|tax filing|mortgages?|underwriting|treasury|remittances?)\b", re.I)
+AI_RE_CS = re.compile(r"(?<![A-Za-z])(AI|LLMs?|GPT(-?\d)?|ML)(?![A-Za-z])")
+AI_RE = re.compile(r"\b(artificial intelligence|machine learning|large language models?|generative|gen ?ai|agentic|ai agents?|"
+                   r"neural (networks?|nets?)|computer vision|chatbots?|copilots?|deep learning|openai|anthropic|claude|"
+                   r"ai-powered|ai-native|ai-first)\b", re.I)
+# Investment vehicles are left out of every topic hub: a fund or a numbered series entity is not a startup.
+VEHICLE_RE = re.compile(r"\b(fund|funds|trust|capital partners|aggregator|opportunities|investco|midco|spv|series of|partners \d+)\b|\bL\.?P\.?$", re.I)
+# Fintech is stricter, since banking-group Form D filers are often investment or holding entities.
+FIN_EXCLUDE_RE = re.compile(r"\b(holdings|investors|investments|capital)\b", re.I)
+AI_RE_DESC = re.compile(r"\b(artificial intelligence|machine learning|large language models?|generative|gen ?ai|agentic|ai agents?|"
+                        r"neural (networks?|nets?)|computer vision|chatbots?|deep learning|ai-powered|ai-native|ai-first)\b", re.I)
+
+
+def _text(c, with_desc=True):
+    bits = [c.get("name", ""), c.get("tagline", "")]
+    if with_desc:
+        bits.append(c.get("description", ""))
+    return clean_text(" ".join(b for b in bits if b))
+
+
+def topics(c):
+    """Return {topic: reason} using only the record's own fields."""
+    out = {}
+    if is_raise(c) and (VEHICLE_RE.search(c.get("name", "")) or "Investment Company Act 3(c)" in c.get("exemptions", [])):
+        return out
+    ind = c.get("industry") or ""
+    name_tag = _text(c, False)
+    full = _text(c, True)
+    # Healthcare
+    if ind in HEALTH_INDUSTRIES:
+        out["healthcare"] = f"industry listed as {ind}"
+    elif HEALTH_RE.search(name_tag):
+        out["healthcare"] = f'"{HEALTH_RE.search(name_tag).group(0)}" in the name or tagline'
+    elif is_launch(c) and len({m.lower() for m in HEALTH_RE.findall(full)}) >= 2:
+        out["healthcare"] = "health terms in the launch text"
+    # Fintech and financial services (investment vehicles excluded)
+    fund_like = bool(FIN_EXCLUDE_RE.search(c.get("name", ""))) and is_raise(c)
+    if not fund_like:
+        if FIN_RE.search(name_tag) or "fintech" in full.lower():
+            m = FIN_RE.search(name_tag)
+            out["fintech"] = f'"{m.group(0)}" in the name or tagline' if m else '"fintech" in the launch text'
+        elif ind in FIN_INDUSTRIES:
+            out["fintech"] = f"industry listed as {ind}"
+        elif is_launch(c) and len({m.lower() for m in FIN_RE.findall(full)}) >= 2:
+            out["fintech"] = "finance terms in the launch text"
+    # AI
+    host = (urlparse(c.get("website") or "").hostname or "")
+    if ind == "AI":
+        out["ai"] = "listed in the AI category by the launch source"
+    elif AI_RE_CS.search(name_tag) or AI_RE.search(name_tag):
+        m = AI_RE_CS.search(name_tag) or AI_RE.search(name_tag)
+        out["ai"] = f'"{m.group(0)}" in the name or tagline'
+    elif is_launch(c) and len(AI_RE_CS.findall(full)) + len(AI_RE_DESC.findall(full)) >= 2:
+        m = AI_RE_CS.search(full) or AI_RE_DESC.search(full)
+        out["ai"] = f'"{m.group(0)}" and other AI terms in the launch text'
+    elif host.endswith(".ai"):
+        out["ai"] = "the product website uses a .ai domain"
+    return out
+
+
+def edgar_company_url(c):
+    cik = (c.get("cik") or "").strip()
+    return f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=D&dateb=&owner=include&count=40" if cik.isdigit() else ""
+
+
+def iso_week(d):
+    y, w, _ = date.fromisoformat(d).isocalendar()
+    return f"{y}-w{w:02d}"
+
+
+def week_bounds(wk):
+    y, w = wk.split("-w")
+    start = date.fromisocalendar(int(y), int(w), 1)
+    return start, date.fromordinal(start.toordinal() + 6)
 
 
 class Site:
@@ -214,24 +448,43 @@ class Site:
             if c.get("state"):
                 self.by_state.setdefault(c["state"], []).append(c)
             c["phone"] = fmt_phone(c.get("phone", ""))
+        self.lastmod = {}
+        self.noindex = set(NOINDEX_PATHS)
+        self.topic = {k: [] for k in TOPIC_HUBS}
+        for c in self.companies:
+            c["topics"] = topics(c)
+            for k in c["topics"]:
+                self.topic[k].append(c)
+        try:
+            self.hiring_cache = hiring.verify(self.launches)
+        except Exception as e:  # the build must never fail because a website was slow
+            print("Careers check skipped:", e)
+            self.hiring_cache = load_json(hiring.CACHE_PATH, {})
+        for c in self.companies:
+            entry = self.hiring_cache.get(hiring.own_host(c.get("website")), {}) if c.get("website") else {}
+            c["careers"] = entry if entry.get("status") == "verified" else None
         self.featured = load_json(os.path.join(DATA, "featured.json"), {})
         self.ads = load_json(os.path.join(DATA, "ads.json"), {})
 
     # ---------- layout ----------
-    def page(self, path, title, body, desc=None, ld=None, crumbs_ld=None):
-        desc = desc or ("A daily directory of young US startups that just launched a product or just raised money. "
+    def page(self, path, title, body, desc=None, ld=None, crumbs_ld=None, noindex=False, lastmod=None):
+        if noindex:
+            self.noindex.add(path)
+        if lastmod:
+            self.lastmod[path] = lastmod
+        desc = desc or ("A daily directory of young US startups that just launched a product or just filed an SEC Form D offering notice. "
                         "Product launches come from public launch posts. Fundraising notices come from new SEC Form D filings. "
                         "Form D is not a launch, and amounts appear only when a filing states them.")
         full_title = title if "LaunchedToday" in title else f"{title} · LaunchedToday USA"
         graph = list(ld or [])
         if path == "/":
             graph += [{"@type": "WebSite", "@id": SITE_URL + "/#website", "name": "LaunchedToday USA", "url": SITE_URL + "/",
-                       "description": "A daily directory of young US startups that just launched a product or just raised money."},
+                       "description": "A daily directory of young US startups that just launched a product or just filed an SEC Form D offering notice."},
                       {"@type": "Organization", "name": "LaunchedToday USA", "url": SITE_URL + "/", "logo": SITE_URL + "/icon.svg"}]
         if crumbs_ld:
             graph.append({"@type": "BreadcrumbList", "itemListElement": [
                 {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE_URL + u} for i, (n, u) in enumerate(crumbs_ld)]})
-        robots_meta = ("<meta name=\"robots\" content=\"noindex, follow\">" if path in ("/subscribe/thanks/", "/export/", "/search/") else "<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large\">")
+        robots_meta = ("<meta name=\"robots\" content=\"noindex, follow\">" if path in self.noindex else "<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large\">")
         ld_html = ""
         if graph:
             ld_html = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, separators=(",", ":")) + "</script>"
@@ -240,12 +493,13 @@ class Site:
 <meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{h(full_title)}"><meta name="twitter:description" content="{h(desc)}">{robots_meta}
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
-<p class="tagline">Young US startups that just launched, and young US companies that just raised money.</p></div>
-<div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Just raised</a><a href="/archive/">Archive</a><a href="/browse/">Browse</a><a href="/states/">States</a><a href="/about/">About</a><a href="/alerts/">Email alerts</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p></div>
+<div class="navrow"><nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">Just launched</a><a href="/raises/">Form D filings</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/startups-hiring/">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/alerts/">Email alerts</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, products, cities" aria-label="Search companies and products"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
-<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">Just raised</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Startups hiring</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
 </body></html>"""
@@ -258,20 +512,20 @@ class Site:
         with open(fp, "w", encoding="utf-8") as f:
             f.write(content)
         self.files += 1
-        if fp.endswith("index.html") and path not in ("/subscribe/thanks/", "/export/", "/search/"):
+        if fp.endswith("index.html") and path not in self.noindex:
             self.urls.append(path)
 
     # ---------- fragments ----------
     def badges(self, c):
         if is_raise(c):
-            src = '<span class="badge raise">Just raised · SEC Form D</span>'
+            src = '<span class="badge raise">Form D filed · SEC</span>'
         else:
             src = f'<span class="badge launch">Just launched · {h(source_label(c))}</span>'
         if c.get("usa"):
             src += '<span class="badge usa">USA</span>'
         return src
 
-    def item(self, c, show_date=False):
+    def item(self, c, show_date=False, note=""):
         bits = []
         if show_date:
             bits.append(("Filed " if is_raise(c) else "Announced ") + fmt_date(c["date"], False))
@@ -284,10 +538,15 @@ class Site:
         product = ""
         if is_launch(c) and c.get("website"):
             product = f'<p class="small"><a href="{h(c["website"])}" rel="nofollow noopener">Product link</a></p>'
-        return (f'<li><h3><a href="/company/{c["slug"]}/">{h(c["name"])}</a> {self.badges(c)}</h3>'
+        sold = amount_num(c.get("sold"))
+        attrs = (f' data-city="{h(c.get("city") or "")}" data-state="{h(STATES.get(c.get("state") or "", ""))}" data-ind="{h(c.get("industry") or "")}"'
+                 f' data-type="{"Product launch" if is_launch(c) else "Form D filing"}" data-src="{h(source_label(c))}" data-date="{c["date"]}"'
+                 f' data-sold="{"1" if sold and sold > 0 else "0"}"')
+        return (f'<li{attrs}><h3><a href="/company/{c["slug"]}/">{h(c["name"])}</a> {self.badges(c)}</h3>'
                 + (f'<p class="meta">{h(meta)}</p>' if meta else "")
                 + f'<p>{h(summary(c))}</p>'
                 + product
+                + (f'<p class="small">{h(note)}</p>' if note else "")
                 + (f'<p class="small">{" · ".join(bits)}</p>' if bits else "") + "</li>")
 
     def ad_slot(self, key):
@@ -374,11 +633,17 @@ class Site:
             self.company(c)
         self.states()
         self.industries()
+        self.topic_hubs()
+        self.recently_funded()
+        self.roundups()
+        self.hiring_page()
+        self.filters_js()
         self.static_pages()
         self.search_and_browse()
         self.sitemap()
         self.copy_root_static()
-        print(f"Built {len(self.launches)} launches and {len(self.raises)} Form D filings across {len(self.days)} days; {self.files} files written to _site/")
+        print(f"Built {len(self.launches)} launches and {len(self.raises)} Form D filings across {len(self.days)} days; {self.files} files written to _site/; {self.sitemap_count} URLs in the sitemap; "
+              + ", ".join(f"{k}: {len(v)}" for k, v in self.topic.items()) + f"; verified hiring: {sum(1 for c in self.companies if c.get('careers'))}")
 
     def home(self):
         n_l, n_r = len(self.launches), len(self.raises)
@@ -391,7 +656,7 @@ class Site:
         today = self.run.date().isoformat()
         note = ""
         if latest_raise and latest_raise != today:
-            note = (f'<p class="small">The SEC has not published a Form D index for today yet. Just raised shows {fmt_date(latest_raise)}, '
+            note = (f'<p class="small">The SEC has not published a Form D index for today yet. New Form D filings shows {fmt_date(latest_raise)}, '
                     "the newest filing day already in the public record. The daily job checks again the next morning.</p>")
         launch_body = (
             f'<p class="lead">{len(recent_launches)} public product {"launch" if len(recent_launches) == 1 else "launches"} from the last 14 days. '
@@ -417,21 +682,30 @@ class Site:
         )
         body = (
             f'<p class="kicker">Funding and launches · updated {fmt_date(today, False)}</p>'
-            f'<h1>Just launched and just raised</h1>'
+            f'<h1>Just launched and new Form D filings</h1>'
             f'<p class="lead">{n_l} product {"launch" if n_l == 1 else "launches"} and {n_r} Form D {"filing" if n_r == 1 else "filings"} in the current directory. '
             "Form D filings are not product launches.</p>"
             f'<nav class="tabs" aria-label="On this page">'
             f'<a href="#just-launched">Just launched ({len(recent_launches)})</a>'
-            f'<a href="#just-raised">Just raised ({len(latest_raises)})</a>'
+            f'<a href="#just-raised">New Form D filings ({len(latest_raises)})</a>'
             f'<a href="#recent">Recent</a></nav>'
             f'<div class="grid"><div>'
             f'<section class="block" id="just-launched"><h2>Just launched</h2>{launch_body}</section>'
-            f'<section class="block" id="just-raised"><h2>Just raised</h2>{raise_body}</section>'
+            f'<section class="block" id="just-raised"><h2>New Form D filings</h2>{raise_body}</section>'
             f'<section class="block" id="recent"><h2>Recent</h2>{recent_body}</section>'
             f'</div><div>{self.ad_slot("home")}{self.featured_block()}'
             f'<div class="card" style="margin-top:1rem"><strong>Get the daily list</strong>'
             f'<p class="small">A short weekday email of products that just launched and companies that just filed a Form D.</p>'
-            f'<a class="btn" href="/subscribe/">Sign up free</a></div></div></div>'
+            f'<a class="btn" href="/subscribe/">Sign up free</a></div>'
+            '<div class="card" style="margin-top:1rem"><strong>Explore</strong><ul class="list">'
+            '<li style="padding:.3rem 0"><a href="/recently-funded/">Recently funded startups</a></li>'
+            '<li style="padding:.3rem 0"><a href="/state/ny/">Startups in New York</a></li>'
+            '<li style="padding:.3rem 0"><a href="/state/ca/">Startups in California</a></li>'
+            '<li style="padding:.3rem 0"><a href="/ai-startups/">New AI startups</a></li>'
+            '<li style="padding:.3rem 0"><a href="/healthcare-startups/">Healthcare and biotech</a></li>'
+            '<li style="padding:.3rem 0"><a href="/fintech-startups/">Fintech</a></li>'
+            '<li style="padding:.3rem 0"><a href="/startups-hiring/">Startups hiring</a></li>'
+            '<li style="padding:.3rem 0"><a href="/roundups/">Daily and weekly roundups</a></li></ul></div></div></div>'
         )
         self.page("/", "New US Startup Launches and Funding Filings Today · LaunchedToday USA", body,
                   desc="Daily directory of new US startups: products that just launched and companies that just filed an SEC Form D to raise money. Free, updated every day from public records.")
@@ -441,7 +715,7 @@ class Site:
         body = (
             f'<h1>Just launched</h1>'
             f'<p class="lead">{n} public product {"launch" if n == 1 else "launches"} from Hacker News Show HN and Launch HN, '
-            "Lobsters Show, FoundrList, and YStartUps. Form D fundraising notices are listed separately under Just raised and are not launches. "
+            "Lobsters Show, FoundrList, and YStartUps. Form D offering notices are listed separately under New Form D filings and are not launches. "
             "A USA tag appears only when the source text names a US place.</p>"
             + (self.dated_list(self.launches) if self.launches else "<p>No launches in the current directory.</p>")
         )
@@ -452,7 +726,7 @@ class Site:
     def raises_page(self):
         n = len(self.raises)
         body = (
-            f'<h1>Just raised</h1>'
+            f'<h1>New Form D filings</h1>'
             f'<p class="lead">{n} young US {"company" if n == 1 else "companies"} with a new SEC Form D filing. '
             "A Form D is a notice that a company is raising money, not a product launch, and not a statement that a raise closed. "
             "Amounts appear only when the filing states them.</p>"
@@ -460,7 +734,7 @@ class Site:
         )
         self.page("/raises/", "Startups Raising Money: New SEC Form D Filings", body,
                   desc=f"{n} young US companies with a new SEC Form D fundraising notice, updated daily. A Form D is not a product launch and does not mean a raise closed.",
-                  crumbs_ld=[("Today", "/"), ("Just raised", "/raises/")])
+                  crumbs_ld=[("Today", "/"), ("Form D filings", "/raises/")])
 
     def archive(self):
         rows = "".join(f'<li><a href="/archive/{d}/">{fmt_date(d)}</a> <span class="small">{len(self.days[d])} listings</span></li>'
@@ -469,15 +743,28 @@ class Site:
                   f'Each date is the filing day or the day of the public launch announcement.</p><ul class="list">{rows}</ul>',
                   desc=f"Archive of {len(self.companies)} US startup launches and SEC Form D filings across {len(self.days)} days, listed by date.",
                   crumbs_ld=[("Today", "/"), ("Archive", "/archive/")])
-        for d, e in self.days.items():
+        ds = sorted(self.days)
+        for i, d in enumerate(ds):
+            e = self.days[d]
             nl = sum(1 for c in e if is_launch(c))
             nr = sum(1 for c in e if is_raise(c))
-            self.page(f"/archive/{d}/", f"Launches and filings, {fmt_date(d, False)}",
-                      f'<p class="crumbs"><a href="/archive/">Archive</a></p><h1>{fmt_date(d)}</h1>'
-                      f'<p class="lead">{nl} {"launch" if nl == 1 else "launches"} and {nr} Form D {"filing" if nr == 1 else "filings"}.</p>'
-                      f'<ul class="list">{"".join(self.item(c) for c in e)}</ul>',
-                      desc=f"US startup launches and SEC Form D filings for {fmt_date(d)}: {nl} {'launch' if nl == 1 else 'launches'} and {nr} Form D {'filing' if nr == 1 else 'filings'}.",
-                      crumbs_ld=[("Today", "/"), ("Archive", "/archive/"), (fmt_date(d, False), f"/archive/{d}/")])
+            crumbs = [("Today", "/"), ("Archive", "/archive/"), (fmt_date(d, False), f"/archive/{d}/")]
+            nav = []
+            if i > 0:
+                nav.append(f'<a href="/archive/{ds[i - 1]}/">← {fmt_date(ds[i - 1], False)}</a>')
+            nav.append(f'<a href="/roundups/week/{iso_week(d)}/">Weekly roundup</a>')
+            if i + 1 < len(ds):
+                nav.append(f'<a href="/archive/{ds[i + 1]}/">{fmt_date(ds[i + 1], False)} →</a>')
+            summ = self.roundup_summary(e, fmt_date(d))
+            launches = sorted([c for c in e if is_launch(c)], key=lambda c: c["name"].lower())
+            raises = sorted([c for c in e if is_raise(c)], key=lambda c: c["name"].lower())
+            self.page(f"/archive/{d}/", f"Startup Roundup for {fmt_date(d, False)}: Launches and Form D Filings",
+                      self.crumbs_html(crumbs) + f'<p class="kicker">Daily roundup</p><h1>{fmt_date(d)}</h1>'
+                      f'<p class="lead">{h(summ)}</p><p class="links">{" ".join(nav)}</p>'
+                      + (f'<h2>Product launches ({nl})</h2><ul class="list">{"".join(self.item(c) for c in launches)}</ul>' if launches else "")
+                      + (f'<h2>New Form D filings ({nr})</h2><p class="small">Form D is a notice of an exempt securities offering, not proof of a launch or of money raised.</p>'
+                         f'<ul class="list">{"".join(self.item(c) for c in raises)}</ul>' if raises else ""),
+                      desc=summ[:300], crumbs_ld=crumbs, lastmod=d)
 
     def company(self, c):
         st = STATES.get(c.get("state") or "", c.get("state") or "")
@@ -485,7 +772,7 @@ class Site:
         if is_launch(c):
             crumbs.append('<a href="/launches/">Just launched</a>')
         else:
-            crumbs.append('<a href="/raises/">Just raised</a>')
+            crumbs.append('<a href="/raises/">Form D filings</a>')
         if c.get("state"):
             crumbs.append(f'<a href="/state/{c["state"].lower()}/">{h(st)}</a>')
         crumbs.append(f'<a href="/archive/{c["date"]}/">{fmt_date(c["date"], False)}</a>')
@@ -497,8 +784,8 @@ class Site:
             body = self._raise_company(c, crumbs, meta_bits, st)
         loc_title = loc or ("USA" if c.get("usa") else "public record")
         kind = "startup launch" if is_launch(c) else "SEC Form D filing"
-        self.page(f'/company/{c["slug"]}/', f'{c["name"]}: {kind}, {fmt_date(c["date"], False)} · {loc_title}', body, desc=summary(c)[:300],
-                  crumbs_ld=[("Today", "/"), ("Just launched" if is_launch(c) else "Just raised", "/launches/" if is_launch(c) else "/raises/"),
+        self.page(f'/company/{c["slug"]}/', f'{c["name"]}: {kind}, {fmt_date(c["date"], False)} · {loc_title}', body, desc=summary(c)[:300], lastmod=c["date"],
+                  crumbs_ld=[("Today", "/"), ("Just launched" if is_launch(c) else "Form D filings", "/launches/" if is_launch(c) else "/raises/"),
                              (c["name"], f'/company/{c["slug"]}/')])
 
     def _launch_company(self, c, crumbs, meta_bits):
@@ -516,11 +803,18 @@ class Site:
         if c.get("description"):
             desc = (f'<section class="card"><h2 style="margin-top:0">What it is</h2>'
                     f'<p class="small">Copied from the source named below. Nothing here is guessed.</p>'
-                    f'<p>{h(c["description"])}</p></section>')
+                    f'<p>{h(clean_text(c["description"]))}</p></section>')
         links = []
         if c.get("website"):
             links.append(f'<a class="btn" href="{h(c["website"])}" rel="nofollow noopener">View the product</a>')
         links.append(f'<a class="btn outline" href="{h(c["url"])}" rel="nofollow noopener">View the source on {h(SOURCE_LABEL.get(c["source"], source_label(c)))}</a>')
+        if not c.get("website"):
+            m = re.search(r"https?://[^\s)\]>\"']+", clean_text(c.get("description")))
+            if m:
+                u = m.group(0).rstrip(".,;:!?")
+                links.append(f'<a class="btn outline" href="{h(u)}" rel="nofollow noopener">Link named in the launch post</a>')
+        if c.get("careers"):
+            links.append(f'<a class="btn outline" href="{h(c["careers"]["url"])}" rel="nofollow noopener">Careers page</a>')
         if c.get("email"):
             contact = f'<p class="small">A generic company email published in the source: {h(c["email"])}</p>'
         else:
@@ -530,10 +824,10 @@ class Site:
         return (
             f'<p class="crumbs">{" / ".join(crumbs)}</p>'
             f'<h1>{h(c["name"])}</h1><p class="meta">{" · ".join(h(x) for x in meta_bits)} {self.badges(c)}</p>'
-            f'<p class="lead">{h(summary(c))}</p>'
+            f'<p class="lead">{h(describe(c))}</p>'
             f'<div class="grid"><div>{desc}<section style="margin-top:2rem"><h2>From the public record</h2>'
-            f'<dl class="facts">{dl}</dl>{contact}<p style="margin-top:1rem">{" ".join(links)}</p></section></div>'
-            f'<div>{"<h2>Other recent launches</h2><ul class=list>" + rel + "</ul>" if rel else ""}{self.ad_slot("company")}</div></div>'
+            f'<dl class="facts">{dl}</dl>{contact}<p style="margin-top:1rem">{" ".join(links)}</p>{self.careers_note(c)}</section></div>'
+            f'<div>{self.topic_links(c)}{"<h2>Other recent launches</h2><ul class=list>" + rel + "</ul>" if rel else ""}{self.ad_slot("company")}</div></div>'
         )
 
     def _raise_company(self, c, crumbs, meta_bits, st):
@@ -550,10 +844,10 @@ class Site:
         officers = ""
         if c.get("officers"):
             officers = ('<section style="margin-top:2rem"><h2>Officers named in the filing</h2><ul class="list">'
-                        + "".join(f'<li style="padding:.5rem 0"><strong>{h(o["name"])}</strong> <span class="small">{h(", ".join(o["roles"]))} · from SEC Form D</span></li>'
+                        + "".join(f'<li style="padding:.5rem 0"><strong>{h(person_name(o["name"]) or o["name"])}</strong> <span class="small">{h(", ".join(o["roles"]))} · from SEC Form D</span></li>'
                                   for o in c["officers"])
                         + '</ul><p class="small">Home addresses of officers are left off this page even when a filing includes them.</p></section>')
-        facts = [("Legal name", c["name"]), ("Date", fmt_date(c["date"])), ("Record type", "SEC Form D fundraising notice, not a product launch")]
+        facts = [("Legal name", c["name"]), ("Date", fmt_date(c["date"])), ("Record type", "SEC Form D notice of an exempt securities offering, not a product launch")]
         if c.get("year", "").isdigit():
             facts.append(("Formed", f'Formed in {c["year"]}.'))
         elif c.get("year"):
@@ -562,12 +856,19 @@ class Site:
                   ("Industry", c.get("industry", ""))]
         off = offering_text(c)
         if off:
-            facts.append(("Offering, as stated on the filing", off))
+            facts.append(("Total offering amount, as stated on the filing", off))
+        sold = amount_num(c.get("sold"))
+        if sold is not None:
+            facts.append(("Amount sold as of the filing", money(sold) if sold > 0 else "$0 (none sold yet, per the filing)"))
         facts += [("Securities", ", ".join(c.get("securities", []))), ("Exemption", ", ".join(c.get("exemptions", []))),
                   ("Revenue range", c.get("revenue", "")),
                   ("First sale", fmt_date(c["first_sale"], False) if c.get("first_sale") else "Yet to occur"),
                   ("CIK", c.get("cik", ""))]
         link = f'<a class="btn outline" href="{h(c["url"])}" rel="nofollow noopener">View SEC Form D</a>'
+        if c.get("filing_index"):
+            link += f' <a class="btn outline" href="{h(c["filing_index"])}" rel="nofollow noopener">Filing index on EDGAR</a>'
+        if edgar_company_url(c):
+            link += f' <a class="btn outline" href="{h(edgar_company_url(c))}" rel="nofollow noopener">All SEC filings by this company</a>'
         dl = "".join(f"<dt>{h(k)}</dt><dd>{h(v)}</dd>" for k, v in facts if v)
         related = self.by_state.get(c.get("state"), [])
         related = [x for x in related if x is not c][:4]
@@ -575,30 +876,292 @@ class Site:
         return (
             f'<p class="crumbs">{" / ".join(crumbs)}</p>'
             f'<h1>{h(c["name"])}</h1><p class="meta">{" · ".join(h(x) for x in meta_bits)} {self.badges(c)}</p>'
-            f'<p class="lead">{h(summary(c))}</p>'
+            f'<p class="lead">{h(describe(c))}</p>'
+            '<p class="small">A Form D is a notice of an exempt securities offering. It does not show that the company launched a product, '
+            'and it does not show that the full offering amount was raised.</p>'
             f'<div class="grid"><div><section class="card"><h2 style="margin-top:0">Public business contact</h2>'
             f'<p class="small">Copied from the source named on each line. Nothing here is guessed.</p>'
             f'<dl class="facts">{"".join(contact)}</dl></section>{officers}'
             f'<section style="margin-top:2rem"><h2>From the public record</h2><dl class="facts">{dl}</dl><p style="margin-top:1rem">{link}</p></section></div>'
-            f'<div>{"<h2>Also in this directory</h2><ul class=list>" + rel + "</ul>" if rel else ""}{self.ad_slot("company")}'
+            f'<div>{self.topic_links(c)}{"<h2>Also in this directory</h2><ul class=list>" + rel + "</ul>" if rel else ""}{self.ad_slot("company")}'
             f'<p><a href="/industry/{slugify(c.get("industry") or "other")}/">More in {h(c.get("industry") or "this industry")}</a></p></div></div>'
         )
+
+    # ---------- hubs ----------
+    def crumbs_html(self, crumbs):
+        return '<p class="crumbs">' + " / ".join(f'<a href="{u}">{h(n)}</a>' for n, u in crumbs[:-1]) + f' / {h(crumbs[-1][0])}</p>'
+
+    def topic_links(self, c):
+        bits = []
+        for k, why in (c.get("topics") or {}).items():
+            path, short, _ = TOPIC_HUBS[k]
+            bits.append(f'<li><a href="{path}">{h(short)} startups</a> <span class="small">({h(why)})</span></li>')
+        if c.get("state") and c["state"] in self.by_state and len(self.by_state[c["state"]]) >= STATE_INDEX_MIN:
+            n = STATES.get(c["state"], c["state"])
+            bits.append(f'<li><a href="/state/{c["state"].lower()}/">Startups in {h(n)}</a></li>')
+        if is_raise(c):
+            bits.append('<li><a href="/recently-funded/">Recently funded startups</a></li>')
+        bits.append(f'<li><a href="/roundups/week/{iso_week(c["date"])}/">Weekly roundup for this date</a></li>')
+        return '<h2>Related hubs</h2><ul class="list" style="margin-bottom:1.5rem">' + "".join(f'<li style="padding:.4rem 0">{b[4:]}' for b in bits) + "</ul>"
+
+    def careers_note(self, c):
+        if not c.get("careers"):
+            return ""
+        cr = c["careers"]
+        return (f'<p class="small">Careers page verified by an automated HTTP check on {h(cr["checked"][:10])} '
+                f'({h(cr.get("method", ""))}). Openings change; check the page for current roles.</p>')
+
+    def filter_list(self, entries, keys, note=None):
+        labels = {"city": "All cities", "state": "All states", "ind": "All industries", "type": "All record types",
+                  "src": "All sources"}
+        sels = []
+        for k in keys:
+            if k == "date":
+                sels.append('<select data-key="date" aria-label="Date"><option value="">Any date</option><option value="7">Last 7 days</option>'
+                            '<option value="30">Last 30 days</option></select>')
+            elif k == "sold":
+                sels.append('<select data-key="sold" aria-label="Amount sold"><option value="">Any amount sold</option>'
+                            '<option value="1">Reports securities sold</option></select>')
+            else:
+                sels.append(f'<select data-key="{k}" aria-label="{labels[k]}"><option value="">{labels[k]}</option></select>')
+        items = sorted(entries, key=lambda c: (c["date"], c["name"].lower()), reverse=True)
+        lis = "".join(self.item(c, True, note=(note(c) if note else "")) for c in items)
+        return (f'<div data-filter-list><div class="filters">{"".join(sels)}</div><p class="small fcount" aria-live="polite">{len(items)} listings</p>'
+                f'<ul class="list">{lis}</ul></div><script src="/assets/filters.js" defer></script>')
+
+    def stats_html(self, v, where=""):
+        from collections import Counter
+        nl = sum(1 for c in v if is_launch(c))
+        nr = len(v) - nl
+        dates = sorted(c["date"] for c in v)
+        out = []
+        if v:
+            out.append(f'{len(v)} {"listing" if len(v) == 1 else "listings"}{where}: {nr} Form D {"filing" if nr == 1 else "filings"} and '
+                       f'{nl} product {"launch" if nl == 1 else "launches"}, dated {fmt_date(dates[0], False)} to {fmt_date(dates[-1], False)}.')
+        cities = Counter(place(c) for c in v if c.get("city") and c.get("state")).most_common(3)
+        if cities:
+            out.append("Most common places: " + _join([f"{p} ({n})" for p, n in cities]) + ".")
+        inds = Counter(c.get("industry") for c in v if is_raise(c) and c.get("industry") not in ("", "Other", None)).most_common(3)
+        if inds:
+            out.append("Top Form D industry groups: " + _join([f"{i} ({n})" for i, n in inds]) + ".")
+        if nr:
+            stated = sum(1 for c in v if is_raise(c) and amount_num(c.get("amount")) is not None)
+            sold = sum(1 for c in v if is_raise(c) and (amount_num(c.get("sold")) or 0) > 0)
+            out.append(f"{stated} of the {nr} Form D filings state a total offering amount, and {sold} report securities sold as of filing.")
+        return " ".join(out)
 
     def states(self):
         by = dict(self.by_state)
         rows = "".join(f'<li><a href="/state/{s.lower()}/">{h(STATES.get(s, s))}</a> <span class="small">{len(v)}</span></li>'
                        for s, v in sorted(by.items(), key=lambda kv: (-len(kv[1]), STATES.get(kv[0], kv[0]))))
-        self.page("/states/", "US Startups by State: Launches and Funding Filings", f'<h1>States</h1><p class="lead">Business address state as written on a Form D, or a US place named in a launch post. '
-                  "Launches without a stated US place are listed on Just launched and do not get a USA tag.</p><ul class=\"cols\">" + rows + "</ul>",
+        self.page("/states/", "US Startups by State: Launches and Form D Filings", f'<h1>Startups by state</h1><p class="lead">Business address state as written on a Form D, or a US place named in a launch post. '
+                  "Launches without a stated US place are listed on Just launched and do not get a USA tag. "
+                  f'Popular hubs: <a href="/state/ny/">New York</a> and <a href="/state/ca/">California</a>. '
+                  f"States with at least {STATE_INDEX_MIN} listings get a full page with filters.</p><ul class=\"cols\">" + rows + "</ul>",
                   desc=f"Young US startups by state: launches and SEC Form D filings listed for {len(by)} states, updated daily.",
                   crumbs_ld=[("Today", "/"), ("States", "/states/")])
         for s, v in by.items():
             n = STATES.get(s, s)
-            self.page(f"/state/{s.lower()}/", f"Startups in {n}: New Launches and Form D Filings",
-                      f'<p class="crumbs"><a href="/states/">All states</a></p><h1>{h(n)}</h1><p class="lead">{len(v)} listings with a stated place in {h(n)}.</p>'
-                      f'<ul class="list">{"".join(self.item(c, True) for c in v)}</ul>',
-                      desc=f"{len(v)} young startups in {n}: recent product launches and SEC Form D fundraising filings with a stated {n} place. Updated daily.",
-                      crumbs_ld=[("Today", "/"), ("States", "/states/"), (n, f"/state/{s.lower()}/")])
+            path = f"/state/{s.lower()}/"
+            crumbs = [("Today", "/"), ("States", "/states/"), (n, path)]
+            nt = {k: sum(1 for c in v if k in c.get("topics", {})) for k in TOPIC_HUBS}
+            topic_line = " · ".join(f'<a href="{TOPIC_HUBS[k][0]}">{TOPIC_HUBS[k][1]}</a> ({nt[k]})' for k in TOPIC_HUBS if nt[k])
+            intro = (f'<p class="lead">{h(n)} startups on this page come from SEC Form D filings that list a {h(n)} business address and from public launch posts '
+                     f'that name a {h(n)} place. Use the filters to narrow the list by city, industry group, record type, or date. '
+                     "A Form D is a notice of an exempt securities offering, not proof of a launch or of money raised.</p>"
+                     f'<p>{h(self.stats_html(v, f" with a stated {n} place"))}</p>'
+                     + (f'<p class="small">Topic matches in {h(n)}: {topic_line}</p>' if topic_line else ""))
+            self.page(path, f"Startups in {n}: New Launches and Form D Filings",
+                      self.crumbs_html(crumbs) + f'<h1>Startups in {h(n)}</h1>' + intro + self.filter_list(v, ["city", "ind", "type", "date"]),
+                      desc=f"{len(v)} young startups in {n}: recent product launches and SEC Form D offering notices with a stated {n} place, with city, industry and date filters. Updated daily.",
+                      crumbs_ld=crumbs, noindex=len(v) < STATE_INDEX_MIN)
+
+    TOPIC_INTRO = {
+        "healthcare": ("Emerging healthcare, biotech, and health technology companies: new SEC Form D filings in health care industry groups, "
+                       "and product launches whose own name, tagline, or launch text uses health terms.",
+                       "Listed when the Form D industry group is Biotechnology, Pharmaceuticals, Hospitals and Physicians, Health Insurance or Other Health Care; "
+                       "when the launch source category is health; when the name or tagline contains a health term such as medical, clinical, patient, therapeutics or biotech; "
+                       "or when a launch post uses at least two different health terms."),
+        "fintech": ("New financial technology and financial services companies: product launches about payments, lending, accounting, crypto and similar, "
+                    "plus Form D filers in banking, financial services and insurance industry groups. Investment vehicles such as funds, trusts and holding entities are left out.",
+                    "Listed when the name or tagline uses a finance term (payments, lending, loans, banking, invoicing, accounting, payroll, crypto, insurtech and similar), "
+                    "when the launch text says fintech or uses at least two finance terms, or when the Form D industry group is Other Banking and Financial Services, "
+                    "Commercial Banking or Insurance. Names that look like funds, trusts, holdings or SPVs, and filings that claim the Investment Company Act 3(c) exclusion, are excluded."),
+        "ai": ("Recently launched artificial intelligence products and companies, classified only from what they say about themselves.",
+               "Listed when the launch source files it under AI; when the name or tagline contains AI, LLM, GPT, machine learning, generative, agentic or similar; "
+               "when the launch post text uses those terms; or when the product website is on a .ai domain. Form D filings count only when the company name itself signals AI, "
+               "because a Form D has no product description."),
+    }
+
+    def topic_hubs(self):
+        for k, (path, short, title) in TOPIC_HUBS.items():
+            v = self.topic[k]
+            lead, method = self.TOPIC_INTRO[k]
+            crumbs = [("Today", "/"), (f"{short} startups", path)]
+            states = sorted({c["state"] for c in v if c.get("state")})
+            st_links = " · ".join(f'<a href="/state/{s.lower()}/">{h(STATES.get(s, s))}</a>' for s in states
+                                  if len(self.by_state.get(s, [])) >= STATE_INDEX_MIN)
+            body = (self.crumbs_html(crumbs) + f'<p class="kicker">Topic hub · updated {fmt_date(self.run.date().isoformat(), False)}</p><h1>{h(title)}</h1>'
+                    f'<p class="lead">{h(lead)}</p><p>{h(self.stats_html(v))}</p>'
+                    f'<details class="card" style="margin:1rem 0"><summary><strong>How companies are classified</strong></summary><p class="small">{h(method)} '
+                    "Each listing shows the reason it matched. Nothing is inferred beyond the record's own words.</p></details>"
+                    + (f'<p class="small">By state: {st_links}</p>' if st_links else "")
+                    + (self.filter_list(v, ["state", "ind", "type", "src", "date"], note=lambda c, k=k: "Why listed: " + c["topics"][k])
+                       if v else "<p>No listings match this topic in the current build.</p>"))
+            self.page(path, title, body,
+                      desc=f"{len(v)} young US {short.lower()} startups from recent product launches and SEC Form D filings, with filters by state, industry, source and date. Updated daily.",
+                      crumbs_ld=crumbs)
+
+    def recently_funded(self):
+        if not self.raises:
+            latest = self.run.date().isoformat()
+        else:
+            latest = max(c["date"] for c in self.raises)
+        cutoff = date.fromordinal(date.fromisoformat(latest).toordinal() - 29).isoformat()
+        v = [c for c in self.raises if c["date"] >= cutoff]
+        sold_any = [c for c in v if (amount_num(c.get("sold")) or 0) > 0]
+        crumbs = [("Today", "/"), ("Recently funded", "/recently-funded/")]
+        body = (self.crumbs_html(crumbs) + '<p class="kicker">Last 30 filing days</p><h1>Recently funded US startups</h1>'
+                f'<p class="lead">Young US companies (formed within the last five years, per the filing) that filed a new SEC Form D between {fmt_date(cutoff, False)} and {fmt_date(latest, False)}. '
+                "A Form D is a notice of an exempt securities offering. It does not prove a round closed, and the offering amount is not the amount raised. "
+                f"Where a filing reports securities already sold, the listing says so. {len(sold_any)} of these {len(v)} filings report a nonzero amount sold as of filing; "
+                'use the "Reports securities sold" filter to see only those.</p>'
+                f'<p>{h(self.stats_html(v))}</p>'
+                + self.filter_list(v, ["state", "ind", "sold", "date"]))
+        self.page("/recently-funded/", "Recently Funded US Startups: New SEC Form D Offering Notices", body,
+                  desc=f"{len(v)} young US companies with a new SEC Form D in the last 30 filing days; {len(sold_any)} report securities sold. Filter by state, industry and date. Form D is an offering notice, not proof of a closed round.",
+                  crumbs_ld=crumbs)
+
+    def roundup_summary(self, v, label):
+        from collections import Counter
+        nl = [c for c in v if is_launch(c)]
+        nr = [c for c in v if is_raise(c)]
+        p = [f"{label}: {len(nl)} product {'launch' if len(nl) == 1 else 'launches'} and {len(nr)} Form D {'filing' if len(nr) == 1 else 'filings'} in this directory."]
+        if nr:
+            st = Counter(STATES.get(c["state"], c["state"]) for c in nr if c.get("state")).most_common(3)
+            if st:
+                p.append(f"Form D filers listed business addresses in {len({c['state'] for c in nr if c.get('state')})} states, led by " + _join([f"{s} ({n})" for s, n in st]) + ".")
+            ind = Counter(c["industry"] for c in nr if c.get("industry") not in ("", "Other", None)).most_common(3)
+            if ind:
+                p.append("The most common industry groups were " + _join([f"{i} ({n})" for i, n in ind]) + ".")
+            amts = [c for c in nr if amount_num(c.get("amount")) is not None]
+            if amts:
+                top = max(amts, key=lambda c: amount_num(c["amount"]))
+                sold = amount_num(top.get("sold"))
+                p.append(f"{len(amts)} filings state a total offering amount; the largest stated offering is {money(top['amount'])} by {top['name']}"
+                         + (f", which reports {money(sold)} sold as of filing." if sold and sold > 0 else "."))
+            n_sold = sum(1 for c in nr if (amount_num(c.get("sold")) or 0) > 0)
+            p.append(f"{n_sold} of the filings report securities sold so far.")
+        if nl:
+            src = Counter(source_label(c) for c in nl).most_common()
+            p.append("Launch sources: " + _join([f"{s} ({n})" for s, n in src]) + ".")
+            hn = [c for c in nl if c.get("points") and c.get("source") == "hn"]
+            if hn:
+                top = max(hn, key=lambda c: c["points"])
+                p.append(f"The highest-scoring Hacker News launch was {clean_text(top['name'])} with {top['points']} points when recorded.")
+        tc = {k: sum(1 for c in v if k in c.get("topics", {})) for k in TOPIC_HUBS}
+        if any(tc.values()):
+            p.append("Topic matches: " + _join([f"{TOPIC_HUBS[k][1]} ({n})" for k, n in tc.items() if n]) + ".")
+        return " ".join(p)
+
+    def roundups(self):
+        weeks = {}
+        for d in self.days:
+            weeks.setdefault(iso_week(d), []).append(d)
+        self.weeks = weeks
+        wk_sorted = sorted(weeks, reverse=True)
+        for i, wk in enumerate(wk_sorted):
+            ds = sorted(weeks[wk], reverse=True)
+            v = [c for d in ds for c in self.days[d]]
+            start, end = week_bounds(wk)
+            label = f"Week of {start.strftime('%B %-d')}–{end.strftime('%B %-d, %Y')}"
+            path = f"/roundups/week/{wk}/"
+            crumbs = [("Today", "/"), ("Roundups", "/roundups/"), (label, path)]
+            hi = []
+            hn = sorted([c for c in v if c.get("source") == "hn" and c.get("points")], key=lambda c: -c["points"])[:5]
+            if hn:
+                hi.append("<h2>Top Hacker News launches</h2><ul class=\"list\">" + "".join(
+                    f'<li style="padding:.5rem 0"><a href="/company/{c["slug"]}/">{h(clean_text(c["name"]))}</a> <span class="small">{c["points"]} points · {fmt_date(c["date"], False)}</span></li>' for c in hn) + "</ul>")
+            big = sorted([c for c in v if is_raise(c) and amount_num(c.get("amount")) is not None], key=lambda c: -amount_num(c["amount"]))[:5]
+            if big:
+                hi.append("<h2>Largest stated Form D offerings</h2><p class=\"small\">Offering amounts as stated on the filings, not amounts raised.</p><ul class=\"list\">" + "".join(
+                    f'<li style="padding:.5rem 0"><a href="/company/{c["slug"]}/">{h(c["name"])}</a> <span class="small">{h(offering_sentence(c))} {h(place(c))}</span></li>' for c in big) + "</ul>")
+            days_html = "".join(f'<li><a href="/archive/{d}/">{fmt_date(d)}</a> <span class="small">{len(self.days[d])} listings</span></li>' for d in ds)
+            nav = []
+            if i + 1 < len(wk_sorted):
+                nav.append(f'<a href="/roundups/week/{wk_sorted[i + 1]}/">← Previous week</a>')
+            if i > 0:
+                nav.append(f'<a href="/roundups/week/{wk_sorted[i - 1]}/">Next week →</a>')
+            body = (self.crumbs_html(crumbs) + f'<p class="kicker">Weekly roundup</p><h1>Startup roundup: {h(label)}</h1>'
+                    f'<p class="lead">{h(self.roundup_summary(v, label))}</p>'
+                    + "".join(hi) + f'<h2>Daily roundups this week</h2><ul class="list">{days_html}</ul>'
+                    f'<h2>Every listing this week</h2>' + self.filter_list(v, ["state", "ind", "type", "date"])
+                    + f'<p class="links" style="margin-top:1.5rem">{" ".join(nav)}</p>')
+            self.page(path, f"US Startup Roundup, {label}", body,
+                      desc=self.roundup_summary(v, label)[:300], crumbs_ld=crumbs, lastmod=max(ds))
+        rows_w = "".join(f'<li><a href="/roundups/week/{wk}/">Week of {week_bounds(wk)[0].strftime("%B %-d, %Y")}</a> '
+                         f'<span class="small">{sum(len(self.days[d]) for d in weeks[wk])} listings</span></li>' for wk in wk_sorted)
+        rows_d = "".join(f'<li><a href="/archive/{d}/">{fmt_date(d)}</a> <span class="small">{len(self.days[d])} listings</span></li>'
+                         for d in sorted(self.days, reverse=True)[:30])
+        latest = wk_sorted[0] if wk_sorted else None
+        lead = self.roundup_summary([c for d in weeks[latest] for c in self.days[d]], "This week so far") if latest else ""
+        crumbs = [("Today", "/"), ("Roundups", "/roundups/")]
+        self.page("/roundups/", "Daily and Weekly US Startup Roundups",
+                  self.crumbs_html(crumbs) + '<h1>Startup roundups</h1><p class="lead">Daily and weekly summaries of new US product launches and SEC Form D offering notices, '
+                  f'generated from the records in this directory.</p><p>{h(lead)}</p>'
+                  f'<div class="grid"><div><h2>Weekly roundups</h2><ul class="list">{rows_w}</ul></div><div><h2>Daily roundups</h2><ul class="list">{rows_d}</ul>'
+                  '<p><a href="/archive/">Full daily archive</a></p></div></div>',
+                  desc="Daily and weekly roundups of new US startup product launches and SEC Form D filings, with summaries generated from public records.",
+                  crumbs_ld=crumbs)
+
+    def hiring_page(self):
+        with_site = [c for c in self.companies if hiring.own_host(c.get("website"))]
+        hosts = {hiring.own_host(c.get("website")) for c in with_site}
+        checked = {x for x in hosts if self.hiring_cache.get(x, {}).get("status") in ("verified", "none")}
+        v = [c for c in self.companies if c.get("careers")]
+        crumbs = [("Today", "/"), ("Startups hiring", "/startups-hiring/")]
+        rows = "".join(
+            f'<li><h3><a href="/company/{c["slug"]}/">{h(clean_text(c["name"]))}</a> {self.badges(c)}</h3>'
+            f'<p>{h(summary(c))}</p><p class="links"><a class="btn" href="{h(c["careers"]["url"])}" rel="nofollow noopener">Careers page</a>'
+            + (f' <a class="btn outline" href="{h(c["website"])}" rel="nofollow noopener">Website</a>' if c.get("website") else "")
+            + f'</p><p class="small">Verified {h(c["careers"]["checked"][:10])}: {h(c["careers"].get("method", ""))}.</p></li>' for c in v)
+        if len(v) < 10:
+            honest = (f'<p><strong>Only {len(v)} {"company has" if len(v) == 1 else "companies have"} a careers page we could verify so far.</strong> '
+                      "Most launches here are early products or side projects without a jobs page, and SEC Form D filings do not include a website, so they cannot be checked. "
+                      "This page will grow only as real careers pages are found. It does not list companies just because they might be hiring.</p>")
+        else:
+            honest = ""
+        body = (self.crumbs_html(crumbs) + '<h1>Startups hiring</h1>'
+                '<p class="lead">Startups listed in this directory that have a verified careers or jobs page. A company appears here only when an automated HTTP check found a working careers page on its own domain, '
+                "or an applicant tracking system board (Greenhouse, Lever, Ashby and similar) linked from its own homepage.</p>"
+                + honest +
+                f'<p class="small">{len(checked)} of {len(hosts)} company websites in this build have been checked; checks are cached for 30 days and limited to a few per day, one request per second. '
+                "A verified careers page does not guarantee open roles today.</p>"
+                + (f'<ul class="list">{rows}</ul>' if v else ""))
+        self.page("/startups-hiring/", "Startups Hiring: Verified Careers Pages", body,
+                  desc=f"{len(v)} young startups with a careers page verified by a real HTTP check on their own site or a linked ATS board. No guesses.",
+                  crumbs_ld=crumbs)
+
+    def robots(self):
+        self.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+
+    def filters_js(self):
+        js = r"""(function(){document.querySelectorAll('[data-filter-list]').forEach(function(box){
+var list=box.querySelector('ul.list');if(!list)return;var items=[].slice.call(list.children);
+var sels=[].slice.call(box.querySelectorAll('select[data-key]'));var count=box.querySelector('.fcount');
+sels.forEach(function(sel){var k=sel.dataset.key;if(k==='date'||k==='sold')return;var vals={};
+items.forEach(function(li){var v=li.dataset[k];if(v)vals[v]=(vals[v]||0)+1});var keys=Object.keys(vals).sort();
+keys.forEach(function(v){sel.add(new Option(v+' ('+vals[v]+')',v))});if(keys.length<2)sel.style.display='none';});
+var latest=items.reduce(function(m,li){return li.dataset.date>m?li.dataset.date:m},'');
+function back(n){var d=new Date(latest+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-n+1);return d.toISOString().slice(0,10)}
+function run(){var n=0,f={};sels.forEach(function(s){f[s.dataset.key]=s.value});
+items.forEach(function(li){var ok=true;for(var k in f){var v=f[k];if(!v)continue;
+if(k==='date'){if(li.dataset.date<back(+v))ok=false}else if(k==='sold'){if(li.dataset.sold!=='1')ok=false}else if(li.dataset[k]!==v)ok=false}
+li.hidden=!ok;if(ok)n++});if(count)count.textContent=n+' of '+items.length+' listings shown';}
+sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
+"""
+        with open(os.path.join(OUT, "assets", "filters.js"), "w", encoding="utf-8") as f:
+            f.write(js)
 
     def industries(self):
         by = {}
@@ -629,8 +1192,8 @@ class Site:
     def static_pages(self):
         self.page("/about/", "About the data", f"""<h1>About the data</h1>
 <p class="lead">LaunchedToday USA is a daily directory of young US startups that just launched a product, and young US companies that just filed to raise money. {OWNER} of {BRAND} runs it as a side project. The pages are built from public records, and every listing links back to the record it came from. A scheduled job refreshes the site every morning.</p>
-<h2>Just launched and just raised are not the same thing</h2>
-<p>Just launched lists public product launch announcements. Just raised lists new SEC Form D filings. A Form D is a notice that a company is raising money. It is not a product launch, not a birth announcement, and it does not say the raise closed, or how much was actually raised, beyond what the filing itself states. Amounts appear on this site only when the filing states them.</p>
+<h2>Just launched and Form D filings are not the same thing</h2>
+<p>Just launched lists public product launch announcements. New Form D filings lists new SEC Form D filings. A Form D is a notice of an exempt securities offering. It is not a product launch, not a birth announcement, and it does not say the raise closed, or how much was actually raised, beyond what the filing itself states. Amounts appear on this site only when the filing states them.</p>
 <h2>Launch sources</h2>
 <p>Product launches are read from public, no-key feeds that allow this kind of use:</p>
 <ul>
@@ -650,7 +1213,7 @@ class Site:
 <h2>Fair access</h2>
 <p>EDGAR is a public-domain record of the US government. Automated reads send the user agent LaunchedTodayUSA {CONTACT_EMAIL} and stay at or below 4 requests per second, under the SEC limit of 10. Hacker News is read through the public Algolia search API. Lobsters, FoundrList, and YStartUps are read through the official public feeds named above.</p>""")
         self.page("/advertise/", "Advertise or sponsor this site", f"""<h1>Advertise or sponsor this site</h1>
-<p class="lead">LaunchedToday USA is a daily directory of young US startups that just launched a product or just raised money. If you want to reach founders and the people who work with them, email {OWNER} at {CONTACT_EMAIL}. There is no checkout on the site. He will quote a rate.</p>
+<p class="lead">LaunchedToday USA is a daily directory of young US startups that just launched a product or just filed a Form D offering notice. If you want to reach founders and the people who work with them, email {OWNER} at {CONTACT_EMAIL}. There is no checkout on the site. He will quote a rate.</p>
 <h2>What you can buy now</h2>
 <h3>Featured listing</h3>
 <p>A company name, one short line, and a link at the top of the daily page. It is marked as a paid placement, so readers can tell it apart from the public-record list.</p>
@@ -694,7 +1257,7 @@ class Site:
                   f'<h2>Waitlist</h2><p>Ask to hear when the export exists.</p>{self.signup_form("export-waitlist")}')
         nf = self.page_html_404()
         self.write("/404.html", nf)
-        self.write("/robots.txt", f"User-Agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+        self.robots()
 
     def ads_txt(self):
         src = os.path.join(DATA, "ads.txt")
@@ -725,18 +1288,31 @@ const p=new URLSearchParams(location.search);if(p.get('q'))q.value=p.get('q');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function run(){const t=q.value.trim().toLowerCase();const S=st?st.value:'',I=ind?ind.value:'';
 const res=all.filter(x=>(!t||(x.n+' '+x.c+' '+x.o+' '+x.i+' '+x.t).toLowerCase().includes(t))&&(!S||x.st===S)&&(!I||x.i===I)).slice(0,300);
-out.innerHTML='<p class="small">'+res.length+(res.length===300?'+':'')+' results</p><ul class="list">'+res.map(x=>'<li style="padding:.75rem 0"><a href="/company/'+x.s+'/"><strong>'+esc(x.n)+'</strong></a> <span class="small">'+(x.t==='launch'?'Just launched':'Just raised')+' · '+esc(x.c)+(x.c?', ':'')+esc(x.st)+' · '+esc(x.i)+' · '+x.d+'</span></li>').join('')+'</ul>';}
+out.innerHTML='<p class="small">'+res.length+(res.length===300?'+':'')+' results</p><ul class="list">'+res.map(x=>'<li style="padding:.75rem 0"><a href="/company/'+x.s+'/"><strong>'+esc(x.n)+'</strong></a> <span class="small">'+(x.t==='launch'?'Just launched':'Form D filing')+' · '+esc(x.c)+(x.c?', ':'')+esc(x.st)+' · '+esc(x.i)+' · '+x.d+'</span></li>').join('')+'</ul>';}
 [q,st,ind].forEach(e=>e&&e.addEventListener('input',run));run();})();
 </script>"""
         self.page("/search/", "Search", '<h1>Search</h1><p><input type="search" id="q" placeholder="Company, product, city, or officer name"></p><div id="out" class="small">Loading…</div>' + js)
-        self.page("/browse/", "Browse", '<h1>Browse</h1><p class="lead">Filter the directory by state, industry, or a name. Just launched and Just raised also have their own pages.</p>'
+        self.page("/browse/", "Browse", '<h1>Browse</h1><p class="lead">Filter the directory by state, industry, or a name. Just launched and New Form D filings also have their own pages.</p>'
                   '<div style="display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))"><input type="search" id="q" placeholder="Name"><select id="st"><option value="">All states</option></select><select id="ind"><option value="">All industries</option></select></div>'
                   '<div id="out">Loading the directory…</div>' + js)
 
     def sitemap(self):
+        """sitemap.xml with lastmod; becomes a sitemap index with sitemap-N.xml files above 50,000 URLs."""
         ts = self.run.strftime("%Y-%m-%d")
-        body = "".join(f"<url><loc>{SITE_URL}{u}</loc><lastmod>{ts}</lastmod></url>\n" for u in self.urls)
-        self.write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
+        urls = list(dict.fromkeys(u for u in self.urls if u not in self.noindex))
+        rows = [f"<url><loc>{h(SITE_URL + u)}</loc><lastmod>{self.lastmod.get(u, ts)}</lastmod></url>\n" for u in urls]
+        head = '<?xml version="1.0" encoding="UTF-8"?>\n'
+        if len(rows) <= SITEMAP_MAX_URLS:
+            self.write("/sitemap.xml", head + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(rows) + "</urlset>\n")
+        else:
+            parts = []
+            for i in range(0, len(rows), SITEMAP_MAX_URLS):
+                name = f"/sitemap-{i // SITEMAP_MAX_URLS + 1}.xml"
+                self.write(name, head + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(rows[i:i + SITEMAP_MAX_URLS]) + "</urlset>\n")
+                parts.append(name)
+            self.write("/sitemap.xml", head + '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                       + "".join(f"<sitemap><loc>{SITE_URL}{n}</loc><lastmod>{ts}</lastmod></sitemap>\n" for n in parts) + "</sitemapindex>\n")
+        self.sitemap_count = len(rows)
 
     def copy_root_static(self):
         """Copy static/ (GSC verification files, IndexNow key) into the site root."""

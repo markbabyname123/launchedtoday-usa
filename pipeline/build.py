@@ -39,25 +39,30 @@ CSS = """
 @font-face{font-family:"Source Sans 3";font-weight:400 700;font-display:swap;src:url(/assets/fonts/source-sans-3-latin.woff2) format("woff2")}
 @font-face{font-family:Fraunces;font-weight:500 700;font-display:swap;src:url(/assets/fonts/fraunces-latin.woff2) format("woff2")}
 :root{--bg:#f5f2ea;--fg:#251e15;--card:#fdfcf7;--primary:#204938;--pfg:#f7f5ee;--muted:#5c5449;--mutedbg:#eeebe2;--accent:#f9e3d5;--afg:#4c2817;--border:#d6d1c3}
-*{box-sizing:border-box}html{-webkit-font-smoothing:antialiased}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.5;display:flex;flex-direction:column;min-height:100vh}
+*{box-sizing:border-box}html{-webkit-font-smoothing:antialiased;overflow-x:hidden;max-width:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Source Sans 3",system-ui,sans-serif;line-height:1.5;display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;max-width:100%}
 a{color:inherit}a:hover{color:var(--primary)}
-.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+.wrap{max-width:72rem;margin:0 auto;padding:0 1.5rem;width:100%}
 .serif,h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.01em}
 header.site{border-bottom:2px solid var(--fg)}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.75rem;border-bottom:1px solid var(--fg);padding:1rem 0 .75rem}
 .kicker{font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);margin:0}
 .logo{font-family:Fraunces,Georgia,serif;font-size:2.25rem;text-decoration:none}.logo span{color:var(--primary)}
 .tagline{max-width:20rem;font-size:.875rem;color:var(--muted);margin:0}
-.navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem}
-nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:1rem}nav a.ad{color:var(--afg)}
+.navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem;min-width:0;max-width:100%}
+.navrow>nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .95rem;flex:1 1 100%;min-width:0;max-width:100%}
+nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-space:nowrap}nav a.ad{color:var(--afg)}
 .nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin-left:auto;padding-left:1.15rem;border-left:2px solid var(--fg)}
 .nav-actions a.btn{margin:0;text-decoration:none;font-weight:600;font-size:.9rem;height:2.25rem;padding:0 1rem;border-radius:.5rem;display:inline-flex;align-items:center;white-space:nowrap;background:var(--primary);color:var(--pfg);border:1.5px solid var(--primary)}
 .nav-actions a.btn:hover{filter:brightness(1.08);color:var(--pfg)}
 @media(max-width:720px){
 .nav-actions{border-left:0;padding-left:0;margin-left:0;width:100%;padding-top:.75rem;border-top:2px solid var(--fg);gap:.85rem}
 form.search{max-width:100%}
+.logo{font-size:1.85rem}
+h1{font-size:2rem}
 }
+img,svg,video,iframe{max-width:100%;height:auto}
+main{min-width:0;max-width:100%;overflow-wrap:anywhere}
 form.search{display:flex;gap:.5rem;width:100%;max-width:24rem}
 input[type=search],input[type=email],select{height:2.5rem;border:1px solid var(--border);border-radius:.5rem;padding:0 .6rem;background:var(--card);font:inherit;width:100%}
 button,.btn{height:2.5rem;padding:0 1rem;border-radius:.5rem;border:0;background:var(--primary);color:var(--pfg);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}

@@ -108,6 +108,11 @@ for label, href in (("Pricing", "/pricing/"), ("Email alerts", "/alerts/"), ("Si
         errors.append(f"header is missing a solid {label} button")
 if "nav-chip" in home_nav:
     errors.append("header still uses outlined chips instead of solid buttons")
+css = read("assets/site.css")
+if ".navrow>nav" not in css or "white-space:nowrap" not in css:
+    errors.append("header CSS is missing wrapping nav links with nowrap items")
+if "overflow-x:hidden" not in css:
+    errors.append("pages are missing overflow-x protection")
 if "Just Raised" not in read("index.html") or "Just Raised" not in read("raises/index.html"):
     errors.append("homepage or raises page is missing the (Just Raised) label")
 pricing = read("pricing/index.html")

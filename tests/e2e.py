@@ -109,7 +109,8 @@ def main():
             ("/sitemap.xml", "/founders/"),
         ]:
             try:
-                with urllib.request.urlopen(SITE + path, timeout=30) as res:
+                r = urllib.request.Request(SITE + path, headers={"user-agent": "curl/8.14.1"})
+                with urllib.request.urlopen(r, timeout=30) as res:
                     html = res.read().decode("utf-8", "replace")
                     ok("site " + path, res.status == 200 and needle in html, "missing " + needle)
             except Exception as e:

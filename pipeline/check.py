@@ -101,10 +101,13 @@ if "Browse startup jobs" not in hiring_html or "startupjobsusa.com" not in hirin
 if '<ul class="list">' in hiring_html:
     errors.append("hiring page still shows an in-house listings list")
 home_nav = read("index.html")
-if "nav-actions" not in home_nav or 'class="btn" href="/app/">Sign in</a>' not in home_nav:
-    errors.append("header is missing a prominent Sign in button in the account group")
-if 'href="/pricing/"' not in home_nav or 'href="/alerts/"' not in home_nav:
-    errors.append("header is missing Pricing or Email alerts")
+if "nav-actions" not in home_nav:
+    errors.append("header is missing the account button group")
+for label, href in (("Pricing", "/pricing/"), ("Email alerts", "/alerts/"), ("Sign in", "/app/")):
+    if f'class="btn" href="{href}">{label}</a>' not in home_nav:
+        errors.append(f"header is missing a solid {label} button")
+if "nav-chip" in home_nav:
+    errors.append("header still uses outlined chips instead of solid buttons")
 if "Just Raised" not in read("index.html") or "Just Raised" not in read("raises/index.html"):
     errors.append("homepage or raises page is missing the (Just Raised) label")
 pricing = read("pricing/index.html")

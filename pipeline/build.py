@@ -30,7 +30,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261205-1"
+CSS_VERSION = "20261205-2"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -1228,7 +1228,7 @@ class Site:
     def _inv_controls(self, paid):
         def sel(i, label):
             return f'<label class="inv-f"><span>{label}</span><select id="f-{i}"></select></label>'
-        segs = ([("angels", "Individual angels"), ("preseed", "Pre-seed"), ("proto", "Pre-seed / prototype / pre-revenue"), ("angelnet", "Angel networks")] if paid else
+        segs = ([("angels", "Angels (individuals and angel-group members)"), ("preseed", "Pre-seed"), ("proto", "Pre-seed / prototype / pre-revenue"), ("angelnet", "Angel networks")] if paid else
                 [("proptech", "Real estate / Proptech"), ("legal", "Legal tech"), ("solo", "Solo-founder-friendly"), ("boot", "Bootstrapper-friendly"), ("preseed", "Pre-seed"), ("angels", "Individual angels")])
         segs += [("saas", "B2B SaaS"), ("legal", "Legal tech"), ("hr", "HR tech"), ("proptech", "Proptech"), ("fit", "$10K to $250K checks")] if paid else [("saas", "B2B SaaS"), ("hr", "HR tech"), ("fit", "$10K to $250K checks")]
         seen = set(); chips = ""

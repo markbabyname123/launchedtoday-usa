@@ -32,10 +32,16 @@ if "Compiled from public sources; verify before contacting" not in inv or "Last 
 try:
     import json as _j
     _d = _j.loads(read("investors/data.json"))
-    if not (500 <= len(_d["items"]) <= 1000):
+    import re as _re
+    _raw = read("investors/data.json")
+    if _re.search(r'"(em|es|ph)":', _raw):
+        errors.append("public investors/data.json contains contact fields")
+    if not (500 <= len(_d["items"]) <= 5000):
         errors.append(f"investors data count out of range: {len(_d['items'])}")
 except Exception as _e:
     errors.append(f"investors/data.json invalid: {_e}")
+if "/investor-database/" not in read("investor-database/index.html") and not read("investor-database/index.html"):
+    errors.append("missing investor-database page")
 if "/investors/" not in read("index.html"):
     errors.append("home page nav is missing the Investors link")
 

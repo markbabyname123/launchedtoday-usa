@@ -6,5 +6,9 @@
  "STRIPE_PRICE_PRO_MONTHLY": "price_1UixPMA4lfLJgzXh6c4LfLIh",
  "STRIPE_PRICE_PRO_ANNUAL": "price_1UixPMA4lfLJgzXh608Nqk65",
  "webhook_endpoint": "we_1UixPNA4lfLJgzXhCLtU9OQ2",
- "livemode": false
+ "livemode": false,
+ "product_inv_search": "prod_Vkqlw32It3Jlea",
+ "STRIPE_PRICE_INV_SEARCH_MONTHLY": "price_1UjL45A4lfLJgzXhKDTq9Hwd",
+ "product_inv_contacts": "prod_VkqlmvdqHjHWpF",
+ "STRIPE_PRICE_INV_CONTACTS_MONTHLY": "price_1UjL5qA4lfLJgzXhhN6j7ve8"
 }

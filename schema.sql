@@ -90,3 +90,8 @@ CREATE TABLE IF NOT EXISTS api_usage(
   n INTEGER DEFAULT 0,
   PRIMARY KEY (user_id, day)
 );
+
+CREATE TABLE IF NOT EXISTS inv_data(
+  k INTEGER PRIMARY KEY,
+  data TEXT NOT NULL
+);

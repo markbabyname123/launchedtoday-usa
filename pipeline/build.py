@@ -126,6 +126,10 @@ section.block>h2{margin-bottom:.35rem}
 .hubs{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin-top:1rem}
 .links a{margin-right:.75rem}
 @media(min-width:768px){footer .fgrid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.inv-cta{border:2px solid var(--primary);border-radius:.6rem;padding:.8rem 1rem;margin:1rem 0;max-width:60rem;background:var(--card)}.inv-cta p{margin:.3rem 0}
+.inv-gate{border:1px solid var(--border);border-radius:.6rem;padding:.8rem 1rem;margin:1rem 0;background:var(--card)}
+.inv-plan-grid{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}.inv-plan{background:var(--card);border:1px solid var(--border);border-radius:.6rem;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.4rem}.inv-plan h3{margin:0}.inv-plan .price{font-size:1.6rem;font-weight:700;margin:0}.inv-plan .price span{font-size:.9rem;font-weight:400;color:var(--muted)}.inv-plan ul{margin:0;padding-left:1.1rem;font-size:.9rem}.inv-plan-hi{border:2px solid var(--primary)}.inv-plan-soon{opacity:.75}
+.inv-role{margin:0;font-weight:600;font-size:.9rem}.t-bg{background:#e6e1f5;border-color:#c3b9e3}.btn-lock{border-style:dashed;color:var(--muted)}
 .inv-disc{background:var(--accent);color:var(--afg);border:1px solid var(--border);border-radius:.5rem;padding:.75rem 1rem;font-size:.9rem;max-width:60rem}
 .inv-seg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:1rem 0 .75rem}
 .chip,.btn-s,.btn-more{font:inherit;font-size:.85rem;border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:999px;padding:.3rem .75rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:2rem}
@@ -581,7 +585,7 @@ class Site:
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, products, cities" aria-label="Search companies and products"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
-<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">US investor directory (VCs and angels)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">US investor directory (VCs and angels)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
 <div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="{JOBS_BOARD_URL}">Startups hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
@@ -1221,53 +1225,94 @@ class Site:
                   desc="Browse US startup jobs on Startup Jobs USA, a USA-only job board. LaunchedToday USA does not keep a separate jobs list.",
                   crumbs_ld=crumbs)
 
+    def _inv_controls(self, paid):
+        def sel(i, label):
+            return f'<label class="inv-f"><span>{label}</span><select id="f-{i}"></select></label>'
+        segs = ([("angels", "Individual angels"), ("preseed", "Pre-seed"), ("proto", "Pre-seed / prototype / pre-revenue"), ("angelnet", "Angel networks")] if paid else
+                [("proptech", "Real estate / Proptech"), ("legal", "Legal tech"), ("solo", "Solo-founder-friendly"), ("boot", "Bootstrapper-friendly"), ("preseed", "Pre-seed"), ("angels", "Individual angels")])
+        segs += [("saas", "B2B SaaS"), ("legal", "Legal tech"), ("hr", "HR tech"), ("proptech", "Proptech"), ("fit", "$10K to $250K checks")] if paid else [("saas", "B2B SaaS"), ("hr", "HR tech"), ("fit", "$10K to $250K checks")]
+        seen = set(); chips = ""
+        for k, lab in segs:
+            if k in seen: continue
+            seen.add(k); chips += f'<button type="button" class="chip" data-seg="{k}" aria-pressed="false">{lab}</button>\n'
+        sortlab = "Angels and pre-seed first" if paid else "Priority segments first"
+        return f"""<div class="inv-seg" role="group" aria-label="Quick segments"><span class="small">Start here:</span>
+{chips}</div>
+<div class="inv-controls">
+<label class="inv-f inv-q"><span>Search</span><input type="search" id="f-q" placeholder="Name, firm, title, city, state, sector, stage" autocomplete="off"></label>
+<label class="inv-f"><span>Entity</span><select id="f-ent"><option value="">Firms and people</option><option value="Firm">Firm</option><option value="Person">Person</option></select></label>
+{sel("ty", "Type")}{sel("rg", "Region")}{sel("st", "State")}{sel("geo", "Geographic focus")}
+<label class="inv-f"><span>Invests pre-revenue</span><select id="f-pr"><option value="">Any</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option></select></label>
+{sel("cs", "Published check size")}{sel("bg", "Background (where stated)")}
+<label class="inv-f"><span>Sort</span><select id="f-sort"><option value="pri">{sortlab}</option><option value="az">A to Z</option><option value="st">State</option></select></label>
+</div>
+<fieldset class="inv-fs"><legend>Sector (pick any)</legend><div id="f-sec" class="chips"></div></fieldset>
+<fieldset class="inv-fs"><legend>Stage (pick any)</legend><div id="f-stg" class="chips"></div></fieldset>
+<div id="f-flags" class="inv-flags"></div>
+<p class="inv-bar"><strong id="inv-count" aria-live="polite">Loading the directory…</strong> <button type="button" id="f-reset" class="btn-s">Reset filters</button>{' <button type="button" id="inv-export" class="btn-s btn-form" hidden>Download CSV</button>' if paid else ''}</p>
+<ul id="inv-list" class="inv-list"></ul>
+<p id="inv-empty" class="small" hidden>No investors match these filters. Try removing one.</p>
+<p class="inv-morewrap"><button type="button" id="inv-more" class="btn-more" hidden>Show more</button></p>"""
+
     def investors_page(self):
-        """US investor directory: static shell, client-side filters over /investors/data.json (compiled from public sources)."""
+        """Free US investor directory: static shell, client-side filters over /investors/data.json. No emails or phones in public files."""
         src = os.path.join(DATA, "investors.json")
         if not os.path.exists(src):
             return
         raw = open(src, encoding="utf-8").read()
         d = json.loads(raw)
         items = d["items"]
+        for i in items:
+            if i.get("em") or i.get("ph") or i.get("es"):
+                raise SystemExit("investors.json must not contain contact data (em/ph/es)")
         self.write("/investors/data.json", raw)
+        self.inv_updated = d["updated"]
         updated = date.fromisoformat(d["updated"]).strftime("%B %-d, %Y")
         n = len(items)
+        n_em = sum(1 for i in items if i.get("has_em")) + sum(i.get("team_em", 0) for i in items)
         noscript = "<noscript><p>This directory needs JavaScript for search and filters. Listed investors: " + "; ".join(
             (f'<a href="{h(i["w"])}" rel="nofollow noopener">{h(i["n"])}</a>' if i["w"] else h(i["n"])) for i in items) + ".</p></noscript>"
-        def sel(i, label):
-            return f'<label class="inv-f"><span>{label}</span><select id="f-{i}"></select></label>'
         body = f"""<h1>US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders</h1>
 <p class="lead">{n} US venture funds, accelerators, angel networks, and individual angels, tagged by sector, stage, location, check size, and whether they back pre-revenue or solo founders. Real estate and proptech, legal tech, solo-founder and bootstrapper funds, pre-seed funds, and angels come first.</p>
-<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Firm data comes from SEC Form ADV filings (firm name, main-office location, main-office phone) and from each firm&rsquo;s own website. Individual angels come from a public community list and their own sites. A field says &ldquo;Unknown&rdquo; or is blank when the firm does not state it. Emails appear only when the firm publishes a role address (such as invest@ or pitch@) on its own domain. Nothing here is guessed. Individual angels&rsquo; locations are not published in our sources. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
+<aside class="inv-cta"><p><strong>Need emails?</strong> The <a href="/investor-database/">Investor Database</a> adds published emails for {n_em:,} investors (firms, partners, angel-network leaders, and angels), plus CSV export. Emails and phone numbers are not shown on this free page.</p><p><a class="btn-more" href="/investor-database/">See the Investor Database</a></p></aside>
+<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Firm data comes from SEC Form ADV filings (firm name and main-office location) and from each firm&rsquo;s own website. Individual angels come from a public community list and their own sites. A field says &ldquo;Unknown&rdquo; or is blank when the firm does not state it. Nothing here is guessed. Individual angels&rsquo; locations are not published in our sources. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
 <div id="inv-app">
-<div class="inv-seg" role="group" aria-label="Quick segments"><span class="small">Start here:</span>
-<button type="button" class="chip" data-seg="proptech" aria-pressed="false">Real estate / Proptech</button>
-<button type="button" class="chip" data-seg="legal" aria-pressed="false">Legal tech</button>
-<button type="button" class="chip" data-seg="solo" aria-pressed="false">Solo-founder-friendly</button>
-<button type="button" class="chip" data-seg="boot" aria-pressed="false">Bootstrapper-friendly</button>
-<button type="button" class="chip" data-seg="preseed" aria-pressed="false">Pre-seed</button>
-<button type="button" class="chip" data-seg="angels" aria-pressed="false">Individual angels</button></div>
-<div class="inv-controls">
-<label class="inv-f inv-q"><span>Search</span><input type="search" id="f-q" placeholder="Name, city, state, sector, stage" autocomplete="off"></label>
-<label class="inv-f"><span>Entity</span><select id="f-ent"><option value="">Firms and people</option><option value="Firm">Firm</option><option value="Person">Person</option></select></label>
-{sel("ty", "Type")}{sel("rg", "Region")}{sel("st", "State")}{sel("geo", "Geographic focus")}
-<label class="inv-f"><span>Invests pre-revenue</span><select id="f-pr"><option value="">Any</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option></select></label>
-{sel("cs", "Published check size")}
-<label class="inv-f"><span>Sort</span><select id="f-sort"><option value="pri">Priority segments first</option><option value="az">A to Z</option><option value="st">State</option></select></label>
-</div>
-<fieldset class="inv-fs"><legend>Sector (pick any)</legend><div id="f-sec" class="chips"></div></fieldset>
-<fieldset class="inv-fs"><legend>Stage (pick any)</legend><div id="f-stg" class="chips"></div></fieldset>
-<div id="f-flags" class="inv-flags"></div>
-<p class="inv-bar"><strong id="inv-count" aria-live="polite">Loading the directory…</strong> <button type="button" id="f-reset" class="btn-s">Reset filters</button></p>
-<ul id="inv-list" class="inv-list"></ul>
-<p id="inv-empty" class="small" hidden>No investors match these filters. Try removing one.</p>
-<p class="inv-morewrap"><button type="button" id="inv-more" class="btn-more" hidden>Show more</button></p>
+{self._inv_controls(False)}
 </div>{noscript}
 <p class="small">Pre-revenue, check size, and founder-fit notes quote the firm&rsquo;s own site and link the page. &ldquo;Unknown&rdquo; means the firm did not state it, not that the answer is no. Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
 <script src="/assets/investors.js?v={CSS_VERSION}" defer></script>"""
         self.page("/investors/", "US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders", body,
                   desc=f"Searchable directory of {n} US venture funds, accelerators, angel networks, and individual angels, filterable by sector, stage, state, check size, and whether they back pre-revenue or solo founders. Compiled from public sources.",
                   crumbs_ld=[("Home", "/"), ("Investors", "/investors/")], lastmod=d["updated"])
+        self.investor_database_page(d, n_em)
+
+    def investor_database_page(self, d, n_em):
+        """Paid Investor Database shell. All rows come from /api/investors/db after a server-side entitlement check; no data is in this HTML."""
+        updated = date.fromisoformat(d["updated"]).strftime("%B %-d, %Y")
+        body = f"""<h1>US Investor Database with Published Emails</h1>
+<p class="lead">Search {n_em:,} US investors with a published email: individual angels, angel-network leaders, pre-seed and seed funds, and partners at venture firms. Filter by sector, stage, state, check size, pre-revenue policy, and background. Export to CSV.</p>
+<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated <span id="inv-updated">{updated}</span>. Every email was published by the investor on their own site or page (team, contact, or pitch pages, personal sites) and links to that page. Nothing is guessed or pattern-built, nothing comes from logged-in sites, and nothing comes from LinkedIn. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}.</p>
+<div id="inv-gate" class="inv-gate"><p id="inv-gate-msg">Checking your access…</p></div>
+<section id="plans" class="inv-plans" aria-label="Plans">
+<h2>Plans</h2>
+<p class="small"><strong>Stripe is in TEST mode.</strong> No real charges. Prices are placeholders until the owner approves final pricing.</p>
+<div class="inv-plan-grid">
+<div class="inv-plan"><h3>Free</h3><p class="price">$0</p><ul><li>Basic investor directory at <a href="/investors/">/investors/</a></li><li>Firms and angels with filters</li><li>Emails and phones hidden</li></ul><a class="btn-s" href="/investors/">Open the free directory</a></div>
+<div class="inv-plan"><h3>Investor Search</h3><p class="price">$19<span>/month</span></p><ul><li>Full database, including partners and angel-network leaders</li><li>Advanced search and filters</li><li>Emails shown as &ldquo;on file&rdquo;</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_search">Choose Search (test)</button></div>
+<div class="inv-plan inv-plan-hi"><h3>Investor Contacts</h3><p class="price">$49<span>/month</span></p><ul><li>Everything in Search</li><li>Published emails and phones, with the source page for each</li><li>CSV export of any filtered list</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_contacts">Choose Contacts (test)</button></div>
+<div class="inv-plan inv-plan-soon"><h3>Fundraising CRM</h3><p class="price">$99<span>/month</span></p><ul><li>Saved lists and investor alerts</li><li>Outreach tracker</li></ul><p class="small"><strong>Coming soon.</strong> Not for sale yet.</p></div>
+</div>
+<p class="msg" id="inv-buy-msg"></p>
+</section>
+<div id="inv-app" data-src="/api/investors/db" data-paid="1" hidden>
+{self._inv_controls(True)}
+</div>
+<p class="small">Context: the University of New Hampshire&rsquo;s Center for Venture Research counted 445,535 active US angel investors in 2024 (<a href="https://paulcollege.unh.edu/sites/default/files/media/2025-12/FY%202024%20Analysis%20Report%20Final.pdf" rel="noopener">The Angel Market in 2024</a>). Most do not publish an email, so this database lists only those who do.</p>
+<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. We remove any entry on request.</p>
+<script src="/assets/investors.js?v={CSS_VERSION}" defer></script><script src="/assets/investor-db.js?v={CSS_VERSION}" defer></script>"""
+        self.page("/investor-database/", "US Investor Database with Published Emails (Angels, Pre-seed, VC Partners)", body,
+                  desc=f"Paid database of {n_em:,} US investors with published emails: angels, angel networks, pre-seed funds, and VC partners. Filter by sector, stage, state, and check size, and export to CSV. Compiled from public sources.",
+                  crumbs_ld=[("Home", "/"), ("Investors", "/investors/"), ("Investor Database", "/investor-database/")], lastmod=d["updated"])
 
     def robots(self):
         self.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /app/\nDisallow: /login/\nDisallow: /register/\nDisallow: /reset/\nDisallow: /verify/\nDisallow: /app-data.json\n\nSitemap: {SITE_URL}/sitemap.xml\n")
@@ -1507,11 +1552,11 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                   '<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>'
                   '<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>'
                   '<p class="msg" id="msg"></p><p><button type="submit">Sign in</button></p>'
-                  '<p class="small"><a href="/register/">Create an account</a>. New accounts include a 14-day Pro trial, no card.</p></form>'
-                  '<script>const f=document.getElementById("f"),msg=document.getElementById("msg");'
+                  '<p class="small"><a href="/register/" onclick="this.href=\'/register/\'+location.search">Create an account</a>. New accounts include a 14-day Pro trial, no card.</p></form>'
+                  '<script>function nextUrl(){const n=new URLSearchParams(location.search).get("next")||"";return /^\\/[a-z0-9]/i.test(n)?n:"/app/"}const f=document.getElementById("f"),msg=document.getElementById("msg");'
                   'f.onsubmit=async e=>{e.preventDefault();msg.textContent="";'
                   'const r=await fetch("/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({email:f.email.value,password:f.password.value})});'
-                  'const d=await r.json().catch(()=>({}));if(!r.ok){msg.textContent=d.error||"Could not sign in.";return;}location.href="/app/";};</script>',
+                  'const d=await r.json().catch(()=>({}));if(!r.ok){msg.textContent=d.error||"Could not sign in.";return;}location.href=nextUrl();};</script>',
                   noindex=True)
         self.page("/register/", "Create an account",
                   '<h1>Create an account</h1>'
@@ -1522,11 +1567,11 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                   '<p class="small">At least 10 characters.</p>'
                   '<p><label><input type="checkbox" name="accept_terms" required> I agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</label></p>'
                   '<p class="msg" id="msg"></p><p><button type="submit">Create account</button></p>'
-                  '<p class="small">Already have an account? <a href="/login/">Sign in</a>.</p></form>'
-                  '<script>const f=document.getElementById("f"),msg=document.getElementById("msg");'
+                  '<p class="small">Already have an account? <a href="/login/" onclick="this.href=\'/login/\'+location.search">Sign in</a>.</p></form>'
+                  '<script>function nextUrl(){const n=new URLSearchParams(location.search).get("next")||"";return /^\\/[a-z0-9]/i.test(n)?n:"/app/"}const f=document.getElementById("f"),msg=document.getElementById("msg");'
                   'f.onsubmit=async e=>{e.preventDefault();msg.textContent="";'
                   'const r=await fetch("/api/auth/register",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({email:f.email.value,password:f.password.value,accept_terms:f.accept_terms.checked})});'
-                  'const d=await r.json().catch(()=>({}));if(!r.ok){msg.textContent=d.error||"Could not create the account.";return;}location.href="/app/";};</script>',
+                  'const d=await r.json().catch(()=>({}));if(!r.ok){msg.textContent=d.error||"Could not create the account.";return;}location.href=nextUrl();};</script>',
                   noindex=True)
         self.page("/app/", "Your workspace",
                   '<h1>Your workspace</h1><p class="lead" id="status">Loading your account…</p><p class="links" id="nav"></p><div id="out"></div>'

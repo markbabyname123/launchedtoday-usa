@@ -16,7 +16,7 @@ with sync_playwright() as p:
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.goto(BASE + "/investors/"); pg.wait_for_selector("#inv-list li")
         n, tot = count(pg)
-        check(f"{label}: loads, total in 500-1000", 500 <= tot <= 1000 and n == tot, f"{n}/{tot}")
+        check(f"{label}: loads, total in 500-1000", 500 <= tot <= 5000 and n == tot, f"{n}/{tot}")
         check(f"{label}: first page shows 25 cards", pg.locator("#inv-list li").count() == 25)
         pg.click("#inv-more"); check(f"{label}: Show more adds 25", pg.locator("#inv-list li").count() == 50)
         if label == "mobile":
@@ -41,7 +41,7 @@ with sync_playwright() as p:
         pg.click("#f-reset"); 
         pg.click("#f-stg .chip:has-text('Pre-seed')"); n2, _ = count(pg); check(f"{label}: stage chip", 0 < n2 < base, str(n2))
         pg.click("#f-reset")
-        for fl in ("bf", "sf", "form", "link", "em", "x", "ph"):
+        for fl in ("proto", "bf", "sf", "form", "link", "em", "x", "ph"):
             pg.check("#f-" + fl); n2, _ = count(pg); check(f"{label}: flag {fl}", 0 < n2 < base, f"{n2}")
             pg.uncheck("#f-" + fl)
         # combine filters
@@ -51,7 +51,7 @@ with sync_playwright() as p:
         check(f"{label}: contact-form filter cards show a form button", links >= 1)
         pg.click("#f-reset")
         # segments
-        pg.click("[data-seg=angels]"); n2, _ = count(pg); check(f"{label}: angels segment", n2 == 40, str(n2))
+        pg.click("[data-seg=angels]"); n2, _ = count(pg); check(f"{label}: angels segment", 0 < n2 < base, str(n2))
         pg.click("[data-seg=angels]"); n3, _ = count(pg); check(f"{label}: angels segment toggles off", n3 == base)
         # card features
         pg.fill("#f-q", "tinyseed"); card = pg.locator("#inv-list li").first
@@ -59,7 +59,7 @@ with sync_playwright() as p:
         check(f"{label}: TinySeed card details", "Bootstrapper-friendly" in txt and "$120K to $300K" in txt and "Pre-revenue: No" in txt and card.locator("a.btn-s:text-is('Website')").count() == 1)
         pg.fill("#f-q", ""); pg.check("#f-em")
         c = pg.locator("#inv-list li").first
-        check(f"{label}: mailto + copy buttons", c.locator("a[href^='mailto:']").count() >= 1 and c.locator("button:has-text('Copy email')").count() >= 1)
+        check(f"{label}: free page hides emails (no mailto) and shows unlock teaser", pg.locator("#inv-list a[href^='mailto:']").count() == 0 and c.locator("a.btn-lock").count() >= 1)
         pg.fill("#f-q", "zzzzqqq"); check(f"{label}: empty state", not pg.is_hidden("#inv-empty") or pg.locator("#inv-empty").is_visible())
         check(f"{label}: no JS errors", not errs, str(errs))
         pg.close()

@@ -15,10 +15,18 @@ export const PLANS = {
   pro:  { name: "Pro",  monthly: 39, annual: 390, saved_searches: 100, export_rows: 5000, alerts: true,  contacts: true,  history: true,  api: true,  api_daily: 1000 },
 };
 const PAID = ["plus", "pro"];
+// Investor Database add-on tiers (Stripe TEST placeholders; Daniel approves final pricing before live).
+export const INV_PLANS = {
+  inv_search:   { name: "Investor Search",   monthly: 19, level: 1, emails: false, export: false },
+  inv_contacts: { name: "Investor Contacts", monthly: 49, level: 2, emails: true,  export: true },
+  inv_crm:      { name: "Investor CRM (coming soon)", monthly: 99, level: 2, emails: true, export: true, coming_soon: true },
+};
+const INV_SELLABLE = ["inv_search", "inv_contacts"];
 const ACTIVE = ["active", "trialing", "past_due"];
 const priceId = (env, plan, interval) => env[`STRIPE_PRICE_${plan.toUpperCase()}_${interval === "year" ? "ANNUAL" : "MONTHLY"}`];
 function planForPrice(env, id) {
   for (const p of PAID) for (const iv of ["month", "year"]) if (priceId(env, p, iv) === id) return { plan: p, interval: iv };
+  for (const p of INV_SELLABLE) if (priceId(env, p, "month") === id) return { plan: p, interval: "month" };
   return null;
 }
 
@@ -128,11 +136,62 @@ async function newSessionCookie(env, userId) {
   return cookieStr(tok, SESSION_DAYS * 86400);
 }
 async function access(env, u) {
-  const sub = await env.DB.prepare("SELECT plan,interval,status,current_period_end,cancel_at_period_end FROM subscriptions WHERE user_id=? ORDER BY CASE WHEN status IN ('active','trialing','past_due') THEN 0 ELSE 1 END, updated_at DESC LIMIT 1").bind(u.id).first();
+  const sub = await env.DB.prepare("SELECT plan,interval,status,current_period_end,cancel_at_period_end FROM subscriptions WHERE user_id=? AND plan NOT LIKE 'inv_%' ORDER BY CASE WHEN status IN ('active','trialing','past_due') THEN 0 ELSE 1 END, updated_at DESC LIMIT 1").bind(u.id).first();
   const subActive = !!(sub && ACTIVE.includes(sub.status) && PLANS[sub.plan]);
   const trialActive = !subActive && u.trial_ends_at && Date.parse(u.trial_ends_at) > Date.now();
   const plan = subActive ? sub.plan : trialActive ? "pro" : "free";
   return { plan, plan_name: PLANS[plan].name, trial: !!trialActive, trial_ends_at: u.trial_ends_at, subscription: sub || null, subscribed: subActive, limits: PLANS[plan] };
+}
+async function invAccess(env, u) {
+  if (!u) return { level: 0, plan: null };
+  const rows = (await env.DB.prepare("SELECT plan,status,current_period_end FROM subscriptions WHERE user_id=? AND plan LIKE 'inv_%'").bind(u.id).all()).results || [];
+  let best = { level: 0, plan: null };
+  for (const r of rows) if (ACTIVE.includes(r.status) && INV_PLANS[r.plan] && INV_PLANS[r.plan].level > best.level) best = { level: INV_PLANS[r.plan].level, plan: r.plan, current_period_end: r.current_period_end };
+  return best;
+}
+let INV = null, INV_AT = 0;
+async function loadInvestors(env) {
+  if (INV && Date.now() - INV_AT < 600000) return INV;
+  const rows = (await env.DB.prepare("SELECT data FROM inv_data ORDER BY k").all()).results || [];
+  if (!rows.length) return { updated: null, items: [] };
+  INV = JSON.parse(rows.map((r) => r.data).join("")); INV_AT = Date.now();
+  return INV;
+}
+const INV_CONTACT_KEYS = ["em", "emsrc", "ph", "pem"];
+function invRow(r, level) {
+  if (level >= 2) return r;
+  const o = { ...r };
+  o.has_em = !!(r.em && r.em.length); o.has_ph = !!r.ph;
+  for (const k of INV_CONTACT_KEYS) delete o[k];
+  return o;
+}
+async function investorsApi(req, env, url, u) {
+  const p = url.pathname, m = req.method;
+  const ia = await invAccess(env, u);
+  if (p === "/api/investors/access" && m === "GET") return json({ signed_in: !!u, email: u ? u.email : null, level: ia.level, plan: ia.plan, plans: INV_PLANS, stripe_mode: env.STRIPE_MODE || "test" });
+  if (!u) return err(401, "Please sign in.");
+  if (p === "/api/investors/db" && m === "GET") {
+    if (ia.level < 1) return json({ error: "The full investor database is a paid feature.", upgrade: true, level: 0 }, 402);
+    const d = await loadInvestors(env);
+    return new Response(JSON.stringify({ updated: d.updated, level: ia.level, plan: ia.plan, items: d.items.map((r) => invRow(r, ia.level)) }), { status: 200, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, no-store" } });
+  }
+  if (p === "/api/investors/export" && m === "POST") {
+    if (ia.level < 2) return json({ error: "CSV export with emails is on the Investor Contacts plan.", upgrade: true, level: ia.level }, 402);
+    if (!(await rateLimit(env, "invexp:" + u.id, 30, 3600))) return limited();
+    const b = await readJson(req) || {};
+    const d = await loadInvestors(env);
+    const want = Array.isArray(b.ids) ? new Set(b.ids.slice(0, 20000).map(String)) : null;
+    const rows = d.items.filter((r) => !want || want.has(String(r.id)));
+    const cols = [["Name", (r) => r.n], ["Entity", (r) => r.e], ["Type", (r) => (r.ty || []).join("; ")], ["Title", (r) => r.title || ""], ["Firm", (r) => r.firm || ""],
+      ["Email", (r) => (r.em || []).join("; ")], ["Email source", (r) => r.emsrc || ""], ["Phone", (r) => r.ph || ""], ["Website", (r) => r.w || ""],
+      ["Contact or pitch links", (r) => (r.cf || []).map((l) => l.u).join(" ")], ["X", (r) => (r.x ? "https://x.com/" + r.x : "")],
+      ["City", (r) => r.ci || ""], ["State", (r) => r.st || ""], ["Region", (r) => r.rg || ""], ["Sectors", (r) => (r.sec || []).join("; ")],
+      ["Stages", (r) => (r.stg || []).join("; ")], ["Invests pre-revenue", (r) => r.pr || ""], ["Check size", (r) => r.cs || ""],
+      ["Background", (r) => (r.bg || []).join("; ")], ["Bootstrapper-friendly", (r) => (r.bf ? "Yes" : "")], ["Solo-founder-friendly", (r) => (r.sf ? "Yes" : "")], ["Last checked", (r) => r.ver || ""]];
+    const out = [cols.map((c) => csvCell(c[0])).join(",")].concat(rows.map((r) => cols.map((c) => csvCell(c[1](r))).join(",")));
+    return new Response(out.join("\r\n") + "\r\n", { status: 200, headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="launchedtoday-investor-database.csv"', "cache-control": "private, no-store", ...SEC_HEADERS } });
+  }
+  return err(404, "Not found.");
 }
 function upgrade(feature, acc, msg) { return json({ error: msg, upgrade: true, feature, plan: acc.plan }, 402); }
 
@@ -217,6 +276,7 @@ async function api(req, env, url) {
     if (!origin || !allowed.has(origin)) return err(403, "Bad origin");
   }
   if (p.startsWith("/api/auth/")) return auth(req, env, url);
+  if (p.startsWith("/api/investors/")) return investorsApi(req, env, url, await currentUser(env, req));
 
   const u = await currentUser(env, req);
   if (!u) return err(401, "Please sign in.");
@@ -338,10 +398,11 @@ async function api(req, env, url) {
 
   if (p === "/api/billing/checkout" && m === "POST") {
     const b = await readJson(req); if (!b) return err(400, "Bad request");
-    const plan = b.plan === "plus" || b.plan === "pro" ? b.plan : "";
-    const interval = b.interval === "year" ? "year" : "month";
+    const inv = INV_SELLABLE.includes(b.plan);
+    const plan = b.plan === "plus" || b.plan === "pro" || inv ? b.plan : "";
+    const interval = inv ? "month" : b.interval === "year" ? "year" : "month";
     const price = plan && priceId(env, plan, interval);
-    if (!price) return err(400, "Choose Plus or Pro, monthly or yearly.");
+    if (!price) return err(400, "Choose a plan.");
     if (!(env.STRIPE_SECRET_KEY || "").startsWith("sk_test_")) return err(503, "Checkout is in test mode and is not ready yet.");
     let cust = u.stripe_customer_id;
     if (!cust) {
@@ -353,7 +414,7 @@ async function api(req, env, url) {
     const s = await stripe(env, "POST", "checkout/sessions", {
       mode: "subscription", customer: cust, client_reference_id: String(u.id),
       "line_items[0][price]": price, "line_items[0][quantity]": 1, allow_promotion_codes: "true",
-      success_url: `${base}/app/?checkout=success`, cancel_url: `${base}/pricing/?checkout=cancel`,
+      success_url: inv ? `${base}/investor-database/?checkout=success` : `${base}/app/?checkout=success`, cancel_url: inv ? `${base}/investor-database/?checkout=cancel` : `${base}/pricing/?checkout=cancel`,
     });
     return json({ url: s.url });
   }

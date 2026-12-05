@@ -30,7 +30,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261205-3"
+CSS_VERSION = "20261205-4"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -1296,11 +1296,11 @@ class Site:
 <div id="inv-gate" class="inv-gate"><p id="inv-gate-msg">Checking your access…</p></div>
 <section id="plans" class="inv-plans" aria-label="Plans">
 <h2>Plans</h2>
-<p class="small"><strong>Stripe is in TEST mode.</strong> No real charges. Prices are placeholders until the owner approves final pricing.</p>
+<p class="small">Subscriptions are billed monthly in US dollars by Stripe and renew until you cancel. Cancel any time from Manage billing on this page.</p>
 <div class="inv-plan-grid">
 <div class="inv-plan"><h3>Free</h3><p class="price">$0</p><ul><li>Basic investor directory at <a href="/investors/">/investors/</a></li><li>Firms and angels with filters</li><li>Emails and phones hidden</li></ul><a class="btn-s" href="/investors/">Open the free directory</a></div>
-<div class="inv-plan"><h3>Investor Search</h3><p class="price">$19<span>/month</span></p><ul><li>Full database, including partners and angel-network leaders</li><li>Advanced search and filters</li><li>Emails shown as &ldquo;on file&rdquo;</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_search">Choose Search (test)</button></div>
-<div class="inv-plan inv-plan-hi"><h3>Investor Contacts</h3><p class="price">$49<span>/month</span></p><ul><li>Everything in Search</li><li>Published emails and phones, with the source page for each</li><li>CSV export of any filtered list</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_contacts">Choose Contacts (test)</button></div>
+<div class="inv-plan"><h3>Investor Search</h3><p class="price">$19<span>/month</span></p><ul><li>Full database, including partners and angel-network leaders</li><li>Advanced search and filters</li><li>Emails shown as &ldquo;on file&rdquo;</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_search">Choose Search</button></div>
+<div class="inv-plan inv-plan-hi"><h3>Investor Contacts</h3><p class="price">$49<span>/month</span></p><ul><li>Everything in Search</li><li>Published emails and phones, with the source page for each</li><li>CSV export of any filtered list</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_contacts">Choose Contacts</button></div>
 <div class="inv-plan inv-plan-soon"><h3>Fundraising CRM</h3><p class="price">$99<span>/month</span></p><ul><li>Saved lists and investor alerts</li><li>Outreach tracker</li></ul><p class="small"><strong>Coming soon.</strong> Not for sale yet.</p></div>
 </div>
 <p class="msg" id="inv-buy-msg"></p>
@@ -1656,7 +1656,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <h2>Children</h2>
 <p>This site is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
 <h2>Changes</h2>
-<p>If this policy changes, the new text will be posted on this page. Last revised December 4, 2026.</p>
+<p>If this policy changes, the new text will be posted on this page. Last revised December 5, 2026.</p>
 <h2>Contact</h2>
 <p>Email {OWNER} at <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>""")
         self.page("/terms/", "Terms of use", f"""<h1>Terms of use</h1>
@@ -1668,6 +1668,8 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <p>You must be at least 18, and provide a real email and a password you keep private. A new account includes a 14-day trial of the Pro tools with no card. After the trial the account stays on the Free plan unless you buy Plus or Pro. You may delete your account at any time from the workspace.</p>
 <h2>Paid plans</h2>
 <p>Plus and Pro are billed by Stripe, monthly or yearly. Yearly billing is 10 months' price. Until live payments are switched on, checkout uses Stripe test mode and does not collect a real charge. Fees, if any, are non-refundable except where the law requires otherwise. You can cancel from the billing portal; access continues until the end of the paid period.</p>
+<h2>Investor Database</h2>
+<p>The Investor Database is a separate monthly subscription ($19 Search, $49 Contacts) billed by Stripe in US dollars. It renews each month until you cancel from Manage billing on the Investor Database page; access continues until the end of the paid period. Fees are non-refundable except where the law requires otherwise. It is not included in the 14-day trial or in Plus or Pro. The emails and details are compiled from public sources that the investor or firm published; verify before contacting, follow anti-spam and consent laws, do not resell or republish the data, and do not share your login.</p>
 <h2>Acceptable use</h2>
 <p>Do not try to break the site, scrape it in a way that overloads it, share an account or API key, or use contact details from a filing to send unlawful marketing, including calls or texts that the federal Do Not Call rules or similar consent laws would not allow. Public-record phone numbers are issuer numbers as filed, not a license to contact someone.</p>
 <h2>No warranty</h2>

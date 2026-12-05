@@ -1,6 +1,9 @@
-"""Live test of the paid Investor Database: gating, Stripe TEST subscription, filters, emails, CSV export.
-Uses the Stripe TEST key from /workspace/.secrets (never printed). Deletes the test user at the end."""
-import json, os, re, sys, time, uuid, urllib.request, urllib.error, urllib.parse
+"""Live test of the paid Investor Database: gating, filters, emails, CSV export, and Stripe.
+Investor plans are billed in Stripe LIVE mode, so this test never completes a live payment:
+  - LIVE: it only creates Checkout Sessions (to verify price/mode), expires them, checks the webhook endpoint, and deletes the empty live customer.
+  - TEST: entitlement levels are exercised with a Stripe TEST subscription delivered through the TEST webhook (the user is linked to the test customer in D1).
+Keys come from /workspace/.secrets and are never printed. Deletes the test user at the end."""
+import json, os, re, subprocess, sys, time, uuid, hmac, hashlib, urllib.request, urllib.error, urllib.parse
 SITE = os.environ.get("LTU_SITE", "https://launchedtodayusa.com")
 FULL = "/workspace/vc-directory/db2/investor_db_full.json"
 IDS = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "stripe_test_ids.json")))
@@ -32,6 +35,18 @@ def stripe(method, path, params=None):
     url = "https://api.stripe.com/v1/" + path + ("?" + urllib.parse.urlencode(params) if method == "GET" and params else "")
     r = urllib.request.Request(url, data=body, method=method, headers={"authorization": "Bearer " + key, "stripe-version": "2024-06-20"})
     with urllib.request.urlopen(r, timeout=60) as res: return json.loads(res.read())
+def stripe_live(method, path, params=None):
+    key = open("/workspace/.secrets/stripe_live_sk.txt").read().strip()
+    assert key.startswith(("sk_live_", "rk_live_")), "live key required"
+    body = urllib.parse.urlencode(params or {}, doseq=True).encode() if method not in ("GET", "DELETE") else None
+    url = "https://api.stripe.com/v1/" + path + ("?" + urllib.parse.urlencode(params, doseq=True) if method == "GET" and params else "")
+    r = urllib.request.Request(url, data=body, method=method, headers={"authorization": "Bearer " + key, "stripe-version": "2024-06-20"})
+    with urllib.request.urlopen(r, timeout=60) as res: return json.loads(res.read())
+def d1(sql):
+    cmd = f"source /workspace/seo-1201/_env.sh >/dev/null 2>&1; cd /workspace/launchedtoday-repo/worker && npx -y wrangler@4 d1 execute launchedtoday-usa --remote --command {json.dumps(sql)} -y"
+    r = subprocess.run(["bash", "-c", cmd], capture_output=True, text=True, timeout=120)
+    return r.returncode == 0
+LIVE_IDS = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "stripe_live_ids.json")))
 def wait_level(want, secs=90):
     for _ in range(secs // 3):
         st, a, _ = req("GET", "/api/investors/access")
@@ -58,11 +73,52 @@ st, d, _ = req("POST", "/api/auth/register", {"email": email, "password": pw, "a
 st, a, _ = req("GET", "/api/investors/access"); ok("free user level 0 (14-day site trial does not unlock it)", a.get("signed_in") and a.get("level") == 0, a)
 st, d, _ = req("GET", "/api/investors/db"); ok("free user db -> 402", st == 402 and "items" not in (d if isinstance(d, dict) else {}), st)
 st, d, _ = req("POST", "/api/investors/export", {"ids": []}); ok("free user export -> 402", st == 402, st)
-# 4) Stripe TEST subscription to Contacts
-st, d, _ = req("POST", "/api/billing/checkout", {"plan": "inv_contacts", "interval": "month"})
-ok("checkout session created (test mode)", st == 200 and d.get("url", "").startswith("https://checkout.stripe.com/"), d)
-cust = stripe("GET", "customers", {"email": email, "limit": 1})["data"][0]
-ok("stripe customer is test mode", cust["livemode"] is False)
+# 4a) Stripe LIVE: checkout sessions are created in live mode with the right price, then expired (no payment is ever made)
+live_cust = None
+for plan, cents, pid in (("inv_search", 1900, LIVE_IDS["STRIPE_PRICE_INV_SEARCH_MONTHLY_LIVE"]), ("inv_contacts", 4900, LIVE_IDS["STRIPE_PRICE_INV_CONTACTS_MONTHLY_LIVE"])):
+    st, d, _ = req("POST", "/api/billing/checkout", {"plan": plan, "interval": "month"})
+    url = d.get("url", "") if isinstance(d, dict) else ""
+    ok(f"LIVE checkout session for {plan} loads on checkout.stripe.com", st == 200 and url.startswith("https://checkout.stripe.com/") and "/pay/cs_live_" in url, (st, url[:60]))
+    m = re.search(r"(cs_live_[A-Za-z0-9]+)", url)
+    if not m: continue
+    sid = m.group(1)
+    cs = stripe_live("GET", f"checkout/sessions/{sid}", {"expand[]": "line_items"})
+    li = cs["line_items"]["data"][0]
+    ok(f"LIVE session {plan}: livemode, subscription, ${cents/100:.0f}/month, correct live price", cs["livemode"] is True and cs["mode"] == "subscription" and cs["amount_total"] == cents and cs["currency"] == "usd" and li["price"]["id"] == pid and li["price"]["recurring"]["interval"] == "month", (cs["livemode"], cs["amount_total"], li["price"]["id"]))
+    try:
+        hp = urllib.request.urlopen(urllib.request.Request(url, headers={"user-agent": "Mozilla/5.0 ltu-e2e"}), timeout=60)
+        ok(f"LIVE hosted checkout page for {plan} returns HTTP 200", hp.status == 200)
+    except Exception as e:
+        ok(f"LIVE hosted checkout page for {plan} returns HTTP 200", False, repr(e))
+    live_cust = cs["customer"]
+    ex = stripe_live("POST", f"checkout/sessions/{sid}/expire")
+    ok(f"LIVE session {plan} expired without payment", ex["status"] == "expired" and not ex.get("payment_intent"), ex["status"])
+st, d, _ = req("POST", "/api/billing/portal", {"scope": "investors"})
+ok("LIVE billing portal session opens (Manage billing)", st == 200 and d.get("url", "").startswith("https://billing.stripe.com/"), (st, str(d)[:120]))
+st, d, _ = req("POST", "/api/billing/checkout", {"plan": "inv_nonexistent"}); ok("unknown plan rejected", st == 400, st)
+# 4b) live webhook endpoint
+wh = stripe_live("GET", f"webhook_endpoints/{LIVE_IDS['webhook_endpoint_live']}")
+ok("LIVE webhook endpoint enabled with the right URL and events", wh["status"] == "enabled" and wh["livemode"] and wh["url"] == SITE + "/api/billing/webhook" and set(wh["enabled_events"]) == {"checkout.session.completed", "customer.subscription.created", "customer.subscription.updated", "customer.subscription.deleted"}, (wh["status"], wh["url"]))
+st, d, _ = req("POST", "/api/billing/webhook", {}); ok("live webhook rejects unsigned requests", st == 400, st)
+whs = open("/workspace/.secrets/launchedtoday_usa_live_webhook_secret.txt").read().strip()
+def signed(ev):
+    payload = json.dumps(ev); t = str(int(time.time()))
+    sig = hmac.new(whs.encode(), f"{t}.{payload}".encode(), hashlib.sha256).hexdigest()
+    r = urllib.request.Request(SITE + "/api/billing/webhook", data=payload.encode(), method="POST", headers={"content-type": "application/json", "stripe-signature": f"t={t},v1={sig}", "user-agent": "ltu-e2e"})
+    try:
+        with urllib.request.urlopen(r, timeout=60) as res: return res.status
+    except urllib.error.HTTPError as e: return e.code
+ev = {"id": "evt_ltu_e2e_" + uuid.uuid4().hex[:12], "type": "customer.subscription.updated", "livemode": True,
+      "data": {"object": {"id": "sub_ltu_e2e_none", "customer": "cus_ltu_e2e_none", "status": "active", "items": {"data": [{"price": {"id": LIVE_IDS["STRIPE_PRICE_INV_CONTACTS_MONTHLY_LIVE"]}}]}}}}
+ok("live webhook accepts a correctly signed live event (unknown customer is ignored, no access granted)", signed(ev) == 200)
+ev2 = dict(ev, id="evt_ltu_e2e_" + uuid.uuid4().hex[:12], livemode=False)
+ok("live webhook rejects a signed TEST-mode event", signed(ev2) == 400)
+st, a, _ = req("GET", "/api/investors/access"); ok("signed live event for a stranger did not unlock this account", a.get("level") == 0, a)
+# 4c) entitlement levels via a Stripe TEST subscription (TEST webhook). The user is linked to a TEST customer in D1.
+tcust = stripe("POST", "customers", {"email": email, "metadata[app]": "launchedtoday-usa-e2e"})
+ok("stripe customer is test mode", tcust["livemode"] is False)
+ok("linked test customer in D1", d1(f"UPDATE users SET stripe_customer_id='{tcust['id']}' WHERE email='{email}'"))
+cust = tcust
 pm = stripe("POST", "payment_methods/pm_card_visa/attach", {"customer": cust["id"]})
 sub = stripe("POST", "subscriptions", {"customer": cust["id"], "items[0][price]": IDS["STRIPE_PRICE_INV_CONTACTS_MONTHLY"], "default_payment_method": pm["id"]})
 ok("test subscription active", sub["status"] == "active" and sub["livemode"] is False, sub["status"])
@@ -116,5 +172,9 @@ st, d, _ = req("POST", "/api/investors/export", {"ids": []}); ok("Search plan ex
 stripe("DELETE", f"subscriptions/{sub['id']}")
 a = wait_level(0); ok("cancel removes access", a.get("level") == 0, a)
 st, d, _ = req("DELETE", "/api/account", {"password": pw}); ok("test account deleted", st == 200, d)
+if live_cust:
+    dl = stripe_live("DELETE", f"customers/{live_cust}"); ok("empty LIVE customer removed", dl.get("deleted") is True, dl)
+try: stripe("DELETE", f"customers/{cust['id']}")
+except Exception: pass
 print("FAILED:", fails) if fails else print("ALL PASSED")
 sys.exit(1 if fails else 0)

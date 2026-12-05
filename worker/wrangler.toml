@@ -17,6 +17,10 @@ STRIPE_PRICE_PRO_MONTHLY = "price_1UixPMA4lfLJgzXh6c4LfLIh"
 STRIPE_PRICE_PRO_ANNUAL = "price_1UixPMA4lfLJgzXh608Nqk65"
 STRIPE_PRICE_INV_SEARCH_MONTHLY = "price_1UjL45A4lfLJgzXhKDTq9Hwd"
 STRIPE_PRICE_INV_CONTACTS_MONTHLY = "price_1UjL5qA4lfLJgzXhhN6j7ve8"
+# Investor Database plans only are billed LIVE. Secrets STRIPE_LIVE_SECRET_KEY and STRIPE_LIVE_WEBHOOK_SECRET are Worker secrets (never in git).
+STRIPE_INV_MODE = "live"
+STRIPE_LIVE_PRICE_INV_SEARCH_MONTHLY = "price_1UjMg7A4lfLJgzXhzLjdptFv"
+STRIPE_LIVE_PRICE_INV_CONTACTS_MONTHLY = "price_1UjMg9A4lfLJgzXhkgMkDH6I"
 
 [[d1_databases]]
 binding = "DB"

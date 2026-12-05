@@ -95,3 +95,5 @@ CREATE TABLE IF NOT EXISTS inv_data(
   k INTEGER PRIMARY KEY,
   data TEXT NOT NULL
 );
+-- Investor Database plans are billed in Stripe LIVE mode; the live customer is kept apart from the TEST customer above.
+-- (Applied to the live database with: ALTER TABLE users ADD COLUMN stripe_live_customer_id TEXT;)

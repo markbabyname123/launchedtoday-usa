@@ -1,7 +1,7 @@
 // LaunchedToday USA Pages worker.
 // 1) Redirect every *.pages.dev hostname to the canonical domain.
 // 2) Forward /alerts* to the shared alerts hub when it is on.
-// 3) /api/* — accounts, Stripe TEST billing, saved searches, export, alert prefs, API keys.
+// 3) /api/* — accounts, Stripe billing (Form D plans: TEST; Investor Database plans: LIVE via STRIPE_LIVE_* secrets), saved searches, export, alert prefs, API keys.
 // 4) Everything else is the static site, so SEO pages stay as built.
 const HUB = "https://site-alerts-hub.daniel-c52.workers.dev";
 const SITE_KEY = "launchedtoday-usa";
@@ -15,7 +15,7 @@ export const PLANS = {
   pro:  { name: "Pro",  monthly: 39, annual: 390, saved_searches: 100, export_rows: 5000, alerts: true,  contacts: true,  history: true,  api: true,  api_daily: 1000 },
 };
 const PAID = ["plus", "pro"];
-// Investor Database add-on tiers (Stripe TEST placeholders; Daniel approves final pricing before live).
+// Investor Database add-on tiers. Billed in Stripe LIVE mode with the STRIPE_LIVE_* secrets and prices; Form D plans stay in TEST.
 export const INV_PLANS = {
   inv_search:   { name: "Investor Search",   monthly: 19, level: 1, emails: false, export: false },
   inv_contacts: { name: "Investor Contacts", monthly: 49, level: 2, emails: true,  export: true },
@@ -24,6 +24,12 @@ export const INV_PLANS = {
 const INV_SELLABLE = ["inv_search", "inv_contacts"];
 const ACTIVE = ["active", "trialing", "past_due"];
 const priceId = (env, plan, interval) => env[`STRIPE_PRICE_${plan.toUpperCase()}_${interval === "year" ? "ANNUAL" : "MONTHLY"}`];
+const livePriceId = (env, plan) => env[`STRIPE_LIVE_PRICE_${plan.toUpperCase()}_MONTHLY`];
+const invLive = (env) => (env.STRIPE_INV_MODE || "test") === "live" && /^(sk|rk)_live_/.test(env.STRIPE_LIVE_SECRET_KEY || "") && !!env.STRIPE_LIVE_WEBHOOK_SECRET;
+function livePlanForPrice(env, id) {
+  for (const p of INV_SELLABLE) if (id && livePriceId(env, p) === id) return { plan: p, interval: "month" };
+  return null;
+}
 function planForPrice(env, id) {
   for (const p of PAID) for (const iv of ["month", "year"]) if (priceId(env, p, iv) === id) return { plan: p, interval: iv };
   for (const p of INV_SELLABLE) if (priceId(env, p, "month") === id) return { plan: p, interval: "month" };
@@ -101,6 +107,17 @@ async function stripe(env, method, path, params) {
   if (!res.ok) throw new Error(`Stripe ${res.status}: ${data.error && data.error.message}`);
   return data;
 }
+async function stripeLive(env, method, path, params) {
+  const key = env.STRIPE_LIVE_SECRET_KEY || "";
+  if (!/^(sk|rk)_live_/.test(key)) throw new Error("Live Stripe key is not configured");
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method, headers: { authorization: `Bearer ${key}`, "content-type": "application/x-www-form-urlencoded", "stripe-version": "2024-06-20" },
+    body: method === "GET" ? undefined : (params ? formEncode(params) : undefined),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(`Stripe live ${res.status}: ${data.error && data.error.message}`);
+  return data;
+}
 const emailOn = (env) => env.EMAIL_SENDING_ENABLED === "true" && !!env.RESEND_API_KEY;
 async function sendMail(env, to, subject, text) {
   if (!emailOn(env)) {
@@ -168,7 +185,7 @@ function invRow(r, level) {
 async function investorsApi(req, env, url, u) {
   const p = url.pathname, m = req.method;
   const ia = await invAccess(env, u);
-  if (p === "/api/investors/access" && m === "GET") return json({ signed_in: !!u, email: u ? u.email : null, level: ia.level, plan: ia.plan, plans: INV_PLANS, stripe_mode: env.STRIPE_MODE || "test" });
+  if (p === "/api/investors/access" && m === "GET") return json({ signed_in: !!u, email: u ? u.email : null, level: ia.level, plan: ia.plan, plans: INV_PLANS, stripe_mode: invLive(env) ? "live" : (env.STRIPE_MODE || "test") });
   if (!u) return err(401, "Please sign in.");
   if (p === "/api/investors/db" && m === "GET") {
     if (ia.level < 1) return json({ error: "The full investor database is a paid feature.", upgrade: true, level: 0 }, 402);
@@ -267,6 +284,7 @@ async function api(req, env, url) {
   if (p === "/api/health" && m === "GET") return json({ ok: true, stripe_mode: env.STRIPE_MODE || "test", email_sending: emailOn(env) });
   if (p === "/api/plans" && m === "GET") return json({ plans: PLANS, trial_days: TRIAL_DAYS, stripe_mode: env.STRIPE_MODE || "test", email_sending: emailOn(env), annual_note: "Annual = 10 months' price (2 months free)" });
   if (p === "/api/stripe/webhook" && m === "POST") return webhook(req, env);
+  if (p === "/api/billing/webhook" && m === "POST") return liveWebhook(req, env);
 
   if (p.startsWith("/api/v1/")) return apiV1(req, env, url);
 
@@ -288,6 +306,13 @@ async function api(req, env, url) {
     const b = await readJson(req); if (!b) return err(400, "Bad request");
     if (!(await rateLimit(env, "del:" + u.id, 5, 900))) return limited();
     if (!safeEqual(await hashPassword(String(b.password || ""), u.salt), u.pw)) return err(400, "Password is incorrect.");
+    if (u.stripe_live_customer_id && invLive(env)) {
+      // Never leave a live subscription billing after the account is gone.
+      try {
+        const subs = await stripeLive(env, "GET", `subscriptions?customer=${encodeURIComponent(u.stripe_live_customer_id)}&status=all&limit=20`);
+        for (const sb of subs.data || []) if (["active", "trialing", "past_due", "unpaid", "incomplete"].includes(sb.status)) await stripeLive(env, "DELETE", `subscriptions/${sb.id}`);
+      } catch (e) { console.log("live cancel failed", e && e.message); return err(502, "Could not cancel your Investor Database subscription. Nothing was deleted. Please try again or contact us."); }
+    }
     await env.DB.batch([
       env.DB.prepare("DELETE FROM sessions WHERE user_id=?").bind(u.id),
       env.DB.prepare("DELETE FROM tokens WHERE user_id=?").bind(u.id),
@@ -403,6 +428,30 @@ async function api(req, env, url) {
     const interval = inv ? "month" : b.interval === "year" ? "year" : "month";
     const price = plan && priceId(env, plan, interval);
     if (!price) return err(400, "Choose a plan.");
+    if (inv) {
+      // Investor Database plans are billed in LIVE mode. Form D plans below stay in TEST.
+      if (!invLive(env)) return err(503, "Investor Database checkout is not available right now.");
+      const lp = livePriceId(env, plan);
+      if (!lp) return err(400, "Choose a plan.");
+      const have = await invAccess(env, u);
+      if (have.level >= INV_PLANS[plan].level) return err(409, "Your account already has this plan or a higher one. Use Manage billing to change or cancel it.");
+      if (!(await rateLimit(env, "invco:" + u.id, 10, 3600))) return limited();
+      let lcust = u.stripe_live_customer_id;
+      if (!lcust) {
+        const c = await stripeLive(env, "POST", "customers", { email: u.email, metadata: { app: "launchedtoday-usa", user_id: String(u.id), product: "investor-database" } });
+        lcust = c.id;
+        await env.DB.prepare("UPDATE users SET stripe_live_customer_id=? WHERE id=?").bind(lcust, u.id).run();
+      }
+      const lbase = env.APP_URL || url.origin;
+      const ls = await stripeLive(env, "POST", "checkout/sessions", {
+        mode: "subscription", customer: lcust, client_reference_id: String(u.id),
+        "line_items[0][price]": lp, "line_items[0][quantity]": 1, allow_promotion_codes: "true",
+        "metadata[app]": "launchedtoday-usa", "metadata[plan]": plan,
+        "subscription_data[metadata][app]": "launchedtoday-usa", "subscription_data[metadata][plan]": plan,
+        success_url: `${lbase}/investor-database/?checkout=success`, cancel_url: `${lbase}/investor-database/?checkout=cancel`,
+      });
+      return json({ url: ls.url });
+    }
     if (!(env.STRIPE_SECRET_KEY || "").startsWith("sk_test_")) return err(503, "Checkout is in test mode and is not ready yet.");
     let cust = u.stripe_customer_id;
     if (!cust) {
@@ -414,11 +463,17 @@ async function api(req, env, url) {
     const s = await stripe(env, "POST", "checkout/sessions", {
       mode: "subscription", customer: cust, client_reference_id: String(u.id),
       "line_items[0][price]": price, "line_items[0][quantity]": 1, allow_promotion_codes: "true",
-      success_url: inv ? `${base}/investor-database/?checkout=success` : `${base}/app/?checkout=success`, cancel_url: inv ? `${base}/investor-database/?checkout=cancel` : `${base}/pricing/?checkout=cancel`,
+      success_url: `${base}/app/?checkout=success`, cancel_url: `${base}/pricing/?checkout=cancel`,
     });
     return json({ url: s.url });
   }
   if (p === "/api/billing/portal" && m === "POST") {
+    const pb = await readJson(req);
+    if (pb && pb.scope === "investors") {
+      if (!invLive(env) || !u.stripe_live_customer_id) return err(400, "No investor billing account yet. Choose an Investor Database plan first.");
+      const ps = await stripeLive(env, "POST", "billing_portal/sessions", { customer: u.stripe_live_customer_id, return_url: `${env.APP_URL || url.origin}/investor-database/` });
+      return json({ url: ps.url });
+    }
     if (!u.stripe_customer_id) return err(400, "No billing account yet. Choose a paid plan first.");
     const base = env.APP_URL || url.origin;
     const s = await stripe(env, "POST", "billingPortal/sessions", { customer: u.stripe_customer_id, return_url: `${base}/app/` });
@@ -544,7 +599,6 @@ async function webhook(req, env) {
   if (ev.livemode) return err(400, "Live events are not accepted while Stripe is in test mode.");
   const seen = await env.DB.prepare("SELECT id FROM stripe_events WHERE id=?").bind(ev.id).first();
   if (seen) return json({ ok: true, duplicate: true });
-  await env.DB.prepare("INSERT INTO stripe_events (id,type) VALUES (?,?)").bind(ev.id, ev.type).run();
   const o = ev.data && ev.data.object;
   if (ev.type === "checkout.session.completed" && o && o.mode === "subscription" && o.subscription) await syncSub(env, o.subscription, o.client_reference_id);
   if (ev.type === "customer.subscription.created" || ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") await syncSub(env, o.id || o, null);
@@ -564,4 +618,51 @@ async function syncSub(env, subId, userIdHint) {
   const end = sub.current_period_end ? new Date(sub.current_period_end * 1000).toISOString() : null;
   await env.DB.prepare("INSERT INTO subscriptions (id,user_id,customer_id,plan,interval,status,current_period_end,cancel_at_period_end,updated_at) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET user_id=excluded.user_id, customer_id=excluded.customer_id, plan=excluded.plan, interval=excluded.interval, status=excluded.status, current_period_end=excluded.current_period_end, cancel_at_period_end=excluded.cancel_at_period_end, updated_at=excluded.updated_at")
     .bind(sub.id, userId, sub.customer, mapped.plan, mapped.interval, sub.status, end, sub.cancel_at_period_end ? 1 : 0, nowIso()).run();
+}
+
+async function liveWebhook(req, env) {
+  const payload = await req.text();
+  if (!invLive(env)) return err(503, "Live billing is not configured.");
+  const ok = await verifyStripeSignature(payload, req.headers.get("stripe-signature"), env.STRIPE_LIVE_WEBHOOK_SECRET || "");
+  if (!ok) return err(400, "Invalid signature.");
+  const ev = JSON.parse(payload);
+  if (!ev.livemode) return err(400, "Test events are not accepted on the live endpoint.");
+  const seen = await env.DB.prepare("SELECT id FROM stripe_events WHERE id=?").bind(ev.id).first();
+  if (seen) return json({ ok: true, duplicate: true });
+  await env.DB.prepare("INSERT INTO stripe_events (id,type) VALUES (?,?)").bind(ev.id, ev.type).run();
+  const o = ev.data && ev.data.object;
+  if (ev.type === "checkout.session.completed" && o && o.mode === "subscription" && o.subscription) await syncSubLive(env, o.subscription, o.client_reference_id);
+  if (ev.type === "customer.subscription.created" || ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") {
+    // Prefer a fresh copy from Stripe (events can arrive out of order); fall back to the event's own object only if Stripe says the subscription does not exist.
+    let fresh = null;
+    try { fresh = await stripeLive(env, "GET", `subscriptions/${o.id}`); } catch (e) { if (!/No such subscription/i.test(String(e && e.message))) throw e; }
+    await syncSubLive(env, fresh || o, null);
+  }
+  // Recorded only after successful processing, so a failed attempt is retried by Stripe instead of being skipped as a duplicate.
+  await env.DB.prepare("INSERT OR IGNORE INTO stripe_events (id,type) VALUES (?,?)").bind(ev.id, ev.type).run();
+  return json({ ok: true });
+}
+
+// Live subscriptions only ever map to Investor Database plans. Unknown live prices are ignored (never default to a paid plan).
+async function syncSubLive(env, subId, userIdHint) {
+  const sub = typeof subId === "string" ? await stripeLive(env, "GET", `subscriptions/${subId}`) : subId;
+  const price = sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].price && sub.items.data[0].price.id;
+  const mapped = livePlanForPrice(env, price);
+  if (!mapped) return;
+  const byCust = await env.DB.prepare("SELECT id FROM users WHERE stripe_live_customer_id=?").bind(sub.customer).first();
+  const userId = byCust && byCust.id;
+  if (!userId) return;
+  if (userIdHint && Number(userIdHint) !== userId) return;
+  const end = sub.current_period_end ? new Date(sub.current_period_end * 1000).toISOString() : null;
+  await env.DB.prepare("INSERT INTO subscriptions (id,user_id,customer_id,plan,interval,status,current_period_end,cancel_at_period_end,updated_at) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET user_id=excluded.user_id, customer_id=excluded.customer_id, plan=excluded.plan, interval=excluded.interval, status=excluded.status, current_period_end=excluded.current_period_end, cancel_at_period_end=excluded.cancel_at_period_end, updated_at=excluded.updated_at")
+    .bind(sub.id, userId, sub.customer, mapped.plan, mapped.interval, sub.status, end, sub.cancel_at_period_end ? 1 : 0, nowIso()).run();
+  // Upgrade: when a higher investor tier becomes active, cancel the user's lower live investor subscription so they are not billed twice.
+  if (["active", "trialing"].includes(sub.status)) {
+    const others = (await env.DB.prepare("SELECT id,plan,status FROM subscriptions WHERE user_id=? AND plan LIKE 'inv_%' AND id<>?").bind(userId, sub.id).all()).results || [];
+    for (const r of others) {
+      if (ACTIVE.includes(r.status) && INV_PLANS[r.plan] && INV_PLANS[r.plan].level < INV_PLANS[mapped.plan].level && String(r.id).startsWith("sub_")) {
+        try { await stripeLive(env, "DELETE", `subscriptions/${r.id}`); } catch (e) { console.log("upgrade cancel failed", e && e.message); }
+      }
+    }
+  }
 }

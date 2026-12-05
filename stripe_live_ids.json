@@ -1,0 +1,9 @@
+{
+ "product_inv_search_live": "prod_VksQgopOuHqlD7",
+ "STRIPE_PRICE_INV_SEARCH_MONTHLY_LIVE": "price_1UjMg7A4lfLJgzXhzLjdptFv",
+ "product_inv_contacts_live": "prod_VksRuNNbKvt0iF",
+ "STRIPE_PRICE_INV_CONTACTS_MONTHLY_LIVE": "price_1UjMg9A4lfLJgzXhkgMkDH6I",
+ "webhook_endpoint_live": "we_1UjMgAA4lfLJgzXhY8IbaeF5",
+ "livemode": true,
+ "webhook_url": "https://launchedtodayusa.com/api/billing/webhook"
+}

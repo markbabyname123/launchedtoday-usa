@@ -133,10 +133,14 @@ if 'class="btn dest dest-launch" href="/launches/">Just launched</a>' not in hom
     errors.append("header is missing the Just launched destination button")
 if 'class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a>' not in home_nav:
     errors.append("header is missing the Form D filings destination button")
+if 'class="btn dest dest-invest" href="/investors/">Investors</a>' not in home_nav:
+    errors.append("header is missing the Investors destination button")
 if '<nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">' in home_nav:
     errors.append("Just launched is still a text nav link instead of a primary button")
 if '<nav aria-label="Primary">' in home_nav and 'href="/raises/">Form D filings (Just Raised)</a>' in home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0]:
     errors.append("Form D filings is still a text nav link instead of a primary button")
+if '<nav aria-label="Primary">' in home_nav and 'href="/investors/">Investors</a>' in home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0]:
+    errors.append("Investors is still a text nav link instead of a primary button")
 if "site.css?v=" not in home_nav:
     errors.append("stylesheet is missing a cache-busting query string")
 css = read("assets/site.css")
@@ -144,8 +148,8 @@ if ".navrow>nav" not in css or "white-space:nowrap" not in css:
     errors.append("header CSS is missing wrapping nav links with nowrap items")
 if "overflow-x:hidden" not in css:
     errors.append("pages are missing overflow-x protection")
-if ".nav-destinations" not in css:
-    errors.append("header CSS is missing the destination button pair")
+if ".nav-destinations" not in css or "dest-invest" not in css:
+    errors.append("header CSS is missing the destination buttons")
 if "margin-left:1.5rem" not in css or "margin-top:1.25rem" not in css:
     errors.append("destination buttons are missing an explicit spacing margin")
 if "Just Raised" not in read("index.html") or "Just Raised" not in read("raises/index.html"):

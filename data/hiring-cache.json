@@ -189,6 +189,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "forcechains.jkool.dev": {
+  "checked": "2026-12-05T12:00:01+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "getagentmall.com": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -385,6 +390,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "offlaneai.com": {
+  "checked": "2026-12-05T12:00:01+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "olumino.app": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -465,6 +475,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "pushqueue.dev": {
+  "checked": "2026-12-05T12:00:01+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "quebec.yarn.so": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -530,8 +545,18 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "superdurable.io": {
+  "checked": "2026-12-05T12:00:01+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "symphony.stavros.io": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "tapesplit.org": {
+  "checked": "2026-12-05T12:00:01+00:00",
   "detail": "no careers page found",
   "status": "none"
  },

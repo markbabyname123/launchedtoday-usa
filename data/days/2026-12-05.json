@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-05",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-05",
+   "description": "PropertyVendors is a job board and vendor directory for property preservation, REO and mortgage field services. Companies post openings and showcase services, and 62,000+ contractors browse work by state. Free to browse, serving the industry since 2011.",
+   "email": "",
+   "id": "ystartups-propertyvendors",
+   "industry": "Other",
+   "kind": "YStartUps",
+   "name": "PropertyVendors",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Where property preservation companies find field contractors",
+   "type": "launch",
+   "url": "https://ystartups.com/products/propertyvendors",
+   "usa": false,
+   "website": ""
+  }
+ ],
+ "formd_published": false
+}

@@ -17,7 +17,7 @@ def read(rel):
 
 
 HUBS = ["recently-funded/", "startups-hiring/", "roundups/", "state/ny/", "state/ca/",
-        "healthcare-startups/", "fintech-startups/", "ai-startups/", "founders/", "pricing/"]
+        "healthcare-startups/", "fintech-startups/", "ai-startups/", "founders/", "pricing/", "investors/"]
 NOINDEX = ["search/", "export/", "subscribe/thanks/", "app/", "login/", "register/", "reset/", "verify/"]
 
 for p in ["index.html", "about/index.html", "archive/index.html", "launches/index.html",
@@ -25,6 +25,19 @@ for p in ["index.html", "about/index.html", "archive/index.html", "launches/inde
           "sitemap.xml", "search-index.json", "assets/site.css", "assets/filters.js"] + [h + "index.html" for h in HUBS]:
     if not os.path.exists(os.path.join(OUT, p)):
         errors.append(f"missing {p}")
+
+inv = read("investors/index.html")
+if "Compiled from public sources; verify before contacting" not in inv or "Last updated" not in inv:
+    errors.append("investors page is missing the disclaimer or Last updated date")
+try:
+    import json as _j
+    _d = _j.loads(read("investors/data.json"))
+    if not (500 <= len(_d["items"]) <= 1000):
+        errors.append(f"investors data count out of range: {len(_d['items'])}")
+except Exception as _e:
+    errors.append(f"investors/data.json invalid: {_e}")
+if "/investors/" not in read("index.html"):
+    errors.append("home page nav is missing the Investors link")
 
 home = read("index.html")
 if "Just launched" not in home or "New Form D filings" not in home:

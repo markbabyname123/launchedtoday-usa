@@ -30,7 +30,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261204-1"
+CSS_VERSION = "20261205-1"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -126,6 +126,24 @@ section.block>h2{margin-bottom:.35rem}
 .hubs{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin-top:1rem}
 .links a{margin-right:.75rem}
 @media(min-width:768px){footer .fgrid{grid-template-columns:2fr 1fr 1fr 1fr}}
+.inv-disc{background:var(--accent);color:var(--afg);border:1px solid var(--border);border-radius:.5rem;padding:.75rem 1rem;font-size:.9rem;max-width:60rem}
+.inv-seg{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:1rem 0 .75rem}
+.chip,.btn-s,.btn-more{font:inherit;font-size:.85rem;border:1px solid var(--border);background:var(--card);color:var(--fg);border-radius:999px;padding:.3rem .75rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;min-height:2rem}
+.btn-s{border-radius:.4rem}.btn-form{background:var(--primary);color:var(--pfg);border-color:var(--primary)}
+.chip[aria-pressed=true]{background:var(--primary);color:var(--pfg);border-color:var(--primary)}
+.chip:hover,.btn-s:hover{filter:brightness(.96)}.btn-more{border-radius:.5rem;padding:.6rem 1.5rem;background:var(--primary);color:var(--pfg);font-weight:600}
+.inv-controls{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));margin:.5rem 0}
+.inv-f{display:flex;flex-direction:column;gap:.15rem;font-size:.8rem;color:var(--muted)}.inv-f select,.inv-f input{font:inherit;font-size:.95rem;padding:.45rem .5rem;border:1px solid var(--border);border-radius:.4rem;background:var(--card);color:var(--fg);min-height:2.4rem;width:100%}
+.inv-q{grid-column:1/-1}.inv-fs{border:1px solid var(--border);border-radius:.5rem;margin:.6rem 0;padding:.4rem .7rem}.inv-fs legend{font-size:.8rem;color:var(--muted);padding:0 .3rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem}.inv-flags{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin:.6rem 0;font-size:.9rem}.chk{display:inline-flex;align-items:center;gap:.3rem;min-height:2rem}
+.inv-bar{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;margin:1rem 0 .5rem}
+.inv-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,22rem),1fr))}
+.inv-card{background:var(--card);border:1px solid var(--border);border-radius:.6rem;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.45rem;min-width:0;overflow-wrap:anywhere}
+.inv-h{display:flex;justify-content:space-between;gap:.5rem;align-items:flex-start}.inv-h h3{margin:0;font-size:1.05rem}.inv-meta,.inv-facts,.inv-src{margin:0}
+.inv-tags{display:flex;flex-wrap:wrap;gap:.3rem}.tag{font-size:.72rem;border-radius:.3rem;padding:.12rem .45rem;background:var(--mutedbg);color:var(--fg);border:1px solid var(--border)}
+.t-type{background:var(--primary);color:var(--pfg);border-color:var(--primary);white-space:nowrap}.t-stg{background:var(--accent);color:var(--afg)}.t-good{background:#dcefe3;border-color:#9bc7ae}.t-unk{color:var(--muted);font-style:italic}
+.inv-btns{display:flex;flex-wrap:wrap;gap:.35rem}.inv-ev summary{cursor:pointer;font-size:.85rem;color:var(--primary)}.inv-ev p{margin:.3rem 0}
+@media(max-width:600px){.inv-list{grid-template-columns:1fr}.btn-s,.chip{min-height:2.5rem}}
 """
 
 
@@ -554,7 +572,7 @@ class Site:
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p></div>
 <div class="navrow"><div class="nav-destinations" aria-label="Main destinations"><a class="btn dest dest-launch" href="/launches/">Just launched</a><a class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a></div>
-<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/">Investors</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">
 <a class="btn" href="/pricing/">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>
@@ -563,7 +581,7 @@ class Site:
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, products, cities" aria-label="Search companies and products"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
-<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">US investor directory (VCs and angels)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
 <div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="{JOBS_BOARD_URL}">Startups hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
@@ -704,6 +722,7 @@ class Site:
         self.collect_founders()
         self.hiring_page()
         self.founders_pages()
+        self.investors_page()
         self.filters_js()
         self.static_pages()
         self.app_pages()
@@ -1201,6 +1220,54 @@ class Site:
         self.page("/startups-hiring/", "Startups Hiring: Browse US Startup Jobs", body,
                   desc="Browse US startup jobs on Startup Jobs USA, a USA-only job board. LaunchedToday USA does not keep a separate jobs list.",
                   crumbs_ld=crumbs)
+
+    def investors_page(self):
+        """US investor directory: static shell, client-side filters over /investors/data.json (compiled from public sources)."""
+        src = os.path.join(DATA, "investors.json")
+        if not os.path.exists(src):
+            return
+        raw = open(src, encoding="utf-8").read()
+        d = json.loads(raw)
+        items = d["items"]
+        self.write("/investors/data.json", raw)
+        updated = date.fromisoformat(d["updated"]).strftime("%B %-d, %Y")
+        n = len(items)
+        noscript = "<noscript><p>This directory needs JavaScript for search and filters. Listed investors: " + "; ".join(
+            (f'<a href="{h(i["w"])}" rel="nofollow noopener">{h(i["n"])}</a>' if i["w"] else h(i["n"])) for i in items) + ".</p></noscript>"
+        def sel(i, label):
+            return f'<label class="inv-f"><span>{label}</span><select id="f-{i}"></select></label>'
+        body = f"""<h1>US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders</h1>
+<p class="lead">{n} US venture funds, accelerators, angel networks, and individual angels, tagged by sector, stage, location, check size, and whether they back pre-revenue or solo founders. Real estate and proptech, legal tech, solo-founder and bootstrapper funds, pre-seed funds, and angels come first.</p>
+<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Firm data comes from SEC Form ADV filings (firm name, main-office location, main-office phone) and from each firm&rsquo;s own website. Individual angels come from a public community list and their own sites. A field says &ldquo;Unknown&rdquo; or is blank when the firm does not state it. Emails appear only when the firm publishes a role address (such as invest@ or pitch@) on its own domain. Nothing here is guessed. Individual angels&rsquo; locations are not published in our sources. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
+<div id="inv-app">
+<div class="inv-seg" role="group" aria-label="Quick segments"><span class="small">Start here:</span>
+<button type="button" class="chip" data-seg="proptech" aria-pressed="false">Real estate / Proptech</button>
+<button type="button" class="chip" data-seg="legal" aria-pressed="false">Legal tech</button>
+<button type="button" class="chip" data-seg="solo" aria-pressed="false">Solo-founder-friendly</button>
+<button type="button" class="chip" data-seg="boot" aria-pressed="false">Bootstrapper-friendly</button>
+<button type="button" class="chip" data-seg="preseed" aria-pressed="false">Pre-seed</button>
+<button type="button" class="chip" data-seg="angels" aria-pressed="false">Individual angels</button></div>
+<div class="inv-controls">
+<label class="inv-f inv-q"><span>Search</span><input type="search" id="f-q" placeholder="Name, city, state, sector, stage" autocomplete="off"></label>
+<label class="inv-f"><span>Entity</span><select id="f-ent"><option value="">Firms and people</option><option value="Firm">Firm</option><option value="Person">Person</option></select></label>
+{sel("ty", "Type")}{sel("rg", "Region")}{sel("st", "State")}{sel("geo", "Geographic focus")}
+<label class="inv-f"><span>Invests pre-revenue</span><select id="f-pr"><option value="">Any</option><option value="Yes">Yes</option><option value="No">No</option><option value="Unknown">Unknown</option></select></label>
+{sel("cs", "Published check size")}
+<label class="inv-f"><span>Sort</span><select id="f-sort"><option value="pri">Priority segments first</option><option value="az">A to Z</option><option value="st">State</option></select></label>
+</div>
+<fieldset class="inv-fs"><legend>Sector (pick any)</legend><div id="f-sec" class="chips"></div></fieldset>
+<fieldset class="inv-fs"><legend>Stage (pick any)</legend><div id="f-stg" class="chips"></div></fieldset>
+<div id="f-flags" class="inv-flags"></div>
+<p class="inv-bar"><strong id="inv-count" aria-live="polite">Loading the directory…</strong> <button type="button" id="f-reset" class="btn-s">Reset filters</button></p>
+<ul id="inv-list" class="inv-list"></ul>
+<p id="inv-empty" class="small" hidden>No investors match these filters. Try removing one.</p>
+<p class="inv-morewrap"><button type="button" id="inv-more" class="btn-more" hidden>Show more</button></p>
+</div>{noscript}
+<p class="small">Pre-revenue, check size, and founder-fit notes quote the firm&rsquo;s own site and link the page. &ldquo;Unknown&rdquo; means the firm did not state it, not that the answer is no. Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+<script src="/assets/investors.js?v={CSS_VERSION}" defer></script>"""
+        self.page("/investors/", "US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders", body,
+                  desc=f"Searchable directory of {n} US venture funds, accelerators, angel networks, and individual angels, filterable by sector, stage, state, check size, and whether they back pre-revenue or solo founders. Compiled from public sources.",
+                  crumbs_ld=[("Home", "/"), ("Investors", "/investors/")], lastmod=d["updated"])
 
     def robots(self):
         self.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /app/\nDisallow: /login/\nDisallow: /register/\nDisallow: /reset/\nDisallow: /verify/\nDisallow: /app-data.json\n\nSitemap: {SITE_URL}/sitemap.xml\n")

@@ -1,0 +1,41 @@
+{
+ "date": "2026-12-06",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-06",
+   "description": "",
+   "email": "",
+   "id": "hn-50781207",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "A2a-gateway",
+   "points": 11,
+   "source": "hn",
+   "state": "",
+   "tagline": "Rust A2A v1.0 and MCP 2.0 gateway (973 RPS, 13.5 MB RAM)",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50781207",
+   "usa": false,
+   "website": "https://github.com/csa7mdm/a2a-gateway"
+  },
+  {
+   "city": "",
+   "date": "2026-12-06",
+   "description": "BrandWild is a digital brand management platform that gives businesses, creative agencies, and designers one clear, living source for their brand. Create beautiful, interactive digital brand guidelines that bring logos, colors, typography, imagery, brand assets, and usage guidelines together in one centralized, easy-to-share experience. Replace static PDFs, scattered files, outdated logos, and…",
+   "email": "",
+   "id": "foundrlist-brandwild",
+   "industry": "Branding",
+   "kind": "FoundrList",
+   "name": "Brandwild",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Build, share and maintain online brand guidelines",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/brandwild",
+   "usa": false,
+   "website": "https://brandwild.io/"
+  }
+ ],
+ "formd_published": false
+}

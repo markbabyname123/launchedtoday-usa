@@ -1,7 +1,7 @@
 {
  "acquired": 53,
  "count": 351,
- "generated_at": "2026-12-05T23:50:50.960268-05:00",
+ "generated_at": "2026-12-06T06:58:54.595168-05:00",
  "lookback_days": 14,
  "merged": 298,
  "records": [
@@ -240,7 +240,7 @@
    "has_parties": false,
    "id": "55234-0001477932-26-007410",
    "kind": "acquired",
-   "slug": "global-asset-management-group-inc-gamg-real-property-located-at-1333-m-street-se-20261204",
+   "slug": "global-asset-management-group-inc-gamg-007410-20261204",
    "source": "SEC EDGAR",
    "summary": "Under the Champlain / Ontario Acquisition Agreement, DCRP acquired 100% of the membership interests in Champlain and Ontario. The existing property-level obligations remain liabilities of the acquired entities and, following the acquisition, may affect GAMG’s consolidated financial position to the extent required under applicable accounting principles.",
    "target": ""
@@ -272,7 +272,7 @@
    "has_parties": false,
    "id": "2085428-0001628280-26-077489",
    "kind": "acquired",
-   "slug": "nuveen-farmland-reit-agricultural-property-totaling-approximately-734-20261204",
+   "slug": "nuveen-farmland-reit-077489-20261204",
    "source": "SEC EDGAR",
    "summary": "On November 30, 2026 , a subsidiary of Nuveen Farmland REIT (the “ Company ”) entered into an agreement for the purchase and sale of real estate (the “ Purchase Agreement” ) with Premiere Farm Properties, LLC (the “ Seller ”), pursuant to which a subsidiary of the Company acquired an agricultural property totaling approximately 734. Completion of Acquisition or Disposition of Assets.",
    "target": ""
@@ -800,7 +800,7 @@
    "has_parties": true,
    "id": "1066923-0001213900-26-126486",
    "kind": "acquired",
-   "slug": "future-fintech-group-inc-ftft-from-the-seller-a-20-equity-interest-in-xi-an-changshida-information-technology-co-2026120",
+   "slug": "future-fintech-group-inc-ftft-xi-an-changshida-information-technology-co-20261203",
    "source": "SEC EDGAR",
    "summary": "The Company has determined that the Acquisition does not constitute the acquisition of a significant business under Rule 8-04 or Rule 3-05 of Regulation S-X, and, accordingly, no financial statements of the business acquired or pro forma financial information are required to be filed. ONFORMED SUBMISSION TYPE: 8-K PUBLIC DOCUMENT COUNT: 11 CONFORMED PERIOD OF REPORT: 20261130 ITEM INFORMATION: Completion of Acquisition or Disposition of Assets ITEM INFORMATION: Unregistered Sales of Equity Securities ITEM INFORMATION: Financial Statements and Exhibits FILED AS OF DATE: 20261203 DATE AS OF CHAN",
    "target": "Xi’an Changshida Information Technology Co"
@@ -1504,7 +1504,7 @@
    "has_parties": false,
    "id": "1563922-0001753926-26-002294",
    "kind": "acquired",
-   "slug": "greenbacker-renewable-energy-co-llc-secretary-of-state-of-the-state-of-delaware-20261202",
+   "slug": "greenbacker-renewable-energy-co-llc-002294-20261202",
    "source": "SEC EDGAR",
    "summary": "MN8 (“MN8 Energy”), Monarch Merger Sub, LLC, a Delaware limited liability company and a wholly owned subsidiary of MN8 Energy (“Merger Sub”), and Shareholder Representative Services LLC, a Colorado limited liability company, solely in its capacity as the representative, agent and attorney-in-fact of the Company’s securityholders (the “Securityholders’ Representative”). On December 1, 2026 (the “Closing Date”), pursuant to the terms of the Merger Agreement, Merger Sub merged with and into the Company (the “Merger”), with the Company surviving the Merger as a direct wholly owned subsidiary of MN",
    "target": ""
@@ -2304,7 +2304,7 @@
    "has_parties": false,
    "id": "1527753-0001193125-26-483844",
    "kind": "acquired",
-   "slug": "personalis-inc-psnl-respect-to-the-first-merger-was-filed-with-the-secretary-of-state-of-the-state-of-delaware-20261201",
+   "slug": "personalis-inc-psnl-483844-20261201",
    "source": "SEC EDGAR",
    "summary": "Introductory Note This Current Report on Form 8-K is being filed in connection with the completion of the transactions contemplated by the previously announced Agreement and Plan of Merger, dated as of July 20, 2026 (as amended or otherwise modified, the “ Merger Agreement ”), by and among Personalis, Inc. Delaware corporation and a direct, wholly-owned subsidiary of Parent (“ Merger Sub I ”), and Toucan Development, LLC, a Nevada limited liability company and a direct, wholly-owned subsidiary of Parent (“ Merger Sub II ” and together with Merger Sub I, the “ Merger Subs ”).",
    "target": ""
@@ -2320,7 +2320,7 @@
    "has_parties": false,
    "id": "1451505-0001104659-26-133435",
    "kind": "acquired",
-   "slug": "transocean-ltd-rig-all-of-the-issued-and-outstanding-common-shares-of-valaris-20261201",
+   "slug": "transocean-ltd-rig-valaris-20261201",
    "source": "SEC EDGAR",
    "summary": "Transocean ”), and Valaris Limited, an exempted company limited by shares incorporated under the laws of Bermuda (“ Valaris ”), entered into a Business Combination Agreement (the “ Agreement ”), pursuant to which, among other things and upon the terms and subject to the conditions thereof, Transocean agreed to acquire all of the issued and outstanding common shares of Valaris, par value $0. Transocean (“ Transocean Shares ”) per Valaris Share (the “ Business Combination ”).",
    "target": "Valaris"
@@ -2928,7 +2928,7 @@
    "has_parties": false,
    "id": "1819928-0001104659-26-132642",
    "kind": "acquired",
-   "slug": "doubleverify-holdings-inc-dv-merger-sub-pursuant-to-the-terms-of-the-merger-agreement-20261130",
+   "slug": "doubleverify-holdings-inc-dv-132642-20261130",
    "source": "SEC EDGAR",
    "summary": "Delaware corporation (the “ Company ”), with the United States Securities and Exchange Commission (the “ SEC ”) on August 10, 2026, the Company entered into an Agreement and Plan of Merger, dated as of August 6, 2026 (the “ Merger Agreement ”), with Neptune BidCo US Inc. Delaware corporation (“ Parent ”), and Wallace Merger Sub Inc.",
    "target": ""
@@ -2944,7 +2944,7 @@
    "has_parties": false,
    "id": "1787297-0001193125-26-482130",
    "kind": "acquired",
-   "slug": "remix-therapeutics-inc-pasg-and-into-merger-sub-ii-20261130",
+   "slug": "remix-therapeutics-inc-pasg-482130-20261130",
    "source": "SEC EDGAR",
    "summary": "Passage Bio ”) completed its previously announced mergers with Remix Therapeutics, Inc. Delaware corporation (“ Remix ”), in accordance with the terms of the Amended and Restated Agreement and Plan of Merger, dated September 2, 2026, as amended on October 5, 2026 (as amended, the “ Merger Agreement ” or the “ Amended and Restated Merger Agreement ”), by and among Passage Bio, Peregrine Merger Sub, Inc.",
    "target": ""
@@ -4096,7 +4096,7 @@
    "has_parties": false,
    "id": "1840780-0001628280-26-075757",
    "kind": "acquired",
-   "slug": "local-bounti-corporation-de-locl-real-property-and-greenhouse-facilities-located-in-temple-20261124",
+   "slug": "local-bounti-corporation-de-locl-075757-20261124",
    "source": "SEC EDGAR",
    "summary": "On November 24, 2026 (the “Closing Date”), in connection with the closing of those acquisitions, (i) the LB NewCos acquired the operating assets associated with the Facilities from Revol Greens Inc. Under the APA, the LB NewCos acquired the equipment, inventory, supplies, work-in-process, contractual rights and other tangible and intangible personal property of the Revol Sellers located at or associated with the Facilities, together with the related goodwill, and assumed specified liabilities.",
    "target": ""
@@ -4736,7 +4736,7 @@
    "has_parties": true,
    "id": "2033264-0001493152-26-053832",
    "kind": "acquired",
-   "slug": "vertical-data-inc-vdta-all-of-the-shares-of-cirenso-group-ab-20261123",
+   "slug": "vertical-data-inc-vdta-cirenso-group-ab-20261123",
    "source": "SEC EDGAR",
    "summary": "Company”) on November 2, 2026 (the “November 2 Form 8-K”), on September 22, 2026, the Company’s majority-owned Swedish subsidiary, Vertical Data Nordic AB (“VDN”), acquired all of the shares of Cirenso Group AB (“Cirenso”) from its prior owners (the “Sellers”) for SEK 60. CUMENT COUNT: 12 CONFORMED PERIOD OF REPORT: 20261117 ITEM INFORMATION: Entry into a Material Definitive Agreement ITEM INFORMATION: Completion of Acquisition or Disposition of Assets ITEM INFORMATION: Regulation FD Disclosure ITEM INFORMATION: Financial Statements and Exhibits FILED AS OF DATE: 20261123 DATE AS OF CHANGE: 20",
    "target": "Cirenso Group AB"
@@ -5622,8 +5622,8 @@
    "target": ""
   }
  ],
- "since": "2026-11-21",
+ "since": "2026-11-22",
  "source": "SEC EDGAR full-text search and filing archives",
  "source_page": "https://www.sec.gov/search-filings",
- "until": "2026-12-05"
+ "until": "2026-12-06"
 }

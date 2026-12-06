@@ -9,6 +9,16 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "agentcenter.sh": {
+  "checked": "2026-12-06T11:58:54+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "aligncanvas.com": {
+  "checked": "2026-12-06T11:58:54+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "alloyhtml.com": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -99,6 +109,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "brandwild.io": {
+  "checked": "2026-12-06T11:58:54+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "breef.app": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -121,6 +136,11 @@
  },
  "cupidwish.com": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "d20bench.com": {
+  "checked": "2026-12-06T11:58:54+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -209,6 +229,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "gitvolt.com": {
+  "checked": "2026-12-06T11:58:54+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "gobeat.ai": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -267,6 +292,11 @@
  },
  "hrih.si": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "ibexlang.org": {
+  "checked": "2026-12-06T11:58:54+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -749,6 +779,11 @@
  "www.webosarchive.org": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
+  "status": "none"
+ },
+ "zara.com": {
+  "checked": "2026-12-06T11:58:54+00:00",
+  "detail": "homepage HTTP 403",
   "status": "none"
  }
 }

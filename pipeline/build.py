@@ -30,7 +30,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261205-6"
+CSS_VERSION = "20261205-7"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -577,7 +577,7 @@ class Site:
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <div class="taglines"><p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p>
-<p class="tagline"><a href="/funders/">And a directory of venture backed funders with emails.</a></p></div></div>
+<p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p></div></div>
 <div class="navrow"><div class="nav-destinations" aria-label="Main destinations"><a class="btn dest dest-launch" href="/launches/">Just launched</a><a class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a><a class="btn dest dest-invest" href="/investors/">Investors</a></div>
 <nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">
@@ -1278,7 +1278,7 @@ class Site:
             (f'<a href="{h(i["w"])}" rel="nofollow noopener">{h(i["n"])}</a>' if i["w"] else h(i["n"])) for i in items) + ".</p></noscript>"
         body = f"""<h1>US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders</h1>
 <p class="lead">{n} US venture funds, accelerators, angel networks, and individual angels, tagged by sector, stage, location, check size, and whether they back pre-revenue or solo founders. Real estate and proptech, legal tech, solo-founder and bootstrapper funds, pre-seed funds, and angels come first.</p>
-<aside class="inv-cta"><p><strong>Need emails?</strong> A free directory of venture funders with emails published on their own sites is at <a href="/funders/">/funders/</a>. The <a href="/investor-database/">Investor Database</a> is a larger paid set of published emails for {n_em:,} investors (firms, partners, angel-network leaders, and angels), plus CSV export. Emails and phone numbers are not shown on this page.</p><p><a class="btn-s" href="/funders/">Open the free funders directory</a> <a class="btn-more" href="/investor-database/">See the Investor Database</a></p></aside>
+<aside class="inv-cta"><p><strong>Need emails?</strong> The <a href="/funders/">funders directory</a> lists US venture funds and angels, and shows published emails for 100 of them. The <a href="/investor-database/">Investor Database</a> is the paid set of published emails for {n_em:,} investors (firms, partners, angel-network leaders, and angels), plus CSV export. Emails and phone numbers are not shown on this page.</p><p><a class="btn-s" href="/funders/">Open the funders directory</a> <a class="btn-more" href="/investor-database/">See the Investor Database</a></p></aside>
 <p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Firm data comes from SEC Form ADV filings (firm name and main-office location) and from each firm&rsquo;s own website. Individual angels come from a public community list and their own sites. A field says &ldquo;Unknown&rdquo; or is blank when the firm does not state it. Nothing here is guessed. Individual angels&rsquo; locations are not published in our sources. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
 <div id="inv-app">
 {self._inv_controls(False)}
@@ -1301,7 +1301,7 @@ class Site:
 <h2>Plans</h2>
 <p class="small">Subscriptions are billed monthly in US dollars by Stripe and renew until you cancel. Cancel any time from Manage billing on this page.</p>
 <div class="inv-plan-grid">
-<div class="inv-plan"><h3>Free</h3><p class="price">$0</p><ul><li>Basic investor directory at <a href="/investors/">/investors/</a></li><li>Firms and angels with filters</li><li>A free funders directory with published emails at <a href="/funders/">/funders/</a></li></ul><a class="btn-s" href="/funders/">Open the free funders directory</a></div>
+<div class="inv-plan"><h3>Free</h3><p class="price">$0</p><ul><li>Basic investor directory at <a href="/investors/">/investors/</a></li><li>Firms and angels with filters</li><li>A funders directory at <a href="/funders/">/funders/</a>, with published emails for 100 listings</li></ul><a class="btn-s" href="/funders/">Open the funders directory</a></div>
 <div class="inv-plan"><h3>Investor Search</h3><p class="price">$19<span>/month</span></p><ul><li>Full database, including partners and angel-network leaders</li><li>Advanced search and filters</li><li>Emails shown as &ldquo;on file&rdquo;</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_search">Choose Search</button></div>
 <div class="inv-plan inv-plan-hi"><h3>Investor Contacts</h3><p class="price">$49<span>/month</span></p><ul><li>Everything in Search</li><li>Published emails and phones, with the source page for each</li><li>CSV export of any filtered list</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_contacts">Choose Contacts</button></div>
 <div class="inv-plan inv-plan-soon"><h3>Fundraising CRM</h3><p class="price">$99<span>/month</span></p><ul><li>Saved lists and investor alerts</li><li>Outreach tracker</li></ul><p class="small"><strong>Coming soon.</strong> Not for sale yet.</p></div>
@@ -1320,7 +1320,7 @@ class Site:
 
 
     def funders_page(self):
-        """Free US funders directory with published emails. Rows load from /funders/data.json and render in the browser."""
+        """US funders directory. All listings are public; published emails appear only for 100 of them. Other emails stay in the paid Investor Database, not in this public JSON or HTML."""
         src = os.path.join(DATA, "funders.json")
         if not os.path.exists(src):
             raise SystemExit("data/funders.json is missing")
@@ -1329,30 +1329,44 @@ class Site:
         items = d["items"]
         email_re = re.compile(r"^[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}$", re.I)
         seen_em = set()
+        n_em = 0
+        n_with = 0
         for i in items:
-            if not (i.get("n") and i.get("w") and i.get("em")):
-                raise SystemExit(f"funders.json item {i.get('id')} is missing name, website, or email")
-            for em in i["em"]:
+            if not (i.get("n") and i.get("w") and i.get("es")):
+                raise SystemExit(f"funders.json item {i.get('id')} is missing name, website, or source link")
+            ems = i.get("em") or []
+            if ems:
+                n_with += 1
+            for em in ems:
                 if not email_re.match(em.get("a") or "") or not (em.get("u") or "").startswith("http"):
                     raise SystemExit(f"funders.json item {i.get('id')} has a missing or invalid email or source URL")
                 if em["a"].lower() in seen_em:
                     raise SystemExit(f"funders.json has a duplicate email: {em['a']}")
                 seen_em.add(em["a"].lower())
+                n_em += 1
+            for u in i["es"]:
+                if not (u or "").startswith("http"):
+                    raise SystemExit(f"funders.json item {i.get('id')} has an invalid source URL")
+        if n_em != 100 or n_with != 100:
+            raise SystemExit(f"funders.json must include emails for exactly 100 listings, found {n_with} listings and {n_em} emails")
+        # Public file must not contain any address beyond those 100.
+        extra = re.findall(r"[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}", raw, re.I)
+        if any(a.lower() not in seen_em for a in extra):
+            raise SystemExit("funders.json contains an email that is not one of the 100 public addresses")
         self.write("/funders/data.json", raw)
         updated = date.fromisoformat(d["updated"]).strftime("%B %-d, %Y")
         n = len(items)
-        n_em = sum(len(i["em"]) for i in items)
         n_firms = len({(i.get("f") or i["n"]).lower() for i in items})
         n_states = len({i["st"] for i in items if i.get("st")})
         firm_links = {}
         for i in items:
             firm_links.setdefault((i.get("f") or i["n"]), i["w"])
-        noscript = "<noscript><p>This directory needs JavaScript for search, filters, and emails. Firms and investors listed: " + "; ".join(
+        noscript = "<noscript><p>This directory needs JavaScript for search and filters. Firms and investors listed: " + "; ".join(
             f'<a href="{h(w)}" rel="nofollow noopener">{h(nm)}</a>' for nm, w in sorted(firm_links.items(), key=lambda kv: kv[0].lower())) + ".</p></noscript>"
         body = f"""{self.crumbs_html([("Today", "/"), ("Funders", "/funders/")])}
-<h1>Directory of venture backed funders with emails</h1>
-<p class="lead">{n:,} listings from {n_firms:,} US venture funds, micro-VCs, accelerators, angel networks, and angels in {n_states} states and DC. Each listing has a name, firm, focus, website, and a contact email published on that firm or investor&rsquo;s own site, with a link to the page where it appeared. Search and filter by type, sector, stage, and state.</p>
-<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Every one of the {n_em:,} emails here was published on the firm or investor&rsquo;s own website and was found on the linked page when the list was checked. Some are general inboxes such as info@ or hello@, and some are partner or team addresses from a team page. Nothing is guessed, and nothing comes from logged-in sites, LinkedIn, or paid data tools. Only firms with a US location shown on their own site are listed. Follow anti-spam and consent laws if you write to anyone listed here. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
+<h1>Directory of venture backed funders, with emails</h1>
+<p class="lead">{n:,} listings from {n_firms:,} US venture funds, micro-VCs, accelerators, angel networks, and angels in {n_states} states and DC. Each listing has a name, firm, focus, website, and a link to the firm or investor&rsquo;s own page. Published emails are shown here for {n_em} of the listings. For the others, use Email in Investor Database. Search and filter by type, sector, stage, and state.</p>
+<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Emails shown on this page were published on the firm or investor&rsquo;s own website and were found on the linked page when the list was checked. The remaining published emails are in the <a href="/investor-database/">Investor Database</a>, a paid product. Nothing is guessed, and nothing comes from logged-in sites, LinkedIn, or paid data tools used to invent an address. Only firms with a US location shown on their own site are listed. Follow anti-spam and consent laws if you write to anyone listed here. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
 <div id="fd-app">
 <div class="inv-controls">
 <label class="inv-f inv-q"><span>Search</span><input type="search" id="fd-q" placeholder="Name, firm, focus, email, city, or state" autocomplete="off"></label>
@@ -1362,15 +1376,15 @@ class Site:
 </div>
 <fieldset class="inv-fs"><legend>Sector (pick any)</legend><div id="fd-sec" class="chips"></div></fieldset>
 <fieldset class="inv-fs"><legend>Stage (pick any)</legend><div id="fd-stg" class="chips"></div></fieldset>
-<p class="inv-bar"><strong id="fd-count" aria-live="polite">Loading the directory\u2026</strong> <button type="button" id="fd-reset" class="btn-s">Reset filters</button></p>
+<p class="inv-bar"><strong id="fd-count" aria-live="polite">Loading the directory…</strong> <button type="button" id="fd-reset" class="btn-s">Reset filters</button></p>
 <ul id="fd-list" class="inv-list"></ul>
 <p id="fd-empty" class="small" hidden>No funders match these filters. Try removing one.</p>
 <p class="inv-morewrap"><button type="button" id="fd-more" class="btn-more" hidden>Show more</button></p>
 </div>{noscript}
-<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. We remove any entry on request. A larger paid Investor Database is at <a href="/investor-database/">/investor-database/</a>.</p>
+<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. We remove any entry on request.</p>
 <script src="/assets/funders.js?v={CSS_VERSION}" defer></script>"""
-        self.page("/funders/", "Directory of venture backed funders with emails", body,
-                  desc=f"Free, searchable US directory of {n:,} listings from {n_firms:,} venture funds, micro-VCs, accelerators, angel networks, and angels, each with a contact email published on their own site and a link to the source page. Compiled from public sources.",
+        self.page("/funders/", "Directory of venture backed funders, with emails", body,
+                  desc=f"Free, searchable US directory of {n:,} listings from {n_firms:,} venture funds, micro-VCs, accelerators, angel networks, and angels. Each listing has a name, firm, focus, website, and a source link. Published emails are shown for {n_em} listings; the rest are in the Investor Database. Compiled from public sources.",
                   crumbs_ld=[("Home", "/"), ("Funders", "/funders/")], lastmod=d["updated"])
 
     def robots(self):
@@ -1674,7 +1688,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <h2>Startup Founders Directory</h2>
 <p>The founders directory lists people named as related persons on Form D filings already on this site, using the name and role the filing states (executive officer, director, or promoter). Company entities on that list are left out. Launch posts here do not include a structured founder field, so they are not used as a source. No biography is written, and home addresses are not published.</p>
 <h2>Funders directory</h2>
-<p>The free funders directory at <a href="/funders/">/funders/</a> lists US venture funds, accelerators, angel networks, and individual angels. Each listing has a name, firm, focus, website, and a contact email that was published on the firm or investor&rsquo;s own website, with a link to that page. Nothing is guessed. A larger paid Investor Database is at <a href="/investor-database/">/investor-database/</a>.</p>
+<p>The funders directory at <a href="/funders/">/funders/</a> lists US venture funds, accelerators, angel networks, and individual angels. Each listing has a name, firm, focus, website, and a link to the firm or investor&rsquo;s own page. Published emails are shown on that page for 100 listings. The other published emails are in the paid <a href="/investor-database/">Investor Database</a>. Nothing is guessed.</p>
 <h2>Contact details</h2>
 <p>Phone numbers and business addresses are copied from the issuer block of Form D. Officer and director names are copied from the related-person list, with the role the filing states. Their street addresses are not published here, because those lines are often a home. Email addresses are included only when a generic company inbox, such as hello@ or info@, is written in a launch post. The site does not guess an email from a person's name.</p>
 <h2>What a date means</h2>
@@ -1708,7 +1722,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <p>The accounts service runs on Cloudflare Workers and stores account data in a Cloudflare D1 database.</p>
 <h2>Public records</h2>
 <p>Company names, business addresses, phone numbers, and officer names on the fundraising listings come from public SEC filings. Launch names, descriptions, and links come from public Hacker News, Lobsters, FoundrList, or YStartUps posts. We copy them. We do not sell a contact list from this site.</p>
-<p>The free funders directory lists contact emails that the firm or investor already published on their own website, and links to that page. Those addresses are public facts, not a license to send unlawful marketing.</p>
+<p>The funders directory shows contact emails for 100 listings, only when the firm or investor already published the address on their own website, and links to that page. The other published emails are in the paid Investor Database. Those addresses are public facts, not a license to send unlawful marketing.</p>
 <h2>Ads and sponsorships</h2>
 <p>The site does not currently show third-party advertising network ads. Paid featured listings and sponsorships, if any, are sold by email and are labeled. Empty ad slots are left blank until a listing or a network ID is set.</p>
 <p>If third-party ads are added later, this policy will be updated before they go live, and the following will apply.</p>
@@ -1731,7 +1745,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <p>Plus and Pro are billed by Stripe, monthly or yearly. Yearly billing is 10 months' price. Until live payments are switched on, checkout uses Stripe test mode and does not collect a real charge. Fees, if any, are non-refundable except where the law requires otherwise. You can cancel from the billing portal; access continues until the end of the paid period.</p>
 <h2>Investor Database</h2>
 <p>The Investor Database is a separate monthly subscription ($19 Search, $49 Contacts) billed by Stripe in US dollars. It renews each month until you cancel from Manage billing on the Investor Database page; access continues until the end of the paid period. Fees are non-refundable except where the law requires otherwise. It is not included in the 14-day trial or in Plus or Pro. The emails and details are compiled from public sources that the investor or firm published; verify before contacting, follow anti-spam and consent laws, do not resell or republish the data, and do not share your login.</p>
-<p>A free funders directory, limited to emails published on a firm or investor&rsquo;s own site, is available without a subscription at <a href="/funders/">/funders/</a>.</p>
+<p>A funders directory is available without a subscription at <a href="/funders/">/funders/</a>. It shows published emails for 100 listings. The other published emails are in the Investor Database described above.</p>
 <h2>Acceptable use</h2>
 <p>Do not try to break the site, scrape it in a way that overloads it, share an account or API key, or use contact details from a filing to send unlawful marketing, including calls or texts that the federal Do Not Call rules or similar consent laws would not allow. Public-record phone numbers are issuer numbers as filed, not a license to contact someone.</p>
 <h2>No warranty</h2>

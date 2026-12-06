@@ -10,7 +10,7 @@
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function link(href, text, extra) { var a = el("a", extra || "", text); a.href = href; if (/^https?:/.test(href)) { a.rel = "nofollow noopener"; a.target = "_blank"; } return a; }
-  function fill(sel, vals, label) {
+  function fill(sel, vals) {
     vals.forEach(function (v) { var o = document.createElement("option"); o.value = v; o.textContent = v; sel.appendChild(o); });
   }
   function chips(box, vals) {
@@ -18,7 +18,7 @@
   }
   function uniq(key, multi) {
     var s = {};
-    items.forEach(function (i) { (multi ? i[key] : [i[key]]).forEach(function (v) { if (v) s[v] = 1; }); });
+    items.forEach(function (i) { (multi ? (i[key] || []) : [i[key]]).forEach(function (v) { if (v) s[v] = 1; }); });
     return Object.keys(s).sort();
   }
   function selected(box) {
@@ -34,15 +34,29 @@
     var loc = [i.ci, i.st].filter(Boolean).join(", ");
     if (loc) li.appendChild(el("p", "inv-meta", loc));
     var who = i.e === "Person" && !i.f ? "their own site" : "the firm\u2019s own site";
-    i.em.forEach(function (m) {
-      var p = el("p", "inv-src");
-      p.appendChild(document.createTextNode("Email: "));
-      p.appendChild(link("mailto:" + m.a, m.a));
-      p.appendChild(document.createTextNode(". Published on " + who + ": "));
-      p.appendChild(link(m.u, m.u));
-      p.appendChild(document.createTextNode("."));
-      li.appendChild(p);
-    });
+    var emails = i.em || [];
+    if (emails.length) {
+      emails.forEach(function (m) {
+        var p = el("p", "inv-src");
+        p.appendChild(document.createTextNode("Email: "));
+        p.appendChild(link("mailto:" + m.a, m.a));
+        p.appendChild(document.createTextNode(". Published on " + who + ": "));
+        p.appendChild(link(m.u, m.u));
+        p.appendChild(document.createTextNode("."));
+        li.appendChild(p);
+      });
+    } else {
+      (i.es || []).forEach(function (u) {
+        var p = el("p", "inv-src");
+        p.appendChild(document.createTextNode("Source: "));
+        p.appendChild(link(u, u));
+        p.appendChild(document.createTextNode("."));
+        li.appendChild(p);
+      });
+      var p2 = el("p", "inv-src");
+      p2.appendChild(link("/investor-database/", "Email in Investor Database"));
+      li.appendChild(p2);
+    }
     var b = el("div", "inv-btns"); b.appendChild(link(i.w, "Website", "btn-s")); li.appendChild(b);
     return li;
   }
@@ -59,8 +73,8 @@
       if (e && i.e !== e) return false;
       if (t && i.t !== t) return false;
       if (s && i.st !== s) return false;
-      if (secs.length && !secs.every(function (x) { return i.sec.indexOf(x) !== -1; })) return false;
-      if (stgs.length && !stgs.every(function (x) { return i.stg.indexOf(x) !== -1; })) return false;
+      if (secs.length && !secs.every(function (x) { return (i.sec || []).indexOf(x) !== -1; })) return false;
+      if (stgs.length && !stgs.every(function (x) { return (i.stg || []).indexOf(x) !== -1; })) return false;
       if (query && i._q.indexOf(query) === -1) return false;
       return true;
     });
@@ -77,7 +91,8 @@
   fetch("/funders/data.json").then(function (r) { return r.json(); }).then(function (d) {
     items = d.items;
     items.forEach(function (i) {
-      i._q = [i.n, i.f, i.t, i.foc, i.ci, i.st, i.w].concat(i.em.map(function (m) { return m.a; })).join(" ").toLowerCase();
+      var extras = (i.em || []).map(function (m) { return m.a; });
+      i._q = [i.n, i.f, i.t, i.foc, i.ci, i.st, i.w].concat(extras).join(" ").toLowerCase();
     });
     fill(typ, uniq("t")); fill(st, uniq("st")); chips(secBox, uniq("sec", true)); chips(stgBox, uniq("stg", true));
     var timer; q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(apply, 120); });

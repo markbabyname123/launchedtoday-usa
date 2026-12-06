@@ -46,13 +46,13 @@ if "/investors/" not in read("index.html"):
     errors.append("home page nav is missing the Investors link")
 
 funders = read("funders/index.html")
-if "And a directory of venture backed funders with emails." not in read("index.html"):
+if "And a directory of venture backed funders, with emails." not in read("index.html"):
     errors.append("homepage header is missing the funders tagline line")
-if '<p class="tagline"><a href="/funders/">And a directory of venture backed funders with emails.</a></p>' not in read("index.html"):
+if '<p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p>' not in read("index.html"):
     errors.append("funders tagline is not a link to /funders/")
 home_header = read("index.html")
 tag_pos = home_header.find("Young US startups that just launched, and young US companies that just filed a Form D offering notice.")
-fun_pos = home_header.find("And a directory of venture backed funders with emails.")
+fun_pos = home_header.find("And a directory of venture backed funders, with emails.")
 if tag_pos == -1 or fun_pos == -1 or fun_pos < tag_pos:
     errors.append("funders tagline is missing or not below the main tagline")
 if "Compiled from public sources; verify before contacting" not in funders or "Last updated" not in funders:
@@ -66,19 +66,35 @@ try:
     if not (500 <= len(_items) <= 5000):
         errors.append(f"funders data count out of range: {len(_items)}")
     _seen = set()
+    _with = 0
     for _it in _items:
-        if not _it.get("n") or not _it.get("w") or not _it.get("em"):
-            errors.append("funders item missing name, website, or email")
+        if not _it.get("n") or not _it.get("w") or not _it.get("es"):
+            errors.append("funders item missing name, website, or source link")
             break
-        for _em in _it["em"]:
+        _ems = _it.get("em") or []
+        if _ems:
+            _with += 1
+        for _em in _ems:
             if "@" not in (_em.get("a") or "") or not (_em.get("u") or "").startswith("http"):
                 errors.append("funders item has a missing or invalid email or source URL")
                 break
             if _em["a"].lower() in _seen:
                 errors.append("funders data has a duplicate email")
             _seen.add(_em["a"].lower())
+    if _with != 100 or len(_seen) != 100:
+        errors.append(f"funders data must have emails for exactly 100 listings, found {_with} listings and {len(_seen)} emails")
+    _rawfd = read("funders/data.json")
+    for _a in re.findall(r"[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}", _rawfd, re.I):
+        if _a.lower() not in _seen:
+            errors.append("funders/data.json contains an email beyond the 100 public addresses")
+            break
+    _page_emails = [a.lower() for a in re.findall(r"[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}", funders, re.I)]
+    if any(a != "daniel@drvstaffing.com" for a in _page_emails):
+        errors.append("funders HTML contains an email address; emails must load only from data.json for 100 listings")
     if 'id="fd-q"' not in funders or 'id="fd-ty"' not in funders or "/assets/funders.js" not in funders:
         errors.append("funders page is missing search or filter controls")
+    if "/investor-database/" not in funders:
+        errors.append("funders page is missing the Investor Database link")
 except Exception as _e:
     errors.append(f"funders/data.json invalid: {_e}")
 

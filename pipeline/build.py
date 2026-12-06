@@ -12,6 +12,7 @@ from urllib.parse import urlparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (CONTACT_EMAIL, FORMSUBMIT_ID, DATA, ROOT, SITE_URL, STATES, load_all_days, load_json,  # noqa: E402
                     now_et, slugify)
+from registry_pages import add_registry_pages
 import hiring  # noqa: E402
 
 OUT = os.path.join(ROOT, "_site")
@@ -19,7 +20,7 @@ RETENTION_DAYS = int(os.environ.get("RETENTION_DAYS", "365"))
 LAUNCH_RETENTION_DAYS = int(os.environ.get("LAUNCH_RETENTION_DAYS", "120"))
 MAX_COMPANY_PAGES = int(os.environ.get("MAX_COMPANY_PAGES", "15000"))  # Pages free plan: 20,000 files
 STATE_INDEX_MIN = int(os.environ.get("STATE_INDEX_MIN", "5"))  # state pages with fewer listings stay noindex and out of the sitemap
-SITEMAP_MAX_URLS = 50000
+SITEMAP_MAX_URLS = 45000
 NOINDEX_PATHS = {"/subscribe/thanks/", "/export/", "/search/", "/app/", "/login/", "/register/", "/reset/", "/verify/"}
 TOPIC_HUBS = {
     "healthcare": ("/healthcare-startups/", "Healthcare", "Healthcare, Biotech and Health Tech Startups"),
@@ -647,7 +648,7 @@ class Site:
 <p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p>
 {x_tagline}</div></div>
 <div class="navrow"><div class="nav-destinations" aria-label="Main destinations"><a class="btn dest dest-launch" href="/launches/">Just launched</a><a class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a><a class="btn dest dest-invest" href="/investors/">Investors</a></div>
-<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/#x-investors">Investors on X</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/new-companies/">New companies</a><a href="/just-merged/">Just merged</a><a href="/just-acquired/">Just acquired</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/#x-investors">Investors on X</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">
 <a class="btn" href="/pricing/">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>
@@ -656,8 +657,8 @@ class Site:
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, products, cities" aria-label="Search companies and products"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
-<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">US investor directory (VCs and angels)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
-<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="{JOBS_BOARD_URL}">Startups hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
+<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">US investor directory (VCs and angels)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="{JOBS_BOARD_URL}">Startups hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
 </body></html>"""
@@ -804,6 +805,7 @@ class Site:
         self.app_pages()
         self.write_app_data()
         self.search_and_browse()
+        add_registry_pages(self)
         self.sitemap()
         self.copy_root_static()
         print(f"Built {len(self.launches)} launches and {len(self.raises)} Form D filings across {len(self.days)} days; {self.files} files written to _site/; {self.sitemap_count} URLs in the sitemap; "
@@ -856,6 +858,9 @@ class Site:
             f'<a href="#just-raised">New Form D filings (Just Raised) ({len(latest_raises)})</a>'
             f'<a href="#newest-profiles">Newest company profiles</a>'
             f'<a href="#recent">Recent</a>'
+            f'<a href="/new-companies/">New companies</a>'
+            f'<a href="/just-merged/">Just merged</a>'
+            f'<a href="/just-acquired/">Just acquired</a>'
             f'<a href="/investors/">Investors</a></nav>'
             f'<div class="grid"><div>'
             f'<section class="block" id="just-launched"><h2>Just launched</h2>{launch_body}</section>'
@@ -873,6 +878,9 @@ class Site:
             '<div class="card" style="margin-top:1rem"><strong>Explore</strong><ul class="list">'
             '<li style="padding:.3rem 0"><a href="/investors/">US investor directory</a></li>'
             '<li style="padding:.3rem 0"><a href="/browse/">Browse new companies launched today</a></li>'
+            '<li style="padding:.3rem 0"><a href="/new-companies/">New companies (state filings)</a></li>'
+            '<li style="padding:.3rem 0"><a href="/just-merged/">Just merged</a></li>'
+            '<li style="padding:.3rem 0"><a href="/just-acquired/">Just acquired</a></li>'
             '<li style="padding:.3rem 0"><a href="/recently-funded/">Recently funded startups</a></li>'
             '<li style="padding:.3rem 0"><a href="/state/ny/">Startups in New York</a></li>'
             '<li style="padding:.3rem 0"><a href="/state/ca/">Startups in California</a></li>'
@@ -1889,8 +1897,12 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <p>Phone numbers and business addresses are copied from the issuer block of Form D. Officer and director names are copied from the related-person list, with the role the filing states. Their street addresses are not published here, because those lines are often a home. Email addresses are included only when a generic company inbox, such as hello@ or info@, is written in a launch post. The site does not guess an email from a person's name.</p>
 <h2>What a date means</h2>
 <p>The date on a Form D listing is the day the filing became public. The SEC daily index is published after the US business day, so a Tuesday filing usually appears here on Wednesday morning. The date on a launch listing is the day of the public announcement, in US Eastern time. Launches are kept for {LAUNCH_RETENTION_DAYS} days and Form D filings for {RETENTION_DAYS} days.</p>
+<h2>New companies, just merged, and just acquired</h2>
+<p>New companies lists newly registered LLCs, corporations, limited partnerships, and nonprofits from free official state data only. Florida uses the official Sunbiz daily files, the same public data path New Business Lead Alerts uses. Colorado, New York, Connecticut, Oregon, and Pennsylvania are included from those states' official open-data portals, whose terms allow reuse. Washington is not included, because the Secretary of State withdrew the corporations data extract and no longer offers a free programmatic bulk feed. Street addresses and individual owner names are not published in this section. A short link to <a href="https://newbusinessleadalerts.com">Get daily alerts</a> points to New Business Lead Alerts for people who want a fuller alert product.</p>
+<p>Just merged and Just acquired are built from SEC EDGAR full-text search and filing archives: 8-K Item 2.01 completed acquisitions, 8-K merger agreements, Form 425, Form S-4, DEFM14A, and SC TO-T. Each deal page names the parties when the filing does, quotes a short summary from the filing only, and links to the official record. Nothing is invented.</p>
+<p>These three sections are refreshed by the same morning GitHub Actions job that rebuilds the rest of the site and deploys to Cloudflare Pages. They do not depend on a local computer or on Grok Bot.</p>
 <h2>Fair access</h2>
-<p>EDGAR is a public-domain record of the US government. Automated reads send the user agent LaunchedTodayUSA {CONTACT_EMAIL} and stay at or below 4 requests per second, under the SEC limit of 10. Hacker News is read through the public Algolia search API. Lobsters, FoundrList, and YStartUps are read through the official public feeds named above.</p>""")
+<p>EDGAR is a public-domain record of the US government. Automated reads send the user agent LaunchedTodayUSA {CONTACT_EMAIL} and stay at or below 4 requests per second, under the SEC limit of 10. Hacker News is read through the public Algolia search API. Lobsters, FoundrList, and YStartUps are read through the official public feeds named above. State open-data portals are read through their official JSON APIs. Florida Sunbiz daily files are read over HTTPS from the Division of Corporations official data-download host.</p>""")
         self.page("/advertise/", "Advertise or sponsor this site", f"""<h1>Advertise or sponsor this site</h1>
 <p class="lead">LaunchedToday USA is a daily directory of young US startups that just launched a product or just filed a Form D offering notice. If you want to reach founders and the people who work with them, email {OWNER} at {CONTACT_EMAIL}. There is no checkout on the site. He will quote a rate.</p>
 <h2>What you can buy now</h2>
@@ -1996,6 +2008,11 @@ out.innerHTML='<p class="small">'+res.length+(res.length===300?'+':'')+' results
         self.page("/browse/", "Browse New Websites and Companies Launched Today USA | LaunchedToday USA",
                   '<h1>Browse new websites and companies launched today in the USA</h1>'
                   '<p class="lead">Filter new websites launched today and new companies launched today in the USA by state, industry, or name. Just launched and New Form D filings also have their own pages.</p>'
+                  '<h2>New registrations, mergers, and acquisitions</h2>'
+                  '<p>Official state registrations and recent SEC deal filings have their own directories: '
+                  '<a href="/new-companies/">New companies</a>, '
+                  '<a href="/just-merged/">Just merged</a>, and '
+                  '<a href="/just-acquired/">Just acquired</a>.</p>'
                   + self.newest_profiles_html(16, "Newest company profiles")
                   + '<h2>Filter the directory</h2>'
                   '<div style="display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))"><input type="search" id="q" placeholder="Name"><select id="st"><option value="">All states</option></select><select id="ind"><option value="">All industries</option></select></div>'
@@ -2003,7 +2020,7 @@ out.innerHTML='<p class="small">'+res.length+(res.length===300?'+':'')+' results
                   desc="Browse new websites launched today and new companies launched today in the USA. Filter the free directory by name, state, or industry.")
 
     def sitemap(self):
-        """sitemap.xml with lastmod; becomes a sitemap index with sitemap-N.xml files above 50,000 URLs."""
+        """sitemap.xml with lastmod; becomes a sitemap index with sitemap-N.xml files above 45,000 URLs."""
         ts = self.run.strftime("%Y-%m-%d")
         urls = list(dict.fromkeys(u for u in self.urls if u not in self.noindex))
         rows = [f"<url><loc>{h(SITE_URL + u)}</loc><lastmod>{self.lastmod.get(u, ts)}</lastmod></url>\n" for u in urls]

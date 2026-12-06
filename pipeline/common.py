@@ -50,7 +50,7 @@ def slugify(text):
 _last_request = [0.0]
 
 
-def http_get(url, *, min_interval=0.25, retries=4, timeout=40):
+def http_get(url, *, min_interval=0.25, retries=4, timeout=40, headers=None):
     """GET with a polite rate limit (default 4 requests/second) and retries.
 
     Returns (status, bytes). 403/404 are returned, not raised, because EDGAR
@@ -61,10 +61,13 @@ def http_get(url, *, min_interval=0.25, retries=4, timeout=40):
         if wait > 0:
             time.sleep(wait)
         _last_request[0] = time.monotonic()
-        req = urllib.request.Request(url, headers={
+        hdrs = {
             "User-Agent": USER_AGENT,
             "Accept-Encoding": "identity",
-        })
+        }
+        if headers:
+            hdrs.update(headers)
+        req = urllib.request.Request(url, headers=hdrs)
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.status, r.read()

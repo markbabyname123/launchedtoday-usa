@@ -23,6 +23,8 @@ from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (DAYS, ET, STATES, http_get, load_json, now_et, save_json)  # noqa: E402
+from registries import fetch_new_companies  # noqa: E402
+from deals import fetch_deals  # noqa: E402
 
 EXCLUDE_NAME = re.compile(
     r"\b(,\|funds|spv|feeder|master fund|reit|dst|tic|tenant[s]? in common|mineral|"
@@ -708,6 +710,14 @@ def main():
             changed += 1
         d += timedelta(days=1)
     print(f"Days written: {changed}")
+    try:
+        fetch_new_companies()
+    except Exception as ex:
+        print("  New companies fetch failed:", ex)
+    try:
+        fetch_deals()
+    except Exception as ex:
+        print("  Deals fetch failed:", ex)
 
 
 if __name__ == "__main__":

@@ -17,7 +17,8 @@ def read(rel):
 
 
 HUBS = ["recently-funded/", "startups-hiring/", "roundups/", "state/ny/", "state/ca/",
-        "healthcare-startups/", "fintech-startups/", "ai-startups/", "founders/", "pricing/", "investors/", "funders/"]
+        "healthcare-startups/", "fintech-startups/", "ai-startups/", "founders/", "pricing/", "investors/", "funders/",
+        "new-companies/", "just-merged/", "just-acquired/"]
 NOINDEX = ["search/", "export/", "subscribe/thanks/", "app/", "login/", "register/", "reset/", "verify/"]
 
 for p in ["index.html", "about/index.html", "archive/index.html", "launches/index.html",
@@ -202,8 +203,8 @@ for need in ["/", "/launches/", "/raises/"] + ["/" + h for h in HUBS]:
 for bad in NOINDEX:
     if "/" + bad in paths:
         errors.append(f"noindex page /{bad} is in the sitemap")
-if len(locs) > 50000 and root.tag != SM + "sitemapindex":
-    errors.append("sitemap has more than 50,000 URLs but is not a sitemap index")
+if len(locs) > 45000 and root.tag != SM + "sitemapindex":
+    errors.append("sitemap has more than 45,000 URLs but is not a sitemap index")
 
 # hubs must be indexable, canonical, and carry breadcrumb schema
 for hub in HUBS:
@@ -342,6 +343,46 @@ lip = [n for n in os.listdir(os.path.join(OUT, "company")) if n.startswith("life
 missing_lip = [n for n in lip if f"/company/{n}/" not in sm]
 if missing_lip:
     errors.append(f"sitemap is missing Life Impact Partners profiles: {', '.join(missing_lip[:5])}")
+
+
+# New companies / deals sections
+nc = read("new-companies/index.html")
+if "Get daily alerts" not in nc or "newbusinessleadalerts.com" not in nc:
+    errors.append("new companies hub is missing the New Business Lead Alerts CTA")
+if "Street addresses and individual owner names are not published" not in nc:
+    errors.append("new companies hub is missing the privacy wording")
+if "—" in nc.split("</title>", 1)[0] or "–" in nc.split("</title>", 1)[0]:
+    errors.append("new companies title contains an em or en dash")
+# Paid lead fields must never appear as published fields on new-companies pages.
+# (A company name may legally contain words such as "registered agent".)
+field_leaks = (
+    "<th>registered agent", ">registered agent</th>",
+    "<th>owner</th>", "<th>owner name",
+    "<th>address line", "principaladdress",
+    "owner_name", "address_line", "registered_agent",
+    "home address",
+)
+for root_dir, _, fnames in os.walk(os.path.join(OUT, "new-companies")):
+    for name in fnames:
+        if not name.endswith(".html"):
+            continue
+        rel = os.path.relpath(os.path.join(root_dir, name), OUT)
+        html = read(rel)
+        low = html.lower()
+        for needle in field_leaks:
+            if needle in low:
+                errors.append(f"{rel} contains forbidden field {needle}")
+                break
+        if "sk_live" in html or "BEGIN PRIVATE" in html:
+            errors.append(f"{rel} looks like it leaked a secret")
+jm = read("just-merged/index.html")
+ja = read("just-acquired/index.html")
+if "SEC EDGAR" not in jm or "SEC EDGAR" not in ja:
+    errors.append("deal hubs are missing the SEC EDGAR source")
+if "—" in jm.split("</title>", 1)[0] or "–" in jm.split("</title>", 1)[0]:
+    errors.append("just merged title contains an em or en dash")
+if "—" in ja.split("</title>", 1)[0] or "–" in ja.split("</title>", 1)[0]:
+    errors.append("just acquired title contains an em or en dash")
 
 print(f"{files} files, {companies} company pages, {founder_pages} founder pages, {len(locs)} sitemap URLs")
 if errors:

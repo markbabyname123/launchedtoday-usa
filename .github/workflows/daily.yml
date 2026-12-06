@@ -25,7 +25,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch new public records (SEC Form D + Hacker News and other launch feeds)
+      - name: Fetch new public records (SEC Form D, launches, new companies, mergers)
+        env:
+          FL_SFTP_USER: ${{ secrets.FL_SFTP_USER }}
+          FL_SFTP_PASSWORD: ${{ secrets.FL_SFTP_PASSWORD }}
         run: python pipeline/fetch.py --lookback 7
 
       - name: Build static site
@@ -39,7 +42,7 @@ jobs:
           date -u +"%Y-%m-%dT%H:%M:%SZ" > data/last-run.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add data data/new-companies data/deals
           git commit -m "Daily data $(date -u +%Y-%m-%d)" || echo "No data changes"
           git push
 

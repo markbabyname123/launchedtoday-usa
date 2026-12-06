@@ -76,5 +76,6 @@ The public directory stays free and indexable. Accounts are optional.
 * The accounts API is the Worker `launchedtoday-usa-api`. The Pages `_worker.js` forwards `/api/*` to it (except `/api/alerts/*`, which still goes to the alerts hub). Public SEO pages are still static files in `_site/`.
 
 Google Search Console already has a verified URL-prefix property for `https://launchedtodayusa.com/` (`siteOwner`). After a deploy that changes the sitemap, resubmit `https://launchedtodayusa.com/sitemap.xml`.
+The daily GitHub Actions job also pings IndexNow for recently updated sitemap URLs after deploy. The key file is built into the site root from `data/indexnow.key`.
 
 Run API checks with `python3 tests/e2e.py`. The script creates a throwaway account and deletes it.

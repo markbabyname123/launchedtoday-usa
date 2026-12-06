@@ -422,6 +422,50 @@ if "—" in jm.split("</title>", 1)[0] or "–" in jm.split("</title>", 1)[0]:
 if "—" in ja.split("</title>", 1)[0] or "–" in ja.split("</title>", 1)[0]:
     errors.append("just acquired title contains an em or en dash")
 
+# New-companies detail pages and date-hub lastmod belong in the sitemap
+nc_company_dir = os.path.join(OUT, "new-companies", "company")
+nc_companies = len(os.listdir(nc_company_dir)) if os.path.isdir(nc_company_dir) else 0
+if sm.count("/new-companies/company/") < nc_companies:
+    errors.append(f"sitemap lists {sm.count('/new-companies/company/')} new-company URLs but the build wrote {nc_companies} pages")
+fl_date = "https://launchedtodayusa.com/new-companies/florida/2026-12-05/"
+if fl_date in (locs or []):
+    # lastmod on a date hub should be the filing date, not only the build date
+    sm_xml = read("sitemap.xml")
+    if "<lastmod>2026-12-05</lastmod>" not in sm_xml and "florida/2026-12-05" in sm_xml:
+        # If the sitemap was split, check parts; for a single urlset, require the date next to that loc
+        import re as _re
+        blob = _sitemap_blob()
+        m = _re.search(r"<loc>https://launchedtodayusa.com/new-companies/florida/2026-12-05/</loc><lastmod>([^<]+)</lastmod>", blob)
+        if not m or m.group(1) != "2026-12-05":
+            errors.append("florida 2026-12-05 date hub has the wrong sitemap lastmod")
+fl_llc = read("new-companies/florida/llc/index.html")
+if "ItemList" not in fl_llc:
+    errors.append("Florida LLC hub is missing ItemList schema")
+if "New LLCs" not in fl_llc:
+    errors.append("Florida LLC hub is not using the plural LLCs label")
+# Company meta descriptions should use "an LLC", not "a newly registered llc"
+sample_co = read("new-companies/company/mcm-rise-llc-ny-8147308/index.html")
+if sample_co and "newly registered llc" in sample_co.lower():
+    errors.append("company meta description still lowercases llc")
+# Duplicate-name filings must not share an identical title
+park_a = read("new-companies/company/parkview-manor-and-garden-sbv-llc-fl-l26000596860/index.html")
+park_b = read("new-companies/company/parkview-manor-and-garden-sbv-llc-fl-l26000596891/index.html")
+if park_a and park_b:
+    ta = park_a.split("<title>", 1)[-1].split("</title>", 1)[0]
+    tb = park_b.split("<title>", 1)[-1].split("</title>", 1)[0]
+    if ta == tb:
+        errors.append("two Parkview Manor filings share an identical title")
+# IndexNow key file must be published at the site root (the key itself is public by design)
+key_path = os.path.join(ROOT, "data", "indexnow.key")
+if os.path.isfile(key_path):
+    _key = open(key_path, encoding="utf-8").read().strip()
+    if _key and not os.path.isfile(os.path.join(OUT, f"{_key}.txt")):
+        errors.append("IndexNow key file is missing from the site root")
+if "Just Announced Hiring" not in read("startups-hiring/index.html"):
+    errors.append("hiring page is missing the Just Announced Hiring heading")
+if "/register/" in (paths or []) or "/app/" in (paths or []):
+    errors.append("noindex account pages are listed in the sitemap")
+
 print(f"{files} files, {companies} company pages, {founder_pages} founder pages, {len(locs)} sitemap URLs")
 if errors:
     print("CHECK FAILED:", "; ".join(errors))

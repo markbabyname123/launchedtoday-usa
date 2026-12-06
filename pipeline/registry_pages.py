@@ -40,6 +40,57 @@ def h(s):
             .replace('"', "&quot;").replace("'", "&#39;"))
 
 
+def _max_date(rows, key="filing_date"):
+    dates = [r.get(key) for r in rows if r.get(key)]
+    return max(dates) if dates else None
+
+
+def _type_label(typ, plural=False):
+    if plural:
+        return TYPE_PLURAL.get(typ, typ)
+    return {"LLC": "LLC", "Corporation": "corporation", "Limited partnership": "limited partnership",
+            "Nonprofit": "nonprofit"}.get(typ, typ)
+
+
+def _title_extras(detail):
+    """Disambiguate titles when two filings share a name and state."""
+    from collections import Counter
+    ns = Counter((r["name"].lower(), r["state"]) for r in detail)
+    nscd = Counter((r["name"].lower(), r["state"], r.get("city") or "", r.get("filing_date") or "") for r in detail)
+    extras = {}
+    for r in detail:
+        key = (r["name"].lower(), r["state"])
+        if ns[key] == 1:
+            extras[r["id"]] = ""
+            continue
+        bits = []
+        if r.get("city"):
+            bits.append(r["city"])
+        if r.get("filing_date"):
+            bits.append(r["filing_date"])
+        k2 = (r["name"].lower(), r["state"], r.get("city") or "", r.get("filing_date") or "")
+        if nscd[k2] > 1 and r.get("id"):
+            bits.append(str(r["id"]))
+        extras[r["id"]] = (" · " + " · ".join(bits)) if bits else ""
+    return extras
+
+
+def _display_party(s):
+    """Shorter party names for titles: drop leading junk and extra share-class tickers."""
+    s = (s or "").strip()
+    s = re.sub(r"^\s*by\s+", "", s, flags=re.I)
+    s = re.sub(r"^(all of the shares of|the shares of|the outstanding shares of)\s+", "", s, flags=re.I)
+
+    def tickers(m):
+        parts = [p.strip() for p in m.group(1).split(",")]
+        if parts and all(re.fullmatch(r"[A-Z][A-Z0-9.-]{1,7}", p) for p in parts):
+            return f" ({parts[0]})"
+        return m.group(0)
+
+    s = re.sub(r"\s*\(([^)]+)\)", tickers, s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def _norm_name(s: str) -> str:
     s = s.lower()
     s = re.sub(r"[.,'\"()]", " ", s)
@@ -125,8 +176,9 @@ def add_registry_pages(site):
     detail_ids = {r["id"] for r in detail}
 
     _write_new_companies_hubs(site, data, records, detail_ids, matches)
+    extras = _title_extras(detail)
     for r in detail:
-        _write_company_page(site, r, matches.get(r["id"]) or [])
+        _write_company_page(site, r, matches.get(r["id"]) or [], extras.get(r["id"]) or "")
 
     merged = [d for d in deal_rows if d.get("kind") == "merged"]
     acquired = [d for d in deal_rows if d.get("kind") == "acquired"]
@@ -199,7 +251,8 @@ def _write_new_companies_hubs(site, data, records, detail_ids, matches):
     site.page("/new-companies/", "New Companies Registered in the USA | LaunchedToday USA", body,
               desc="Newly registered LLCs, corporations, limited partnerships, and nonprofits from free official US state filings. Updated daily.",
               ld=[item_ld] if item_ld else None,
-              crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/")])
+              crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/")],
+              lastmod=_max_date(records))
 
     for typ, typ_slug in TYPE_SLUGS.items():
         rows = by_type.get(typ) or []
@@ -223,7 +276,8 @@ def _write_new_companies_hubs(site, data, records, detail_ids, matches):
         site.page(path, f"New {TYPE_TITLES[typ]} Registered in the USA | LaunchedToday USA", body,
                   desc=f"Newly registered {plural} from free official US state filings. Updated daily.",
                   ld=[ld] if ld else None,
-                  crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/"), (typ, path)])
+                  crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/"), (typ, path)],
+                  lastmod=_max_date(rows))
 
     for st, rows in by_state.items():
         st_slug = slugify(STATES_NAME(st))
@@ -252,27 +306,35 @@ def _write_new_companies_hubs(site, data, records, detail_ids, matches):
         site.page(path, f"New Companies Registered in {st_name} | LaunchedToday USA", body,
                   desc=f"Newly registered companies in {st_name} from official state filings. Updated daily.",
                   ld=[ld] if ld else None,
-                  crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/"), (st_name, path)])
+                  crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/"), (st_name, path)],
+                  lastmod=_max_date(rows))
 
         for typ, typ_slug in TYPE_SLUGS.items():
             trows = [r for r in rows if r["entity_type"] == typ]
             if not trows:
                 continue
             tpath = f"/new-companies/{st_slug}/{typ_slug}/"
-            label = typ if typ != "Limited partnership" else "limited partnerships"
+            plural = TYPE_PLURAL[typ]
+            titled = TYPE_TITLES[typ]
+            tld = _itemlist(tpath, f"New {plural} in {st_name}",
+                            [(r["name"], f"/new-companies/company/{r['slug']}/") for r in trows[:30] if r["id"] in detail_ids])
             body = (
-                f'<h1>New {h(label)} in {h(st_name)}</h1>'
-                f'<p class="lead">{len(trows)} official {h(st_name)} filings for newly registered {h(label)} in the current window.</p>'
+                f'<h1>New {h(plural)} in {h(st_name)}</h1>'
+                f'<p class="lead">{len(trows)} official {h(st_name)} filings for newly registered {h(plural)} in the current window.</p>'
                 + _cta()
                 + '<ul class="list">' + "".join(rec_li(r) for r in trows[:500]) + "</ul>"
             )
-            site.page(tpath, f"New {typ} Filings in {st_name} | LaunchedToday USA", body,
-                      desc=f"Newly registered {label} in {st_name} from official filings.",
-                      crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/"), (st_name, path), (typ, tpath)])
+            site.page(tpath, f"New {titled} Registered in {st_name} | LaunchedToday USA", body,
+                      desc=f"Newly registered {plural} in {st_name} from official filings. Updated daily.",
+                      ld=[tld] if tld else None,
+                      crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/"), (st_name, path), (titled, tpath)],
+                      lastmod=_max_date(trows))
 
         for d in dates:
             drows = by_state_date[(st, d)]
             dpath = f"/new-companies/{st_slug}/{d}/"
+            dld = _itemlist(dpath, f"New companies in {st_name} filed {d}",
+                            [(r["name"], f"/new-companies/company/{r['slug']}/") for r in drows if r["id"] in detail_ids])
             body = (
                 f'<h1>New companies in {h(st_name)} filed {h(d)}</h1>'
                 f'<p class="lead">{len(drows)} official {h(st_name)} registrations dated {h(d)}.</p>'
@@ -281,7 +343,9 @@ def _write_new_companies_hubs(site, data, records, detail_ids, matches):
             )
             site.page(dpath, f"New Companies in {st_name} filed {d} | LaunchedToday USA", body,
                       desc=f"Official {st_name} company registrations dated {d}.",
-                      crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/"), (st_name, path), (d, dpath)])
+                      ld=[dld] if dld else None,
+                      crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/"), (st_name, path), (d, dpath)],
+                      lastmod=d)
 
 
 def STATES_NAME(st):
@@ -307,7 +371,7 @@ def _sources_note(data):
     )
 
 
-def _write_company_page(site, r, related):
+def _write_company_page(site, r, related, title_extra=""):
     path = f"/new-companies/company/{r['slug']}/"
     place = _place(r)
     related_html = ""
@@ -347,10 +411,14 @@ def _write_company_page(site, r, related):
         f'See all <a href="/new-companies/">new companies</a>'
         f'{(" and <a href=\"/new-companies/" + slugify(r.get("state_name") or "") + "/\">" + h(r.get("state_name") or "") + " filings</a>") if r.get("state_name") else ""}.</p>'
     )
-    title = f'{r["name"]} | New {r["entity_type"]} in {r.get("state_name") or r["state"]} | LaunchedToday USA'
+    typ = r["entity_type"]
+    typ_label = _type_label(typ)
+    art = "an" if typ == "LLC" else "a"
+    state = r.get("state_name") or r["state"]
+    title = f'{r["name"]} | New {typ} in {state}{title_extra} | LaunchedToday USA'
     desc = (
-        f'{r["name"]} is a newly registered {r["entity_type"].lower()} in {r.get("state_name") or r["state"]}'
-        f'{(" dated " + r["filing_date"]) if r.get("filing_date") else ""}. Official state filing.'
+        f'{r["name"]} is {art} {typ_label} registered in {state}'
+        f'{(" on " + r["filing_date"]) if r.get("filing_date") else ""}. Official state filing.'
     )
     site.page(path, title, body, desc=desc, ld=[_org(r)], lastmod=r.get("filing_date"),
               crumbs_ld=[("Today", "/"), ("New companies", "/new-companies/"),
@@ -369,9 +437,10 @@ def _write_deal_hub(site, kind, rows):
     )
     def li(d):
         href = f"{path}{d['slug']}/" if d.get("has_parties") else d.get("filing_url")
-        label = f'{d.get("acquirer") or d.get("filer") or "SEC filer"}'
-        if d.get("target"):
-            label += f' and {d["target"]}'
+        label = _display_party(d.get("acquirer") or d.get("filer") or "SEC filer")
+        target = _display_party(d.get("target") or "")
+        if target:
+            label += f" and {target}"
         ext = ' rel="noopener"' if href.startswith("http") else ""
         return (
             f'<li><a href="{h(href)}"{ext}>{h(label)}</a> '
@@ -384,7 +453,8 @@ def _write_deal_hub(site, kind, rows):
     for day in sorted(dated, reverse=True):
         sections.append(f'<h2>{h(day)}</h2><ul class="list">' + "".join(li(d) for d in dated[day]) + "</ul>")
     ld = _itemlist(path, title_plain,
-                   [(f'{d.get("acquirer") or d.get("filer")} and {d.get("target")}', f"{path}{d['slug']}/")
+                   [(f'{_display_party(d.get("acquirer") or d.get("filer"))} and {_display_party(d.get("target") or "")}'.strip(" and"),
+                     f"{path}{d['slug']}/")
                     for d in rows if d.get("has_parties")][:30])
     body = (
         f"<h1>{h1}</h1>"
@@ -397,7 +467,8 @@ def _write_deal_hub(site, kind, rows):
     site.page(path, f"{title_plain} | SEC filings | LaunchedToday USA", body,
               desc=f"{title_plain} companies from recent SEC EDGAR filings. Updated daily from official records.",
               ld=[ld] if ld else None,
-              crumbs_ld=[("Today", "/"), (title_plain, path)])
+              crumbs_ld=[("Today", "/"), (title_plain, path)],
+              lastmod=_max_date(rows, "filed"))
 
 
 def _write_deal_page(site, d, related):
@@ -405,9 +476,17 @@ def _write_deal_page(site, d, related):
     base = "/just-merged/" if kind == "merged" else "/just-acquired/"
     path = f"{base}{d['slug']}/"
     title_plain = "Just merged" if kind == "merged" else "Just acquired"
-    parties = f'{d.get("acquirer") or d.get("filer")}'
-    if d.get("target"):
-        parties += f' and {d["target"]}'
+    acquirer = _display_party(d.get("acquirer") or d.get("filer") or "")
+    target = _display_party(d.get("target") or "")
+    parties = acquirer
+    if target:
+        parties = f"{acquirer} and {target}" if acquirer else target
+    orgs = []
+    seen = set()
+    for name in (acquirer, target):
+        if name and name.lower() not in seen:
+            seen.add(name.lower())
+            orgs.append({"@type": "Organization", "name": name})
     related_html = ""
     if related:
         related_html = (
@@ -425,7 +504,7 @@ def _write_deal_page(site, d, related):
         + f'<p class="small">The summary above is taken from the filing text. Figures are included only if the filing states them. '
         f'See all <a href="{base}">{title_plain.lower()}</a> filings.</p>'
     )
-    title = f"{parties} | {title_plain} | {d.get('form')} {d.get('filed')} | LaunchedToday USA"
+    title = f"{parties} | {title_plain} | {d.get('filed')} | LaunchedToday USA"
     desc = f"{parties}: SEC {d.get('form')} filed {d.get('filed')}. Official EDGAR filing."
-    site.page(path, title, body, desc=desc, lastmod=d.get("filed"),
+    site.page(path, title, body, desc=desc, ld=orgs or None, lastmod=d.get("filed"),
               crumbs_ld=[("Today", "/"), (title_plain, base), (parties, path)])

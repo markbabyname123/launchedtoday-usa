@@ -35,7 +35,7 @@
         <select name="kind"><option value="">All types</option><option value="raise">Form D filings (Just Raised)</option><option value="launch">Just launched</option></select>
         <button type="submit">Search</button>
       </form>
-      <div id="sres" class="small">Search is limited to public facts. Full offering amounts, filing history, and issuer contact fields need Pro (or the trial).</div>
+      <div id="sres" class="small">Search is limited to public facts. Full offering amounts, filing history, and issuer contact fields need Pro.</div>
     </section>
     <section class="block" id="saved"><h2>Saved searches</h2><div id="savedbox"></div></section>
     <section class="block" id="export"><h2>CSV export</h2>
@@ -57,7 +57,6 @@
     </section>
     <section class="block" id="keys"><h2>API access</h2><div id="keybox"></div></section>
     <section class="block" id="billing"><h2>Billing</h2>
-      <p class="small">Checkout uses Stripe test mode and will not take a real payment until live mode is approved.</p>
       <p>
         <button class="btn" data-plan="plus" data-iv="month">Plus $19 / month</button>
         <button class="btn outline" data-plan="plus" data-iv="year">Plus $190 / year</button>

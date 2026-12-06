@@ -37,6 +37,7 @@ HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
     f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_MEASUREMENT_ID}');</script>"
+    '<script src="/assets/funnel.js" defer></script>'
 )
 
 CSS = """
@@ -1891,27 +1892,27 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
             "<h1>Free to read, paid tools if you need them</h1>"
             '<p class="lead">The public directory, including company pages and the founders directory, stays free and open to search engines. '
             "Paid plans add saved searches, CSV export, digest preferences, full Form D details in the app, public contact fields from the filings, and API access on Pro. "
-            "New accounts get a 14-day Pro trial with no card. After the trial, the account stays free unless you upgrade. "
-            "Annual billing is 10 months' price (two months free). Stripe is in test mode until live payments are switched on. Email delivery of digests is off.</p>"
+            "A free account is free forever, with no card, no trial and no expiry. "
+            "Annual billing is 10 months' price (two months free). Payments are processed by Stripe. Email delivery of digests is off.</p>"
             '<div class="plans">'
             '<div class="plan"><h2>Free</h2><div class="price">$0</div><p class="small">The public site</p>'
             "<ul><li>Read the launches, Form D filings (Just Raised), state and industry hubs, and founders directory</li>"
-            "<li>One saved search if you create an account</li><li>No CSV export, digest preferences, or API</li></ul>"
+            "<li>Three saved searches if you create a free account</li><li>No CSV export, digest preferences, or API</li></ul>"
             '<a class="btn outline" href="/register/">Create a free account</a></div>'
             '<div class="plan"><h2>Plus</h2><div class="price">$19<span class="small">/month</span></div><p class="small">$190 a year</p>'
             "<ul><li>Everything in Free</li><li>25 saved searches</li><li>CSV export, up to 500 rows</li>"
             "<li>Daily or weekly digest preferences by industry, state, or keyword (email is off until delivery is turned on)</li></ul>"
-            '<a class="btn outline" href="/register/">Start a 14-day trial</a></div>'
+            '<a class="btn outline" href="/register/">Sign up free</a></div>'
             '<div class="plan feat"><h2>Pro</h2><div class="price">$39<span class="small">/month</span></div><p class="small">$390 a year</p>'
             "<ul><li>Everything in Plus</li><li>Full Form D details and filing history in the app and API</li>"
             "<li>Issuer phone and email where the public record lists them, labeled as such</li>"
             "<li>API access, 1,000 requests a day</li><li>CSV export up to 5,000 rows</li></ul>"
-            '<a class="btn" href="/register/">Start a 14-day trial</a></div></div>'
+            '<a class="btn" href="/register/">Sign up free</a></div></div>'
             '<p class="small" style="margin-top:1.5rem">Prices are set below Crunchbase Pro, which was $49 per user per month when billed annually '
             "($99 month-to-month) on Crunchbase's published pages as of September 2026. This directory covers only US public records "
             "(SEC Form D and public launch posts), not a global commercial database, so Plus is $19 and Pro is $39. "
             "PitchBook and CB Insights are enterprise tools with quote-only pricing, typically far higher, and are a different category. "
-            "Plus is $19 a month and Pro is $39 a month, with yearly billing at 10 months' price (two months free). Those prices are approved. Checkout stays in Stripe test mode until live payments are switched on.</p>"
+            "Plus is $19 a month and Pro is $39 a month, with yearly billing at 10 months' price (two months free). Those prices are approved.</p>"
             '<p class="small">A Form D is a notice of an exempt securities offering, not proof that a raise closed. '
             "Contact fields are copied from the public filing or launch post when they are present. They are not skip-traced. "
             "Not investment advice and not an offer of securities.</p>"
@@ -1920,7 +1921,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
     def app_pages(self):
         crumbs = [("Today", "/"), ("Pricing", "/pricing/")]
         self.page("/pricing/", "Pricing: Free, Plus and Pro", self.crumbs_html(crumbs) + self.pricing_body(),
-                  desc="LaunchedToday USA plans: the public US startup directory stays free. Plus is $19 a month for saved searches, CSV export and digest preferences. Pro is $39 a month for full Form D history, public contact fields, and API access. 14-day trial, no card.",
+                  desc="LaunchedToday USA plans: the public US startup directory stays free. Plus is $19 a month for saved searches, CSV export and digest preferences. Pro is $39 a month for full Form D history, public contact fields, and API access. Free account, no card.",
                   crumbs_ld=crumbs)
         self.page("/login/", "Sign in",
                   '<h1>Sign in</h1><p class="lead">Use the email and password for your LaunchedToday USA account.</p>'
@@ -1928,7 +1929,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                   '<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>'
                   '<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>'
                   '<p class="msg" id="msg"></p><p><button type="submit">Sign in</button></p>'
-                  '<p class="small"><a href="/register/" onclick="this.href=\'/register/\'+location.search">Create an account</a>. New accounts include a 14-day Pro trial, no card.</p></form>'
+                  '<p class="small"><a href="/register/" onclick="this.href=\'/register/\'+location.search">Create an account</a>. Free forever, no card.</p></form>'
                   '<script>function nextUrl(){const n=new URLSearchParams(location.search).get("next")||"";return /^\\/[a-z0-9]/i.test(n)?n:"/app/"}const f=document.getElementById("f"),msg=document.getElementById("msg");'
                   'f.onsubmit=async e=>{e.preventDefault();msg.textContent="";'
                   'const r=await fetch("/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({email:f.email.value,password:f.password.value})});'
@@ -1936,7 +1937,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                   noindex=True)
         self.page("/register/", "Create an account",
                   '<h1>Create an account</h1>'
-                  '<p class="lead">The public directory stays free to read. An account starts a 14-day trial of Pro with no card. After the trial, the account stays on the Free plan unless you upgrade.</p>'
+                  '<p class="lead">The public directory stays free to read. A free account is free forever: no card, no trial and no expiry. Upgrade any time for more.</p>'
                   '<form class="authbox" id="f">'
                   '<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>'
                   '<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required>'
@@ -2047,11 +2048,11 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <p>The public directory lists young US companies from public product-launch posts and SEC Form D filings. A Form D is a notice of an exempt securities offering. It is not proof that a company just launched, that a raise closed, or that an amount was received, beyond what the filing itself states. Listings are not investment advice and are not an offer to sell securities.</p>
 <p>Names, roles, addresses, and phone numbers come from those public records. We do not invent facts. We may leave out a record, shorten a page, or correct an obvious copy error.</p>
 <h2>Accounts</h2>
-<p>You must be at least 18, and provide a real email and a password you keep private. A new account includes a 14-day trial of the Pro tools with no card. After the trial the account stays on the Free plan unless you buy Plus or Pro. You may delete your account at any time from the workspace.</p>
+<p>You must be at least 18, and provide a real email and a password you keep private. A new account is free forever on the Free plan, with no card, no trial and no expiry, unless you buy Plus or Pro. You may delete your account at any time from the workspace.</p>
 <h2>Paid plans</h2>
-<p>Plus and Pro are billed by Stripe, monthly or yearly. Yearly billing is 10 months' price. Until live payments are switched on, checkout uses Stripe test mode and does not collect a real charge. Fees, if any, are non-refundable except where the law requires otherwise. You can cancel from the billing portal; access continues until the end of the paid period.</p>
+<p>Plus and Pro are billed by Stripe, monthly or yearly. Yearly billing is 10 months' price. Fees, if any, are non-refundable except where the law requires otherwise. You can cancel from the billing portal; access continues until the end of the paid period.</p>
 <h2>Investor Database</h2>
-<p>The Investor Database is a separate monthly subscription ($19 Search, $49 Contacts) billed by Stripe in US dollars. It renews each month until you cancel from Manage billing on the Investor Database page; access continues until the end of the paid period. Fees are non-refundable except where the law requires otherwise. It is not included in the 14-day trial or in Plus or Pro. The emails and details are compiled from public sources that the investor or firm published; verify before contacting, follow anti-spam and consent laws, do not resell or republish the data, and do not share your login.</p>
+<p>The Investor Database is a separate monthly subscription ($19 Search, $49 Contacts) billed by Stripe in US dollars. It renews each month until you cancel from Manage billing on the Investor Database page; access continues until the end of the paid period. Fees are non-refundable except where the law requires otherwise. It is not included in the free plan, Plus or Pro. The emails and details are compiled from public sources that the investor or firm published; verify before contacting, follow anti-spam and consent laws, do not resell or republish the data, and do not share your login.</p>
 <p>A funders directory is available without a subscription at <a href="/funders/">/funders/</a>. It shows published emails for 100 listings. The other published emails are in the Investor Database described above.</p>
 <h2>Acceptable use</h2>
 <p>Do not try to break the site, scrape it in a way that overloads it, share an account or API key, or use contact details from a filing to send unlawful marketing, including calls or texts that the federal Do Not Call rules or similar consent laws would not allow. Public-record phone numbers are issuer numbers as filed, not a license to contact someone.</p>

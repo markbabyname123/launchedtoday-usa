@@ -555,6 +555,16 @@ class Site:
         self.featured = load_json(os.path.join(DATA, "featured.json"), {})
         self.ads = load_json(os.path.join(DATA, "ads.json"), {})
 
+    def _x_investors_n(self):
+        """Count of verified X handles; used in the header tagline and the /investors/ jump button."""
+        if getattr(self, "_x_n", None) is None:
+            src = os.path.join(DATA, "venture-investors-x.json")
+            try:
+                self._x_n = len(json.loads(open(src, encoding="utf-8").read())["items"])
+            except (OSError, KeyError, TypeError, json.JSONDecodeError):
+                self._x_n = 0
+        return self._x_n
+
     # ---------- layout ----------
     def page(self, path, title, body, desc=None, ld=None, crumbs_ld=None, noindex=False, lastmod=None):
         if noindex:
@@ -577,13 +587,19 @@ class Site:
         ld_html = ""
         if graph:
             ld_html = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": graph}, separators=(",", ":")) + "</script>"
+        n_x = self._x_investors_n()
+        x_tagline = (
+            f'<p class="tagline"><a href="/investors/#x-investors">Venture investors on X ({n_x} verified handles)</a></p>'
+            if n_x else ""
+        )
         html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(full_title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{SITE_URL}{path}">
 <meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{h(full_title)}"><meta name="twitter:description" content="{h(desc)}">{robots_meta}
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <div class="taglines"><p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p>
-<p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p></div></div>
+<p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p>
+{x_tagline}</div></div>
 <div class="navrow"><div class="nav-destinations" aria-label="Main destinations"><a class="btn dest dest-launch" href="/launches/">Just launched</a><a class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a><a class="btn dest dest-invest" href="/investors/">Investors</a></div>
 <nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/#x-investors">Investors on X</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">

@@ -51,7 +51,7 @@ if 'id="x-investors"' not in inv:
     errors.append("investors page is missing id=x-investors")
 # The X section and jump button must sit near the top, before the main directory table.
 h1_pos = inv.find('id="investors-top"')
-btn_pos = inv.find('Venture investors on X (')
+btn_pos = inv.find('href="#x-investors">Venture investors on X (')
 x_pos = inv.find('id="x-investors"')
 app_pos = inv.find('id="inv-app"')
 if h1_pos == -1 or btn_pos == -1 or x_pos == -1 or app_pos == -1:
@@ -85,6 +85,19 @@ tag_pos = home_header.find("Young US startups that just launched, and young US c
 fun_pos = home_header.find("And a directory of venture backed funders, with emails.")
 if tag_pos == -1 or fun_pos == -1 or fun_pos < tag_pos:
     errors.append("funders tagline is missing or not below the main tagline")
+x_tag = '<p class="tagline"><a href="/investors/#x-investors">Venture investors on X ('
+x_pos = home_header.find(x_tag)
+if x_pos == -1 or "verified handles)</a></p>" not in home_header:
+    errors.append("homepage header is missing the Venture investors on X tagline under the funders directory link")
+elif x_pos < fun_pos:
+    errors.append("Venture investors on X tagline is not under the funders directory link")
+else:
+    fun_html = '<p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p>'
+    fun_end = home_header.find(fun_html)
+    if fun_end != -1:
+        between = home_header[fun_end + len(fun_html):x_pos].strip()
+        if between:
+            errors.append("Venture investors on X tagline is not directly under the funders directory link")
 if "Compiled from public sources; verify before contacting" not in funders or "Last updated" not in funders:
     errors.append("funders page is missing the disclaimer or Last updated date")
 if "published on the firm" not in funders:

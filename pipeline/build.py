@@ -31,7 +31,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261206-07"
+CSS_VERSION = "20261206-08"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -171,6 +171,7 @@ section.block>h2{margin-bottom:.35rem}
 .hub-panel[hidden]{display:none}
 .hub-panel h2{margin:.25rem 0 .5rem}
 @media(max-width:600px){.hub-tab{flex:1 1 100%}}
+.hub-db{margin:.2rem 0 1rem;font-size:.95rem;max-width:60rem}
 """
 
 
@@ -1488,6 +1489,31 @@ class Site:
         )
         return "".join(parts)
 
+    def _investor_db_email_count(self, items=None):
+        """Count of paid Investor Database listings that have a published email.
+
+        Uses the contact-stripped flags in data/investors.json (has_em plus team_em),
+        which are the in-repo projection of the paid D1 database. The addresses
+        themselves are not in this file and must stay out of public HTML and JSON.
+        This counts listings (a firm or person with an email, plus team members that
+        exist only in the paid set), not unique addresses. Overlap with the 100 free
+        funder emails cannot be measured exactly from public files, so callers must
+        not phrase this as 'N more'.
+        """
+        if items is None:
+            src = os.path.join(DATA, "investors.json")
+            items = json.loads(open(src, encoding="utf-8").read())["items"]
+        n = sum(1 for i in items if i.get("has_em")) + sum(i.get("team_em", 0) for i in items)
+        if n < 1:
+            raise SystemExit("investors.json has no has_em/team_em flags; cannot state an Investor Database email count")
+        return n
+
+    def _investor_db_line(self, n=None):
+        if n is None:
+            n = self._investor_db_email_count()
+        return (f'<p class="hub-db" id="hub-db">{n:,} investors with a published email in the '
+                f'<a href="/investor-database/">Investor Database</a>.</p>')
+
     def investors_page(self):
         """Free US investor directory: static shell, client-side filters over /investors/data.json. No emails or phones in public files."""
         src = os.path.join(DATA, "investors.json")
@@ -1503,7 +1529,7 @@ class Site:
         self.inv_updated = d["updated"]
         updated = date.fromisoformat(d["updated"]).strftime("%B %-d, %Y")
         n = len(items)
-        n_em = sum(1 for i in items if i.get("has_em")) + sum(i.get("team_em", 0) for i in items)
+        n_em = self._investor_db_email_count(items)
         x_section, n_x = self._venture_investors_x_section()
         f = self._funders_load()
         n_f, n_f_em = f["n"], f["n_with"]
@@ -1517,6 +1543,7 @@ class Site:
             for k, lab in tabs)
         body = f"""<h1 id="investors-top">US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders</h1>
 <div class="hub-tabs" id="hub-tabs" role="tablist" aria-label="Investor lists">{tabs_html}</div>
+{self._investor_db_line(n_em)}
 <noscript><style>.hub-panel[hidden]{{display:block}}</style></noscript>
 <p class="lead">Three free lists of US investors for early-stage founders. <strong>With emails</strong> shows the {n_f_em} funders and angels that published an email on their own site, from a funders directory of {n_f:,} listings. <strong>Full directory</strong> has {n:,} US venture funds, accelerators, angel networks, and individual angels, tagged by sector, stage, location, check size, and whether they back pre-revenue or solo founders. <strong>On X</strong> lists {n_x} venture investors with verified X profile URLs.</p>
 <section id="emails" class="hub-panel" role="tabpanel" aria-labelledby="tab-emails">
@@ -1654,6 +1681,7 @@ class Site:
         body = f"""{self.crumbs_html([("Today", "/"), ("Funders", "/funders/")])}
 <h1>Directory of venture backed funders, with emails</h1>
 <p class="lead">{n:,} listings from {n_firms:,} US venture funds, micro-VCs, accelerators, angel networks, and angels in {n_states} states and DC. Each listing has a name, firm, focus, website, and a link to the firm or investor&rsquo;s own page. Published emails are shown here for {n_em} of the listings. For the others, use Email in Investor Database. Search and filter by type, sector, stage, and state. This list is also the first tab of the <a href="/investors/">investors hub</a>.</p>
+{self._investor_db_line()}
 {self._funders_disclaimer()}
 {self._funders_app(False)}{f["noscript"]}
 <p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. We remove any entry on request.</p>

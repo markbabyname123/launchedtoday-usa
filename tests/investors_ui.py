@@ -89,6 +89,11 @@ with sync_playwright() as p:
         check(f"{label}: three tabs under the H1", tabs.count() == 3 and tabs.all_inner_texts()[0].startswith("With emails") and tabs.all_inner_texts()[1].startswith("Full directory") and tabs.all_inner_texts()[2].startswith("On X"), str(tabs.all_inner_texts()))
         check(f"{label}: tabs sit right under the H1", 0 <= pg.locator("#tab-emails").bounding_box()["y"] - pg.locator("h1").first.bounding_box()["y"] - pg.locator("h1").first.bounding_box()["height"] < 40)
         check(f"{label}: default tab is With emails and only that panel shows", visible_panels(pg) == ["emails"] and pg.get_attribute("#tab-emails", "aria-selected") == "true", str(visible_panels(pg)))
+        db = pg.locator("#hub-db")
+        check(f"{label}: Investor Database count line is visible under the tabs", db.count() == 1 and db.is_visible() and db.bounding_box()["y"] > pg.locator("#hub-tabs").bounding_box()["y"], str(db.bounding_box()))
+        mdb = re.search(r"([\d,]+) investors with a published email", db.inner_text())
+        n_db = int(mdb.group(1).replace(",", "")) if mdb else 0
+        check(f"{label}: Investor Database count is a real non-zero number and links to the paid page", n_db > 0 and db.locator("a[href='/investor-database/']").count() == 1, db.inner_text())
         n_em, n_dir, n_x = tab_count(pg, "emails"), tab_count(pg, "directory"), tab_count(pg, "x-investors")
         check(f"{label}: tab counts are non-zero", n_em > 0 and n_dir > 0 and n_x > 0, f"{n_em}/{n_dir}/{n_x}")
         # emails panel: default shows only listings with a published email
@@ -141,6 +146,10 @@ with sync_playwright() as p:
     pg = b.new_page(); pg.goto(BASE + "/funders/"); pg.wait_for_selector("#fd-list li")
     c0 = pg.inner_text("#fd-count"); pg.fill("#fd-q", "ventures"); c1 = pg.inner_text("#fd-count")
     check("/funders/ still works as its own page and search updates the count", c0 != c1 and not pg.is_checked("#fd-em"), f"{c0} -> {c1}")
+    db = pg.locator("#hub-db")
+    mdb = re.search(r"([\d,]+) investors with a published email", db.inner_text()) if db.count() else None
+    n_db = int(mdb.group(1).replace(",", "")) if mdb else 0
+    check("/funders/ shows the Investor Database count line with a real number and link", db.count() == 1 and db.is_visible() and n_db > 0 and db.locator("a[href='/investor-database/']").count() == 1, db.inner_text() if db.count() else "missing")
     pg.close()
     pg = b.new_page(); pg.goto(BASE + "/")
     nav = pg.locator("nav[aria-label=Primary] a[href='/investors/']")

@@ -84,6 +84,19 @@ if 'id="fd-q"' not in inv or "/assets/funders.js" not in inv or "/assets/investo
     errors.append("investors hub is missing the funders search or the hub script")
 if "/investor-database/" not in inv:
     errors.append("investors hub is missing the Investor Database link")
+try:
+    _n_db = sum(1 for _i in _d["items"] if _i.get("has_em")) + sum(_i.get("team_em", 0) for _i in _d["items"])
+    _db_line = f'{_n_db:,} investors with a published email in the <a href="/investor-database/">Investor Database</a>.'
+    if _n_db < 1:
+        errors.append("investors.json has no has_em/team_em flags; Investor Database count cannot be checked")
+    elif f'<p class="hub-db" id="hub-db">{_db_line}</p>' not in inv:
+        errors.append("investors hub is missing the Investor Database count line, or the number does not match the data")
+    else:
+        _after_tabs = inv[inv.find("</div>", inv.find('id="hub-tabs"')):inv.find('id="emails"')]
+        if f'<p class="hub-db" id="hub-db">{_db_line}</p>' not in _after_tabs:
+            errors.append("Investor Database count line is not right under the hub tabs")
+except Exception as _dbe:
+    errors.append(f"investors hub Investor Database count could not be checked: {_dbe}")
 if 'href="/investors/">Investors</a><a href="/advertise/"' not in inv:
     errors.append("header nav is missing the Investors link to the hub")
 if 'href="/investors/#x-investors">Investors on X</a><a href="/advertise/"' in inv:
@@ -192,6 +205,14 @@ try:
         errors.append("funders page is missing search or filter controls")
     if "/investor-database/" not in funders:
         errors.append("funders page is missing the Investor Database link")
+    try:
+        _inv_items = _j.loads(read("investors/data.json"))["items"]
+        _n_db_f = sum(1 for _i in _inv_items if _i.get("has_em")) + sum(_i.get("team_em", 0) for _i in _inv_items)
+        _db_line_f = f'{_n_db_f:,} investors with a published email in the <a href="/investor-database/">Investor Database</a>.'
+        if f'<p class="hub-db" id="hub-db">{_db_line_f}</p>' not in funders:
+            errors.append("funders page is missing the Investor Database count line, or the number does not match the data")
+    except Exception as _dbe2:
+        errors.append(f"funders Investor Database count could not be checked: {_dbe2}")
 except Exception as _e:
     errors.append(f"funders/data.json invalid: {_e}")
 

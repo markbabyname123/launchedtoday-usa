@@ -31,7 +31,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261206-05"
+CSS_VERSION = "20261206-06"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -677,7 +677,7 @@ class Site:
 <div class="nav-actions" aria-label="Account and plans">
 <a class="btn" href="/pricing/">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>
-<a class="btn outline" href="/app/">Sign in</a>
+<a class="btn" href="/app/">Sign in</a>
 <a class="btn" href="/register/">Sign up</a>
 </div>
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies or cities" aria-label="Search companies, products, or cities"><button type="submit">Search</button></form></div></div></header>

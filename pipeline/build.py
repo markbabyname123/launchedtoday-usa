@@ -30,7 +30,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261205-5"
+CSS_VERSION = "20261205-6"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -1301,7 +1301,7 @@ class Site:
 <h2>Plans</h2>
 <p class="small">Subscriptions are billed monthly in US dollars by Stripe and renew until you cancel. Cancel any time from Manage billing on this page.</p>
 <div class="inv-plan-grid">
-<div class="inv-plan"><h3>Free</h3><p class="price">$0</p><ul><li>Basic investor directory at <a href="/investors/">/investors/</a></li><li>Firms and angels with filters</li><li>A smaller free funders directory with published emails at <a href="/funders/">/funders/</a></li></ul><a class="btn-s" href="/funders/">Open the free funders directory</a></div>
+<div class="inv-plan"><h3>Free</h3><p class="price">$0</p><ul><li>Basic investor directory at <a href="/investors/">/investors/</a></li><li>Firms and angels with filters</li><li>A free funders directory with published emails at <a href="/funders/">/funders/</a></li></ul><a class="btn-s" href="/funders/">Open the free funders directory</a></div>
 <div class="inv-plan"><h3>Investor Search</h3><p class="price">$19<span>/month</span></p><ul><li>Full database, including partners and angel-network leaders</li><li>Advanced search and filters</li><li>Emails shown as &ldquo;on file&rdquo;</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_search">Choose Search</button></div>
 <div class="inv-plan inv-plan-hi"><h3>Investor Contacts</h3><p class="price">$49<span>/month</span></p><ul><li>Everything in Search</li><li>Published emails and phones, with the source page for each</li><li>CSV export of any filtered list</li></ul><button type="button" class="btn-s btn-form" data-buy="inv_contacts">Choose Contacts</button></div>
 <div class="inv-plan inv-plan-soon"><h3>Fundraising CRM</h3><p class="price">$99<span>/month</span></p><ul><li>Saved lists and investor alerts</li><li>Outreach tracker</li></ul><p class="small"><strong>Coming soon.</strong> Not for sale yet.</p></div>
@@ -1320,82 +1320,57 @@ class Site:
 
 
     def funders_page(self):
-        """Free US funders directory with published emails. Static cards plus client-side filters."""
+        """Free US funders directory with published emails. Rows load from /funders/data.json and render in the browser."""
         src = os.path.join(DATA, "funders.json")
         if not os.path.exists(src):
             raise SystemExit("data/funders.json is missing")
-        d = json.loads(open(src, encoding="utf-8").read())
+        raw = open(src, encoding="utf-8").read()
+        d = json.loads(raw)
         items = d["items"]
         email_re = re.compile(r"^[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}$", re.I)
+        seen_em = set()
         for i in items:
-            if not (i.get("name") and i.get("website") and i.get("emails")):
+            if not (i.get("n") and i.get("w") and i.get("em")):
                 raise SystemExit(f"funders.json item {i.get('id')} is missing name, website, or email")
-            for em in i["emails"]:
-                if not email_re.match(em.get("address") or "") or not (em.get("source_url") or "").startswith("http"):
+            for em in i["em"]:
+                if not email_re.match(em.get("a") or "") or not (em.get("u") or "").startswith("http"):
                     raise SystemExit(f"funders.json item {i.get('id')} has a missing or invalid email or source URL")
-        self.write("/funders/data.json", json.dumps(d, ensure_ascii=False, separators=(",", ":")))
+                if em["a"].lower() in seen_em:
+                    raise SystemExit(f"funders.json has a duplicate email: {em['a']}")
+                seen_em.add(em["a"].lower())
+        self.write("/funders/data.json", raw)
         updated = date.fromisoformat(d["updated"]).strftime("%B %-d, %Y")
         n = len(items)
-        types = sorted({t for i in items for t in i.get("types") or []})
-        states = sorted({i["state"] for i in items if i.get("state")})
-        sectors = sorted({s for i in items for s in i.get("sectors") or []})
-        stages = sorted({s for i in items for s in i.get("stages") or []})
-        type_opts = "".join(f'<option value="{h(t)}">{h(t)}</option>' for t in types)
-        state_opts = "".join(f'<option value="{h(s)}">{h(s)}</option>' for s in states)
-        sec_chips = "".join(f'<button type="button" class="chip" data-val="{h(s)}" aria-pressed="false">{h(s)}</button>' for s in sectors)
-        stg_chips = "".join(f'<button type="button" class="chip" data-val="{h(s)}" aria-pressed="false">{h(s)}</button>' for s in stages)
-        cards = []
+        n_em = sum(len(i["em"]) for i in items)
+        n_firms = len({(i.get("f") or i["n"]).lower() for i in items})
+        n_states = len({i["st"] for i in items if i.get("st")})
+        firm_links = {}
         for i in items:
-            typ = (i.get("types") or [""])[0]
-            loc = ", ".join(x for x in (i.get("city"), i.get("state")) if x)
-            firm = i.get("firm") or ""
-            firm_bit = ""
-            if firm and firm != i["name"]:
-                firm_bit = f'<p class="inv-role">{h(firm)}</p>'
-            focus = i.get("focus") or ""
-            focus_bit = f'<p class="inv-facts">{h(focus)}</p>' if focus else ""
-            loc_bit = f'<p class="inv-meta">{h(loc)}</p>' if loc else ""
-            mail_bits = []
-            for em in i["emails"]:
-                mail_bits.append(
-                    f'<p class="inv-src">Email: <a href="mailto:{h(em["address"])}">{h(em["address"])}</a>. '
-                    f'{h(em["source"])}: <a href="{h(em["source_url"])}" rel="nofollow noopener" target="_blank">{h(em["source_url"])}</a>.</p>'
-                )
-            q = " ".join(filter(None, [
-                i["name"], firm, typ, focus, loc, i.get("website") or "",
-                " ".join(e["address"] for e in i["emails"]),
-            ]))
-            type_tag = f'<span class="tag t-type">{h(typ)}</span>' if typ else ""
-            cards.append(
-                f'<li class="inv-card" data-q="{h(q)}" data-ty="{h(typ)}" data-st="{h(i.get("state") or "")}" '
-                f'data-sec="{"|".join(i.get("sectors") or [])}" data-stg="{"|".join(i.get("stages") or [])}">'
-                f'<div class="inv-h"><h3>{h(i["name"])}</h3>{type_tag}</div>'
-                f'{firm_bit}{focus_bit}{loc_bit}{"".join(mail_bits)}'
-                f'<div class="inv-btns"><a class="btn-s" href="{h(i["website"])}" rel="nofollow noopener" target="_blank">Website</a></div>'
-                f"</li>"
-            )
+            firm_links.setdefault((i.get("f") or i["n"]), i["w"])
+        noscript = "<noscript><p>This directory needs JavaScript for search, filters, and emails. Firms and investors listed: " + "; ".join(
+            f'<a href="{h(w)}" rel="nofollow noopener">{h(nm)}</a>' for nm, w in sorted(firm_links.items(), key=lambda kv: kv[0].lower())) + ".</p></noscript>"
         body = f"""{self.crumbs_html([("Today", "/"), ("Funders", "/funders/")])}
 <h1>Directory of venture backed funders with emails</h1>
-<p class="lead">{n} US venture funds, accelerators, angel networks, and angels, each with a name, firm, focus, website, and a contact email published on their own site. Search and filter by type, sector, stage, and state.</p>
-<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Every email in this directory was published on the firm or investor&rsquo;s own website, and the source link is the page where it appeared. Nothing is guessed, and emails are not taken from logged-in sites or LinkedIn. Follow anti-spam and consent laws if you write to anyone listed here. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. A larger paid Investor Database is at <a href="/investor-database/">/investor-database/</a>. See <a href="/about/">sources and method</a>.</p>
+<p class="lead">{n:,} listings from {n_firms:,} US venture funds, micro-VCs, accelerators, angel networks, and angels in {n_states} states and DC. Each listing has a name, firm, focus, website, and a contact email published on that firm or investor&rsquo;s own site, with a link to the page where it appeared. Search and filter by type, sector, stage, and state.</p>
+<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Every one of the {n_em:,} emails here was published on the firm or investor&rsquo;s own website and was found on the linked page when the list was checked. Some are general inboxes such as info@ or hello@, and some are partner or team addresses from a team page. Nothing is guessed, and nothing comes from logged-in sites, LinkedIn, or paid data tools. Only firms with a US location shown on their own site are listed. Follow anti-spam and consent laws if you write to anyone listed here. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
 <div id="fd-app">
 <div class="inv-controls">
 <label class="inv-f inv-q"><span>Search</span><input type="search" id="fd-q" placeholder="Name, firm, focus, email, city, or state" autocomplete="off"></label>
-<label class="inv-f"><span>Type</span><select id="fd-ty"><option value="">All types</option>{type_opts}</select></label>
-<label class="inv-f"><span>State</span><select id="fd-st"><option value="">All states</option>{state_opts}</select></label>
+<label class="inv-f"><span>Listing</span><select id="fd-ent"><option value="">Firms and people</option><option value="Firm">Firms</option><option value="Person">People at firms or angels</option></select></label>
+<label class="inv-f"><span>Type</span><select id="fd-ty"><option value="">All types</option></select></label>
+<label class="inv-f"><span>State</span><select id="fd-st"><option value="">All states</option></select></label>
 </div>
-<fieldset class="inv-fs"><legend>Sector (pick any)</legend><div id="fd-sec" class="chips">{sec_chips}</div></fieldset>
-<fieldset class="inv-fs"><legend>Stage (pick any)</legend><div id="fd-stg" class="chips">{stg_chips}</div></fieldset>
-<p class="inv-bar"><strong id="fd-count" aria-live="polite">{n} funders</strong> <button type="button" id="fd-reset" class="btn-s">Reset filters</button></p>
-<ul id="fd-list" class="inv-list">
-{"".join(cards)}
-</ul>
+<fieldset class="inv-fs"><legend>Sector (pick any)</legend><div id="fd-sec" class="chips"></div></fieldset>
+<fieldset class="inv-fs"><legend>Stage (pick any)</legend><div id="fd-stg" class="chips"></div></fieldset>
+<p class="inv-bar"><strong id="fd-count" aria-live="polite">Loading the directory\u2026</strong> <button type="button" id="fd-reset" class="btn-s">Reset filters</button></p>
+<ul id="fd-list" class="inv-list"></ul>
 <p id="fd-empty" class="small" hidden>No funders match these filters. Try removing one.</p>
-</div>
-<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. We remove any entry on request.</p>
+<p class="inv-morewrap"><button type="button" id="fd-more" class="btn-more" hidden>Show more</button></p>
+</div>{noscript}
+<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. We remove any entry on request. A larger paid Investor Database is at <a href="/investor-database/">/investor-database/</a>.</p>
 <script src="/assets/funders.js?v={CSS_VERSION}" defer></script>"""
         self.page("/funders/", "Directory of venture backed funders with emails", body,
-                  desc=f"Free, searchable directory of {n} US venture funds, accelerators, angel networks, and angels, each with a published contact email, a link to the page where the email appeared, a website, and focus. Compiled from public sources.",
+                  desc=f"Free, searchable US directory of {n:,} listings from {n_firms:,} venture funds, micro-VCs, accelerators, angel networks, and angels, each with a contact email published on their own site and a link to the source page. Compiled from public sources.",
                   crumbs_ld=[("Home", "/"), ("Funders", "/funders/")], lastmod=d["updated"])
 
     def robots(self):
@@ -1756,7 +1731,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 <p>Plus and Pro are billed by Stripe, monthly or yearly. Yearly billing is 10 months' price. Until live payments are switched on, checkout uses Stripe test mode and does not collect a real charge. Fees, if any, are non-refundable except where the law requires otherwise. You can cancel from the billing portal; access continues until the end of the paid period.</p>
 <h2>Investor Database</h2>
 <p>The Investor Database is a separate monthly subscription ($19 Search, $49 Contacts) billed by Stripe in US dollars. It renews each month until you cancel from Manage billing on the Investor Database page; access continues until the end of the paid period. Fees are non-refundable except where the law requires otherwise. It is not included in the 14-day trial or in Plus or Pro. The emails and details are compiled from public sources that the investor or firm published; verify before contacting, follow anti-spam and consent laws, do not resell or republish the data, and do not share your login.</p>
-<p>A smaller free funders directory, limited to emails published on a firm or investor&rsquo;s own site, is available without a subscription at <a href="/funders/">/funders/</a>.</p>
+<p>A free funders directory, limited to emails published on a firm or investor&rsquo;s own site, is available without a subscription at <a href="/funders/">/funders/</a>.</p>
 <h2>Acceptable use</h2>
 <p>Do not try to break the site, scrape it in a way that overloads it, share an account or API key, or use contact details from a filing to send unlawful marketing, including calls or texts that the federal Do Not Call rules or similar consent laws would not allow. Public-record phone numbers are issuer numbers as filed, not a license to contact someone.</p>
 <h2>No warranty</h2>

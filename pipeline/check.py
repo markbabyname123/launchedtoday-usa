@@ -57,26 +57,28 @@ if tag_pos == -1 or fun_pos == -1 or fun_pos < tag_pos:
     errors.append("funders tagline is missing or not below the main tagline")
 if "Compiled from public sources; verify before contacting" not in funders or "Last updated" not in funders:
     errors.append("funders page is missing the disclaimer or Last updated date")
-if "Published on the firm" not in funders and "Published on their own site" not in funders:
-    errors.append("funders page is missing email source notes")
+if "published on the firm" not in funders:
+    errors.append("funders page is missing the email source note")
 try:
     import json as _fj
     _fd = _fj.loads(read("funders/data.json"))
     _items = _fd["items"]
-    if not (20 <= len(_items) <= 209):
+    if not (500 <= len(_items) <= 5000):
         errors.append(f"funders data count out of range: {len(_items)}")
+    _seen = set()
     for _it in _items:
-        if not _it.get("name") or not _it.get("website") or not _it.get("emails"):
+        if not _it.get("n") or not _it.get("w") or not _it.get("em"):
             errors.append("funders item missing name, website, or email")
             break
-        for _em in _it["emails"]:
-            if "@" not in (_em.get("address") or "") or not (_em.get("source_url") or "").startswith("http"):
+        for _em in _it["em"]:
+            if "@" not in (_em.get("a") or "") or not (_em.get("u") or "").startswith("http"):
                 errors.append("funders item has a missing or invalid email or source URL")
                 break
+            if _em["a"].lower() in _seen:
+                errors.append("funders data has a duplicate email")
+            _seen.add(_em["a"].lower())
     if 'id="fd-q"' not in funders or 'id="fd-ty"' not in funders or "/assets/funders.js" not in funders:
         errors.append("funders page is missing search or filter controls")
-    if funders.count("mailto:") < len(_items):
-        errors.append("funders page is missing visible mailto links")
 except Exception as _e:
     errors.append(f"funders/data.json invalid: {_e}")
 

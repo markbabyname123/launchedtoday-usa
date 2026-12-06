@@ -243,9 +243,13 @@ if '<ul class="list">' in hiring_html:
 home_nav = read("index.html")
 if "nav-actions" not in home_nav:
     errors.append("header is missing the account button group")
-for label, href in (("Pricing", "/pricing/"), ("Email alerts", "/alerts/"), ("Sign in", "/app/")):
+for label, href in (("Pricing", "/pricing/"), ("Email alerts", "/alerts/"), ("Sign up", "/register/")):
     if f'class="btn" href="{href}">{label}</a>' not in home_nav:
         errors.append(f"header is missing a solid {label} button")
+if 'class="btn outline" href="/app/">Sign in</a>' not in home_nav:
+    errors.append("header is missing a secondary Sign in button")
+if 'href="/app/">Sign in</a>' not in home_nav or home_nav.split('href="/app/">Sign in</a>', 1)[-1].lstrip()[: len('class="btn" href="/register/">Sign up</a>') + 3].find('href="/register/">Sign up</a>') < 0:
+    errors.append("Sign up is not placed next to Sign in")
 if "nav-chip" in home_nav:
     errors.append("header still uses outlined chips instead of solid buttons")
 if 'class="nav-destinations"' not in home_nav:
@@ -292,6 +296,8 @@ if "overflow-x:hidden" not in css:
     errors.append("pages are missing overflow-x protection")
 if ".nav-destinations" not in css or "dest-invest" not in css:
     errors.append("header CSS is missing the destination buttons")
+if "dest-raise{background:var(--accent)" in css or "dest-invest{background:var(--primary)" in css:
+    errors.append("Form D or Investors destination buttons do not match the dark Just launched style")
 if "margin-left:1.5rem" not in css or "margin-top:1.25rem" not in css:
     errors.append("destination buttons are missing an explicit spacing margin")
 

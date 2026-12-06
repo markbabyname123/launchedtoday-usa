@@ -31,7 +31,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261206-04"
+CSS_VERSION = "20261206-05"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -56,9 +56,9 @@ header.site{border-bottom:2px solid var(--fg)}
 .navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem;min-width:0;max-width:100%}
 .nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem;flex:1 1 100%;min-width:0;max-width:100%}
 .nav-destinations a.btn{margin:0;min-height:2.5rem;height:auto;padding:.5rem 1rem;font-weight:700;font-size:.95rem;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex:0 1 auto}
-.nav-destinations a.dest-launch,.nav-destinations a.dest-companies,.nav-destinations a.dest-merged,.nav-destinations a.dest-acquired,.nav-destinations a.dest-hiring{background:var(--fg);color:var(--bg);border:1.5px solid var(--fg)}
-.nav-destinations a.dest-raise{background:var(--accent);color:var(--afg);border:1.5px solid var(--afg);margin-left:1.5rem}
-.nav-destinations a.dest-invest{background:var(--primary);color:var(--pfg);border:1.5px solid var(--primary);margin-left:1.5rem}
+.nav-destinations a.dest-launch,.nav-destinations a.dest-companies,.nav-destinations a.dest-merged,.nav-destinations a.dest-acquired,.nav-destinations a.dest-hiring,.nav-destinations a.dest-raise,.nav-destinations a.dest-invest{background:var(--fg);color:var(--bg);border:1.5px solid var(--fg)}
+.nav-destinations a.dest-raise{margin-left:1.5rem}
+.nav-destinations a.dest-invest{margin-left:1.5rem}
 .nav-destinations a.dest-raise,.nav-destinations a.dest-invest{margin-left:0}
 .nav-destinations a.btn:hover{filter:brightness(1.08);color:inherit}
 .nav-destinations a.btn[aria-current="page"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
@@ -67,8 +67,11 @@ nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-
 .nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin-left:auto;padding-left:1.15rem;border-left:2px solid var(--fg)}
 .nav-actions a.btn{margin:0;text-decoration:none;font-weight:600;font-size:.9rem;height:2.25rem;padding:0 1rem;border-radius:.5rem;display:inline-flex;align-items:center;white-space:nowrap;background:var(--primary);color:var(--pfg);border:1.5px solid var(--primary)}
 .nav-actions a.btn:hover{filter:brightness(1.08);color:var(--pfg)}
+.nav-actions a.btn.outline{background:var(--bg);color:var(--fg);border:1.5px solid var(--fg)}
+.nav-actions a.btn.outline:hover{filter:brightness(.97);color:var(--fg)}
 @media(max-width:720px){
 .nav-actions{border-left:0;padding-left:0;margin-left:0;width:100%;padding-top:.75rem;border-top:2px solid var(--fg);gap:.85rem}
+.nav-actions a.btn{flex:1 1 calc(50% - .85rem);justify-content:center}
 .nav-destinations{width:100%;gap:.75rem}
 .nav-destinations a.btn{min-height:2.75rem;flex:1 1 calc(50% - .75rem);max-width:100%;margin-left:0;white-space:normal;line-height:1.2;padding:.45rem .7rem;text-align:center}
 .nav-destinations a.dest-raise,.nav-destinations a.dest-invest{margin-left:0;margin-top:1.25rem}
@@ -674,7 +677,8 @@ class Site:
 <div class="nav-actions" aria-label="Account and plans">
 <a class="btn" href="/pricing/">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>
-<a class="btn" href="/app/">Sign in</a>
+<a class="btn outline" href="/app/">Sign in</a>
+<a class="btn" href="/register/">Sign up</a>
 </div>
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies or cities" aria-label="Search companies, products, or cities"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>

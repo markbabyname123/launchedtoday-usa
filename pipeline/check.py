@@ -17,7 +17,7 @@ def read(rel):
 
 
 HUBS = ["recently-funded/", "startups-hiring/", "roundups/", "state/ny/", "state/ca/",
-        "healthcare-startups/", "fintech-startups/", "ai-startups/", "founders/", "pricing/", "investors/"]
+        "healthcare-startups/", "fintech-startups/", "ai-startups/", "founders/", "pricing/", "investors/", "funders/"]
 NOINDEX = ["search/", "export/", "subscribe/thanks/", "app/", "login/", "register/", "reset/", "verify/"]
 
 for p in ["index.html", "about/index.html", "archive/index.html", "launches/index.html",
@@ -44,6 +44,41 @@ if "/investor-database/" not in read("investor-database/index.html") and not rea
     errors.append("missing investor-database page")
 if "/investors/" not in read("index.html"):
     errors.append("home page nav is missing the Investors link")
+
+funders = read("funders/index.html")
+if "And a directory of venture backed funders with emails." not in read("index.html"):
+    errors.append("homepage header is missing the funders tagline line")
+if '<p class="tagline"><a href="/funders/">And a directory of venture backed funders with emails.</a></p>' not in read("index.html"):
+    errors.append("funders tagline is not a link to /funders/")
+home_header = read("index.html")
+tag_pos = home_header.find("Young US startups that just launched, and young US companies that just filed a Form D offering notice.")
+fun_pos = home_header.find("And a directory of venture backed funders with emails.")
+if tag_pos == -1 or fun_pos == -1 or fun_pos < tag_pos:
+    errors.append("funders tagline is missing or not below the main tagline")
+if "Compiled from public sources; verify before contacting" not in funders or "Last updated" not in funders:
+    errors.append("funders page is missing the disclaimer or Last updated date")
+if "Published on the firm" not in funders and "Published on their own site" not in funders:
+    errors.append("funders page is missing email source notes")
+try:
+    import json as _fj
+    _fd = _fj.loads(read("funders/data.json"))
+    _items = _fd["items"]
+    if not (20 <= len(_items) <= 209):
+        errors.append(f"funders data count out of range: {len(_items)}")
+    for _it in _items:
+        if not _it.get("name") or not _it.get("website") or not _it.get("emails"):
+            errors.append("funders item missing name, website, or email")
+            break
+        for _em in _it["emails"]:
+            if "@" not in (_em.get("address") or "") or not (_em.get("source_url") or "").startswith("http"):
+                errors.append("funders item has a missing or invalid email or source URL")
+                break
+    if 'id="fd-q"' not in funders or 'id="fd-ty"' not in funders or "/assets/funders.js" not in funders:
+        errors.append("funders page is missing search or filter controls")
+    if funders.count("mailto:") < len(_items):
+        errors.append("funders page is missing visible mailto links")
+except Exception as _e:
+    errors.append(f"funders/data.json invalid: {_e}")
 
 home = read("index.html")
 if "Just launched" not in home or "New Form D filings" not in home:

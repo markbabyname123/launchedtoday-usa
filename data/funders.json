@@ -1,0 +1,2743 @@
+{
+  "updated": "2026-12-05",
+  "method": "US-only listings seeded from a checked early-stage investor list. Each email was published on the firm or investor's own website, and the source URL is the page where it appeared. Emails are not guessed and were not taken from Apollo for this directory.",
+  "items": [
+    {
+      "id": "162914",
+      "name": ".406 Ventures",
+      "firm": ".406 Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Health, Cybersecurity, Devtools / Infrastructure. Stages: Pre-seed, Series A",
+      "sectors": [
+        "AI",
+        "Health",
+        "Cybersecurity",
+        "Devtools / Infrastructure"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Series A"
+      ],
+      "city": "Boston",
+      "state": "MA",
+      "website": "https://www.406ventures.com/",
+      "emails": [
+        {
+          "address": "contact@406ventures.com",
+          "source_url": "https://www.406ventures.com/contact/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "161526",
+      "name": "500 Global",
+      "firm": "500 Global",
+      "entity": "Firm",
+      "types": [
+        "Accelerator / program"
+      ],
+      "focus": "Climate / Energy, AI, Food / Ag, Health, Mobility / Logistics, Generalist. Stages: Pre-seed, Seed",
+      "sectors": [
+        "Climate / Energy",
+        "AI",
+        "Food / Ag",
+        "Health",
+        "Mobility / Logistics",
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Pleasant Hill",
+      "state": "CA",
+      "website": "https://500.co/",
+      "emails": [
+        {
+          "address": "partnerships@500.co",
+          "source_url": "https://500.co/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "316533",
+      "name": "A-star Partners",
+      "firm": "A-star Partners",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "",
+      "sectors": [],
+      "stages": [],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.a-star.co/",
+      "emails": [
+        {
+          "address": "hello@a-star.co",
+          "source_url": "https://www.a-star.co/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "315576",
+      "name": "Abstraction Capital",
+      "firm": "Abstraction Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Devtools / Infrastructure. Stages: Pre-seed",
+      "sectors": [
+        "AI",
+        "Devtools / Infrastructure"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "Kansas City",
+      "state": "MO",
+      "website": "https://abstraction.vc/",
+      "emails": [
+        {
+          "address": "info@abstraction.vc",
+          "source_url": "https://abstraction.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "307729",
+      "name": "Acrew Capital",
+      "firm": "Acrew Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Generalist. Stages: Pre-seed, Seed, Series A, Series B+",
+      "sectors": [
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A",
+        "Series B+"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.acrewcapital.com/",
+      "emails": [
+        {
+          "address": "hello@acrewcapital.com",
+          "source_url": "https://www.acrewcapital.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "286141",
+      "name": "Alpha Partners",
+      "firm": "Alpha Partners",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI. Stages: Seed",
+      "sectors": [
+        "AI"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://alphapartners.com/",
+      "emails": [
+        {
+          "address": "hello@alphapartners.com",
+          "source_url": "https://alphapartners.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "c-av.vc",
+      "name": "Alumni Ventures",
+      "firm": "Alumni Ventures",
+      "entity": "Firm",
+      "types": [
+        "Angel network"
+      ],
+      "focus": "AI, Health, Deep tech / Hardware, Climate / Energy, Devtools / Infrastructure, Crypto / Web3",
+      "sectors": [
+        "AI",
+        "Health",
+        "Deep tech / Hardware",
+        "Climate / Energy",
+        "Devtools / Infrastructure",
+        "Crypto / Web3"
+      ],
+      "stages": [],
+      "city": "Manchester",
+      "state": "NH",
+      "website": "https://www.av.vc/",
+      "emails": [
+        {
+          "address": "info@av.vc",
+          "source_url": "https://www.av.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "308610",
+      "name": "Atomic",
+      "firm": "Atomic",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Fintech, AI. Stages: Pre-seed",
+      "sectors": [
+        "Fintech",
+        "AI"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "Miami",
+      "state": "FL",
+      "website": "https://www.atomic.vc/",
+      "emails": [
+        {
+          "address": "info@atomic.vc",
+          "source_url": "https://www.atomic.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-avidventures.com",
+      "name": "Avid Ventures",
+      "firm": "Avid Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Fintech, AI, Consumer, Health, Marketplaces, HR / recruiting tech. Stages: Pre-seed",
+      "sectors": [
+        "Fintech",
+        "AI",
+        "Consumer",
+        "Health",
+        "Marketplaces",
+        "HR / recruiting tech"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://avidventures.com/",
+      "emails": [
+        {
+          "address": "info@avidventures.com",
+          "source_url": "https://avidventures.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "334148",
+      "name": "Avila VC",
+      "firm": "Avila VC",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Climate / Energy, AI. Stages: Pre-seed",
+      "sectors": [
+        "Climate / Energy",
+        "AI"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "Golden Beach",
+      "state": "FL",
+      "website": "https://www.avila.vc/",
+      "emails": [
+        {
+          "address": "pitch@avila.vc",
+          "source_url": "https://www.avila.vc/",
+          "source": "Published on the firm's own site"
+        },
+        {
+          "address": "hello@avila.vc",
+          "source_url": "https://www.avila.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "335970",
+      "name": "Avv",
+      "firm": "Avv",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Climate / Energy, Crypto / Web3, Fintech, Consumer, Media / Gaming. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Climate / Energy",
+        "Crypto / Web3",
+        "Fintech",
+        "Consumer",
+        "Media / Gaming"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Highland Beach",
+      "state": "FL",
+      "website": "https://avv.co/",
+      "emails": [
+        {
+          "address": "contact@avv.co",
+          "source_url": "https://avv.co/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "326964",
+      "name": "Balerion Space Ventures",
+      "firm": "Balerion Space Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Deep tech / Hardware",
+      "sectors": [
+        "Deep tech / Hardware"
+      ],
+      "stages": [],
+      "city": "Dallas",
+      "state": "TX",
+      "website": "https://www.balerionspace.com/",
+      "emails": [
+        {
+          "address": "info@balerionspace.com",
+          "source_url": "https://www.balerionspace.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "330756",
+      "name": "Barrel Ventures",
+      "firm": "Barrel Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Consumer, Mobility / Logistics. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "Consumer",
+        "Mobility / Logistics"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "Evanston",
+      "state": "IL",
+      "website": "https://barrelvc.com/",
+      "emails": [
+        {
+          "address": "investments@barrelvc.com",
+          "source_url": "https://barrelvc.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "325088",
+      "name": "Base Ventures",
+      "firm": "Base Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Consumer, Industrial, Generalist. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "Consumer",
+        "Industrial",
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "Berkeley",
+      "state": "CA",
+      "website": "https://www.base.ventures/",
+      "emails": [
+        {
+          "address": "hello@base.ventures",
+          "source_url": "https://www.base.ventures/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-capitalizevc.com",
+      "name": "CapitalizeVC",
+      "firm": "CapitalizeVC",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Consumer, AI, Media / Gaming, Mobility / Logistics. Stages: Pre-seed, Seed",
+      "sectors": [
+        "Consumer",
+        "AI",
+        "Media / Gaming",
+        "Mobility / Logistics"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.capitalizevc.com/",
+      "emails": [
+        {
+          "address": "info@capitalizevc.com",
+          "source_url": "https://www.capitalizevc.com/blank",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "310575",
+      "name": "Celesta Capital",
+      "firm": "Celesta Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Deep tech / Hardware, Health, Mobility / Logistics, Media / Gaming, Climate / Energy. Stages: Pre-seed",
+      "sectors": [
+        "AI",
+        "Deep tech / Hardware",
+        "Health",
+        "Mobility / Logistics",
+        "Media / Gaming",
+        "Climate / Energy"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "San Mateo",
+      "state": "CA",
+      "website": "https://www.celesta.vc/",
+      "emails": [
+        {
+          "address": "info@celesta.vc",
+          "source_url": "https://www.celesta.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-chicagoventures.com",
+      "name": "Chicago Ventures",
+      "firm": "Chicago Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Mobility / Logistics, Fintech. Stages: Seed, Series B+",
+      "sectors": [
+        "Mobility / Logistics",
+        "Fintech"
+      ],
+      "stages": [
+        "Seed",
+        "Series B+"
+      ],
+      "city": "Chicago",
+      "state": "IL",
+      "website": "https://www.chicagoventures.com/",
+      "emails": [
+        {
+          "address": "info@chicagoventures.com",
+          "source_url": "https://www.chicagoventures.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "165300",
+      "name": "Compound",
+      "firm": "Compound",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Health, AI, Crypto / Web3, Deep tech / Hardware, Consumer, Climate / Energy. Stages: Seed",
+      "sectors": [
+        "Health",
+        "AI",
+        "Crypto / Web3",
+        "Deep tech / Hardware",
+        "Consumer",
+        "Climate / Energy"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://www.compound.vc/",
+      "emails": [
+        {
+          "address": "info@compound.vc",
+          "source_url": "https://www.compound.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "288096",
+      "name": "Congruent Ventures Website",
+      "firm": "Congruent Ventures Website",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Climate / Energy. Stages: Series A",
+      "sectors": [
+        "Climate / Energy"
+      ],
+      "stages": [
+        "Series A"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.congruentvc.com/",
+      "emails": [
+        {
+          "address": "info@congruentvc.com",
+          "source_url": "https://www.congruentvc.com/",
+          "source": "Published on the firm's own site"
+        },
+        {
+          "address": "investors@congruentvc.com",
+          "source_url": "https://www.congruentvc.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "285865",
+      "name": "Corazon Capital",
+      "firm": "Corazon Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Stages: Pre-seed",
+      "sectors": [],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "Chicago",
+      "state": "IL",
+      "website": "https://www.corazon.com/",
+      "emails": [
+        {
+          "address": "info@corazon.com",
+          "source_url": "https://www.corazon.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "306603",
+      "name": "CourtsideVC",
+      "firm": "CourtsideVC",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Media / Gaming, SaaS / B2B software",
+      "sectors": [
+        "Media / Gaming",
+        "SaaS / B2B software"
+      ],
+      "stages": [],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://www.courtsidevc.com/",
+      "emails": [
+        {
+          "address": "hello@courtsidevc.com",
+          "source_url": "https://www.courtsidevc.com/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-creativedestructionlab.com",
+      "name": "Creative Destruction Lab",
+      "firm": "Creative Destruction Lab",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Health, AI, Deep tech / Hardware, Climate / Energy, Crypto / Web3, Food / Ag. Stages: Pre-seed",
+      "sectors": [
+        "Health",
+        "AI",
+        "Deep tech / Hardware",
+        "Climate / Energy",
+        "Crypto / Web3",
+        "Food / Ag"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "NE Seattle",
+      "state": "WA",
+      "website": "https://creativedestructionlab.com/",
+      "emails": [
+        {
+          "address": "info@creativedestructionlab.com",
+          "source_url": "https://creativedestructionlab.com/contact/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "317998",
+      "name": "Decasonic",
+      "firm": "Decasonic",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Crypto / Web3, Fintech, Consumer, Devtools / Infrastructure, Industrial. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Crypto / Web3",
+        "Fintech",
+        "Consumer",
+        "Devtools / Infrastructure",
+        "Industrial"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Chicago",
+      "state": "IL",
+      "website": "https://www.decasonic.com/",
+      "emails": [
+        {
+          "address": "info@decasonic.com",
+          "source_url": "https://www.decasonic.com/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "290048",
+      "name": "defy vc",
+      "firm": "defy vc",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Deep tech / Hardware",
+      "sectors": [
+        "AI",
+        "Deep tech / Hardware"
+      ],
+      "stages": [],
+      "city": "Woodside",
+      "state": "CA",
+      "website": "https://defy.vc/",
+      "emails": [
+        {
+          "address": "hello@defy.vc",
+          "source_url": "https://defy.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "289448",
+      "name": "Draper Associates",
+      "firm": "Draper Associates",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Crypto / Web3, Deep tech / Hardware, Health, Climate / Energy, Mobility / Logistics. Stages: Pre-seed, Series A",
+      "sectors": [
+        "AI",
+        "Crypto / Web3",
+        "Deep tech / Hardware",
+        "Health",
+        "Climate / Energy",
+        "Mobility / Logistics"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Series A"
+      ],
+      "city": "San Mateo",
+      "state": "CA",
+      "website": "https://www.draper.vc/",
+      "emails": [
+        {
+          "address": "deals@draper.vc",
+          "source_url": "https://www.draper.vc/",
+          "source": "Published on the firm's own site"
+        },
+        {
+          "address": "plans@draper.vc",
+          "source_url": "https://www.draper.vc/brand-guidelines/corporate-logo-lps-and-investors",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "306610",
+      "name": "Dynamo Ventures",
+      "firm": "Dynamo Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Mobility / Logistics, Industrial, AI. Stages: Pre-seed, Seed",
+      "sectors": [
+        "Mobility / Logistics",
+        "Industrial",
+        "AI"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Chattanooga",
+      "state": "TN",
+      "website": "https://www.dynamo.vc/",
+      "emails": [
+        {
+          "address": "hello@dynamo.vc",
+          "source_url": "https://www.dynamo.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-electriccapital.com",
+      "name": "Electric Capital",
+      "firm": "Electric Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Crypto / Web3, AI, Fintech, Deep tech / Hardware, Marketplaces, Health. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "Crypto / Web3",
+        "AI",
+        "Fintech",
+        "Deep tech / Hardware",
+        "Marketplaces",
+        "Health"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://electriccapital.com/",
+      "emails": [
+        {
+          "address": "info@electriccapital.com",
+          "source_url": "https://electriccapital.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "289501",
+      "name": "Elefund",
+      "firm": "Elefund",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Fintech. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "Fintech"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "Mountain View",
+      "state": "CA",
+      "website": "https://elefund.com/",
+      "emails": [
+        {
+          "address": "info@elefund.com",
+          "source_url": "https://elefund.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "344896",
+      "name": "Flux Capital",
+      "firm": "Flux Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Deep tech / Hardware, Industrial, AI, Fintech, Mobility / Logistics. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "Deep tech / Hardware",
+        "Industrial",
+        "AI",
+        "Fintech",
+        "Mobility / Logistics"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "Los Angeles",
+      "state": "CA",
+      "website": "https://www.fluxcapital.com/",
+      "emails": [
+        {
+          "address": "contact@fluxcapital.com",
+          "source_url": "https://www.fluxcapital.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "319468",
+      "name": "Forum Ventures",
+      "firm": "Forum Ventures",
+      "entity": "Firm",
+      "types": [
+        "Accelerator / program",
+        "Micro-VC"
+      ],
+      "focus": "AI, Health, Climate / Energy, Mobility / Logistics, Fintech, Deep tech / Hardware. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Health",
+        "Climate / Energy",
+        "Mobility / Logistics",
+        "Fintech",
+        "Deep tech / Hardware"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://www.forumvc.com/",
+      "emails": [
+        {
+          "address": "hello@forumvc.com",
+          "source_url": "https://www.forumvc.com/team",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "c-foundercollective.com",
+      "name": "Founder Collective",
+      "firm": "Founder Collective",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Generalist. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://foundercollective.com/",
+      "emails": [
+        {
+          "address": "contact@foundercollective.com",
+          "source_url": "https://foundercollective.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-geek.vc",
+      "name": "Geek Ventures",
+      "firm": "Geek Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Generalist. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://geek.vc/",
+      "emails": [
+        {
+          "address": "info@geek.vc",
+          "source_url": "https://geek.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "310340",
+      "name": "GGP",
+      "firm": "GGP",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Media / Gaming. Stages: Pre-seed",
+      "sectors": [
+        "Media / Gaming"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "Santa Monica",
+      "state": "CA",
+      "website": "https://griffingp.com/",
+      "emails": [
+        {
+          "address": "contact@griffingp.com",
+          "source_url": "https://griffingp.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-glasswing.vc",
+      "name": "Glasswing Ventures",
+      "firm": "Glasswing Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Health, Deep tech / Hardware, Consumer, Cybersecurity. Stages: Seed",
+      "sectors": [
+        "AI",
+        "Health",
+        "Deep tech / Hardware",
+        "Consumer",
+        "Cybersecurity"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "Boston",
+      "state": "MA",
+      "website": "https://glasswing.vc/",
+      "emails": [
+        {
+          "address": "info@glasswing.vc",
+          "source_url": "https://glasswing.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-hannahgrey.com",
+      "name": "Hannah Grey",
+      "firm": "Hannah Grey",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "SaaS / B2B software, AI, Health, Generalist, Devtools / Infrastructure. Stages: Pre-seed",
+      "sectors": [
+        "SaaS / B2B software",
+        "AI",
+        "Health",
+        "Generalist",
+        "Devtools / Infrastructure"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.hannahgrey.com/",
+      "emails": [
+        {
+          "address": "info@hannahgrey.com",
+          "source_url": "https://www.hannahgrey.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "318037",
+      "name": "Hartmann Capital",
+      "firm": "Hartmann Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Deep tech / Hardware, Health, Crypto / Web3, Media / Gaming, SaaS / B2B software. Stages: Pre-seed",
+      "sectors": [
+        "AI",
+        "Deep tech / Hardware",
+        "Health",
+        "Crypto / Web3",
+        "Media / Gaming",
+        "SaaS / B2B software"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "Boca Raton",
+      "state": "FL",
+      "website": "https://www.hartmanncapital.com/",
+      "emails": [
+        {
+          "address": "invest@hartmanncapital.com",
+          "source_url": "https://www.hartmanncapital.com/",
+          "source": "Published on the firm's own site"
+        },
+        {
+          "address": "hq@hartmanncapital.com",
+          "source_url": "https://www.hartmanncapital.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "319077",
+      "name": "Hivemind Capital",
+      "firm": "Hivemind Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Crypto / Web3, Deep tech / Hardware, AI. Stages: Pre-seed",
+      "sectors": [
+        "Crypto / Web3",
+        "Deep tech / Hardware",
+        "AI"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://hivemind.capital/",
+      "emails": [
+        {
+          "address": "pitch@hivemind.capital",
+          "source_url": "https://hivemind.capital/company/contact",
+          "source": "Published on the firm's own site"
+        },
+        {
+          "address": "inquiries@hivemind.capital",
+          "source_url": "https://hivemind.capital/company/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "c-hustlefund.vc",
+      "name": "Hustle Fund",
+      "firm": "Hustle Fund",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, SaaS / B2B software, Fintech, Health, Generalist. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "AI",
+        "SaaS / B2B software",
+        "Fintech",
+        "Health",
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "San Carlos",
+      "state": "CA",
+      "website": "https://www.hustlefund.vc/",
+      "emails": [
+        {
+          "address": "deals@hustlefund.vc",
+          "source_url": "https://www.hustlefund.vc/interview-prep",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "317142",
+      "name": "Ifly",
+      "firm": "Ifly",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Consumer, AI. Stages: Pre-seed, Seed",
+      "sectors": [
+        "Consumer",
+        "AI"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Austin",
+      "state": "TX",
+      "website": "https://www.ifly.vc/",
+      "emails": [
+        {
+          "address": "info@ifly.vc",
+          "source_url": "https://www.ifly.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "283782",
+      "name": "Illumina Ventures",
+      "firm": "Illumina Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Health. Stages: Seed, Series B+",
+      "sectors": [
+        "Health"
+      ],
+      "stages": [
+        "Seed",
+        "Series B+"
+      ],
+      "city": "Foster City",
+      "state": "CA",
+      "website": "https://www.illuminaventures.com/",
+      "emails": [
+        {
+          "address": "info@illuminaventures.com",
+          "source_url": "https://www.illuminaventures.com/contact/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "301426",
+      "name": "Inspired",
+      "firm": "Inspired",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Health, Deep tech / Hardware, Consumer, Generalist, Fintech. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "AI",
+        "Health",
+        "Deep tech / Hardware",
+        "Consumer",
+        "Generalist",
+        "Fintech"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://www.inspiredcapital.com/",
+      "emails": [
+        {
+          "address": "hello@inspired.com",
+          "source_url": "https://www.inspiredcapital.com/",
+          "source": "Published on the firm's own site"
+        },
+        {
+          "address": "hello@inspiredcapital.com",
+          "source_url": "https://www.inspiredcapital.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "161709",
+      "name": "Javelin Venture Partners",
+      "firm": "Javelin Venture Partners",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Consumer, Real estate / Proptech, SaaS / B2B software",
+      "sectors": [
+        "AI",
+        "Consumer",
+        "Real estate / Proptech",
+        "SaaS / B2B software"
+      ],
+      "stages": [],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.javelinvp.com/",
+      "emails": [
+        {
+          "address": "info@javelinvp.com",
+          "source_url": "https://www.javelinvp.com/",
+          "source": "Published on the firm's own site"
+        },
+        {
+          "address": "hello@javelinvp.com",
+          "source_url": "https://www.javelinvp.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "283024",
+      "name": "Jump Capital",
+      "firm": "Jump Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Cybersecurity, Climate / Energy",
+      "sectors": [
+        "AI",
+        "Cybersecurity",
+        "Climate / Energy"
+      ],
+      "stages": [],
+      "city": "Chicago",
+      "state": "IL",
+      "website": "https://jumpcap.com/",
+      "emails": [
+        {
+          "address": "info@jumpcap.com",
+          "source_url": "https://jumpcap.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "290082",
+      "name": "KittyHawk",
+      "firm": "KittyHawk",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Deep tech / Hardware, Health, Crypto / Web3. Stages: Seed",
+      "sectors": [
+        "Deep tech / Hardware",
+        "Health",
+        "Crypto / Web3"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "Los Angeles",
+      "state": "CA",
+      "website": "https://www.kittyhawkvc.com/",
+      "emails": [
+        {
+          "address": "inquiries@kittyhawkvc.com",
+          "source_url": "https://www.kittyhawkvc.com/",
+          "source": "Published on the firm's own site"
+        },
+        {
+          "address": "inquiries@kittyhawk.vc",
+          "source_url": "https://www.kittyhawkvc.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-lererhippeau.com",
+      "name": "Lerer Hippeau",
+      "firm": "Lerer Hippeau",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI. Stages: Pre-seed",
+      "sectors": [
+        "AI"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.lererhippeau.com/",
+      "emails": [
+        {
+          "address": "contact@lererhippeau.com",
+          "source_url": "https://www.lererhippeau.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "286523",
+      "name": "Link Ventures",
+      "firm": "Link Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Health, Fintech. Stages: Pre-seed, Series A",
+      "sectors": [
+        "AI",
+        "Health",
+        "Fintech"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Series A"
+      ],
+      "city": "Cambridge",
+      "state": "MA",
+      "website": "https://www.linkventures.com/",
+      "emails": [
+        {
+          "address": "info@linkventures.com",
+          "source_url": "https://www.linkventures.com/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "c-liquid2.vc",
+      "name": "Liquid 2 Ventures",
+      "firm": "Liquid 2 Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Generalist. Stages: Pre-seed, Series B+",
+      "sectors": [
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Series B+"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.liquid2.vc/",
+      "emails": [
+        {
+          "address": "info@liquid2.vc",
+          "source_url": "https://www.liquid2.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "162448",
+      "name": "LRVHealth",
+      "firm": "LRVHealth",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Health, AI",
+      "sectors": [
+        "Health",
+        "AI"
+      ],
+      "stages": [],
+      "city": "Boston",
+      "state": "MA",
+      "website": "https://lrvhealth.com/",
+      "emails": [
+        {
+          "address": "info@lrvhealth.com",
+          "source_url": "https://lrvhealth.com/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "313324",
+      "name": "Makers Fund",
+      "firm": "Makers Fund",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Media / Gaming",
+      "sectors": [
+        "Media / Gaming"
+      ],
+      "stages": [],
+      "city": "Woodland Hills",
+      "state": "CA",
+      "website": "https://www.makersfund.com/",
+      "emails": [
+        {
+          "address": "info@makersfund.com",
+          "source_url": "https://www.makersfund.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "167770",
+      "name": "Maven Ventures",
+      "firm": "Maven Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Consumer, Fintech, Mobility / Logistics. Stages: Seed, Series A, Series B+",
+      "sectors": [
+        "AI",
+        "Consumer",
+        "Fintech",
+        "Mobility / Logistics"
+      ],
+      "stages": [
+        "Seed",
+        "Series A",
+        "Series B+"
+      ],
+      "city": "Palo Alto",
+      "state": "CA",
+      "website": "https://www.mavenventures.com/",
+      "emails": [
+        {
+          "address": "hello@mavenventures.com",
+          "source_url": "https://www.mavenventures.com/team",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "163879",
+      "name": "Mercury Fund",
+      "firm": "Mercury Fund",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Crypto / Web3, Consumer, Deep tech / Hardware, Industrial, Mobility / Logistics. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Crypto / Web3",
+        "Consumer",
+        "Deep tech / Hardware",
+        "Industrial",
+        "Mobility / Logistics"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Houston",
+      "state": "TX",
+      "website": "https://www.mercuryfund.com/",
+      "emails": [
+        {
+          "address": "info@mercuryfund.com",
+          "source_url": "https://www.mercuryfund.com/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-mhub.org",
+      "name": "mHUB Ventures",
+      "firm": "mHUB Ventures",
+      "entity": "Firm",
+      "types": [
+        "Accelerator / program"
+      ],
+      "focus": "Industrial, Climate / Energy, Health, Deep tech / Hardware, Edtech, Mobility / Logistics. Stages: Pre-seed",
+      "sectors": [
+        "Industrial",
+        "Climate / Energy",
+        "Health",
+        "Deep tech / Hardware",
+        "Edtech",
+        "Mobility / Logistics"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://mhub.org/hardtech-venture-capital",
+      "emails": [
+        {
+          "address": "team@mhub.org",
+          "source_url": "https://mhub.org/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "283450",
+      "name": "Moment Ventures",
+      "firm": "Moment Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "HR / recruiting tech, AI. Stages: Pre-seed",
+      "sectors": [
+        "HR / recruiting tech",
+        "AI"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "San Mateo",
+      "state": "CA",
+      "website": "https://www.momentventures.com/",
+      "emails": [
+        {
+          "address": "funding@momentventures.com",
+          "source_url": "https://www.momentventures.com/contact/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "315493",
+      "name": "Moxxie",
+      "firm": "Moxxie",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Climate / Energy, Health, Consumer, Fintech, Deep tech / Hardware. Stages: Pre-seed",
+      "sectors": [
+        "AI",
+        "Climate / Energy",
+        "Health",
+        "Consumer",
+        "Fintech",
+        "Deep tech / Hardware"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "Boulder",
+      "state": "CO",
+      "website": "https://www.moxxie.vc/",
+      "emails": [
+        {
+          "address": "hello@moxxie.vc",
+          "source_url": "https://www.moxxie.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "p-nikithasuryadevara",
+      "name": "Nikitha Suryadevara",
+      "firm": "",
+      "entity": "Person",
+      "types": [
+        "Angel (individual)"
+      ],
+      "focus": "AI, Devtools / Infrastructure. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "AI",
+        "Devtools / Infrastructure"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://nikitha.co/",
+      "emails": [
+        {
+          "address": "invest@nikitha.co",
+          "source_url": "https://nikitha.co/investing/",
+          "source": "Published on their own site"
+        },
+        {
+          "address": "me@nikitha.co",
+          "source_url": "https://nikitha.co/",
+          "source": "Published on their own site"
+        }
+      ]
+    },
+    {
+      "id": "n-nufund.com",
+      "name": "NuFund Venture Group",
+      "firm": "NuFund Venture Group",
+      "entity": "Firm",
+      "types": [
+        "Angel network"
+      ],
+      "focus": "Generalist. Stages: Seed, Series B+",
+      "sectors": [
+        "Generalist"
+      ],
+      "stages": [
+        "Seed",
+        "Series B+"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.nufund.com/",
+      "emails": [
+        {
+          "address": "info@nufund.com",
+          "source_url": "https://www.nufund.com/contact-us",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "339603",
+      "name": "nvp capital",
+      "firm": "nvp capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Health. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Health"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://nvpcap.com/",
+      "emails": [
+        {
+          "address": "info@nvpcap.com",
+          "source_url": "https://nvpcap.com/contact/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-nyca.com",
+      "name": "Nyca Partners",
+      "firm": "Nyca Partners",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Fintech, AI, Consumer, Devtools / Infrastructure. Stages: Seed",
+      "sectors": [
+        "Fintech",
+        "AI",
+        "Consumer",
+        "Devtools / Infrastructure"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://www.nyca.com/",
+      "emails": [
+        {
+          "address": "info@nyca.com",
+          "source_url": "https://www.nyca.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "171582",
+      "name": "Oak HC/FT",
+      "firm": "Oak HC/FT",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Health, Fintech. Stages: Seed, Series A, Series B+",
+      "sectors": [
+        "AI",
+        "Health",
+        "Fintech"
+      ],
+      "stages": [
+        "Seed",
+        "Series A",
+        "Series B+"
+      ],
+      "city": "Stamford",
+      "state": "CT",
+      "website": "https://www.oakhcft.com/",
+      "emails": [
+        {
+          "address": "info@oakhcft.com",
+          "source_url": "https://www.oakhcft.com/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "307080",
+      "name": "Orbital Ventures",
+      "firm": "Orbital Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Deep tech / Hardware",
+      "sectors": [
+        "Deep tech / Hardware"
+      ],
+      "stages": [],
+      "city": "Chicago",
+      "state": "IL",
+      "website": "https://promusventures.com/",
+      "emails": [
+        {
+          "address": "info@promusventures.com",
+          "source_url": "https://promusventures.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "310880",
+      "name": "Override",
+      "firm": "Override",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Climate / Energy, Industrial, Deep tech / Hardware, HR / recruiting tech, Cybersecurity",
+      "sectors": [
+        "Climate / Energy",
+        "Industrial",
+        "Deep tech / Hardware",
+        "HR / recruiting tech",
+        "Cybersecurity"
+      ],
+      "stages": [],
+      "city": "Boston",
+      "state": "MA",
+      "website": "https://ovr.vc/",
+      "emails": [
+        {
+          "address": "info@ovr.vc",
+          "source_url": "https://ovr.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "316885",
+      "name": "Overture",
+      "firm": "Overture",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Climate / Energy",
+      "sectors": [
+        "Climate / Energy"
+      ],
+      "stages": [],
+      "city": "Santa Monica",
+      "state": "CA",
+      "website": "https://www.overture.vc/",
+      "emails": [
+        {
+          "address": "info@overture.vc",
+          "source_url": "https://www.overture.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "170211",
+      "name": "Pear VC",
+      "firm": "Pear VC",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Deep tech / Hardware, Fintech, Health, Consumer. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Deep tech / Hardware",
+        "Fintech",
+        "Health",
+        "Consumer"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Menlo Park",
+      "state": "CA",
+      "website": "https://pear.vc/",
+      "emails": [
+        {
+          "address": "info@pear.vc",
+          "source_url": "https://pear.vc/contact/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-pharmstars.com",
+      "name": "PharmStars",
+      "firm": "PharmStars",
+      "entity": "Firm",
+      "types": [
+        "Accelerator / program"
+      ],
+      "focus": "Health. Stages: Pre-seed",
+      "sectors": [
+        "Health"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.pharmstars.com/",
+      "emails": [
+        {
+          "address": "info@pharmstars.com",
+          "source_url": "https://www.pharmstars.com/members",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "292854",
+      "name": "Pioneer Square Labs",
+      "firm": "Pioneer Square Labs",
+      "entity": "Firm",
+      "types": [
+        "Accelerator / program"
+      ],
+      "focus": "",
+      "sectors": [],
+      "stages": [],
+      "city": "Seattle",
+      "state": "WA",
+      "website": "https://www.psl.com/",
+      "emails": [
+        {
+          "address": "hello@psl.com",
+          "source_url": "https://www.psl.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "325008",
+      "name": "Planeteer Capital",
+      "firm": "Planeteer Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Climate / Energy. Stages: Seed",
+      "sectors": [
+        "Climate / Energy"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://www.planeteercapital.com/",
+      "emails": [
+        {
+          "address": "hello@planeteercapital.com",
+          "source_url": "https://www.planeteercapital.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "161884",
+      "name": "Primary Venture Partners",
+      "firm": "Primary Venture Partners",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Deep tech / Hardware, Health, Cybersecurity, Industrial, Fintech. Stages: Seed",
+      "sectors": [
+        "AI",
+        "Deep tech / Hardware",
+        "Health",
+        "Cybersecurity",
+        "Industrial",
+        "Fintech"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://www.primary.vc/",
+      "emails": [
+        {
+          "address": "founders@primary.vc",
+          "source_url": "https://www.primary.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "293969",
+      "name": "Reach Capital",
+      "firm": "Reach Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Health, Consumer, Deep tech / Hardware, Edtech. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "AI",
+        "Health",
+        "Consumer",
+        "Deep tech / Hardware",
+        "Edtech"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.reachcapital.com/",
+      "emails": [
+        {
+          "address": "info@reachcapital.com",
+          "source_url": "https://www.reachcapital.com/about/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-renegadepartners.com",
+      "name": "Renegade Partners",
+      "firm": "Renegade Partners",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, SaaS / B2B software, Generalist. Stages: Seed, Series A, Series B+",
+      "sectors": [
+        "AI",
+        "SaaS / B2B software",
+        "Generalist"
+      ],
+      "stages": [
+        "Seed",
+        "Series A",
+        "Series B+"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.renegadepartners.com/",
+      "emails": [
+        {
+          "address": "hi@renegadepartners.com",
+          "source_url": "https://www.renegadepartners.com/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "167762",
+      "name": "Revolution",
+      "firm": "Revolution",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Real estate / Proptech, Consumer, AI, Fintech, Marketplaces, Health. Stages: Pre-seed, Seed, Series B+",
+      "sectors": [
+        "Real estate / Proptech",
+        "Consumer",
+        "AI",
+        "Fintech",
+        "Marketplaces",
+        "Health"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series B+"
+      ],
+      "city": "Washington",
+      "state": "DC",
+      "website": "https://www.revolution.com/portfolio?54438386_fund_equal=Revolution+Ventures",
+      "emails": [
+        {
+          "address": "info@revolution.com",
+          "source_url": "https://www.revolution.com/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "162304",
+      "name": "Ridge Ventures",
+      "firm": "Ridge Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "SaaS / B2B software. Stages: Seed, Series A",
+      "sectors": [
+        "SaaS / B2B software"
+      ],
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://ridge.vc/",
+      "emails": [
+        {
+          "address": "info@ridge.vc",
+          "source_url": "https://ridge.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "166062",
+      "name": "Right Side Capital Management",
+      "firm": "Right Side Capital Management",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Marketplaces. Stages: Pre-seed, Seed, Series B+",
+      "sectors": [
+        "Marketplaces"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series B+"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.rightsidecapital.com/",
+      "emails": [
+        {
+          "address": "inquiries@rightsidecapital.com",
+          "source_url": "https://www.rightsidecapital.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "163937",
+      "name": "Rre Ventures",
+      "firm": "Rre Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Generalist",
+      "sectors": [
+        "AI",
+        "Generalist"
+      ],
+      "stages": [],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://rre.com/",
+      "emails": [
+        {
+          "address": "info@rre.com",
+          "source_url": "https://rre.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "314073",
+      "name": "RTP Global",
+      "firm": "RTP Global",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Consumer, SaaS / B2B software, Devtools / Infrastructure, Edtech. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "AI",
+        "Consumer",
+        "SaaS / B2B software",
+        "Devtools / Infrastructure",
+        "Edtech"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://rtp.vc/",
+      "emails": [
+        {
+          "address": "hello@rtp.vc",
+          "source_url": "https://rtp.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "281047",
+      "name": "S28 Capital",
+      "firm": "S28 Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Consumer, HR / recruiting tech, Devtools / Infrastructure. Stages: Seed, Series A",
+      "sectors": [
+        "Consumer",
+        "HR / recruiting tech",
+        "Devtools / Infrastructure"
+      ],
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.s28capital.com/",
+      "emails": [
+        {
+          "address": "community@s28capital.com",
+          "source_url": "https://www.s28capital.com/about/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-sandhillangels.com",
+      "name": "Sand Hill Angels",
+      "firm": "Sand Hill Angels",
+      "entity": "Firm",
+      "types": [
+        "Angel network"
+      ],
+      "focus": "Stages: Seed, Series B+",
+      "sectors": [],
+      "stages": [
+        "Seed",
+        "Series B+"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.sandhillangels.com/",
+      "emails": [
+        {
+          "address": "info@sandhillangels.com",
+          "source_url": "https://www.sandhillangels.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-scifounders.com",
+      "name": "SciFounders",
+      "firm": "SciFounders",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Stages: Pre-seed, Seed, Series A",
+      "sectors": [],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.scifounders.com/",
+      "emails": [
+        {
+          "address": "hello@scifounders.com",
+          "source_url": "https://www.scifounders.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "313359",
+      "name": "Scribble 2022",
+      "firm": "Scribble 2022",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Deep tech / Hardware. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Deep tech / Hardware"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Portola Valley",
+      "state": "CA",
+      "website": "https://www.scribble.vc/",
+      "emails": [
+        {
+          "address": "hello@scribble.vc",
+          "source_url": "https://www.scribble.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-seedroundcapital.com",
+      "name": "Seed Round Capital",
+      "firm": "Seed Round Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Deep tech / Hardware, Health, Climate / Energy, HR / recruiting tech, Consumer, Industrial. Stages: Pre-seed, Seed",
+      "sectors": [
+        "Deep tech / Hardware",
+        "Health",
+        "Climate / Energy",
+        "HR / recruiting tech",
+        "Consumer",
+        "Industrial"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://seedroundcapital.com/",
+      "emails": [
+        {
+          "address": "info@seedroundcapital.com",
+          "source_url": "https://seedroundcapital.com/contact-us/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "336685",
+      "name": "Seven Stars",
+      "firm": "Seven Stars",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "AI"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.sevenstars.vc/",
+      "emails": [
+        {
+          "address": "info@sevenstars.vc",
+          "source_url": "https://www.sevenstars.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "194512",
+      "name": "SignalFire",
+      "firm": "SignalFire",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Health, Fintech, Devtools / Infrastructure, SaaS / B2B software, HR / recruiting tech. Stages: Seed, Series A, Series B+",
+      "sectors": [
+        "AI",
+        "Health",
+        "Fintech",
+        "Devtools / Infrastructure",
+        "SaaS / B2B software",
+        "HR / recruiting tech"
+      ],
+      "stages": [
+        "Seed",
+        "Series A",
+        "Series B+"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.signalfire.com/",
+      "emails": [
+        {
+          "address": "partners@signalfire.com",
+          "source_url": "https://www.signalfire.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "326021",
+      "name": "SmartGateVC",
+      "firm": "SmartGateVC",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Deep tech / Hardware. Stages: Pre-seed",
+      "sectors": [
+        "AI",
+        "Deep tech / Hardware"
+      ],
+      "stages": [
+        "Pre-seed"
+      ],
+      "city": "Glendale",
+      "state": "CA",
+      "website": "https://www.smartgate.vc/",
+      "emails": [
+        {
+          "address": "info@smartgate.vc",
+          "source_url": "https://www.smartgate.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "292690",
+      "name": "Social Leverage",
+      "firm": "Social Leverage",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Fintech. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "Fintech"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Scottsdale",
+      "state": "AZ",
+      "website": "https://socialleverage.com/",
+      "emails": [
+        {
+          "address": "info@socialleverage.com",
+          "source_url": "https://socialleverage.com/contact/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "155425",
+      "name": "TrueBridge Capital Partners",
+      "firm": "TrueBridge Capital Partners",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Crypto / Web3. Stages: Seed",
+      "sectors": [
+        "Crypto / Web3"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "Chapel Hill",
+      "state": "NC",
+      "website": "https://truebridgecapital.com/",
+      "emails": [
+        {
+          "address": "info@truebridgecapital.com",
+          "source_url": "https://truebridgecapital.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "308145",
+      "name": "Uncork Capital",
+      "firm": "Uncork Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Deep tech / Hardware, Climate / Energy, Devtools / Infrastructure, Marketplaces. Stages: Seed",
+      "sectors": [
+        "AI",
+        "Deep tech / Hardware",
+        "Climate / Energy",
+        "Devtools / Infrastructure",
+        "Marketplaces"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://uncorkcapital.com/",
+      "emails": [
+        {
+          "address": "pitches@uncorkcapital.com",
+          "source_url": "https://uncorkcapital.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "162375",
+      "name": "Union Square Ventures",
+      "firm": "Union Square Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Deep tech / Hardware, Generalist. Stages: Seed",
+      "sectors": [
+        "Deep tech / Hardware",
+        "Generalist"
+      ],
+      "stages": [
+        "Seed"
+      ],
+      "city": "New York",
+      "state": "NY",
+      "website": "https://www.usv.com/",
+      "emails": [
+        {
+          "address": "info@usv.com",
+          "source_url": "https://www.usv.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "297551",
+      "name": "Unusual Ventures",
+      "firm": "Unusual Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Cybersecurity, Generalist. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "AI",
+        "Cybersecurity",
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "Menlo Park",
+      "state": "CA",
+      "website": "https://www.unusual.vc/",
+      "emails": [
+        {
+          "address": "info@unusual.vc",
+          "source_url": "https://www.unusual.vc/contact-us/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-villageglobal.com",
+      "name": "Village Global",
+      "firm": "Village Global",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Generalist. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "AI",
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.villageglobal.com/",
+      "emails": [
+        {
+          "address": "hello@villageglobal.com",
+          "source_url": "https://www.villageglobal.com/contact-us",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "316020",
+      "name": "Voyager Ventures",
+      "firm": "Voyager Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Climate / Energy, Industrial, Deep tech / Hardware, AI, Mobility / Logistics. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "Climate / Energy",
+        "Industrial",
+        "Deep tech / Hardware",
+        "AI",
+        "Mobility / Logistics"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "San Francisco",
+      "state": "CA",
+      "website": "https://www.voyagervc.com/",
+      "emails": [
+        {
+          "address": "hello@voyagervc.com",
+          "source_url": "https://www.voyagervc.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "297546",
+      "name": "Wavemaker Three-Sixty Health",
+      "firm": "Wavemaker Three-Sixty Health",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Health, Generalist. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "Health",
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "Pasadena",
+      "state": "CA",
+      "website": "https://www.wavemaker360.com/",
+      "emails": [
+        {
+          "address": "funding@wavemaker360.com",
+          "source_url": "https://www.wavemaker360.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "168461",
+      "name": "Wing Venture Capital",
+      "firm": "Wing Venture Capital",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, Health, SaaS / B2B software. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "AI",
+        "Health",
+        "SaaS / B2B software"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "Palo Alto",
+      "state": "CA",
+      "website": "https://www.wing.vc/",
+      "emails": [
+        {
+          "address": "hello@wing.vc",
+          "source_url": "https://www.wing.vc/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "171406",
+      "name": "www.eastlinkcap.com",
+      "firm": "www.eastlinkcap.com",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, HR / recruiting tech, Devtools / Infrastructure. Stages: Pre-seed, Series B+",
+      "sectors": [
+        "AI",
+        "HR / recruiting tech",
+        "Devtools / Infrastructure"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Series B+"
+      ],
+      "city": "Menlo Park",
+      "state": "CA",
+      "website": "https://www.eastlinkcap.com/",
+      "emails": [
+        {
+          "address": "info@eastlinkcap.com",
+          "source_url": "https://www.eastlinkcap.com/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "n-xrcventures.com",
+      "name": "XRC Ventures",
+      "firm": "XRC Ventures",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "Consumer, Fintech, Mobility / Logistics, AI, HR / recruiting tech, Generalist. Stages: Pre-seed, Seed, Series A",
+      "sectors": [
+        "Consumer",
+        "Fintech",
+        "Mobility / Logistics",
+        "AI",
+        "HR / recruiting tech",
+        "Generalist"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "city": "",
+      "state": "",
+      "website": "https://www.xrcventures.com/",
+      "emails": [
+        {
+          "address": "info@xrcventures.com",
+          "source_url": "https://www.xrcventures.com/contact",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    },
+    {
+      "id": "304832",
+      "name": "York IE",
+      "firm": "York IE",
+      "entity": "Firm",
+      "types": [
+        "VC fund"
+      ],
+      "focus": "AI, SaaS / B2B software, Devtools / Infrastructure. Stages: Pre-seed, Seed",
+      "sectors": [
+        "AI",
+        "SaaS / B2B software",
+        "Devtools / Infrastructure"
+      ],
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "city": "Manchester",
+      "state": "NH",
+      "website": "https://york.ie/",
+      "emails": [
+        {
+          "address": "contact@york.ie",
+          "source_url": "https://york.ie/connect/",
+          "source": "Published on the firm's own site"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@
   var secBox = document.getElementById("fd-sec"), stgBox = document.getElementById("fd-stg");
   var count = document.getElementById("fd-count"), list = document.getElementById("fd-list"), empty = document.getElementById("fd-empty");
   var more = document.getElementById("fd-more"), reset = document.getElementById("fd-reset");
+  var emOnly = document.getElementById("fd-em"), emDefault = app.getAttribute("data-only-email") === "1";
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function link(href, text, extra) { var a = el("a", extra || "", text); a.href = href; if (/^https?:/.test(href)) { a.rel = "nofollow noopener"; a.target = "_blank"; } return a; }
@@ -68,11 +69,12 @@
   }
   function apply() {
     var query = (q.value || "").trim().toLowerCase(), e = ent.value, t = typ.value, s = st.value;
-    var secs = selected(secBox), stgs = selected(stgBox);
+    var secs = selected(secBox), stgs = selected(stgBox), onlyEm = emOnly && emOnly.checked;
     view = items.filter(function (i) {
       if (e && i.e !== e) return false;
       if (t && i.t !== t) return false;
       if (s && i.st !== s) return false;
+      if (onlyEm && !(i.em && i.em.length)) return false;
       if (secs.length && !secs.every(function (x) { return (i.sec || []).indexOf(x) !== -1; })) return false;
       if (stgs.length && !stgs.every(function (x) { return (i.stg || []).indexOf(x) !== -1; })) return false;
       if (query && i._q.indexOf(query) === -1) return false;
@@ -95,12 +97,13 @@
       i._q = [i.n, i.f, i.t, i.foc, i.ci, i.st, i.w].concat(extras).join(" ").toLowerCase();
     });
     fill(typ, uniq("t")); fill(st, uniq("st")); chips(secBox, uniq("sec", true)); chips(stgBox, uniq("stg", true));
-    var timer; q.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(apply, 120); });
+    q.addEventListener("input", apply);
+    if (emOnly) emOnly.addEventListener("change", apply);
     [ent, typ, st].forEach(function (x) { x.addEventListener("change", apply); });
     secBox.addEventListener("click", onChip); stgBox.addEventListener("click", onChip);
     more.addEventListener("click", renderMore);
     reset.addEventListener("click", function () {
-      q.value = ""; ent.value = ""; typ.value = ""; st.value = "";
+      q.value = ""; ent.value = ""; typ.value = ""; st.value = ""; if (emOnly) emOnly.checked = emDefault;
       [].slice.call(app.querySelectorAll(".chip")).forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
       apply();
     });

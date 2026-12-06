@@ -31,7 +31,8 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261206-06"
+CSS_VERSION = "20261206-07"
+HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -163,6 +164,13 @@ section.block>h2{margin-bottom:.35rem}
 .xiv-jump{margin:.75rem 0 1.25rem}
 .xiv-jump a.btn-more{font-size:1rem;min-height:2.75rem;padding:.7rem 1.35rem}
 .xiv-back{margin-top:1.25rem;margin-bottom:0}
+.hub-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0 1rem}
+.hub-tab{display:inline-flex;align-items:center;justify-content:center;min-height:2.75rem;padding:.55rem 1.2rem;border:2px solid var(--fg);border-radius:.5rem;background:var(--card);color:var(--fg);font-weight:700;text-decoration:none}
+.hub-tab:hover{background:var(--mutedbg)}
+.hub-tab[aria-selected="true"]{background:var(--primary);color:var(--pfg);border-color:var(--primary)}
+.hub-panel[hidden]{display:none}
+.hub-panel h2{margin:.25rem 0 .5rem}
+@media(max-width:600px){.hub-tab{flex:1 1 100%}}
 """
 
 
@@ -670,10 +678,10 @@ class Site:
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}</head><body>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <div class="taglines"><p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p>
-<p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p>
+<p class="tagline"><a href="/investors/#emails">And a directory of venture backed funders, with emails.</a></p>
 {x_tagline}</div></div>
 <div class="navrow">{self.dest_nav(path)}
-<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/#x-investors">Investors on X</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/">Investors</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">
 <a class="btn" href="/pricing/">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>
@@ -683,7 +691,7 @@ class Site:
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies or cities" aria-label="Search companies, products, or cities"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
-<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">US investor directory (VCs and angels)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
+<div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">Investors hub (funders with emails, directory, X)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
 <div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
@@ -1442,7 +1450,7 @@ class Site:
         ]
         json_blob = json.dumps({"items": items}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         html = (
-            f'<section id="x-investors" aria-labelledby="xiv-heading">\n'
+            f'<section id="x-investors" class="hub-panel" role="tabpanel" aria-labelledby="tab-x-investors" hidden>\n'
             f'<h2 id="xiv-heading">Venture investors on X</h2>\n'
             f'<p class="lead">{n} venture investors relevant to US founders (firms, partners, and angels at pre-seed and seed firms, plus later stage firms that also back early companies), each with a verified X profile. Every link label is the full profile URL.</p>\n'
             f'<p class="inv-disc"><strong>Handles were checked with X public user lookup and kept only when the account exists and matches the person or firm.</strong> Last updated {updated}. Unmatched, suspended, missing, or ambiguous accounts were left out. Nothing here is guessed. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}.</p>\n'
@@ -1456,7 +1464,7 @@ class Site:
             f'<p id="xiv-empty" class="small" hidden>No investors match these filters. Try removing one.</p>\n'
             '<script type="application/json" id="xiv-data">' + json_blob + '</script>\n'
             f'<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>\n'
-            f'<p class="xiv-jump xiv-back"><a class="btn-s" href="#investors-top">Back to the top of this page</a> <a class="btn-s" href="#inv-app">US investor directory</a></p>\n'
+            f'<p class="xiv-jump xiv-back"><a class="btn-s" href="#investors-top">Back to the top of this page</a> <a class="btn-s" href="#directory">US investor directory</a></p>\n'
             f'</section>'
         )
         return html, n
@@ -1497,27 +1505,44 @@ class Site:
         n = len(items)
         n_em = sum(1 for i in items if i.get("has_em")) + sum(i.get("team_em", 0) for i in items)
         x_section, n_x = self._venture_investors_x_section()
-        x_jump = (
-            f'<p class="xiv-jump"><a class="btn-more" href="#x-investors">Venture investors on X ({n_x} verified handles)</a></p>'
-            if n_x else ""
-        )
+        f = self._funders_load()
+        n_f, n_f_em = f["n"], f["n_with"]
         noscript = "<noscript><p>This directory needs JavaScript for search and filters. Listed investors: " + "; ".join(
             (f'<a href="{h(i["w"])}" rel="nofollow noopener">{h(i["n"])}</a>' if i["w"] else h(i["n"])) for i in items) + ".</p></noscript>"
+        tabs = [("emails", f"With emails ({n_f_em:,})"), ("directory", f"Full directory ({n:,})")]
+        if n_x:
+            tabs.append(("x-investors", f"On X ({n_x:,})"))
+        tabs_html = "".join(
+            f'<a class="hub-tab" role="tab" id="tab-{k}" href="#{k}" aria-controls="{k}" aria-selected="{"true" if k == "emails" else "false"}">{lab}</a>'
+            for k, lab in tabs)
         body = f"""<h1 id="investors-top">US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders</h1>
-<p class="lead">{n} US venture funds, accelerators, angel networks, and individual angels, tagged by sector, stage, location, check size, and whether they back pre-revenue or solo founders. Real estate and proptech, legal tech, solo-founder and bootstrapper funds, pre-seed funds, and angels come first. The <a href="#x-investors">Venture investors on X</a> section on this page lists verified X profile URLs.</p>
-{x_jump}
-{x_section}
-<aside class="inv-cta"><p><strong>Need emails?</strong> The <a href="/funders/">funders directory</a> lists US venture funds and angels, and shows published emails for 100 of them. The <a href="/investor-database/">Investor Database</a> is the paid set of published emails for {n_em:,} investors (firms, partners, angel-network leaders, and angels), plus CSV export. Emails and phone numbers are not shown on this page.</p><p><a class="btn-s" href="/funders/">Open the funders directory</a> <a class="btn-more" href="/investor-database/">See the Investor Database</a></p></aside>
+<div class="hub-tabs" id="hub-tabs" role="tablist" aria-label="Investor lists">{tabs_html}</div>
+<noscript><style>.hub-panel[hidden]{{display:block}}</style></noscript>
+<p class="lead">Three free lists of US investors for early-stage founders. <strong>With emails</strong> shows the {n_f_em} funders and angels that published an email on their own site, from a funders directory of {n_f:,} listings. <strong>Full directory</strong> has {n:,} US venture funds, accelerators, angel networks, and individual angels, tagged by sector, stage, location, check size, and whether they back pre-revenue or solo founders. <strong>On X</strong> lists {n_x} venture investors with verified X profile URLs.</p>
+<section id="emails" class="hub-panel" role="tabpanel" aria-labelledby="tab-emails">
+<h2>Funders with published emails</h2>
+<p class="small">{n_f_em} of the {n_f:,} funders in the directory published an email on their own website. Each one links the page where it was found. Untick the box to browse all {n_f:,} listings. <a href="/funders/">Open this list as its own page</a>. For more published emails, see the paid <a href="/investor-database/">Investor Database</a>.</p>
+{self._funders_disclaimer()}
+{self._funders_app(True)}{f["noscript"]}
+<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. We remove any entry on request.</p>
+</section>
+<section id="directory" class="hub-panel" role="tabpanel" aria-labelledby="tab-directory" hidden>
+<h2>Full US investor directory</h2>
+<aside class="inv-cta"><p><strong>Need emails?</strong> The <a href="#emails">With emails tab</a> lists funders and angels with a published email, and the <a href="/funders/">funders directory</a> is the same list on its own page. The <a href="/investor-database/">Investor Database</a> is the paid set of published emails for {n_em:,} investors (firms, partners, angel-network leaders, and angels), plus CSV export. Emails and phone numbers are not shown in this directory.</p><p><a class="btn-s" href="#emails">See funders with emails</a> <a class="btn-more" href="/investor-database/">See the Investor Database</a></p></aside>
 <p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Firm data comes from SEC Form ADV filings (firm name and main-office location) and from each firm&rsquo;s own website. Individual angels come from a public community list and their own sites. A field says &ldquo;Unknown&rdquo; or is blank when the firm does not state it. Nothing here is guessed. Individual angels&rsquo; locations are not published in our sources. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
 <div id="inv-app">
 {self._inv_controls(False)}
 </div>{noscript}
 <p class="small">Pre-revenue, check size, and founder-fit notes quote the firm&rsquo;s own site and link the page. &ldquo;Unknown&rdquo; means the firm did not state it, not that the answer is no. Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
+</section>
+{x_section}
+<script src="/assets/funders.js?v={CSS_VERSION}" defer></script>
 <script src="/assets/investors.js?v={CSS_VERSION}" defer></script>
-<script src="/assets/venture-investors-x.js?v={CSS_VERSION}" defer></script>"""
+<script src="/assets/venture-investors-x.js?v={CSS_VERSION}" defer></script>
+<script src="/assets/investors-hub.js?v={CSS_VERSION}" defer></script>"""
         self.page("/investors/", "US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders", body,
-                  desc=f"Searchable directory of {n} US venture funds, accelerators, angel networks, and individual angels, filterable by sector, stage, state, check size, and whether they back pre-revenue or solo founders. Compiled from public sources.",
-                  crumbs_ld=[("Home", "/"), ("Investors", "/investors/")], lastmod=d["updated"])
+                  desc=f"US investor hub: {n_f_em} funders with published emails, a searchable directory of {n} US venture funds, accelerators, angel networks, and angels, and {n_x} venture investors with verified X profiles. Filter by sector, stage, state, and check size. Compiled from public sources.",
+                  crumbs_ld=[("Home", "/"), ("Investors", "/investors/")], lastmod=max(d["updated"], HUB_LASTMOD))
         self.investor_database_page(d, n_em)
 
     def investor_database_page(self, d, n_em):
@@ -1549,8 +1574,10 @@ class Site:
                   crumbs_ld=[("Home", "/"), ("Investors", "/investors/"), ("Investor Database", "/investor-database/")], lastmod=d["updated"])
 
 
-    def funders_page(self):
-        """US funders directory. All listings are public; published emails appear only for 100 of them. Other emails stay in the paid Investor Database, not in this public JSON or HTML."""
+    def _funders_load(self):
+        """Validate data/funders.json once, write /funders/data.json, and return the numbers and shared HTML pieces used by /funders/ and the /investors/ hub."""
+        if getattr(self, "_funders", None):
+            return self._funders
         src = os.path.join(DATA, "funders.json")
         if not os.path.exists(src):
             raise SystemExit("data/funders.json is missing")
@@ -1593,29 +1620,47 @@ class Site:
             firm_links.setdefault((i.get("f") or i["n"]), i["w"])
         noscript = "<noscript><p>This directory needs JavaScript for search and filters. Firms and investors listed: " + "; ".join(
             f'<a href="{h(w)}" rel="nofollow noopener">{h(nm)}</a>' for nm, w in sorted(firm_links.items(), key=lambda kv: kv[0].lower())) + ".</p></noscript>"
-        body = f"""{self.crumbs_html([("Today", "/"), ("Funders", "/funders/")])}
-<h1>Directory of venture backed funders, with emails</h1>
-<p class="lead">{n:,} listings from {n_firms:,} US venture funds, micro-VCs, accelerators, angel networks, and angels in {n_states} states and DC. Each listing has a name, firm, focus, website, and a link to the firm or investor&rsquo;s own page. Published emails are shown here for {n_em} of the listings. For the others, use Email in Investor Database. Search and filter by type, sector, stage, and state.</p>
-<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Emails shown on this page were published on the firm or investor&rsquo;s own website and were found on the linked page when the list was checked. The remaining published emails are in the <a href="/investor-database/">Investor Database</a>, a paid product. Nothing is guessed, and nothing comes from logged-in sites, LinkedIn, or paid data tools used to invent an address. Only firms with a US location shown on their own site are listed. Follow anti-spam and consent laws if you write to anyone listed here. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
-<div id="fd-app">
+        self._funders = dict(d=d, n=n, n_em=n_em, n_with=n_with, n_firms=n_firms, n_states=n_states, updated=updated, noscript=noscript)
+        return self._funders
+
+    def _funders_app(self, only_emails):
+        """Funders filter app markup (ids fd-*), driven by assets/funders.js. only_emails pre-checks the published-email filter."""
+        f = self._funders_load()
+        chk = " checked" if only_emails else ""
+        return f"""<div id="fd-app" data-only-email="{1 if only_emails else 0}">
 <div class="inv-controls">
 <label class="inv-f inv-q"><span>Search</span><input type="search" id="fd-q" placeholder="Name, firm, focus, email, city, or state" autocomplete="off"></label>
 <label class="inv-f"><span>Listing</span><select id="fd-ent"><option value="">Firms and people</option><option value="Firm">Firms</option><option value="Person">People at firms or angels</option></select></label>
 <label class="inv-f"><span>Type</span><select id="fd-ty"><option value="">All types</option></select></label>
 <label class="inv-f"><span>State</span><select id="fd-st"><option value="">All states</option></select></label>
 </div>
+<div class="inv-flags"><label class="chk"><input type="checkbox" id="fd-em"{chk}> Only listings with a published email ({f["n_with"]})</label></div>
 <fieldset class="inv-fs"><legend>Sector (pick any)</legend><div id="fd-sec" class="chips"></div></fieldset>
 <fieldset class="inv-fs"><legend>Stage (pick any)</legend><div id="fd-stg" class="chips"></div></fieldset>
 <p class="inv-bar"><strong id="fd-count" aria-live="polite">Loading the directory…</strong> <button type="button" id="fd-reset" class="btn-s">Reset filters</button></p>
 <ul id="fd-list" class="inv-list"></ul>
 <p id="fd-empty" class="small" hidden>No funders match these filters. Try removing one.</p>
 <p class="inv-morewrap"><button type="button" id="fd-more" class="btn-more" hidden>Show more</button></p>
-</div>{noscript}
+</div>"""
+
+    def _funders_disclaimer(self):
+        f = self._funders_load()
+        return f"""<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {f["updated"]}. Emails shown on this page were published on the firm or investor&rsquo;s own website and were found on the linked page when the list was checked. The remaining published emails are in the <a href="/investor-database/">Investor Database</a>, a paid product. Nothing is guessed, and nothing comes from logged-in sites, LinkedIn, or paid data tools used to invent an address. Only firms with a US location shown on their own site are listed. Follow anti-spam and consent laws if you write to anyone listed here. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>"""
+
+    def funders_page(self):
+        """US funders directory (own page). All listings are public; published emails appear only for 100 of them."""
+        f = self._funders_load()
+        d, n, n_em, n_firms, n_states = f["d"], f["n"], f["n_em"], f["n_firms"], f["n_states"]
+        body = f"""{self.crumbs_html([("Today", "/"), ("Funders", "/funders/")])}
+<h1>Directory of venture backed funders, with emails</h1>
+<p class="lead">{n:,} listings from {n_firms:,} US venture funds, micro-VCs, accelerators, angel networks, and angels in {n_states} states and DC. Each listing has a name, firm, focus, website, and a link to the firm or investor&rsquo;s own page. Published emails are shown here for {n_em} of the listings. For the others, use Email in Investor Database. Search and filter by type, sector, stage, and state. This list is also the first tab of the <a href="/investors/">investors hub</a>.</p>
+{self._funders_disclaimer()}
+{self._funders_app(False)}{f["noscript"]}
 <p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. We remove any entry on request.</p>
 <script src="/assets/funders.js?v={CSS_VERSION}" defer></script>"""
         self.page("/funders/", "Directory of venture backed funders, with emails", body,
                   desc=f"Free, searchable US directory of {n:,} listings from {n_firms:,} venture funds, micro-VCs, accelerators, angel networks, and angels. Each listing has a name, firm, focus, website, and a source link. Published emails are shown for {n_em} listings; the rest are in the Investor Database. Compiled from public sources.",
-                  crumbs_ld=[("Home", "/"), ("Funders", "/funders/")], lastmod=d["updated"])
+                  crumbs_ld=[("Home", "/"), ("Funders", "/funders/")], lastmod=max(d["updated"], HUB_LASTMOD))
 
     def robots(self):
         self.write("/robots.txt", f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /app/\nDisallow: /login/\nDisallow: /register/\nDisallow: /reset/\nDisallow: /verify/\nDisallow: /app-data.json\n\nSitemap: {SITE_URL}/sitemap.xml\n")

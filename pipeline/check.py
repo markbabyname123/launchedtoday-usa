@@ -3,6 +3,8 @@ import os
 import re
 import sys
 import xml.etree.ElementTree as ET
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import CONTACT_EMAIL
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site")
@@ -50,21 +52,47 @@ if "Venture investors on X" not in inv:
     errors.append("investors page is missing the Venture investors on X section")
 if 'id="x-investors"' not in inv:
     errors.append("investors page is missing id=x-investors")
-# The X section and jump button must sit near the top, before the main directory table.
+# Hub structure: three tabs right under the H1, panels in the same page, only the emails panel open by default.
 h1_pos = inv.find('id="investors-top"')
-btn_pos = inv.find('href="#x-investors">Venture investors on X (')
+tabs_pos = inv.find('id="hub-tabs"')
 x_pos = inv.find('id="x-investors"')
 app_pos = inv.find('id="inv-app"')
-if h1_pos == -1 or btn_pos == -1 or x_pos == -1 or app_pos == -1:
-    errors.append("investors page is missing the top jump button, X section, or main table")
-elif not (h1_pos < btn_pos < x_pos < app_pos):
-    errors.append("Venture investors on X section or jump button is not above the main investor table")
-if 'href="#x-investors">Venture investors on X (' not in inv or "verified handles)</a>" not in inv:
-    errors.append("investors page is missing the prominent Venture investors on X jump button")
-if 'href="/investors/#x-investors">Investors on X</a>' not in inv:
-    errors.append("header nav is missing the Investors on X link")
+em_pos = inv.find('id="emails"')
+dir_pos = inv.find('id="directory"')
+if min(h1_pos, tabs_pos, x_pos, app_pos, em_pos, dir_pos) == -1:
+    errors.append("investors hub is missing the tabs, a panel, or the main table")
+elif not (h1_pos < tabs_pos < em_pos < dir_pos < app_pos < x_pos):
+    errors.append("investors hub tabs must sit right under the H1, before the panels")
+elif inv[inv.find("</h1>", h1_pos):inv.find('<div class="hub-tabs"')].strip() != "</h1>":
+    errors.append("investors hub has content between the H1 and the tabs")
+try:
+    _fj0 = _j.loads(read("funders/data.json"))
+    _nf = len(_fj0["items"]); _nfe = sum(1 for _i in _fj0["items"] if _i.get("em"))
+    _nd = len(_d["items"])
+    _xn = len(_j.loads(read("investors/x-investors.json"))["items"])
+    for _k, _lab in (("emails", f"With emails ({_nfe:,})"), ("directory", f"Full directory ({_nd:,})"), ("x-investors", f"On X ({_xn:,})")):
+        if f'id="tab-{_k}" href="#{_k}"' not in inv or f">{_lab}</a>" not in inv:
+            errors.append(f"investors hub tab missing or its count does not match the data: {_lab}")
+except Exception as _he:
+    errors.append(f"investors hub tab counts could not be checked: {_he}")
+if 'id="emails" class="hub-panel" role="tabpanel" aria-labelledby="tab-emails">' not in inv:
+    errors.append("investors hub: the emails panel must be visible by default")
+for _pid in ("directory", "x-investors"):
+    if f'id="{_pid}" class="hub-panel" role="tabpanel" aria-labelledby="tab-{_pid}" hidden>' not in inv:
+        errors.append(f"investors hub: the {_pid} panel must be hidden by default")
+if 'id="fd-q"' not in inv or "/assets/funders.js" not in inv or "/assets/investors-hub.js" not in inv:
+    errors.append("investors hub is missing the funders search or the hub script")
+if "/investor-database/" not in inv:
+    errors.append("investors hub is missing the Investor Database link")
+if 'href="/investors/">Investors</a><a href="/advertise/"' not in inv:
+    errors.append("header nav is missing the Investors link to the hub")
+if 'href="/investors/#x-investors">Investors on X</a><a href="/advertise/"' in inv:
+    errors.append("header nav still says Investors on X")
 if 'href="#investors-top">Back to the top of this page</a>' not in inv:
     errors.append("X section is missing the back-to-top link")
+_inv_emails = {a.lower() for a in re.findall(r"[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}", inv, re.I)}
+if _inv_emails - {CONTACT_EMAIL.lower()}:
+    errors.append("investors hub HTML contains an email address; only the correction address may appear")
 try:
     import json as _jx
     _x = _jx.loads(read("investors/x-investors.json"))
@@ -74,7 +102,7 @@ try:
     if missing_url:
         errors.append(f"venture investors on X missing profile URLs: {missing_url[:5]}")
     x_start = inv.find('id="x-investors"')
-    x_end = inv.find('id="inv-app"')
+    x_end = inv.find('</section>', x_start)
     x_block = inv[x_start:x_end] if x_start != -1 and x_end > x_start else ""
     n_cards = x_block.count('<li class="inv-card"')
     if n_cards != len(_x["items"]):
@@ -92,18 +120,19 @@ if "Want a correction or removal? Email" not in inv:
 
 try:
     import shutil as _sh, subprocess as _sp
-    _js = os.path.join(OUT, "assets/venture-investors-x.js")
-    if _sh.which("node") and os.path.exists(_js):
-        _r = _sp.run(["node", "--check", _js], capture_output=True, text=True)
-        if _r.returncode != 0:
-            errors.append("venture-investors-x.js syntax error: " + (_r.stderr or _r.stdout).strip())
+    for _jn in ("venture-investors-x.js", "investors-hub.js", "funders.js"):
+        _js = os.path.join(OUT, "assets", _jn)
+        if _sh.which("node") and os.path.exists(_js):
+            _r = _sp.run(["node", "--check", _js], capture_output=True, text=True)
+            if _r.returncode != 0:
+                errors.append(_jn + " syntax error: " + (_r.stderr or _r.stdout).strip())
 except Exception as _je:
     errors.append(f"could not syntax-check venture-investors-x.js: {_je}")
 
 funders = read("funders/index.html")
 if "And a directory of venture backed funders, with emails." not in read("index.html"):
     errors.append("homepage header is missing the funders tagline line")
-if '<p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p>' not in read("index.html"):
+if '<p class="tagline"><a href="/investors/#emails">And a directory of venture backed funders, with emails.</a></p>' not in read("index.html"):
     errors.append("funders tagline is not a link to /funders/")
 home_header = read("index.html")
 tag_pos = home_header.find("Young US startups that just launched, and young US companies that just filed a Form D offering notice.")
@@ -117,7 +146,7 @@ if x_pos == -1 or "verified handles)</a></p>" not in home_header:
 elif x_pos < fun_pos:
     errors.append("Venture investors on X tagline is not under the funders directory link")
 else:
-    fun_html = '<p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p>'
+    fun_html = '<p class="tagline"><a href="/investors/#emails">And a directory of venture backed funders, with emails.</a></p>'
     fun_end = home_header.find(fun_html)
     if fun_end != -1:
         between = home_header[fun_end + len(fun_html):x_pos].strip()
@@ -276,8 +305,6 @@ if '<nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">' in hom
     errors.append("Just launched is still a text nav link instead of a primary button")
 if '<nav aria-label="Primary">' in home_nav and 'href="/raises/">Form D filings (Just Raised)</a>' in home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0]:
     errors.append("Form D filings is still a text nav link instead of a primary button")
-if '<nav aria-label="Primary">' in home_nav and 'href="/investors/">Investors</a>' in home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0]:
-    errors.append("Investors is still a text nav link instead of a primary button")
 prim = home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0] if '<nav aria-label="Primary">' in home_nav else ""
 for label, href in (("New companies", "/new-companies/"), ("Just merged", "/just-merged/"), ("Just acquired", "/just-acquired/"), ("Hiring", "/startups-hiring/")):
     if f'href="{href}"' in prim:

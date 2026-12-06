@@ -279,6 +279,70 @@ if "$19" not in pricing or "$39" not in pricing:
     errors.append("pricing page is missing the Plus or Pro price")
 if "noindex" in pricing:
     errors.append("/pricing/ is noindex")
+# Recommendation set A: titles, newest-profile links, investors CTA, sitemap coverage, GA, filter
+home = read("index.html")
+if "<h1>New websites launched today and new companies launched today in the USA</h1>" not in home:
+    errors.append("homepage H1 is missing the launched-today USA phrasing")
+if "<title>New Websites Launched Today and New Companies Launched Today USA | LaunchedToday USA</title>" not in home:
+    errors.append("homepage title is not aimed at new websites / companies launched today")
+if "new websites launched today and new companies launched today in the usa" not in home.lower():
+    errors.append("homepage is missing the launched-today USA phrasing in visible copy or meta")
+if 'href="/investors/">Browse the US investor directory</a>' not in home and 'href="/investors/">Browse investors</a>' not in home:
+    errors.append("homepage is missing a prominent investors CTA")
+if 'id="newest-profiles"' not in home or 'href="/company/' not in home:
+    errors.append("homepage is missing static links to newest company profiles")
+if "G-YFFJQ7Y29Z" not in home:
+    errors.append("homepage is missing the GA measurement ID")
+title_bit = home.split("</title>", 1)[0]
+meta_bits = home[:4000]
+if "—" in title_bit or "–" in title_bit:
+    errors.append("homepage title contains an em or en dash")
+
+browse = read("browse/index.html")
+if "<title>Browse New Websites and Companies Launched Today USA | LaunchedToday USA</title>" not in browse:
+    errors.append("browse title is not aimed at new websites / companies launched today")
+if "Browse new websites and companies launched today in the USA" not in browse:
+    errors.append("browse H1 is missing the launched-today USA phrasing")
+if 'id="newest-profiles"' not in browse:
+    errors.append("browse is missing static newest company profile links")
+if "addEventListener('input',run)" not in browse:
+    errors.append("browse filter no longer recalculates on input")
+if "G-YFFJQ7Y29Z" not in browse:
+    errors.append("browse is missing the GA measurement ID")
+
+dune = os.path.join(OUT, "company/dune-research/index.html")
+if os.path.isfile(dune):
+    dune_html = read("company/dune-research/index.html")
+    if "Dune Research, Inc." not in dune_html:
+        errors.append("Dune Research profile is missing the official company name")
+    if "<title>Dune Research, Inc.: Form D filed" not in dune_html:
+        errors.append("Dune Research title does not lead with the company name and Form D filed date")
+    if "—" in dune_html.split("</title>", 1)[0] or "–" in dune_html.split("</title>", 1)[0]:
+        errors.append("Dune Research title contains an em or en dash")
+    if 'href="/company/life-impact-partners' not in dune_html and "Related company profiles" not in dune_html and "Other " not in dune_html:
+        # Dune should at least have related CA / industry links
+        if "Related company profiles" not in dune_html:
+            errors.append("Dune Research profile is missing related company links")
+
+# Sitemap must list company profiles (flat urlset or sitemap index parts)
+def _sitemap_blob():
+    parts = [read("sitemap.xml")]
+    for name in os.listdir(OUT):
+        if name.startswith("sitemap-") and name.endswith(".xml"):
+            parts.append(read(name))
+    return "\n".join(parts)
+
+sm = _sitemap_blob()
+company_in_sm = sm.count("/company/")
+if company_in_sm < companies:
+    errors.append(f"sitemap lists {company_in_sm} company URLs but the build wrote {companies} company pages")
+if os.path.isdir(os.path.join(OUT, "company/dune-research")) and "/company/dune-research/" not in sm:
+    errors.append("sitemap is missing /company/dune-research/")
+lip = [n for n in os.listdir(os.path.join(OUT, "company")) if n.startswith("life-impact-partners-")]
+missing_lip = [n for n in lip if f"/company/{n}/" not in sm]
+if missing_lip:
+    errors.append(f"sitemap is missing Life Impact Partners profiles: {', '.join(missing_lip[:5])}")
+
 print(f"{files} files, {companies} company pages, {founder_pages} founder pages, {len(locs)} sitemap URLs")
 if errors:
     print("CHECK FAILED:", "; ".join(errors))

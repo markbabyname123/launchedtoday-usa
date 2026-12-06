@@ -172,6 +172,52 @@ def fmt_date(d, long=True):
     return dt.strftime("%A, %B %-d, %Y") if long else dt.strftime("%b %-d, %Y")
 
 
+def family_key(name):
+    """Shared name stem for related listings, e.g. Life Impact Partners 26 LLC -> life impact partners."""
+    s = re.sub(r"[,.'’]", " ", (name or "").lower())
+    s = re.sub(r"\b\d+\b", " ", s)
+    s = re.sub(r"\b(inc|incorporated|corp|corporation|llc|l\.?l\.?c\.?|ltd|co|pbc|lp|l\.?p\.?|llp|limited|partnership|company|holdings?)\b", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def company_doc_title(c):
+    """Company name first, then launched or Form D filed and the date. Pipe separators, no em or en dashes."""
+    when = fmt_date(c["date"], False)
+    if is_launch(c):
+        core = f'{c["name"]}: launched {when}'
+    else:
+        core = f'{c["name"]}: Form D filed {when}'
+    loc = place(c)
+    if loc:
+        core += f" | {loc}"
+    return f"{core} | LaunchedToday USA"
+
+
+def company_meta(c):
+    """Meta description that leads with the company name so name queries can match."""
+    name = c["name"]
+    when = fmt_date(c["date"], False)
+    loc = place(c)
+    ind = c.get("industry") or ""
+    if is_launch(c):
+        lead = f"{name} launched {when}"
+        if loc:
+            lead += f", with a US place named in {loc}"
+        lead += ". A public product launch listed in this daily directory of new websites and companies launched today in the USA."
+        extra = (c.get("tagline") or "").strip()
+        if extra:
+            lead += " " + extra
+    else:
+        lead = f"{name} filed a Form D on {when}"
+        if loc:
+            lead += f" in {loc}"
+        if ind and ind not in ("", "Other"):
+            lead += f", in the {ind} industry group"
+        lead += ". A Form D is a fundraising notice, not a product launch."
+    text = re.sub(r"\s+", " ", lead).strip()
+    return text[:300]
+
+
 def fmt_phone(p):
     import re
     d = re.sub(r"\D", "", p or "")
@@ -800,22 +846,33 @@ class Site:
         )
         body = (
             f'<p class="kicker">Funding and launches · updated {fmt_date(today, False)}</p>'
-            f'<h1>Just launched and new Form D filings (Just Raised)</h1>'
+            f'<h1>New websites launched today and new companies launched today in the USA</h1>'
             f'<p class="lead">{n_l} product {"launch" if n_l == 1 else "launches"} and {n_r} Form D {"filing" if n_r == 1 else "filings"} in the current directory. '
+            "This is a daily list of new websites launched today and new companies launched today in the USA, plus young US companies that just filed an SEC Form D fundraising notice. "
             "Form D filings are not product launches.</p>"
+            f'<p><a class="btn dest dest-invest" href="/investors/">Browse the US investor directory</a></p>'
             f'<nav class="tabs" aria-label="On this page">'
             f'<a href="#just-launched">Just launched ({len(recent_launches)})</a>'
             f'<a href="#just-raised">New Form D filings (Just Raised) ({len(latest_raises)})</a>'
-            f'<a href="#recent">Recent</a></nav>'
+            f'<a href="#newest-profiles">Newest company profiles</a>'
+            f'<a href="#recent">Recent</a>'
+            f'<a href="/investors/">Investors</a></nav>'
             f'<div class="grid"><div>'
             f'<section class="block" id="just-launched"><h2>Just launched</h2>{launch_body}</section>'
             f'<section class="block" id="just-raised"><h2>New Form D filings (Just Raised)</h2>{raise_body}</section>'
+            f'{self.newest_profiles_html(12)}'
             f'<section class="block" id="recent"><h2>Recent</h2>{recent_body}</section>'
-            f'</div><div>{self.ad_slot("home")}{self.featured_block()}'
+            f'</div><div>'
+            '<div class="card"><strong>US investor directory</strong>'
+            '<p class="small">Venture funds, accelerators, angel networks, and angels, plus verified venture investors on X.</p>'
+            '<p><a class="btn dest dest-invest" href="/investors/">Browse investors</a></p></div>'
+            f'{self.ad_slot("home")}{self.featured_block()}'
             f'<div class="card" style="margin-top:1rem"><strong>Get the daily list</strong>'
             f'<p class="small">A short weekday email of products that just launched and companies that just filed a Form D.</p>'
             f'<a class="btn" href="/subscribe/">Sign up free</a></div>'
             '<div class="card" style="margin-top:1rem"><strong>Explore</strong><ul class="list">'
+            '<li style="padding:.3rem 0"><a href="/investors/">US investor directory</a></li>'
+            '<li style="padding:.3rem 0"><a href="/browse/">Browse new companies launched today</a></li>'
             '<li style="padding:.3rem 0"><a href="/recently-funded/">Recently funded startups</a></li>'
             '<li style="padding:.3rem 0"><a href="/state/ny/">Startups in New York</a></li>'
             '<li style="padding:.3rem 0"><a href="/state/ca/">Startups in California</a></li>'
@@ -826,8 +883,8 @@ class Site:
             '<li style="padding:.3rem 0"><a href="/founders/">Startup founders directory</a></li>'
             '<li style="padding:.3rem 0"><a href="/roundups/">Daily and weekly roundups</a></li></ul></div></div></div>'
         )
-        self.page("/", "New US Startup Launches and Funding Filings Today · LaunchedToday USA", body,
-                  desc="Daily directory of new US startups: products that just launched and companies that just filed an SEC Form D to raise money. Free, updated every day from public records.")
+        self.page("/", "New Websites Launched Today and New Companies Launched Today USA | LaunchedToday USA", body,
+                  desc="New websites launched today and new companies launched today in the USA. A free daily directory of public product launches and SEC Form D filings, updated from public records.")
 
     def launches_page(self):
         n = len(self.launches)
@@ -885,7 +942,60 @@ class Site:
                          f'<ul class="list">{"".join(self.item(c) for c in raises)}</ul>' if raises else ""),
                       desc=summ[:300], crumbs_ld=crumbs, lastmod=d)
 
+    def newest_companies(self, n=12):
+        return sorted(self.companies, key=lambda c: (c["date"], c["name"].lower()), reverse=True)[:n]
+
+    def newest_profiles_html(self, n=12, heading="Newest company profiles"):
+        items = self.newest_companies(n)
+        if not items:
+            return ""
+        lis = "".join(
+            f'<li style="padding:.6rem 0"><a href="/company/{c["slug"]}/"><strong>{h(c["name"])}</strong></a> '
+            f'<span class="small">{"Just launched" if is_launch(c) else "Form D filing"} · {fmt_date(c["date"], False)}</span></li>'
+            for c in items
+        )
+        return f'<section class="block" id="newest-profiles"><h2>{h(heading)}</h2><ul class="list">{lis}</ul></section>'
+
+    def related_companies(self, c, limit=8):
+        """Other listings that share a name stem, then others in the same state and industry. Nothing is invented."""
+        key = family_key(c["name"])
+        family = []
+        if key and len(key.split()) >= 2:
+            family = [x for x in self.companies if x is not c and family_key(x["name"]) == key]
+            family.sort(key=lambda x: (x["date"], x["name"].lower()), reverse=True)
+        used = {id(c)} | {id(x) for x in family}
+        same = [
+            x for x in self.companies
+            if id(x) not in used
+            and c.get("state") and x.get("state") == c.get("state")
+        ]
+        same.sort(key=lambda x: (
+            0 if (c.get("industry") and x.get("industry") == c.get("industry")) else 1,
+            0 - int(x["date"].replace("-", "")),
+            x["name"].lower(),
+        ))
+        return family[:limit], same[:limit]
+
+    def related_html(self, c):
+        family, same = self.related_companies(c)
+        parts = []
+        if family:
+            label = family_key(c["name"]).title()
+            lis = "".join(
+                f'<li><a href="/company/{x["slug"]}/">{h(x["name"])}</a> <span class="small">{fmt_date(x["date"], False)}</span></li>'
+                for x in family
+            )
+            parts.append(f'<h2>Other {h(label)} listings</h2><ul class="list">{lis}</ul>')
+        if same:
+            lis = "".join(
+                f'<li><a href="/company/{x["slug"]}/">{h(x["name"])}</a> <span class="small">{h(place(x))} · {h(x.get("industry") or "")}</span></li>'
+                for x in same
+            )
+            parts.append(f'<h2>Related company profiles</h2><ul class="list">{lis}</ul>')
+        return "".join(parts)
+
     def company(self, c):
+
         st = STATES.get(c.get("state") or "", c.get("state") or "")
         crumbs = ['<a href="/">Today</a>']
         if is_launch(c):
@@ -901,9 +1011,7 @@ class Site:
             body = self._launch_company(c, crumbs, meta_bits)
         else:
             body = self._raise_company(c, crumbs, meta_bits, st)
-        loc_title = loc or ("USA" if c.get("usa") else "public record")
-        kind = "startup launch" if is_launch(c) else "SEC Form D filing"
-        self.page(f'/company/{c["slug"]}/', f'{c["name"]}: {kind}, {fmt_date(c["date"], False)} · {loc_title}', body, desc=summary(c)[:300], lastmod=c["date"],
+        self.page(f'/company/{c["slug"]}/', company_doc_title(c), body, desc=company_meta(c), lastmod=c["date"],
                   crumbs_ld=[("Today", "/"), ("Just launched" if is_launch(c) else "Form D filings (Just Raised)", "/launches/" if is_launch(c) else "/raises/"),
                              (c["name"], f'/company/{c["slug"]}/')])
 
@@ -938,15 +1046,13 @@ class Site:
             contact = f'<p class="small">A generic company email published in the source: {h(c["email"])}</p>'
         else:
             contact = '<p class="small">No generic company email was published in the source.</p>'
-        related = [x for x in self.launches if x is not c][:4]
-        rel = "".join(f'<li><a href="/company/{x["slug"]}/">{h(x["name"])}</a> <span class="small">{h(source_label(x))} · {fmt_date(x["date"], False)}</span></li>' for x in related)
         return (
             f'<p class="crumbs">{" / ".join(crumbs)}</p>'
             f'<h1>{h(c["name"])}</h1><p class="meta">{" · ".join(h(x) for x in meta_bits)} {self.badges(c)}</p>'
             f'<p class="lead">{h(describe(c))}</p>'
             f'<div class="grid"><div>{desc}<section style="margin-top:2rem"><h2>From the public record</h2>'
             f'<dl class="facts">{dl}</dl>{contact}<p style="margin-top:1rem">{" ".join(links)}</p>{self.careers_note(c)}</section></div>'
-            f'<div>{self.topic_links(c)}{"<h2>Other recent launches</h2><ul class=list>" + rel + "</ul>" if rel else ""}{self.ad_slot("company")}</div></div>'
+            f'<div>{self.topic_links(c)}{self.related_html(c)}{self.ad_slot("company")}</div></div>'
         )
 
     def _raise_company(self, c, crumbs, meta_bits, st):
@@ -993,9 +1099,6 @@ class Site:
         if edgar_company_url(c):
             link += f' <a class="btn outline" href="{h(edgar_company_url(c))}" rel="nofollow noopener">All SEC filings by this company</a>'
         dl = "".join(f"<dt>{h(k)}</dt><dd>{h(v)}</dd>" for k, v in facts if v)
-        related = self.by_state.get(c.get("state"), [])
-        related = [x for x in related if x is not c][:4]
-        rel = "".join(f'<li><a href="/company/{x["slug"]}/">{h(x["name"])}</a> <span class="small">{h(place(x))} · {h(x.get("industry") or "")}</span></li>' for x in related)
         return (
             f'<p class="crumbs">{" / ".join(crumbs)}</p>'
             f'<h1>{h(c["name"])}</h1><p class="meta">{" · ".join(h(x) for x in meta_bits)} {self.badges(c)}</p>'
@@ -1006,7 +1109,7 @@ class Site:
             f'<p class="small">Copied from the source named on each line. Nothing here is guessed.</p>'
             f'<dl class="facts">{"".join(contact)}</dl></section>{officers}'
             f'<section style="margin-top:2rem"><h2>From the public record</h2><dl class="facts">{dl}</dl><p style="margin-top:1rem">{link}</p></section></div>'
-            f'<div>{self.topic_links(c)}{"<h2>Also in this directory</h2><ul class=list>" + rel + "</ul>" if rel else ""}{self.ad_slot("company")}'
+            f'<div>{self.topic_links(c)}{self.related_html(c)}{self.ad_slot("company")}'
             f'<p><a href="/industry/{slugify(c.get("industry") or "other")}/">More in {h(c.get("industry") or "this industry")}</a></p></div></div>'
         )
 
@@ -1890,9 +1993,14 @@ out.innerHTML='<p class="small">'+res.length+(res.length===300?'+':'')+' results
 [q,st,ind].forEach(e=>e&&e.addEventListener('input',run));run();})();
 </script>"""
         self.page("/search/", "Search", '<h1>Search</h1><p><input type="search" id="q" placeholder="Company, product, city, or officer name"></p><div id="out" class="small">Loading…</div>' + js)
-        self.page("/browse/", "Browse", '<h1>Browse</h1><p class="lead">Filter the directory by state, industry, or a name. Just launched and New Form D filings also have their own pages.</p>'
+        self.page("/browse/", "Browse New Websites and Companies Launched Today USA | LaunchedToday USA",
+                  '<h1>Browse new websites and companies launched today in the USA</h1>'
+                  '<p class="lead">Filter new websites launched today and new companies launched today in the USA by state, industry, or name. Just launched and New Form D filings also have their own pages.</p>'
+                  + self.newest_profiles_html(16, "Newest company profiles")
+                  + '<h2>Filter the directory</h2>'
                   '<div style="display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))"><input type="search" id="q" placeholder="Name"><select id="st"><option value="">All states</option></select><select id="ind"><option value="">All industries</option></select></div>'
-                  '<div id="out">Loading the directory…</div>' + js)
+                  '<div id="out">Loading the directory…</div>' + js,
+                  desc="Browse new websites launched today and new companies launched today in the USA. Filter the free directory by name, state, or industry.")
 
     def sitemap(self):
         """sitemap.xml with lastmod; becomes a sitemap index with sitemap-N.xml files above 50,000 URLs."""

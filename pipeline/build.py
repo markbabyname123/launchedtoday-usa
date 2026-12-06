@@ -30,7 +30,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261205-9"
+CSS_VERSION = "20261205-10"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -1281,7 +1281,7 @@ class Site:
 <p class="inv-morewrap"><button type="button" id="inv-more" class="btn-more" hidden>Show more</button></p>"""
 
     def _venture_investors_x_section(self):
-        """Separate Venture investors on X section. Data is a verified-only JSON/CSV pair."""
+        """Separate Venture investors on X section. Cards are inlined in the HTML so the list shows with no fetch."""
         src = os.path.join(DATA, "venture-investors-x.json")
         if not os.path.exists(src):
             return "", 0
@@ -1291,26 +1291,57 @@ class Site:
         self.write("/investors/x-investors.json", raw)
         n = len(items)
         updated = date.fromisoformat(d["updated"]).strftime("%B %-d, %Y")
-        noscript = "<noscript><p>Listed investors and their X profile URLs: " + "; ".join(
-            f'<a href="{h(i["url"])}" rel="nofollow noopener">{h(i["url"])}</a> ({h(i["name"])})' for i in items
-        ) + ".</p></noscript>"
-        html = f"""<section id="x-investors" data-src="/investors/x-investors.json" aria-labelledby="xiv-heading">
-<h2 id="xiv-heading">Venture investors on X</h2>
-<p class="lead">{n} venture investors relevant to US founders (firms, partners, and angels at pre-seed and seed firms, plus later stage firms that also back early companies), each with a verified X profile. Every link label is the full profile URL.</p>
-<p class="inv-disc"><strong>Handles were checked with X public user lookup and kept only when the account exists and matches the person or firm.</strong> Last updated {updated}. Unmatched, suspended, missing, or ambiguous accounts were left out. Nothing here is guessed. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}.</p>
-<div class="inv-controls">
-<label class="inv-f inv-q"><span>Search</span><input type="search" id="xiv-q" placeholder="Name, firm, stage, focus, or X URL" autocomplete="off"></label>
-<label class="inv-f"><span>Listing</span><select id="xiv-ent"><option value="">Firms and people</option><option value="Firm">Firms</option><option value="Person">People</option></select></label>
-<label class="inv-f"><span>Stage</span><select id="xiv-stg"></select></label>
-</div>
-<p class="inv-bar"><strong id="xiv-count" aria-live="polite">Loading the X directory&hellip;</strong> <button type="button" id="xiv-reset" class="btn-s">Reset filters</button></p>
-<ul id="xiv-list" class="inv-list"></ul>
-<p id="xiv-empty" class="small" hidden>No investors match these filters. Try removing one.</p>
-{noscript}
-<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. The list is stored in the project as <code>data/venture-investors-x.json</code> and <code>data/venture-investors-x.csv</code> so it can be extended later.</p>
-<p class="xiv-jump xiv-back"><a class="btn-s" href="#investors-top">Back to the top of this page</a> <a class="btn-s" href="#inv-app">US investor directory</a></p>
-</section>"""
+        items_sorted = sorted(items, key=lambda i: (i.get("name") or "", i.get("handle") or ""))
+        cards = "\n".join(self._xiv_card(i) for i in items_sorted)
+        stg_order = ["Pre-seed", "Seed", "Series A", "Series B+"]
+        stg_counts = {}
+        for r in items:
+            for s in r.get("stages") or []:
+                if s:
+                    stg_counts[s] = stg_counts.get(s, 0) + 1
+        stg_keys = sorted(stg_counts, key=lambda a: (stg_order.index(a) if a in stg_order else 99, a))
+        stg_opts = ['<option value="">All stages</option>'] + [
+            f'<option value="{h(k)}">{h(k)} ({stg_counts[k]})</option>' for k in stg_keys
+        ]
+        json_blob = json.dumps({"items": items}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        html = (
+            f'<section id="x-investors" aria-labelledby="xiv-heading">\n'
+            f'<h2 id="xiv-heading">Venture investors on X</h2>\n'
+            f'<p class="lead">{n} venture investors relevant to US founders (firms, partners, and angels at pre-seed and seed firms, plus later stage firms that also back early companies), each with a verified X profile. Every link label is the full profile URL.</p>\n'
+            f'<p class="inv-disc"><strong>Handles were checked with X public user lookup and kept only when the account exists and matches the person or firm.</strong> Last updated {updated}. Unmatched, suspended, missing, or ambiguous accounts were left out. Nothing here is guessed. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}.</p>\n'
+            f'<div class="inv-controls">\n'
+            f'<label class="inv-f inv-q"><span>Search</span><input type="search" id="xiv-q" placeholder="Name, firm, stage, focus, or X URL" autocomplete="off"></label>\n'
+            f'<label class="inv-f"><span>Listing</span><select id="xiv-ent"><option value="">Firms and people</option><option value="Firm">Firms</option><option value="Person">People</option></select></label>\n'
+            f'<label class="inv-f"><span>Stage</span><select id="xiv-stg">{"".join(stg_opts)}</select></label>\n'
+            f'</div>\n'
+            f'<p class="inv-bar"><strong id="xiv-count" aria-live="polite">{n} of {n} investors match</strong> <button type="button" id="xiv-reset" class="btn-s">Reset filters</button></p>\n'
+            f'<ul id="xiv-list" class="inv-list">\n{cards}\n</ul>\n'
+            f'<p id="xiv-empty" class="small" hidden>No investors match these filters. Try removing one.</p>\n'
+            '<script type="application/json" id="xiv-data">' + json_blob + '</script>\n'
+            f'<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>\n'
+            f'<p class="xiv-jump xiv-back"><a class="btn-s" href="#investors-top">Back to the top of this page</a> <a class="btn-s" href="#inv-app">US investor directory</a></p>\n'
+            f'</section>'
+        )
         return html, n
+
+    def _xiv_card(self, i):
+        """One Venture investors on X card, same markup the client filter script redraws."""
+        typ = i.get("type") or ("Firm" if i.get("entity") == "Firm" else "Investor")
+        parts = [f'<li class="inv-card"><div class="inv-h"><h3>{h(i.get("name") or "")}</h3><span class="tag t-type">{h(typ)}</span></div>']
+        role = []
+        if i.get("firm") and i["firm"] != i.get("name"):
+            role.append(i["firm"])
+        if i.get("focus"):
+            role.append(i["focus"])
+        if role:
+            parts.append(f'<p class="inv-role">{h(". ".join(role))}</p>')
+        tags = "".join(f'<span class="tag t-stg">{h(s)}</span>' for s in (i.get("stages") or []) if s)
+        parts.append(f'<div class="inv-tags">{tags}</div>')
+        url = i.get("url") or ""
+        parts.append(
+            f'<div class="inv-btns"><a class="btn-s xiv-url" href="{h(url)}" target="_blank" rel="noopener noreferrer nofollow">{h(url)}</a></div></li>'
+        )
+        return "".join(parts)
 
     def investors_page(self):
         """Free US investor directory: static shell, client-side filters over /investors/data.json. No emails or phones in public files."""

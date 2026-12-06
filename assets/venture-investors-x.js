@@ -41,7 +41,7 @@ function stages(){
 function init(){
   DATA.forEach(prep);
   var sel=$('xiv-stg');
-  if(sel){sel.appendChild(new Option('All stages',''));stages().forEach(function(v){sel.appendChild(new Option(v[0]+' ('+v[1]+')',v[0])})}}
+  if(sel){sel.textContent='';sel.appendChild(new Option('All stages',''));stages().forEach(function(v){sel.appendChild(new Option(v[0]+' ('+v[1]+')',v[0])})}}
   if($('xiv-q'))$('xiv-q').addEventListener('input',function(){state.q=this.value.trim();render()});
   if($('xiv-stg'))$('xiv-stg').addEventListener('change',function(){state.stg=this.value;render()});
   if($('xiv-ent'))$('xiv-ent').addEventListener('change',function(){state.ent=this.value;render()});
@@ -49,6 +49,13 @@ function init(){
   render();
   root.classList.add('ready');
 }
-fetch(root.dataset.src||'/investors/x-investors.json',{credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){DATA=j.items||[];init()}).catch(function(e){if($('xiv-count'))$('xiv-count').textContent='Could not load the X investor list ('+e.message+'). Please reload.'});
+function start(j){DATA=(j&&j.items)||[];init()}
+var tag=$('xiv-data');
+if(tag&&tag.textContent){
+  try{start(JSON.parse(tag.textContent));}
+  catch(e){if($('xiv-count'))$('xiv-count').textContent='Could not read the inlined X investor list ('+e.message+'). Please reload.';}
+}else{
+  fetch(root.dataset.src||'/investors/x-investors.json',{credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(function(e){if($('xiv-count'))$('xiv-count').textContent='Could not load the X investor list ('+e.message+'). Please reload.';});
+}
 window.__xiv={state:state,get view(){return view}};
 })();

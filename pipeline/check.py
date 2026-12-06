@@ -72,8 +72,22 @@ try:
     missing_url = [i.get("name") for i in _x["items"] if not str(i.get("url") or "").startswith("https://x.com/")]
     if missing_url:
         errors.append(f"venture investors on X missing profile URLs: {missing_url[:5]}")
+    x_start = inv.find('id="x-investors"')
+    x_end = inv.find('id="inv-app"')
+    x_block = inv[x_start:x_end] if x_start != -1 and x_end > x_start else ""
+    n_cards = x_block.count('<li class="inv-card"')
+    if n_cards != len(_x["items"]):
+        errors.append(f"Venture investors on X cards in HTML ({n_cards}) do not match JSON ({len(_x['items'])})")
+    if "https://x.com/406Ventures" not in x_block:
+        errors.append("investors page HTML is missing inlined X profile URLs")
 except Exception as _xe:
     errors.append(f"investors/x-investors.json invalid: {_xe}")
+if "Loading the X directory" in inv:
+    errors.append("Venture investors on X section is still a client-only loading shell")
+if "stored in the project as" in inv or "data/venture-investors-x.csv" in inv:
+    errors.append("investors page should not mention the internal data file path")
+if "Want a correction or removal? Email" not in inv:
+    errors.append("investors page is missing the correction or removal email line")
 
 funders = read("funders/index.html")
 if "And a directory of venture backed funders, with emails." not in read("index.html"):

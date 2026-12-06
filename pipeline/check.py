@@ -47,6 +47,23 @@ if "/investors/" not in read("index.html"):
 
 if "Venture investors on X" not in inv:
     errors.append("investors page is missing the Venture investors on X section")
+if 'id="x-investors"' not in inv:
+    errors.append("investors page is missing id=x-investors")
+# The X section and jump button must sit near the top, before the main directory table.
+h1_pos = inv.find('id="investors-top"')
+btn_pos = inv.find('Venture investors on X (')
+x_pos = inv.find('id="x-investors"')
+app_pos = inv.find('id="inv-app"')
+if h1_pos == -1 or btn_pos == -1 or x_pos == -1 or app_pos == -1:
+    errors.append("investors page is missing the top jump button, X section, or main table")
+elif not (h1_pos < btn_pos < x_pos < app_pos):
+    errors.append("Venture investors on X section or jump button is not above the main investor table")
+if 'href="#x-investors">Venture investors on X (' not in inv or "verified handles)</a>" not in inv:
+    errors.append("investors page is missing the prominent Venture investors on X jump button")
+if 'href="/investors/#x-investors">Investors on X</a>' not in inv:
+    errors.append("header nav is missing the Investors on X link")
+if 'href="#investors-top">Back to the top of this page</a>' not in inv:
+    errors.append("X section is missing the back-to-top link")
 try:
     import json as _jx
     _x = _jx.loads(read("investors/x-investors.json"))

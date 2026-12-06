@@ -30,7 +30,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261205-7"
+CSS_VERSION = "20261205-8"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -150,6 +150,9 @@ section.block>h2{margin-bottom:.35rem}
 .t-type{background:var(--primary);color:var(--pfg);border-color:var(--primary);white-space:nowrap}.t-stg{background:var(--accent);color:var(--afg)}.t-good{background:#dcefe3;border-color:#9bc7ae}.t-unk{color:var(--muted);font-style:italic}
 .inv-btns{display:flex;flex-wrap:wrap;gap:.35rem}.inv-ev summary{cursor:pointer;font-size:.85rem;color:var(--primary)}.inv-ev p{margin:.3rem 0}
 @media(max-width:600px){.inv-list{grid-template-columns:1fr}.btn-s,.chip{min-height:2.5rem}}
+#x-investors{margin-top:3rem;padding-top:2rem;border-top:2px solid var(--fg);max-width:60rem}
+#x-investors h2{margin:0 0 .5rem}
+.xiv-url{font-size:.9rem;overflow-wrap:anywhere;word-break:break-all}
 """
 
 
@@ -1258,6 +1261,36 @@ class Site:
 <p id="inv-empty" class="small" hidden>No investors match these filters. Try removing one.</p>
 <p class="inv-morewrap"><button type="button" id="inv-more" class="btn-more" hidden>Show more</button></p>"""
 
+    def _venture_investors_x_section(self):
+        """Separate Venture investors on X section. Data is a verified-only JSON/CSV pair."""
+        src = os.path.join(DATA, "venture-investors-x.json")
+        if not os.path.exists(src):
+            return ""
+        raw = open(src, encoding="utf-8").read()
+        d = json.loads(raw)
+        items = d["items"]
+        self.write("/investors/x-investors.json", raw)
+        n = len(items)
+        updated = date.fromisoformat(d["updated"]).strftime("%B %-d, %Y")
+        noscript = "<noscript><p>Listed investors and their X profile URLs: " + "; ".join(
+            f'<a href="{h(i["url"])}" rel="nofollow noopener">{h(i["url"])}</a> ({h(i["name"])})' for i in items
+        ) + ".</p></noscript>"
+        return f"""<section id="x-investors" data-src="/investors/x-investors.json" aria-labelledby="xiv-heading">
+<h2 id="xiv-heading">Venture investors on X</h2>
+<p class="lead">{n} venture investors relevant to US founders (firms, partners, and angels at pre-seed and seed firms, plus later stage firms that also back early companies), each with a verified X profile. Every link label is the full profile URL.</p>
+<p class="inv-disc"><strong>Handles were checked with X public user lookup and kept only when the account exists and matches the person or firm.</strong> Last updated {updated}. Unmatched, suspended, missing, or ambiguous accounts were left out. Nothing here is guessed. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}.</p>
+<div class="inv-controls">
+<label class="inv-f inv-q"><span>Search</span><input type="search" id="xiv-q" placeholder="Name, firm, stage, focus, or X URL" autocomplete="off"></label>
+<label class="inv-f"><span>Listing</span><select id="xiv-ent"><option value="">Firms and people</option><option value="Firm">Firms</option><option value="Person">People</option></select></label>
+<label class="inv-f"><span>Stage</span><select id="xiv-stg"></select></label>
+</div>
+<p class="inv-bar"><strong id="xiv-count" aria-live="polite">Loading the X directory&hellip;</strong> <button type="button" id="xiv-reset" class="btn-s">Reset filters</button></p>
+<ul id="xiv-list" class="inv-list"></ul>
+<p id="xiv-empty" class="small" hidden>No investors match these filters. Try removing one.</p>
+{noscript}
+<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>. The list is stored in the project as <code>data/venture-investors-x.json</code> and <code>data/venture-investors-x.csv</code> so it can be extended later.</p>
+</section>"""
+
     def investors_page(self):
         """Free US investor directory: static shell, client-side filters over /investors/data.json. No emails or phones in public files."""
         src = os.path.join(DATA, "investors.json")
@@ -1274,17 +1307,20 @@ class Site:
         updated = date.fromisoformat(d["updated"]).strftime("%B %-d, %Y")
         n = len(items)
         n_em = sum(1 for i in items if i.get("has_em")) + sum(i.get("team_em", 0) for i in items)
+        x_section = self._venture_investors_x_section()
         noscript = "<noscript><p>This directory needs JavaScript for search and filters. Listed investors: " + "; ".join(
             (f'<a href="{h(i["w"])}" rel="nofollow noopener">{h(i["n"])}</a>' if i["w"] else h(i["n"])) for i in items) + ".</p></noscript>"
         body = f"""<h1>US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders</h1>
-<p class="lead">{n} US venture funds, accelerators, angel networks, and individual angels, tagged by sector, stage, location, check size, and whether they back pre-revenue or solo founders. Real estate and proptech, legal tech, solo-founder and bootstrapper funds, pre-seed funds, and angels come first.</p>
+<p class="lead">{n} US venture funds, accelerators, angel networks, and individual angels, tagged by sector, stage, location, check size, and whether they back pre-revenue or solo founders. Real estate and proptech, legal tech, solo-founder and bootstrapper funds, pre-seed funds, and angels come first. A separate <a href="#x-investors">Venture investors on X</a> section lists verified X profile URLs.</p>
 <aside class="inv-cta"><p><strong>Need emails?</strong> The <a href="/funders/">funders directory</a> lists US venture funds and angels, and shows published emails for 100 of them. The <a href="/investor-database/">Investor Database</a> is the paid set of published emails for {n_em:,} investors (firms, partners, angel-network leaders, and angels), plus CSV export. Emails and phone numbers are not shown on this page.</p><p><a class="btn-s" href="/funders/">Open the funders directory</a> <a class="btn-more" href="/investor-database/">See the Investor Database</a></p></aside>
 <p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Last updated {updated}. Firm data comes from SEC Form ADV filings (firm name and main-office location) and from each firm&rsquo;s own website. Individual angels come from a public community list and their own sites. A field says &ldquo;Unknown&rdquo; or is blank when the firm does not state it. Nothing here is guessed. Individual angels&rsquo; locations are not published in our sources. Not investment advice and not an offer of securities. Built by {OWNER} of {BRAND}. See <a href="/about/">sources and method</a>.</p>
 <div id="inv-app">
 {self._inv_controls(False)}
 </div>{noscript}
 <p class="small">Pre-revenue, check size, and founder-fit notes quote the firm&rsquo;s own site and link the page. &ldquo;Unknown&rdquo; means the firm did not state it, not that the answer is no. Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
-<script src="/assets/investors.js?v={CSS_VERSION}" defer></script>"""
+{x_section}
+<script src="/assets/investors.js?v={CSS_VERSION}" defer></script>
+<script src="/assets/venture-investors-x.js?v={CSS_VERSION}" defer></script>"""
         self.page("/investors/", "US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders", body,
                   desc=f"Searchable directory of {n} US venture funds, accelerators, angel networks, and individual angels, filterable by sector, stage, state, check size, and whether they back pre-revenue or solo founders. Compiled from public sources.",
                   crumbs_ld=[("Home", "/"), ("Investors", "/investors/")], lastmod=d["updated"])

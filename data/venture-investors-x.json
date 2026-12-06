@@ -1,0 +1,3174 @@
+{
+  "updated": "2026-12-05",
+  "method": "Each handle was looked up with X public user lookup (get_users_by_usernames). The account had to exist, and the display name or bio had to match the person or firm. Unmatched, suspended, missing, or ambiguous accounts were dropped. Nothing was guessed.",
+  "items": [
+    {
+      "name": ".406 Ventures",
+      "firm": ".406 Ventures",
+      "handle": "406Ventures",
+      "url": "https://x.com/406Ventures",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Healthcare, data, AI, cybersecurity"
+    },
+    {
+      "name": "186 Ventures",
+      "firm": "186 Ventures",
+      "handle": "186Ventures",
+      "url": "https://x.com/186Ventures",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Technology"
+    },
+    {
+      "name": "1confirmation",
+      "firm": "1confirmation",
+      "handle": "1confirmation",
+      "url": "https://x.com/1confirmation",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Crypto"
+    },
+    {
+      "name": "2048 Ventures",
+      "firm": "2048 Ventures",
+      "handle": "2048vc",
+      "url": "https://x.com/2048vc",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed"
+      ],
+      "type": "VC fund",
+      "focus": "Technology, US and Canada"
+    },
+    {
+      "name": "37 Angels",
+      "firm": "37 Angels",
+      "handle": "37angelsny",
+      "url": "https://x.com/37angelsny",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel network",
+      "focus": "Women investors, New York"
+    },
+    {
+      "name": "3i Partners",
+      "firm": "3i Partners",
+      "handle": "partners_3i",
+      "url": "https://x.com/partners_3i",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Technology"
+    },
+    {
+      "name": "412 Venture Fund",
+      "firm": "412 Venture Fund",
+      "handle": "412VF",
+      "url": "https://x.com/412VF",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Pittsburgh, founder first"
+    },
+    {
+      "name": "500 Global",
+      "firm": "500 Global",
+      "handle": "500GlobalVC",
+      "url": "https://x.com/500GlobalVC",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Global early stage"
+    },
+    {
+      "name": "5AM Ventures",
+      "firm": "5AM Ventures",
+      "handle": "5amVentures",
+      "url": "https://x.com/5amVentures",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Life sciences"
+    },
+    {
+      "name": "645 Ventures",
+      "firm": "645 Ventures",
+      "handle": "645ventures",
+      "url": "https://x.com/645ventures",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage"
+    },
+    {
+      "name": "7wire Ventures",
+      "firm": "7wire Ventures",
+      "handle": "7wireventures",
+      "url": "https://x.com/7wireventures",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Healthcare"
+    },
+    {
+      "name": "8-Bit Capital",
+      "firm": "8-Bit Capital",
+      "handle": "8bitcapital",
+      "url": "https://x.com/8bitcapital",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Software"
+    },
+    {
+      "name": "8VC",
+      "firm": "8VC",
+      "handle": "8vc",
+      "url": "https://x.com/8vc",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology, Austin"
+    },
+    {
+      "name": "A*",
+      "firm": "A*",
+      "handle": "A_StarVC",
+      "url": "https://x.com/A_StarVC",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage, idea to IPO"
+    },
+    {
+      "name": "a16z Frontier",
+      "firm": "Andreessen Horowitz",
+      "handle": "a16zfrontier",
+      "url": "https://x.com/a16zfrontier",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Frontier technology"
+    },
+    {
+      "name": "Aaron Levie",
+      "firm": "Independent angel",
+      "handle": "levie",
+      "url": "https://x.com/levie",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Enterprise software"
+    },
+    {
+      "name": "ABS Capital",
+      "firm": "ABS Capital",
+      "handle": "ABSCapital",
+      "url": "https://x.com/ABSCapital",
+      "entity": "Firm",
+      "stages": [
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Growth companies"
+    },
+    {
+      "name": "Accel",
+      "firm": "Accel",
+      "handle": "Accel",
+      "url": "https://x.com/Accel",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology"
+    },
+    {
+      "name": "Access Venture Partners",
+      "firm": "Access Venture Partners",
+      "handle": "accessvp",
+      "url": "https://x.com/accessvp",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Colorado, early stage technology"
+    },
+    {
+      "name": "Acrew Capital",
+      "firm": "Acrew Capital",
+      "handle": "AcrewCapital",
+      "url": "https://x.com/AcrewCapital",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology"
+    },
+    {
+      "name": "Adam Draper",
+      "firm": "Boost VC",
+      "handle": "AdamDraper",
+      "url": "https://x.com/AdamDraper",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed"
+      ],
+      "type": "VC partner",
+      "focus": "Deep tech, crypto, science fiction"
+    },
+    {
+      "name": "Afore Capital",
+      "firm": "Afore Capital",
+      "handle": "AforeVC",
+      "url": "https://x.com/AforeVC",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed"
+      ],
+      "type": "VC fund",
+      "focus": "Pre-seed"
+    },
+    {
+      "name": "AI Fund",
+      "firm": "AI Fund",
+      "handle": "AI_Fund",
+      "url": "https://x.com/AI_Fund",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Venture studio",
+      "focus": "AI companies"
+    },
+    {
+      "name": "AiiM Partners",
+      "firm": "AiiM Partners",
+      "handle": "AiimPartners",
+      "url": "https://x.com/AiimPartners",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Climate, equity and access"
+    },
+    {
+      "name": "Aileen Lee",
+      "firm": "Cowboy Ventures",
+      "handle": "aileenlee",
+      "url": "https://x.com/aileenlee",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage technology"
+    },
+    {
+      "name": "Airbus Ventures",
+      "firm": "Airbus Ventures",
+      "handle": "AirbusVentures",
+      "url": "https://x.com/AirbusVentures",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Critical infrastructure"
+    },
+    {
+      "name": "Alate Partners",
+      "firm": "Alate Partners",
+      "handle": "alatepartners",
+      "url": "https://x.com/alatepartners",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Real estate technology"
+    },
+    {
+      "name": "Albert Wenger",
+      "firm": "Union Square Ventures",
+      "handle": "albertwenger",
+      "url": "https://x.com/albertwenger",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology, large markets"
+    },
+    {
+      "name": "Alchemist",
+      "firm": "Alchemist",
+      "handle": "alchemistVC_",
+      "url": "https://x.com/alchemistVC_",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Technical founders, enterprise"
+    },
+    {
+      "name": "Alex Rampell",
+      "firm": "Andreessen Horowitz",
+      "handle": "arampell",
+      "url": "https://x.com/arampell",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Fintech, enterprise"
+    },
+    {
+      "name": "Alfred Lin",
+      "firm": "Sequoia Capital",
+      "handle": "Alfred_Lin",
+      "url": "https://x.com/Alfred_Lin",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Consumer, enterprise, from idea onward"
+    },
+    {
+      "name": "Aligned Partners",
+      "firm": "Aligned Partners",
+      "handle": "AlignedPartners",
+      "url": "https://x.com/AlignedPartners",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Founder and investor alignment"
+    },
+    {
+      "name": "Allos Ventures",
+      "firm": "Allos Ventures",
+      "handle": "allosvc",
+      "url": "https://x.com/allosvc",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Midwest technology"
+    },
+    {
+      "name": "Alpha Partners",
+      "firm": "Alpha Partners",
+      "handle": "alphaptrs",
+      "url": "https://x.com/alphaptrs",
+      "entity": "Firm",
+      "stages": [
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Growth equity alongside early stage VCs"
+    },
+    {
+      "name": "Alumni Ventures",
+      "firm": "Alumni Ventures",
+      "handle": "alumniventures",
+      "url": "https://x.com/alumniventures",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Diversified venture access"
+    },
+    {
+      "name": "Amjad Masad",
+      "firm": "Independent angel",
+      "handle": "amasad",
+      "url": "https://x.com/amasad",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Developer tools"
+    },
+    {
+      "name": "AMR Action Fund",
+      "firm": "AMR Action Fund",
+      "handle": "AMRActionFund",
+      "url": "https://x.com/AMRActionFund",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Antimicrobials, Boston"
+    },
+    {
+      "name": "Andreessen Horowitz",
+      "firm": "Andreessen Horowitz",
+      "handle": "a16z",
+      "url": "https://x.com/a16z",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology"
+    },
+    {
+      "name": "Andrew Chen",
+      "firm": "Andreessen Horowitz",
+      "handle": "andrewchen",
+      "url": "https://x.com/andrewchen",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Consumer, growth, a16z speedrun"
+    },
+    {
+      "name": "Andy Weissman",
+      "firm": "Union Square Ventures",
+      "handle": "aweissman",
+      "url": "https://x.com/aweissman",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Angeles Investors",
+      "firm": "Angeles Investors",
+      "handle": "AngelesInvestor",
+      "url": "https://x.com/AngelesInvestor",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed"
+      ],
+      "type": "Angel network",
+      "focus": "Hispanic and Latinx ventures"
+    },
+    {
+      "name": "AngelList",
+      "firm": "AngelList",
+      "handle": "AngelList",
+      "url": "https://x.com/AngelList",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel network",
+      "focus": "Private markets, funds, companies"
+    },
+    {
+      "name": "Anjney Midha",
+      "firm": "Independent angel",
+      "handle": "AnjneyMidha",
+      "url": "https://x.com/AnjneyMidha",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "AI, research"
+    },
+    {
+      "name": "Ann Miura-Ko",
+      "firm": "Floodgate",
+      "handle": "annimaniac",
+      "url": "https://x.com/annimaniac",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Pre-seed and seed"
+    },
+    {
+      "name": "Ansa",
+      "firm": "Ansa",
+      "handle": "ansacapital",
+      "url": "https://x.com/ansacapital",
+      "entity": "Firm",
+      "stages": [
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Series A to C"
+    },
+    {
+      "name": "Antler",
+      "firm": "Antler",
+      "handle": "AntlerGlobal",
+      "url": "https://x.com/AntlerGlobal",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Global early stage, including the US"
+    },
+    {
+      "name": "APIS Health Angels",
+      "firm": "APIS Health Angels",
+      "handle": "apishealthangel",
+      "url": "https://x.com/apishealthangel",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel network",
+      "focus": "Health startups, Seattle"
+    },
+    {
+      "name": "Arch Grants",
+      "firm": "Arch Grants",
+      "handle": "ArchGrants",
+      "url": "https://x.com/ArchGrants",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed"
+      ],
+      "type": "Accelerator",
+      "focus": "St. Louis entrepreneurship"
+    },
+    {
+      "name": "Archerman Capital",
+      "firm": "Archerman Capital",
+      "handle": "archermancap",
+      "url": "https://x.com/archermancap",
+      "entity": "Firm",
+      "stages": [
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "AI, data infrastructure, cybersecurity"
+    },
+    {
+      "name": "Armory Square Ventures",
+      "firm": "Armory Square Ventures",
+      "handle": "ArmorySV",
+      "url": "https://x.com/ArmorySV",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "New York Finger Lakes, seed and early stage"
+    },
+    {
+      "name": "Aspect Ventures",
+      "firm": "Aspect Ventures",
+      "handle": "AspectVC",
+      "url": "https://x.com/AspectVC",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Multi-platform technology"
+    },
+    {
+      "name": "Astia",
+      "firm": "Astia",
+      "handle": "astiaglobal",
+      "url": "https://x.com/astiaglobal",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Companies led by women"
+    },
+    {
+      "name": "Atlanta Ventures",
+      "firm": "Atlanta Ventures",
+      "handle": "AtlantaVentures",
+      "url": "https://x.com/AtlantaVentures",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Atlanta entrepreneurship"
+    },
+    {
+      "name": "Atomic",
+      "firm": "Atomic",
+      "handle": "JoinAtomic",
+      "url": "https://x.com/JoinAtomic",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Venture studio",
+      "focus": "Company building, Miami and San Francisco"
+    },
+    {
+      "name": "Atreides Management",
+      "firm": "Atreides Management",
+      "handle": "Atreidesmgmt",
+      "url": "https://x.com/Atreidesmgmt",
+      "entity": "Firm",
+      "stages": [
+        "Series A"
+      ],
+      "type": "Investment firm",
+      "focus": "Consumer and technology"
+    },
+    {
+      "name": "ATX Venture Partners",
+      "firm": "ATX Venture Partners",
+      "handle": "ATXVenture",
+      "url": "https://x.com/ATXVenture",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Austin, SaaS, IoT, commerce"
+    },
+    {
+      "name": "Automotive Ventures",
+      "firm": "Automotive Ventures",
+      "handle": "VenturesAuto",
+      "url": "https://x.com/VenturesAuto",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Mobility, seed stage"
+    },
+    {
+      "name": "Autotech Ventures",
+      "firm": "Autotech Ventures",
+      "handle": "autotechvc",
+      "url": "https://x.com/autotechvc",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Ground transport"
+    },
+    {
+      "name": "Avant Bio",
+      "firm": "Avant Bio",
+      "handle": "AvantBioLLC",
+      "url": "https://x.com/AvantBioLLC",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Therapeutic-enabling technologies"
+    },
+    {
+      "name": "Averin Capital",
+      "firm": "Averin Capital",
+      "handle": "averincapital",
+      "url": "https://x.com/averincapital",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Health, AI"
+    },
+    {
+      "name": "Avichal Garg",
+      "firm": "Electric Capital",
+      "handle": "avichal",
+      "url": "https://x.com/avichal",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Crypto, fintech"
+    },
+    {
+      "name": "Balaji Srinivasan",
+      "firm": "Independent angel",
+      "handle": "balajis",
+      "url": "https://x.com/balajis",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Crypto, technology"
+    },
+    {
+      "name": "Banana Capital",
+      "firm": "Banana Capital",
+      "handle": "BananaCap_",
+      "url": "https://x.com/BananaCap_",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Consumer, early stage"
+    },
+    {
+      "name": "Battery Ventures",
+      "firm": "Battery Ventures",
+      "handle": "BatteryVentures",
+      "url": "https://x.com/BatteryVentures",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology, global"
+    },
+    {
+      "name": "Ben Horowitz",
+      "firm": "Andreessen Horowitz",
+      "handle": "bhorowitz",
+      "url": "https://x.com/bhorowitz",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Enterprise, technology"
+    },
+    {
+      "name": "Benchmark",
+      "firm": "Benchmark",
+      "handle": "benchmark",
+      "url": "https://x.com/benchmark",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Consumer, marketplaces, AI, infrastructure, enterprise"
+    },
+    {
+      "name": "Bessemer Venture Partners",
+      "firm": "Bessemer Venture Partners",
+      "handle": "BessemerVP",
+      "url": "https://x.com/BessemerVP",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology"
+    },
+    {
+      "name": "Bill Gurley",
+      "firm": "Benchmark",
+      "handle": "bgurley",
+      "url": "https://x.com/bgurley",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage technology (former Benchmark partner)"
+    },
+    {
+      "name": "Bill Trenchard",
+      "firm": "First Round Capital",
+      "handle": "btrenchard",
+      "url": "https://x.com/btrenchard",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage technology"
+    },
+    {
+      "name": "Bond Capital",
+      "firm": "Bond Capital",
+      "handle": "bondcap",
+      "url": "https://x.com/bondcap",
+      "entity": "Firm",
+      "stages": [
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology, San Francisco"
+    },
+    {
+      "name": "Boost VC",
+      "firm": "Boost VC",
+      "handle": "BoostVC",
+      "url": "https://x.com/BoostVC",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed"
+      ],
+      "type": "VC fund",
+      "focus": "Deep tech, $500K pre-seed checks"
+    },
+    {
+      "name": "BoxGroup",
+      "firm": "BoxGroup",
+      "handle": "BoxGroup",
+      "url": "https://x.com/BoxGroup",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage, New York and San Francisco"
+    },
+    {
+      "name": "Brad Feld",
+      "firm": "Foundry",
+      "handle": "bfeld",
+      "url": "https://x.com/bfeld",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Software and internet, US"
+    },
+    {
+      "name": "Brett Berson",
+      "firm": "First Round Capital",
+      "handle": "brettberson",
+      "url": "https://x.com/brettberson",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage technology"
+    },
+    {
+      "name": "Brianne Kimmel",
+      "firm": "WorkLife",
+      "handle": "briannekimmel",
+      "url": "https://x.com/briannekimmel",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Developer and workplace tools"
+    },
+    {
+      "name": "Canaan",
+      "firm": "Canaan",
+      "handle": "canaanpartners",
+      "url": "https://x.com/canaanpartners",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology and healthcare"
+    },
+    {
+      "name": "Chamath Palihapitiya",
+      "firm": "Social Capital",
+      "handle": "chamath",
+      "url": "https://x.com/chamath",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Charles Hudson",
+      "firm": "Precursor Ventures",
+      "handle": "chudson",
+      "url": "https://x.com/chudson",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Pre-seed and seed, $250K to $500K checks"
+    },
+    {
+      "name": "Chetan Puttagunta",
+      "firm": "Benchmark",
+      "handle": "chetanp",
+      "url": "https://x.com/chetanp",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Seed and Series A"
+    },
+    {
+      "name": "Chris Dixon",
+      "firm": "Andreessen Horowitz",
+      "handle": "cdixon",
+      "url": "https://x.com/cdixon",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Frontier technology"
+    },
+    {
+      "name": "Chris Fralic",
+      "firm": "First Round Capital",
+      "handle": "chrisfralic",
+      "url": "https://x.com/chrisfralic",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage technology"
+    },
+    {
+      "name": "Chris Lyons",
+      "firm": "Andreessen Horowitz",
+      "handle": "chrislyons",
+      "url": "https://x.com/chrislyons",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Chris Sacca",
+      "firm": "Lowercarbon Capital",
+      "handle": "sacca",
+      "url": "https://x.com/sacca",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Climate"
+    },
+    {
+      "name": "Connie Chan",
+      "firm": "Andreessen Horowitz",
+      "handle": "conniechan",
+      "url": "https://x.com/conniechan",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Consumer, cross-border"
+    },
+    {
+      "name": "Conor Bronsdon",
+      "firm": "Independent angel",
+      "handle": "ConorBronsdon",
+      "url": "https://x.com/ConorBronsdon",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "AI, engineering"
+    },
+    {
+      "name": "Cowboy Ventures",
+      "firm": "Cowboy Ventures",
+      "handle": "CowboyVC",
+      "url": "https://x.com/CowboyVC",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Pre-seed and seed technology"
+    },
+    {
+      "name": "Craft Ventures",
+      "firm": "Craft Ventures",
+      "handle": "craft_ventures",
+      "url": "https://x.com/craft_ventures",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "B2B technology"
+    },
+    {
+      "name": "CRV",
+      "firm": "CRV",
+      "handle": "CRV",
+      "url": "https://x.com/CRV",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Seed and Series A"
+    },
+    {
+      "name": "Cyan Banister",
+      "firm": "Long Journey Ventures",
+      "handle": "cyanbanister",
+      "url": "https://x.com/cyanbanister",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Dalton Caldwell",
+      "firm": "Standard Capital",
+      "handle": "daltonc",
+      "url": "https://x.com/daltonc",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage (Y Combinator partner emeritus)"
+    },
+    {
+      "name": "Daniel Gross",
+      "firm": "Independent angel",
+      "handle": "danielgross",
+      "url": "https://x.com/danielgross",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "AI, technology"
+    },
+    {
+      "name": "David Cohen",
+      "firm": "Techstars",
+      "handle": "davidcohen",
+      "url": "https://x.com/davidcohen",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage programs"
+    },
+    {
+      "name": "David Cramer",
+      "firm": "Independent angel",
+      "handle": "zeeg",
+      "url": "https://x.com/zeeg",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Developer tools"
+    },
+    {
+      "name": "David Sacks",
+      "firm": "Craft Ventures",
+      "handle": "DavidSacks",
+      "url": "https://x.com/DavidSacks",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "B2B software"
+    },
+    {
+      "name": "David Ulevitch",
+      "firm": "Andreessen Horowitz",
+      "handle": "davidu",
+      "url": "https://x.com/davidu",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "American Dynamism, security"
+    },
+    {
+      "name": "Dharmesh Shah",
+      "firm": "Independent angel",
+      "handle": "dharmesh",
+      "url": "https://x.com/dharmesh",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "SaaS"
+    },
+    {
+      "name": "Doug Leone",
+      "firm": "Sequoia Capital",
+      "handle": "dougleone",
+      "url": "https://x.com/dougleone",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Dylan Field",
+      "firm": "Independent angel",
+      "handle": "zoink",
+      "url": "https://x.com/zoink",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "Design, software"
+    },
+    {
+      "name": "Edward Lando",
+      "firm": "Pareto Holdings",
+      "handle": "edwardlando",
+      "url": "https://x.com/edwardlando",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Elad Gil",
+      "firm": "Independent angel",
+      "handle": "eladgil",
+      "url": "https://x.com/eladgil",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Technology"
+    },
+    {
+      "name": "Electric Capital",
+      "firm": "Electric Capital",
+      "handle": "ElectricCapital",
+      "url": "https://x.com/ElectricCapital",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Crypto, blockchain, fintech, marketplaces"
+    },
+    {
+      "name": "Eric Bahn",
+      "firm": "Hustle Fund",
+      "handle": "ericbahn",
+      "url": "https://x.com/ericbahn",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Eric Hippeau",
+      "firm": "Lerer Hippeau",
+      "handle": "erichippeau",
+      "url": "https://x.com/erichippeau",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage, New York"
+    },
+    {
+      "name": "Eric Vishria",
+      "firm": "Benchmark",
+      "handle": "ericvishria",
+      "url": "https://x.com/ericvishria",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Infrastructure, enterprise, AI"
+    },
+    {
+      "name": "Erik Torenberg",
+      "firm": "Andreessen Horowitz",
+      "handle": "eriktorenberg",
+      "url": "https://x.com/eriktorenberg",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Fabrice Grinda",
+      "firm": "FJ Labs",
+      "handle": "fabricegrinda",
+      "url": "https://x.com/fabricegrinda",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Marketplaces"
+    },
+    {
+      "name": "First Round Capital",
+      "firm": "First Round Capital",
+      "handle": "firstround",
+      "url": "https://x.com/firstround",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage, idea to product-market fit"
+    },
+    {
+      "name": "FJ Labs",
+      "firm": "FJ Labs",
+      "handle": "FjLabs",
+      "url": "https://x.com/FjLabs",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Marketplaces, early stage"
+    },
+    {
+      "name": "Flybridge",
+      "firm": "Flybridge",
+      "handle": "flybridge",
+      "url": "https://x.com/flybridge",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Seed stage, AI"
+    },
+    {
+      "name": "Forerunner Ventures",
+      "firm": "Forerunner Ventures",
+      "handle": "ForerunnerVC",
+      "url": "https://x.com/ForerunnerVC",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Modern consumer"
+    },
+    {
+      "name": "Founders Fund",
+      "firm": "Founders Fund",
+      "handle": "foundersfund",
+      "url": "https://x.com/foundersfund",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology and science"
+    },
+    {
+      "name": "Fred Ehrsam",
+      "firm": "Paradigm",
+      "handle": "FEhrsam",
+      "url": "https://x.com/FEhrsam",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Crypto"
+    },
+    {
+      "name": "Fred Wilson",
+      "firm": "Union Square Ventures",
+      "handle": "fredwilson",
+      "url": "https://x.com/fredwilson",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Garry Tan",
+      "firm": "Y Combinator",
+      "handle": "garrytan",
+      "url": "https://x.com/garrytan",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage"
+    },
+    {
+      "name": "General Catalyst",
+      "firm": "General Catalyst",
+      "handle": "generalcatalyst",
+      "url": "https://x.com/generalcatalyst",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Global technology"
+    },
+    {
+      "name": "Gokul Rajaram",
+      "firm": "Independent angel",
+      "handle": "gokulr",
+      "url": "https://x.com/gokulr",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "Technology"
+    },
+    {
+      "name": "Greycroft",
+      "firm": "Greycroft",
+      "handle": "greycroftvc",
+      "url": "https://x.com/greycroftvc",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "New York, Los Angeles, San Francisco"
+    },
+    {
+      "name": "Guillermo Rauch",
+      "firm": "Independent angel",
+      "handle": "rauchg",
+      "url": "https://x.com/rauchg",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Developer tools"
+    },
+    {
+      "name": "Gustaf Alstromer",
+      "firm": "Y Combinator",
+      "handle": "gustaf",
+      "url": "https://x.com/gustaf",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage, product"
+    },
+    {
+      "name": "GV",
+      "firm": "GV",
+      "handle": "GVteam",
+      "url": "https://x.com/GVteam",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology, US and Europe"
+    },
+    {
+      "name": "Harj Taggar",
+      "firm": "Y Combinator",
+      "handle": "harjtaggar",
+      "url": "https://x.com/harjtaggar",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Harry Stebbings",
+      "firm": "20VC",
+      "handle": "HarryStebbings",
+      "url": "https://x.com/HarryStebbings",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Investor",
+      "focus": "Early stage, US and Europe"
+    },
+    {
+      "name": "Haystack",
+      "firm": "Haystack",
+      "handle": "haystackvc",
+      "url": "https://x.com/haystackvc",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Seed stage"
+    },
+    {
+      "name": "Hemant Taneja",
+      "firm": "General Catalyst",
+      "handle": "htaneja",
+      "url": "https://x.com/htaneja",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Homebrew",
+      "firm": "Homebrew",
+      "handle": "homebrew",
+      "url": "https://x.com/homebrew",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Seed stage"
+    },
+    {
+      "name": "Hunter Walk",
+      "firm": "Homebrew",
+      "handle": "hunterwalk",
+      "url": "https://x.com/hunterwalk",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage"
+    },
+    {
+      "name": "Hustle Fund",
+      "firm": "Hustle Fund",
+      "handle": "HustleFundVC",
+      "url": "https://x.com/HustleFundVC",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Immad Akhund",
+      "firm": "Independent angel",
+      "handle": "immad",
+      "url": "https://x.com/immad",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Fintech, software"
+    },
+    {
+      "name": "Index Ventures",
+      "firm": "Index Ventures",
+      "handle": "IndexVentures",
+      "url": "https://x.com/IndexVentures",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Seed to IPO, SF, NY, London, Tel Aviv"
+    },
+    {
+      "name": "Initialized Capital",
+      "firm": "Initialized Capital",
+      "handle": "Initialized",
+      "url": "https://x.com/Initialized",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage, hard problems"
+    },
+    {
+      "name": "Insight Partners",
+      "firm": "Insight Partners",
+      "handle": "insightpartners",
+      "url": "https://x.com/insightpartners",
+      "entity": "Firm",
+      "stages": [
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Software growth"
+    },
+    {
+      "name": "IVP",
+      "firm": "IVP",
+      "handle": "IVP",
+      "url": "https://x.com/IVP",
+      "entity": "Firm",
+      "stages": [
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Later early stage and growth"
+    },
+    {
+      "name": "James Currier",
+      "firm": "NFX",
+      "handle": "JamesCurrier",
+      "url": "https://x.com/JamesCurrier",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage, network effects"
+    },
+    {
+      "name": "Jared Friedman",
+      "firm": "Y Combinator",
+      "handle": "snowmaker",
+      "url": "https://x.com/snowmaker",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Jared Palmer",
+      "firm": "Independent angel",
+      "handle": "jaredpalmer",
+      "url": "https://x.com/jaredpalmer",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Developer tools"
+    },
+    {
+      "name": "Jason Calacanis",
+      "firm": "LAUNCH",
+      "handle": "Jason",
+      "url": "https://x.com/Jason",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Jeff Bussgang",
+      "firm": "Flybridge",
+      "handle": "bussgang",
+      "url": "https://x.com/bussgang",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage, AI"
+    },
+    {
+      "name": "Jeff Clavier",
+      "firm": "Uncork Capital",
+      "handle": "jeff",
+      "url": "https://x.com/jeff",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage"
+    },
+    {
+      "name": "Jeff Jordan",
+      "firm": "Andreessen Horowitz",
+      "handle": "jeff_jordan",
+      "url": "https://x.com/jeff_jordan",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Marketplace, consumer"
+    },
+    {
+      "name": "Jeremy Liew",
+      "firm": "Lightspeed Venture Partners",
+      "handle": "jeremysliew",
+      "url": "https://x.com/jeremysliew",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Consumer and technology"
+    },
+    {
+      "name": "Jesse Walden",
+      "firm": "Variant",
+      "handle": "jessewldn",
+      "url": "https://x.com/jessewldn",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Crypto"
+    },
+    {
+      "name": "Jessica Livingston",
+      "firm": "Y Combinator",
+      "handle": "jesslivingston",
+      "url": "https://x.com/jesslivingston",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Joe Lonsdale",
+      "firm": "8VC",
+      "handle": "JTLonsdale",
+      "url": "https://x.com/JTLonsdale",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology, enterprise"
+    },
+    {
+      "name": "John Collison",
+      "firm": "Independent angel",
+      "handle": "collision",
+      "url": "https://x.com/collision",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Payments, software"
+    },
+    {
+      "name": "John Doerr",
+      "firm": "Kleiner Perkins",
+      "handle": "johndoerr",
+      "url": "https://x.com/johndoerr",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Jordan Singer",
+      "firm": "Independent angel",
+      "handle": "jsngr",
+      "url": "https://x.com/jsngr",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Design, developer tools"
+    },
+    {
+      "name": "Josh Buckley",
+      "firm": "Buckley Ventures",
+      "handle": "joshbuckley",
+      "url": "https://x.com/joshbuckley",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Josh Kopelman",
+      "firm": "First Round Capital",
+      "handle": "joshk",
+      "url": "https://x.com/joshk",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Justin Kan",
+      "firm": "Independent angel",
+      "handle": "justinkan",
+      "url": "https://x.com/justinkan",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Consumer, software"
+    },
+    {
+      "name": "Karri Saarinen",
+      "firm": "Independent angel",
+      "handle": "karrisaarinen",
+      "url": "https://x.com/karrisaarinen",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Developer tools"
+    },
+    {
+      "name": "Kat Manalac",
+      "firm": "Convective Capital",
+      "handle": "KatManalac",
+      "url": "https://x.com/KatManalac",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Climate, resilience (Y Combinator alumna)"
+    },
+    {
+      "name": "Katherine Boyle",
+      "firm": "Andreessen Horowitz",
+      "handle": "KTmBoyle",
+      "url": "https://x.com/KTmBoyle",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "American Dynamism"
+    },
+    {
+      "name": "Keith Rabois",
+      "firm": "Founders Fund",
+      "handle": "rabois",
+      "url": "https://x.com/rabois",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Kevin Rose",
+      "firm": "Independent angel",
+      "handle": "kevinrose",
+      "url": "https://x.com/kevinrose",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Consumer, technology"
+    },
+    {
+      "name": "Khosla Ventures",
+      "firm": "Khosla Ventures",
+      "handle": "khoslaventures",
+      "url": "https://x.com/khoslaventures",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology"
+    },
+    {
+      "name": "Kirsten Green",
+      "firm": "Forerunner Ventures",
+      "handle": "kirstengreen",
+      "url": "https://x.com/kirstengreen",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Consumer"
+    },
+    {
+      "name": "Kleiner Perkins",
+      "firm": "Kleiner Perkins",
+      "handle": "kleinerperkins",
+      "url": "https://x.com/kleinerperkins",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology"
+    },
+    {
+      "name": "Kyle Vogt",
+      "firm": "Independent angel",
+      "handle": "kvogt",
+      "url": "https://x.com/kvogt",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Robotics, autonomy"
+    },
+    {
+      "name": "Lachy Groom",
+      "firm": "Independent angel",
+      "handle": "lachygroom",
+      "url": "https://x.com/lachygroom",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Fintech, software"
+    },
+    {
+      "name": "Lenny Rachitsky",
+      "firm": "Independent angel",
+      "handle": "lennysan",
+      "url": "https://x.com/lennysan",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Product, growth"
+    },
+    {
+      "name": "Lerer Hippeau",
+      "firm": "Lerer Hippeau",
+      "handle": "LererHippeau",
+      "url": "https://x.com/LererHippeau",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage, New York"
+    },
+    {
+      "name": "Lightspeed",
+      "firm": "Lightspeed Venture Partners",
+      "handle": "lightspeedvp",
+      "url": "https://x.com/lightspeedvp",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Global technology"
+    },
+    {
+      "name": "LiveOak Ventures",
+      "firm": "LiveOak Ventures",
+      "handle": "liveoakvp",
+      "url": "https://x.com/liveoakvp",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Texas early stage"
+    },
+    {
+      "name": "Long Journey Ventures",
+      "firm": "Long Journey Ventures",
+      "handle": "LongJourneyVC",
+      "url": "https://x.com/LongJourneyVC",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Luke Tucker",
+      "firm": "Independent angel",
+      "handle": "luketucker",
+      "url": "https://x.com/luketucker",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "Security, GTM"
+    },
+    {
+      "name": "M.G. Siegler",
+      "firm": "Independent angel",
+      "handle": "mgsiegler",
+      "url": "https://x.com/mgsiegler",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "Technology"
+    },
+    {
+      "name": "Mamoon Hamid",
+      "firm": "Kleiner Perkins",
+      "handle": "mamoonha",
+      "url": "https://x.com/mamoonha",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Enterprise, SaaS"
+    },
+    {
+      "name": "Marc Andreessen",
+      "firm": "Andreessen Horowitz",
+      "handle": "pmarca",
+      "url": "https://x.com/pmarca",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Mark Suster",
+      "firm": "Upfront Ventures",
+      "handle": "msuster",
+      "url": "https://x.com/msuster",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology, Los Angeles"
+    },
+    {
+      "name": "Martin Casado",
+      "firm": "Andreessen Horowitz",
+      "handle": "martin_casado",
+      "url": "https://x.com/martin_casado",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Infrastructure, AI"
+    },
+    {
+      "name": "Mary Meeker",
+      "firm": "Bond Capital",
+      "handle": "marymeeker",
+      "url": "https://x.com/marymeeker",
+      "entity": "Person",
+      "stages": [
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Internet, growth"
+    },
+    {
+      "name": "Matt Huang",
+      "firm": "Paradigm",
+      "handle": "matthuang",
+      "url": "https://x.com/matthuang",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Crypto, frontier technology"
+    },
+    {
+      "name": "Michael Grinich",
+      "firm": "Independent angel",
+      "handle": "grinich",
+      "url": "https://x.com/grinich",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Developer tools, enterprise"
+    },
+    {
+      "name": "Michael Seibel",
+      "firm": "Y Combinator",
+      "handle": "mwseibel",
+      "url": "https://x.com/mwseibel",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage (partner emeritus)"
+    },
+    {
+      "name": "Mike Maples, Jr.",
+      "firm": "Floodgate",
+      "handle": "m2jr",
+      "url": "https://x.com/m2jr",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Very early stage"
+    },
+    {
+      "name": "Mike Vernal",
+      "firm": "Conviction",
+      "handle": "mvernal",
+      "url": "https://x.com/mvernal",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Miles Grimshaw",
+      "firm": "Thrive Capital",
+      "handle": "milesgrimshaw",
+      "url": "https://x.com/milesgrimshaw",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "AI, infrastructure, consumer"
+    },
+    {
+      "name": "Nat Friedman",
+      "firm": "Independent angel",
+      "handle": "natfriedman",
+      "url": "https://x.com/natfriedman",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "AI, developer tools"
+    },
+    {
+      "name": "Naval Ravikant",
+      "firm": "Independent angel",
+      "handle": "naval",
+      "url": "https://x.com/naval",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Technology"
+    },
+    {
+      "name": "NEA",
+      "firm": "NEA",
+      "handle": "NEA",
+      "url": "https://x.com/NEA",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Company building at every stage"
+    },
+    {
+      "name": "NFX",
+      "firm": "NFX",
+      "handle": "NFX",
+      "url": "https://x.com/NFX",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Seed stage, San Francisco and Israel"
+    },
+    {
+      "name": "Nick Cobb",
+      "firm": "Loyalty Ventures",
+      "handle": "loyaltyarm",
+      "url": "https://x.com/loyaltyarm",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Nick Grossman",
+      "firm": "Union Square Ventures",
+      "handle": "nickgrossman",
+      "url": "https://x.com/nickgrossman",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Cities, internet"
+    },
+    {
+      "name": "Nigel Morris",
+      "firm": "QED Investors",
+      "handle": "nigelmorris",
+      "url": "https://x.com/nigelmorris",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Fintech"
+    },
+    {
+      "name": "Nikitha Suryadevara",
+      "firm": "Independent angel",
+      "handle": "__nikitha",
+      "url": "https://x.com/__nikitha",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "AI, infrastructure, developer tools"
+    },
+    {
+      "name": "Norwest",
+      "firm": "Norwest",
+      "handle": "NorwestVP",
+      "url": "https://x.com/NorwestVP",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Multi-stage, Menlo Park"
+    },
+    {
+      "name": "Packy McCormick",
+      "firm": "Not Boring Capital",
+      "handle": "packyM",
+      "url": "https://x.com/packyM",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Paradigm",
+      "firm": "Paradigm",
+      "handle": "paradigm",
+      "url": "https://x.com/paradigm",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Crypto and frontier technology"
+    },
+    {
+      "name": "Patrick Collison",
+      "firm": "Independent angel",
+      "handle": "patrickc",
+      "url": "https://x.com/patrickc",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Payments, science"
+    },
+    {
+      "name": "Paul Buchheit",
+      "firm": "Y Combinator",
+      "handle": "paultoo",
+      "url": "https://x.com/paultoo",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Paul Graham",
+      "firm": "Y Combinator",
+      "handle": "paulg",
+      "url": "https://x.com/paulg",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Pawan Deshpande",
+      "firm": "Independent angel",
+      "handle": "idlivada",
+      "url": "https://x.com/idlivada",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "AI, infrastructure"
+    },
+    {
+      "name": "Pear VC",
+      "firm": "Pear VC",
+      "handle": "pearvc",
+      "url": "https://x.com/pearvc",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage company building"
+    },
+    {
+      "name": "Pejman Nozad",
+      "firm": "Pear VC",
+      "handle": "pejmannozad",
+      "url": "https://x.com/pejmannozad",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage"
+    },
+    {
+      "name": "Pete Flint",
+      "firm": "NFX",
+      "handle": "peteflint",
+      "url": "https://x.com/peteflint",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage, marketplaces"
+    },
+    {
+      "name": "Peter Fenton",
+      "firm": "Benchmark",
+      "handle": "peterfenton",
+      "url": "https://x.com/peterfenton",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Infrastructure, AI, enterprise"
+    },
+    {
+      "name": "Peter Thiel",
+      "firm": "Founders Fund",
+      "handle": "peterthiel",
+      "url": "https://x.com/peterthiel",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Precursor Ventures",
+      "firm": "Precursor Ventures",
+      "handle": "PrecursorVC",
+      "url": "https://x.com/PrecursorVC",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Classic pre-seed and seed"
+    },
+    {
+      "name": "QED Investors",
+      "firm": "QED Investors",
+      "handle": "QEDInvestors",
+      "url": "https://x.com/QEDInvestors",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Fintech"
+    },
+    {
+      "name": "Rahul Vohra",
+      "firm": "Independent angel",
+      "handle": "rahulvohra",
+      "url": "https://x.com/rahulvohra",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Productivity, software"
+    },
+    {
+      "name": "Rebecca Kaden",
+      "firm": "Union Square Ventures",
+      "handle": "rebeccakaden",
+      "url": "https://x.com/rebeccakaden",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology"
+    },
+    {
+      "name": "Redpoint",
+      "firm": "Redpoint",
+      "handle": "Redpoint",
+      "url": "https://x.com/Redpoint",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Consumer and enterprise, seed to growth"
+    },
+    {
+      "name": "Reid Hoffman",
+      "firm": "Greylock",
+      "handle": "reidhoffman",
+      "url": "https://x.com/reidhoffman",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Networks, technology"
+    },
+    {
+      "name": "Revolution",
+      "firm": "Revolution",
+      "handle": "revolution",
+      "url": "https://x.com/revolution",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "People, places, and ideas, Washington DC"
+    },
+    {
+      "name": "Ribbit Capital",
+      "firm": "Ribbit Capital",
+      "handle": "RibbitCapital",
+      "url": "https://x.com/RibbitCapital",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Fintech, global"
+    },
+    {
+      "name": "Rich Wong",
+      "firm": "Accel",
+      "handle": "RWong",
+      "url": "https://x.com/RWong",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Enterprise, infrastructure"
+    },
+    {
+      "name": "Roelof Botha",
+      "firm": "Sequoia Capital",
+      "handle": "roelofbotha",
+      "url": "https://x.com/roelofbotha",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology (former Sequoia partner)"
+    },
+    {
+      "name": "Ron Conway",
+      "firm": "SV Angel",
+      "handle": "RonConway",
+      "url": "https://x.com/RonConway",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Early stage"
+    },
+    {
+      "name": "RRE Ventures",
+      "firm": "RRE Ventures",
+      "handle": "RRE",
+      "url": "https://x.com/RRE",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "New York"
+    },
+    {
+      "name": "Ryan Hoover",
+      "firm": "Weekend Fund",
+      "handle": "rrhoover",
+      "url": "https://x.com/rrhoover",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Consumer, products"
+    },
+    {
+      "name": "Sahil Lavingia",
+      "firm": "Independent angel",
+      "handle": "shl",
+      "url": "https://x.com/shl",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Software"
+    },
+    {
+      "name": "Sam Altman",
+      "firm": "Independent angel",
+      "handle": "sama",
+      "url": "https://x.com/sama",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "AI, technology"
+    },
+    {
+      "name": "Sam Lessin",
+      "firm": "Slow Ventures",
+      "handle": "lessin",
+      "url": "https://x.com/lessin",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage"
+    },
+    {
+      "name": "Sarah Tavel",
+      "firm": "Benchmark",
+      "handle": "sarahtavel",
+      "url": "https://x.com/sarahtavel",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Marketplaces, product"
+    },
+    {
+      "name": "Satya Patel",
+      "firm": "Homebrew",
+      "handle": "satyap",
+      "url": "https://x.com/satyap",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage"
+    },
+    {
+      "name": "Scott Belsky",
+      "firm": "Independent angel",
+      "handle": "scottbelsky",
+      "url": "https://x.com/scottbelsky",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "Creative tools, product"
+    },
+    {
+      "name": "Semil Shah",
+      "firm": "Haystack",
+      "handle": "semil",
+      "url": "https://x.com/semil",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Seed stage"
+    },
+    {
+      "name": "Sequoia Capital",
+      "firm": "Sequoia Capital",
+      "handle": "sequoia",
+      "url": "https://x.com/sequoia",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Idea to IPO"
+    },
+    {
+      "name": "Shawn Wang (swyx)",
+      "firm": "Independent angel",
+      "handle": "swyx",
+      "url": "https://x.com/swyx",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "AI, developer tools"
+    },
+    {
+      "name": "Shiyan Koh",
+      "firm": "Hustle Fund",
+      "handle": "shiyankoh",
+      "url": "https://x.com/shiyankoh",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Slow Ventures",
+      "firm": "Slow Ventures",
+      "handle": "slowventures",
+      "url": "https://x.com/slowventures",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Social Capital",
+      "firm": "Social Capital",
+      "handle": "socialcapital",
+      "url": "https://x.com/socialcapital",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Transformational technology"
+    },
+    {
+      "name": "Spark Capital",
+      "firm": "Spark Capital",
+      "handle": "sparkcapital",
+      "url": "https://x.com/sparkcapital",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology, San Francisco"
+    },
+    {
+      "name": "Sriram Krishnan",
+      "firm": "Independent angel",
+      "handle": "sriramk",
+      "url": "https://x.com/sriramk",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "Angel",
+      "focus": "Technology, AI"
+    },
+    {
+      "name": "Stephanie Zhan",
+      "firm": "Sequoia Capital",
+      "handle": "stephzhan",
+      "url": "https://x.com/stephzhan",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "AI, company formation"
+    },
+    {
+      "name": "Steve Blank",
+      "firm": "Independent angel",
+      "handle": "sgblank",
+      "url": "https://x.com/sgblank",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Customer development"
+    },
+    {
+      "name": "Steve Case",
+      "firm": "Revolution",
+      "handle": "SteveCase",
+      "url": "https://x.com/SteveCase",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Rising cities, technology"
+    },
+    {
+      "name": "Steven Tey",
+      "firm": "Independent angel",
+      "handle": "steventey",
+      "url": "https://x.com/steventey",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Developer tools"
+    },
+    {
+      "name": "SV Angel",
+      "firm": "SV Angel",
+      "handle": "svangel",
+      "url": "https://x.com/svangel",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel / fund",
+      "focus": "San Francisco early stage"
+    },
+    {
+      "name": "Taylor Clauson",
+      "firm": "Abstraction Capital",
+      "handle": "taylor_w_c",
+      "url": "https://x.com/taylor_w_c",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Developer tools, infrastructure"
+    },
+    {
+      "name": "Techstars",
+      "firm": "Techstars",
+      "handle": "Techstars",
+      "url": "https://x.com/Techstars",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage programs"
+    },
+    {
+      "name": "Tim Draper",
+      "firm": "Draper Associates",
+      "handle": "TimDraper",
+      "url": "https://x.com/TimDraper",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Trae Stephens",
+      "firm": "Founders Fund",
+      "handle": "traestephens",
+      "url": "https://x.com/traestephens",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Defense, technology"
+    },
+    {
+      "name": "Trinity Ventures",
+      "firm": "Trinity Ventures",
+      "handle": "trinityventures",
+      "url": "https://x.com/trinityventures",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Consumer, SaaS, cloud, Menlo Park"
+    },
+    {
+      "name": "True Ventures",
+      "firm": "True Ventures",
+      "handle": "trueventures",
+      "url": "https://x.com/trueventures",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Pre-seed and seed"
+    },
+    {
+      "name": "Turner Novak",
+      "firm": "Banana Capital",
+      "handle": "TurnerNovak",
+      "url": "https://x.com/TurnerNovak",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC partner",
+      "focus": "Consumer, early stage"
+    },
+    {
+      "name": "Uncork Capital",
+      "firm": "Uncork Capital",
+      "handle": "uncorkcap",
+      "url": "https://x.com/uncorkcap",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Seed stage founder potential"
+    },
+    {
+      "name": "Union Square Ventures",
+      "firm": "Union Square Ventures",
+      "handle": "usv",
+      "url": "https://x.com/usv",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Technology transforming large markets"
+    },
+    {
+      "name": "Upfront Ventures",
+      "firm": "Upfront Ventures",
+      "handle": "upfrontvc",
+      "url": "https://x.com/upfrontvc",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Los Angeles"
+    },
+    {
+      "name": "Variant",
+      "firm": "Variant",
+      "handle": "variantfund",
+      "url": "https://x.com/variantfund",
+      "entity": "Firm",
+      "stages": [
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Crypto, autonomy"
+    },
+    {
+      "name": "Venrock",
+      "firm": "Venrock",
+      "handle": "Venrock",
+      "url": "https://x.com/Venrock",
+      "entity": "Firm",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC fund",
+      "focus": "Palo Alto, New York, Boston"
+    },
+    {
+      "name": "Village Global",
+      "firm": "Village Global",
+      "handle": "villageglobal",
+      "url": "https://x.com/villageglobal",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Network-native early stage"
+    },
+    {
+      "name": "Vinod Khosla",
+      "firm": "Khosla Ventures",
+      "handle": "vkhosla",
+      "url": "https://x.com/vkhosla",
+      "entity": "Person",
+      "stages": [
+        "Seed",
+        "Series A"
+      ],
+      "type": "VC partner",
+      "focus": "Technology, climate, impact"
+    },
+    {
+      "name": "Weekend Fund",
+      "firm": "Weekend Fund",
+      "handle": "weekendfund",
+      "url": "https://x.com/weekendfund",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Early stage"
+    },
+    {
+      "name": "WorkLife",
+      "firm": "WorkLife",
+      "handle": "WorklifeVC",
+      "url": "https://x.com/WorklifeVC",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "VC fund",
+      "focus": "Tools for builders and creators"
+    },
+    {
+      "name": "Y Combinator",
+      "firm": "Y Combinator",
+      "handle": "ycombinator",
+      "url": "https://x.com/ycombinator",
+      "entity": "Firm",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Accelerator",
+      "focus": "Early stage"
+    },
+    {
+      "name": "Zach Perret",
+      "firm": "Independent angel",
+      "handle": "zperret",
+      "url": "https://x.com/zperret",
+      "entity": "Person",
+      "stages": [
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Fintech"
+    },
+    {
+      "name": "Zeno Rocha",
+      "firm": "Independent angel",
+      "handle": "zenorocha",
+      "url": "https://x.com/zenorocha",
+      "entity": "Person",
+      "stages": [
+        "Pre-seed",
+        "Seed"
+      ],
+      "type": "Angel",
+      "focus": "Developer tools"
+    }
+  ]
+}

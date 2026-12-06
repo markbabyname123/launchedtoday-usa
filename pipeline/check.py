@@ -45,6 +45,19 @@ if "/investor-database/" not in read("investor-database/index.html") and not rea
 if "/investors/" not in read("index.html"):
     errors.append("home page nav is missing the Investors link")
 
+if "Venture investors on X" not in inv:
+    errors.append("investors page is missing the Venture investors on X section")
+try:
+    import json as _jx
+    _x = _jx.loads(read("investors/x-investors.json"))
+    if len(_x["items"]) < 100:
+        errors.append(f"venture investors on X count too low: {len(_x['items'])}")
+    missing_url = [i.get("name") for i in _x["items"] if not str(i.get("url") or "").startswith("https://x.com/")]
+    if missing_url:
+        errors.append(f"venture investors on X missing profile URLs: {missing_url[:5]}")
+except Exception as _xe:
+    errors.append(f"investors/x-investors.json invalid: {_xe}")
+
 funders = read("funders/index.html")
 if "And a directory of venture backed funders, with emails." not in read("index.html"):
     errors.append("homepage header is missing the funders tagline line")

@@ -41,11 +41,23 @@ function stages(){
 function init(){
   DATA.forEach(prep);
   var sel=$('xiv-stg');
-  if(sel){sel.textContent='';sel.appendChild(new Option('All stages',''));stages().forEach(function(v){sel.appendChild(new Option(v[0]+' ('+v[1]+')',v[0])})}}
+  if(sel){
+    sel.textContent='';
+    sel.appendChild(new Option('All stages',''));
+    stages().forEach(function(v){
+      sel.appendChild(new Option(v[0]+' ('+v[1]+')',v[0]));
+    });
+  }
   if($('xiv-q'))$('xiv-q').addEventListener('input',function(){state.q=this.value.trim();render()});
   if($('xiv-stg'))$('xiv-stg').addEventListener('change',function(){state.stg=this.value;render()});
   if($('xiv-ent'))$('xiv-ent').addEventListener('change',function(){state.ent=this.value;render()});
-  if($('xiv-reset'))$('xiv-reset').onclick=function(){state.q='';state.stg='';state.ent='';if($('xiv-q'))$('xiv-q').value='';if($('xiv-stg'))$('xiv-stg').value='';if($('xiv-ent'))$('xiv-ent').value='';render()};
+  if($('xiv-reset'))$('xiv-reset').onclick=function(){
+    state.q='';state.stg='';state.ent='';
+    if($('xiv-q'))$('xiv-q').value='';
+    if($('xiv-stg'))$('xiv-stg').value='';
+    if($('xiv-ent'))$('xiv-ent').value='';
+    render();
+  };
   render();
   root.classList.add('ready');
 }

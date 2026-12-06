@@ -30,7 +30,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261205-10"
+CSS_VERSION = "20261205-11"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'

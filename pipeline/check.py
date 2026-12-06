@@ -89,6 +89,16 @@ if "stored in the project as" in inv or "data/venture-investors-x.csv" in inv:
 if "Want a correction or removal? Email" not in inv:
     errors.append("investors page is missing the correction or removal email line")
 
+try:
+    import shutil as _sh, subprocess as _sp
+    _js = os.path.join(OUT, "assets/venture-investors-x.js")
+    if _sh.which("node") and os.path.exists(_js):
+        _r = _sp.run(["node", "--check", _js], capture_output=True, text=True)
+        if _r.returncode != 0:
+            errors.append("venture-investors-x.js syntax error: " + (_r.stderr or _r.stdout).strip())
+except Exception as _je:
+    errors.append(f"could not syntax-check venture-investors-x.js: {_je}")
+
 funders = read("funders/index.html")
 if "And a directory of venture backed funders, with emails." not in read("index.html"):
     errors.append("homepage header is missing the funders tagline line")

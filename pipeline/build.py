@@ -31,7 +31,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261205-11"
+CSS_VERSION = "20261206-04"
 
 GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
@@ -54,12 +54,14 @@ header.site{border-bottom:2px solid var(--fg)}
 .taglines{max-width:22rem}.tagline{max-width:22rem;font-size:.875rem;color:var(--muted);margin:0}
 .tagline + .tagline{margin-top:.35rem}.tagline a{color:var(--primary);text-decoration:underline;text-underline-offset:.12em}
 .navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem;min-width:0;max-width:100%}
-.nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:1.5rem;flex:1 1 100%;min-width:0;max-width:100%}
-.nav-destinations a.btn{margin:0;min-height:2.5rem;height:auto;padding:.5rem 1.15rem;font-weight:700;font-size:.95rem;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex:0 1 auto}
-.nav-destinations a.dest-launch{background:var(--fg);color:var(--bg);border:1.5px solid var(--fg)}
+.nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem;flex:1 1 100%;min-width:0;max-width:100%}
+.nav-destinations a.btn{margin:0;min-height:2.5rem;height:auto;padding:.5rem 1rem;font-weight:700;font-size:.95rem;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex:0 1 auto}
+.nav-destinations a.dest-launch,.nav-destinations a.dest-companies,.nav-destinations a.dest-merged,.nav-destinations a.dest-acquired,.nav-destinations a.dest-hiring{background:var(--fg);color:var(--bg);border:1.5px solid var(--fg)}
 .nav-destinations a.dest-raise{background:var(--accent);color:var(--afg);border:1.5px solid var(--afg);margin-left:1.5rem}
 .nav-destinations a.dest-invest{background:var(--primary);color:var(--pfg);border:1.5px solid var(--primary);margin-left:1.5rem}
+.nav-destinations a.dest-raise,.nav-destinations a.dest-invest{margin-left:0}
 .nav-destinations a.btn:hover{filter:brightness(1.08);color:inherit}
+.nav-destinations a.btn[aria-current="page"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
 .navrow>nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .95rem;flex:1 1 100%;min-width:0;max-width:100%}
 nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-space:nowrap}nav a.ad{color:var(--afg)}
 .nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin-left:auto;padding-left:1.15rem;border-left:2px solid var(--fg)}
@@ -67,10 +69,11 @@ nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-
 .nav-actions a.btn:hover{filter:brightness(1.08);color:var(--pfg)}
 @media(max-width:720px){
 .nav-actions{border-left:0;padding-left:0;margin-left:0;width:100%;padding-top:.75rem;border-top:2px solid var(--fg);gap:.85rem}
-.nav-destinations{width:100%;gap:1.25rem}
-.nav-destinations a.btn{min-height:2.75rem;flex:1 1 100%}
+.nav-destinations{width:100%;gap:.75rem}
+.nav-destinations a.btn{min-height:2.75rem;flex:1 1 calc(50% - .75rem);max-width:100%;margin-left:0;white-space:normal;line-height:1.2;padding:.45rem .7rem;text-align:center}
 .nav-destinations a.dest-raise,.nav-destinations a.dest-invest{margin-left:0;margin-top:1.25rem}
-form.search{max-width:100%}
+.nav-destinations a.dest-raise,.nav-destinations a.dest-invest,.nav-destinations a.dest-launch,.nav-destinations a.dest-companies,.nav-destinations a.dest-merged,.nav-destinations a.dest-acquired,.nav-destinations a.dest-hiring{margin-top:0}
+form.search{max-width:100%;min-width:0}
 .logo{font-size:1.85rem}
 h1{font-size:2rem}
 }
@@ -79,10 +82,10 @@ table{display:block;overflow-x:auto}
 pre,code{overflow-x:auto;overflow-wrap:anywhere}
 main{min-width:0;max-width:100%;overflow-wrap:anywhere}
 header.site,.top,.navrow,.nav-actions,form.search,.grid,.card,.filters,.tabs,ul.list,ul.list>li,ul.list h3,footer,.fgrid,.hubs,.plans,.cols{min-width:0;max-width:100%}
-form.search input{flex:1 1 auto;min-width:0;width:auto;max-width:100%}
+form.search input{flex:1 1 0;min-width:0;width:auto;max-width:100%}
 form.search button{flex:0 0 auto}
 h1,h2,h3,p,li,td,dd{overflow-wrap:anywhere}
-form.search{display:flex;gap:.5rem;width:100%;max-width:24rem}
+form.search{display:flex;gap:.5rem;width:100%;max-width:min(24rem,100%);min-width:0}
 input[type=search],input[type=email],select{height:2.5rem;border:1px solid var(--border);border-radius:.5rem;padding:0 .6rem;background:var(--card);font:inherit;width:100%}
 button,.btn{height:2.5rem;padding:0 1rem;border-radius:.5rem;border:0;background:var(--primary);color:var(--pfg);font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .btn.outline{background:var(--bg);color:var(--fg);border:1px solid var(--border)}
@@ -613,7 +616,26 @@ class Site:
         return self._x_n
 
     # ---------- layout ----------
+    def dest_nav(self, path):
+        """Primary destination buttons, including Just launched and the three new section buttons beside it."""
+        items = (
+            ("/launches/", "dest-launch", "Just launched", "/launches/"),
+            ("/new-companies/", "dest-companies", "New companies", "/new-companies/"),
+            ("/just-merged/", "dest-merged", "Just merged", "/just-merged/"),
+            ("/just-acquired/", "dest-acquired", "Just acquired", "/just-acquired/"),
+            ("/startups-hiring/", "dest-hiring", "Just Announced Hiring", "/startups-hiring/"),
+            ("/raises/", "dest-raise", "Form D filings (Just Raised)", "/raises/"),
+            ("/investors/", "dest-invest", "Investors", "/investors/"),
+        )
+        bits = []
+        for prefix, cls, label, href in items:
+            current = path == prefix or (prefix != "/" and path.startswith(prefix))
+            aria = ' aria-current="page"' if current else ""
+            bits.append(f'<a class="btn dest {cls}" href="{href}"{aria}>{label}</a>')
+        return '<div class="nav-destinations" aria-label="Main destinations">' + "".join(bits) + "</div>"
+
     def page(self, path, title, body, desc=None, ld=None, crumbs_ld=None, noindex=False, lastmod=None):
+
         if noindex:
             self.noindex.add(path)
         if lastmod:
@@ -647,18 +669,18 @@ class Site:
 <div class="taglines"><p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p>
 <p class="tagline"><a href="/funders/">And a directory of venture backed funders, with emails.</a></p>
 {x_tagline}</div></div>
-<div class="navrow"><div class="nav-destinations" aria-label="Main destinations"><a class="btn dest dest-launch" href="/launches/">Just launched</a><a class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a><a class="btn dest dest-invest" href="/investors/">Investors</a></div>
-<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/new-companies/">New companies</a><a href="/just-merged/">Just merged</a><a href="/just-acquired/">Just acquired</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="{JOBS_BOARD_URL}">Hiring</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/#x-investors">Investors on X</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<div class="navrow">{self.dest_nav(path)}
+<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/#x-investors">Investors on X</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">
 <a class="btn" href="/pricing/">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>
 <a class="btn" href="/app/">Sign in</a>
 </div>
-<form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies, products, cities" aria-label="Search companies and products"><button type="submit">Search</button></form></div></div></header>
+<form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies or cities" aria-label="Search companies, products, or cities"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
 <div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">US investor directory (VCs and angels)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
-<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="{JOBS_BOARD_URL}">Startups hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
+<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
 </body></html>"""
@@ -887,7 +909,7 @@ class Site:
             '<li style="padding:.3rem 0"><a href="/ai-startups/">New AI startups</a></li>'
             '<li style="padding:.3rem 0"><a href="/healthcare-startups/">Healthcare and biotech</a></li>'
             '<li style="padding:.3rem 0"><a href="/fintech-startups/">Fintech</a></li>'
-            f'<li style="padding:.3rem 0"><a href="{JOBS_BOARD_URL}">Startups hiring</a></li>'
+            '<li style="padding:.3rem 0"><a href="/startups-hiring/">Just announced hiring</a> on <a href="https://startupjobsusa.com">Startup Jobs USA</a></li>'
             '<li style="padding:.3rem 0"><a href="/founders/">Startup founders directory</a></li>'
             '<li style="padding:.3rem 0"><a href="/roundups/">Daily and weekly roundups</a></li></ul></div></div></div>'
         )
@@ -1349,16 +1371,16 @@ class Site:
                   crumbs_ld=crumbs)
 
     def hiring_page(self):
-        crumbs = [("Today", "/"), ("Startups hiring", "/startups-hiring/")]
+        crumbs = [("Today", "/"), ("Just announced hiring", "/startups-hiring/")]
         body = (
             self.crumbs_html(crumbs)
-            + "<h1>Startups hiring</h1>"
+            + "<h1>Just Announced Hiring</h1>"
             + '<p class="lead">This directory does not keep its own jobs list. For current US startup roles, use Startup Jobs USA, a USA-only job board.</p>'
             + f'<p><a class="btn" href="{JOBS_BOARD_URL}">Browse startup jobs</a></p>'
             + f'<p class="small">The board is at <a href="{JOBS_BOARD_URL}">{JOBS_BOARD_URL.replace("https://", "")}</a>. It lists startup jobs in the United States only. '
             "A listing in this directory, or a Form D filing, does not mean the company is hiring.</p>"
         )
-        self.page("/startups-hiring/", "Startups Hiring: Browse US Startup Jobs", body,
+        self.page("/startups-hiring/", "Just Announced Hiring: Browse US Startup Jobs | LaunchedToday USA", body,
                   desc="Browse US startup jobs on Startup Jobs USA, a USA-only job board. LaunchedToday USA does not keep a separate jobs list.",
                   crumbs_ld=crumbs)
 

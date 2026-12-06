@@ -256,12 +256,33 @@ if 'class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a>
     errors.append("header is missing the Form D filings destination button")
 if 'class="btn dest dest-invest" href="/investors/">Investors</a>' not in home_nav:
     errors.append("header is missing the Investors destination button")
+if 'class="btn dest dest-companies" href="/new-companies/">New companies</a>' not in home_nav:
+    errors.append("header is missing the New companies destination button")
+if 'class="btn dest dest-merged" href="/just-merged/">Just merged</a>' not in home_nav:
+    errors.append("header is missing the Just merged destination button")
+if 'class="btn dest dest-acquired" href="/just-acquired/">Just acquired</a>' not in home_nav:
+    errors.append("header is missing the Just acquired destination button")
+if 'class="btn dest dest-hiring" href="/startups-hiring/">Just Announced Hiring</a>' not in home_nav:
+    errors.append("header is missing the Just Announced Hiring destination button")
+# New section buttons sit directly beside Just launched in the same destination group.
+dest = home_nav.split('aria-label="Main destinations">', 1)[-1].split("</div>", 1)[0]
+order = ["/launches/", "/new-companies/", "/just-merged/", "/just-acquired/", "/startups-hiring/", "/raises/", "/investors/"]
+pos = [dest.find(f'href="{u}"') for u in order]
+if any(p < 0 for p in pos) or pos != sorted(pos):
+    errors.append("destination buttons are not in the Just launched group, with New companies, Just merged, and Just acquired directly beside it")
 if '<nav aria-label="Primary"><a href="/">Today</a><a href="/launches/">' in home_nav:
     errors.append("Just launched is still a text nav link instead of a primary button")
 if '<nav aria-label="Primary">' in home_nav and 'href="/raises/">Form D filings (Just Raised)</a>' in home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0]:
     errors.append("Form D filings is still a text nav link instead of a primary button")
 if '<nav aria-label="Primary">' in home_nav and 'href="/investors/">Investors</a>' in home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0]:
     errors.append("Investors is still a text nav link instead of a primary button")
+prim = home_nav.split('<nav aria-label="Primary">',1)[1].split('</nav>',1)[0] if '<nav aria-label="Primary">' in home_nav else ""
+for label, href in (("New companies", "/new-companies/"), ("Just merged", "/just-merged/"), ("Just acquired", "/just-acquired/"), ("Hiring", "/startups-hiring/")):
+    if f'href="{href}"' in prim:
+        errors.append(f"{label} is still a text nav link instead of a primary button")
+# The old text "Hiring" nav should no longer point at the jobs board from the primary nav.
+if "startupjobsusa.com" in prim:
+    errors.append("Hiring is still a text nav link to the jobs board instead of a primary button")
 if "site.css?v=" not in home_nav:
     errors.append("stylesheet is missing a cache-busting query string")
 css = read("assets/site.css")
@@ -273,6 +294,19 @@ if ".nav-destinations" not in css or "dest-invest" not in css:
     errors.append("header CSS is missing the destination buttons")
 if "margin-left:1.5rem" not in css or "margin-top:1.25rem" not in css:
     errors.append("destination buttons are missing an explicit spacing margin")
+
+for rel, cls, label in (
+    ("new-companies/index.html", "dest-companies", "New companies"),
+    ("just-merged/index.html", "dest-merged", "Just merged"),
+    ("just-acquired/index.html", "dest-acquired", "Just acquired"),
+    ("startups-hiring/index.html", "dest-hiring", "Just Announced Hiring"),
+    ("launches/index.html", "dest-launch", "Just launched"),
+):
+    html = read(rel)
+    needle = f'class="btn dest {cls}" href="'
+    if needle not in html or 'aria-current="page"' not in html.split(needle, 1)[-1].split(">", 1)[0]:
+        errors.append(f"{rel} is missing active-state highlighting on the {label} destination button")
+
 if "Just Raised" not in read("index.html") or "Just Raised" not in read("raises/index.html"):
     errors.append("homepage or raises page is missing the (Just Raised) label")
 pricing = read("pricing/index.html")

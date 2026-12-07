@@ -1,9 +1,9 @@
 {
  "acquired": 56,
- "count": 366,
- "generated_at": "2026-12-07T09:32:50.400092-05:00",
+ "count": 367,
+ "generated_at": "2026-12-07T10:00:15.151913-05:00",
  "lookback_days": 14,
- "merged": 310,
+ "merged": 311,
  "records": [
   {
    "accession": "0001193125-26-488907",
@@ -211,6 +211,22 @@
    "slug": "chicago-atlantic-bdc-inc-lien-127036-20261207",
    "source": "SEC EDGAR",
    "summary": "On December 7, 2026, the Company issued a press release announcing the Amendment and the consent of Western Alliance Bank and WATC to the proposed merger (the “Merger”) of Chicago Atlantic Real Estate Finance, Inc. Additional Information and Where to Find It This communication includes information relating to the proposed Merger, along with related proposals for which stockholder approval will be sought, pursuant to the Agreement and Plan of Merger, dated as of June 17, 2026 (the “Merger Agreement”) by and between REFI and the Company.",
+   "target": ""
+  },
+  {
+   "accession": "0001493152-26-055532",
+   "acquirer": "Pulmatrix, Inc. (PULM)",
+   "cik": "1574235",
+   "filed": "2026-12-07",
+   "filer": "Pulmatrix, Inc. (PULM)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1574235/000149315226055532/0001493152-26-055532-index.htm",
+   "form": "425",
+   "has_parties": false,
+   "id": "1574235-0001493152-26-055532",
+   "kind": "merged",
+   "slug": "pulmatrix-inc-pulm-055532-20261207",
+   "source": "SEC EDGAR",
+   "summary": "Nasdaq: PULM) (“Pulmatrix”) Current Report on Form 8-K filed with the Securities and Exchange Commission (the “SEC”) on March 27, 2026, Pulmatrix, PUOS Merger Sub, Inc. Delaware corporation and wholly owned subsidiary of Pulmatrix (“Merger Sub”), and Eos entered into an Agreement and Plan of Merger and Reorganization, dated as of March 26, 2026 (the “Merger Agreement”), pursuant to which Merger Sub will merge with and into Eos, with Eos surviving as a wholly owned subsidiary of Pulmatrix (the “Merger”).",
    "target": ""
   },
   {

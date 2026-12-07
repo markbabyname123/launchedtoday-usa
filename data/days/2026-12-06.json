@@ -28,7 +28,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "Rootbar",
-   "points": 32,
+   "points": 33,
    "source": "hn",
    "state": "",
    "tagline": "A bar above the macOS Dock that sorts windows by project",
@@ -82,7 +82,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "Plays",
-   "points": 14,
+   "points": 15,
    "source": "hn",
    "state": "",
    "tagline": "a video player for macOS and Linux that gets HDR right",
@@ -177,7 +177,7 @@
    "type": "launch",
    "url": "https://foundrlist.com/product/brandwild",
    "usa": false,
-   "website": "https://brandwild.io/?utm_source=foundrlist&utm_medium=directory&utm_campaign=launch"
+   "website": "https://brandwild.io/"
   },
   {
    "city": "",

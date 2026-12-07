@@ -1934,12 +1934,12 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                   desc="LaunchedToday USA plans: the public US startup directory stays free. Plus is $19 a month for saved searches, CSV export and digest preferences. Pro is $39 a month for full Form D history, public contact fields, and API access. Free account, no card.",
                   crumbs_ld=crumbs)
         self.page("/login/", "Sign in",
-                  '<h1>Sign in</h1><p class="lead">Use the email and password for your LaunchedToday USA account.</p>'
+                  '<section id="account"><h1>Sign in</h1><p class="lead">Use the email and password for your LaunchedToday USA account.</p>'
                   '<form class="authbox" id="f">'
                   '<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>'
                   '<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>'
                   '<p class="msg" id="msg"></p><p><button type="submit">Sign in</button></p>'
-                  '<p class="small"><a href="/register/" onclick="this.href=\'/register/\'+location.search">Create an account</a>. Free forever, no card.</p></form>'
+                  '<p class="small"><a href="/signup">Create an account</a>. Free forever, no card.</p></form></section>'
                   '<script>function nextUrl(){const n=new URLSearchParams(location.search).get("next")||"";return /^\\/[a-z0-9]/i.test(n)?n:"/app/"}const f=document.getElementById("f"),msg=document.getElementById("msg");'
                   'f.onsubmit=async e=>{e.preventDefault();msg.textContent="";'
                   'const r=await fetch("/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({email:f.email.value,password:f.password.value})});'
@@ -1954,7 +1954,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                   '<p class="small">At least 10 characters.</p>'
                   '<p><label><input type="checkbox" name="accept_terms" required> I agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</label></p>'
                   '<p class="msg" id="msg"></p><p><button type="submit">Create account</button></p>'
-                  '<p class="small">Already have an account? <a href="/login/" onclick="this.href=\'/login/\'+location.search">Sign in</a>.</p></form>'
+                  '<p class="small">Already have an account? <a href="/login/#account">Sign in</a>.</p></form></section>'
                   '<script>function nextUrl(){const n=new URLSearchParams(location.search).get("next")||"";return /^\\/[a-z0-9]/i.test(n)?n:"/app/"}const f=document.getElementById("f"),msg=document.getElementById("msg");'
                   'f.onsubmit=async e=>{e.preventDefault();msg.textContent="";'
                   'const r=await fetch("/api/auth/register",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({email:f.email.value,password:f.password.value,accept_terms:f.accept_terms.checked})});'

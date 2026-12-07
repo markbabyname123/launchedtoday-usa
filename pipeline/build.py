@@ -67,10 +67,26 @@ def load_startboard_companies():
     import urllib.request
     cos = None
     try:
+        req = urllib.request.Request(JOBS_BOARD_URL + "/companies.json", headers={"User-Agent": f"LaunchedTodayUSA build ({CONTACT_EMAIL})"})
+        data = json.loads(urllib.request.urlopen(req, timeout=20).read(4_000_000).decode("utf-8", "replace"))
+        cos = {}
+        for row in data.get("companies") or []:
+            key = norm_co(row.get("name"))
+            if int(row.get("open") or 0) > 0 and len(key) >= 4 and key not in cos:
+                cos[key] = {"slug": row["slug"], "name": row["name"], "open": int(row["open"])}
+        if len(cos) < 50:
+            cos = None
+    except Exception as e:
+        print("Startboard companies.json skipped:", e)
+    if cos is not None:
+        with open(SJ_CACHE, "w", encoding="utf-8") as f:
+            json.dump(cos, f, separators=(",", ":"), sort_keys=True)
+        return cos
+    try:
         req = urllib.request.Request(JOBS_BOARD_URL + "/companies", headers={"User-Agent": f"LaunchedTodayUSA build ({CONTACT_EMAIL})"})
         html = urllib.request.urlopen(req, timeout=20).read(4_000_000).decode("utf-8", "replace")
         cos = {}
-        for slug, name, n in re.findall(r'href="/companies/([^"]+)"><h3>([^<]+)</h3><div class="meta">(\d+) open', html):
+        for slug, name, n in re.findall(r'href="/companies/([^"]+)"><h3>([^<]+?)(?: jobs)?</h3><div class="meta">(\d+) open', html):
             if int(n) <= 0:
                 continue
             key = norm_co(name)
@@ -86,6 +102,31 @@ def load_startboard_companies():
     if cos is None:
         cos = load_json(SJ_CACHE, {})
     return cos
+
+
+SJ_HUBS_CACHE = os.path.join(DATA, "startboard-hubs.json")
+
+
+def load_startboard_hubs():
+    """Indexable Startup Jobs USA hub paths (from its core sitemap), cached so a failed fetch never breaks the build."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(JOBS_BOARD_URL + "/sitemap-core.xml", headers={"User-Agent": f"LaunchedTodayUSA build ({CONTACT_EMAIL})"})
+        xml = urllib.request.urlopen(req, timeout=20).read(4_000_000).decode("utf-8", "replace")
+        paths = sorted({p for p in re.findall(r"<loc>https://startupjobsusa\.com(/[^<]*)</loc>", xml)})
+        if len(paths) >= 20:
+            with open(SJ_HUBS_CACHE, "w", encoding="utf-8") as f:
+                json.dump(paths, f)
+            return set(paths)
+    except Exception as e:
+        print("Startboard hubs fetch skipped:", e)
+    return set(load_json(SJ_HUBS_CACHE, []))
+
+
+SJ_TOPIC_JOBS = {
+    "ai": ("/industries/ai-startups-hiring-engineers", "AI startups hiring engineers"),
+    "fintech": ("/industries/remote-fintech-startup-jobs", "Remote fintech startup jobs"),
+}
 
 
 def sj_hub_links(paths=None):
@@ -717,6 +758,7 @@ class Site:
         self.featured = load_json(os.path.join(DATA, "featured.json"), {})
         self.ads = load_json(os.path.join(DATA, "ads.json"), {})
         self.sj_companies = load_startboard_companies()
+        self.sj_hubs = load_startboard_hubs()
 
     def _x_investors_n(self):
         """Count of verified X handles; used in the header tagline and the /investors/ jump button."""
@@ -1362,6 +1404,10 @@ class Site:
                      "A Form D is a notice of an exempt securities offering, not proof of a launch or of money raised.</p>"
                      f'<p>{h(self.stats_html(v, f" with a stated {n} place"))}</p>'
                      + (f'<p class="small">Topic matches in {h(n)}: {topic_line}</p>' if topic_line else ""))
+            sj_path = "/locations/" + slugify(n)
+            if sj_path in (getattr(self, "sj_hubs", None) or set()):
+                intro += (f'<p class="small"><strong>Hiring in {h(n)}:</strong> <a href="{JOBS_BOARD_URL}{sj_path}">Startup jobs in {h(n)}</a> '
+                          'on Startup Jobs USA, linked to official employer postings and updated daily.</p>')
             self.page(path, f"Startups in {n}: New Launches and Form D Filings",
                       self.crumbs_html(crumbs) + f'<h1>Startups in {h(n)}</h1>' + intro + self.filter_list(v, ["city", "ind", "type", "date"]),
                       desc=f"{len(v)} young startups in {n}: recent product launches and SEC Form D offering notices with a stated {n} place, with city, industry and date filters. Updated daily.",
@@ -1397,6 +1443,8 @@ class Site:
                     f'<details class="card" style="margin:1rem 0"><summary><strong>How companies are classified</strong></summary><p class="small">{h(method)} '
                     "Each listing shows the reason it matched. Nothing is inferred beyond the record's own words.</p></details>"
                     + (f'<p class="small">By state: {st_links}</p>' if st_links else "")
+                    + (f'<p class="small"><strong>Jobs:</strong> <a href="{JOBS_BOARD_URL}{SJ_TOPIC_JOBS[k][0]}">{h(SJ_TOPIC_JOBS[k][1])}</a> on Startup Jobs USA.</p>'
+                       if k in SJ_TOPIC_JOBS and SJ_TOPIC_JOBS[k][0] in (getattr(self, "sj_hubs", None) or set()) else "")
                     + (self.filter_list(v, ["state", "ind", "type", "src", "date"], note=lambda c, k=k: "Why listed: " + c["topics"][k])
                        if v else "<p>No listings match this topic in the current build.</p>"))
             self.page(path, title, body,
@@ -1487,7 +1535,9 @@ class Site:
                     f'<p class="lead">{h(self.roundup_summary(v, label))}</p>'
                     + "".join(hi) + f'<h2>Daily roundups this week</h2><ul class="list">{days_html}</ul>'
                     f'<h2>Every listing this week</h2>' + self.filter_list(v, ["state", "ind", "type", "date"])
-                    + f'<p class="links" style="margin-top:1.5rem">{" ".join(nav)}</p>')
+                    + f'<p class="links" style="margin-top:1.5rem">{" ".join(nav)}</p>'
+                    + f'<p class="small">Looking for work at a startup? See <a href="{JOBS_BOARD_URL}/">open startup jobs in the USA</a> and '
+                      f'<a href="{JOBS_BOARD_URL}/locations/remote">remote startup jobs</a> on Startup Jobs USA.</p>')
             self.page(path, f"US Startup Roundup, {label}", body,
                       desc=self.roundup_summary(v, label)[:300], crumbs_ld=crumbs, lastmod=max(ds))
         rows_w = "".join(f'<li><a href="/roundups/week/{wk}/">Week of {week_bounds(wk)[0].strftime("%B %-d, %Y")}</a> '

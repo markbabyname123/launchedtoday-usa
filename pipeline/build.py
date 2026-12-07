@@ -30,6 +30,66 @@ TOPIC_HUBS = {
 OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
+# Job hubs on Startup Jobs USA (sister site). Links only; no jobs are stored in this repo or in D1.
+SJ_HUBS = [
+    ("/locations/remote", "Remote startup jobs (USA)"),
+    ("/locations", "Startup jobs by US city and state"),
+    ("/locations/california", "Startup jobs in California"),
+    ("/locations/new-york", "Startup jobs in New York"),
+    ("/locations/texas", "Startup jobs in Texas"),
+    ("/locations/new-york-city", "Startup jobs in New York City"),
+    ("/locations/san-francisco", "Startup jobs in San Francisco"),
+    ("/locations/austin", "Startup jobs in Austin"),
+    ("/roles/engineering", "Startup engineering jobs"),
+    ("/roles/sales", "Startup sales jobs"),
+    ("/roles/marketing", "Startup marketing jobs"),
+    ("/roles/product", "Startup product jobs"),
+    ("/roles/operations", "Startup operations jobs"),
+    ("/roles/legal", "Startup legal and compliance jobs"),
+    ("/guides/startup-internships", "Startup internships"),
+    ("/guides/startup-jobs-with-no-experience", "Entry-level startup jobs"),
+    ("/alerts", "Free startup job alerts by email"),
+]
+SJ_CACHE = os.path.join(DATA, "startboard-companies.json")
+
+
+def norm_co(name):
+    n = unescape(str(name or "")).lower()
+    n = re.sub(r"[^a-z0-9& ]+", " ", n)
+    n = re.sub(r"\b(inc|llc|ltd|corp|corporation|co|company|technologies|technology|labs|hq|the)\b", " ", n)
+    return re.sub(r"\s+", " ", n).strip()
+
+
+def load_startboard_companies():
+    """Employers with open jobs on Startup Jobs USA, keyed by normalized name. Cached so a
+    failed fetch never breaks the build. Read from the public /companies page once a day."""
+    import urllib.request
+    cos = None
+    try:
+        req = urllib.request.Request(JOBS_BOARD_URL + "/companies", headers={"User-Agent": f"LaunchedTodayUSA build ({CONTACT_EMAIL})"})
+        html = urllib.request.urlopen(req, timeout=20).read(4_000_000).decode("utf-8", "replace")
+        cos = {}
+        for slug, name, n in re.findall(r'href="/companies/([^"]+)"><h3>([^<]+)</h3><div class="meta">(\d+) open', html):
+            if int(n) <= 0:
+                continue
+            key = norm_co(name)
+            if len(key) >= 4 and key not in cos:
+                cos[key] = {"slug": slug, "name": unescape(name), "open": int(n)}
+        if len(cos) >= 50:
+            with open(SJ_CACHE, "w", encoding="utf-8") as f:
+                json.dump(cos, f, separators=(",", ":"), sort_keys=True)
+        else:
+            cos = None
+    except Exception as e:  # never fail the build on the sister site
+        print("Startboard companies fetch skipped:", e)
+    if cos is None:
+        cos = load_json(SJ_CACHE, {})
+    return cos
+
+
+def sj_hub_links(paths=None):
+    rows = [x for x in SJ_HUBS if paths is None or x[0] in paths]
+    return "".join(f'<li><a href="{JOBS_BOARD_URL}{p}">{h(label)}</a></li>' for p, label in rows)
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
 CSS_VERSION = "20261207-02"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
@@ -654,6 +714,7 @@ class Site:
             c["careers"] = entry if entry.get("status") == "verified" else None
         self.featured = load_json(os.path.join(DATA, "featured.json"), {})
         self.ads = load_json(os.path.join(DATA, "ads.json"), {})
+        self.sj_companies = load_startboard_companies()
 
     def _x_investors_n(self):
         """Count of verified X handles; used in the header tagline and the /investors/ jump button."""
@@ -733,6 +794,7 @@ class Site:
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
 <div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">Investors hub (funders with emails, directory, X)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
 <div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
+<div><p class="h">Startup jobs (Startup Jobs USA)</p><ul>{sj_hub_links(("/locations/remote", "/locations", "/locations/california", "/locations/new-york", "/locations/texas", "/roles/engineering", "/roles/sales", "/roles/legal", "/guides/startup-internships", "/alerts"))}</ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
 </body></html>"""
@@ -1106,6 +1168,11 @@ class Site:
             body = self._launch_company(c, crumbs, meta_bits)
         else:
             body = self._raise_company(c, crumbs, meta_bits, st)
+        sj = (getattr(self, "sj_companies", None) or {}).get(norm_co(c.get("name")))
+        if sj:
+            body += (f'<div class="card" style="margin-top:1rem"><strong>Hiring now:</strong> {sj["open"]} open US job{"s" if sj["open"] != 1 else ""} at '
+                     f'<a href="{JOBS_BOARD_URL}/companies/{h(sj["slug"])}">{h(sj["name"])} on Startup Jobs USA</a>, '
+                     'linked to the official postings. <span class="small">Matched by company name; check the employer before applying.</span></div>')
         self.page(f'/company/{c["slug"]}/', company_doc_title(c), body, desc=company_meta(c), lastmod=c["date"],
                   crumbs_ld=[("Today", "/"), ("Just launched" if is_launch(c) else "Form D filings (Just Raised)", "/launches/" if is_launch(c) else "/raises/"),
                              (c["name"], f'/company/{c["slug"]}/')])
@@ -1445,6 +1512,9 @@ class Site:
             + f'<p><a class="btn" href="{JOBS_BOARD_URL}">Browse startup jobs</a></p>'
             + f'<p class="small">The board is at <a href="{JOBS_BOARD_URL}">{JOBS_BOARD_URL.replace("https://", "")}</a>. It lists startup jobs in the United States only. '
             "A listing in this directory, or a Form D filing, does not mean the company is hiring.</p>"
+            + "<h2>Browse startup jobs by place and role</h2>"
+            + '<p>Startup Jobs USA groups official openings from company hiring boards into hubs that refresh every day. Each hub links to the employer\'s own posting to apply.</p>'
+            + f'<ul class="sj-hubs">{sj_hub_links()}</ul>'
             + "</section>"
         )
         self.page("/startups-hiring/", "Just Announced Hiring: Browse US Startup Jobs | LaunchedToday USA", body,

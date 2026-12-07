@@ -1512,7 +1512,8 @@ class Site:
             + '<section id="listings">'
             + "<h1>Just Announced Hiring</h1>"
             + '<p class="lead">This directory does not keep its own jobs list. For current US startup roles, use Startup Jobs USA, a USA-only job board.</p>'
-            + f'<div class="sj-cta" style="border:1px solid #e6e8ec;background:#eff4ff;border-radius:14px;padding:16px 18px;margin:16px 0 18px"><strong>Get new startup jobs by email — free.</strong><span class="small" style="display:block;margin:4px 0 10px">One daily digest on days with new matches, from Startup Jobs USA. Confirm by email; unsubscribe any time.</span><a class="btn" href="{JOBS_BOARD_URL}/alerts?src=lt-hiring">Create a free job alert</a></div>'
+            + '<style>.sj-cta a.btn{display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;padding:16px 28px;border-radius:12px;min-height:52px;letter-spacing:-.01em;text-decoration:none}@media(max-width:720px){.sj-cta a.btn{width:100%;box-sizing:border-box;padding:18px 22px}}</style>'
+            + f'<div class="sj-cta" style="border:1px solid #e6e8ec;background:#eff4ff;border-radius:16px;padding:18px 20px;margin:16px 0 18px"><strong style="display:block;font-size:18px;line-height:1.3">Get new startup jobs by email — free.</strong><span class="small" style="display:block;margin:6px 0 14px">One daily digest on days with new matches, from Startup Jobs USA. Confirm by email; unsubscribe any time.</span><a class="btn" href="{JOBS_BOARD_URL}/alerts?src=lt-hiring">Create a free job alert</a></div>'
             + f'<p><a class="btn" href="{JOBS_BOARD_URL}">Browse startup jobs</a></p>'
             + f'<p class="small">The board is at <a href="{JOBS_BOARD_URL}">{JOBS_BOARD_URL.replace("https://", "")}</a>. It lists startup jobs in the United States only. '
             "A listing in this directory, or a Form D filing, does not mean the company is hiring.</p>"

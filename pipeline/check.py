@@ -282,7 +282,7 @@ for hub in HUBS:
     if hub == "startups-hiring/":
         if "startupjobsusa.com" not in home:
             errors.append("homepage does not link to the Startup Jobs USA board")
-    elif f'href="/{hub}"' not in home:
+    elif f'href="/{hub}"' not in home and f'href="/{hub}#' not in home:
         errors.append(f"homepage does not link to /{hub}")
 
 companies = len(os.listdir(os.path.join(OUT, "company"))) if os.path.isdir(os.path.join(OUT, "company")) else 0

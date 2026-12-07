@@ -302,23 +302,23 @@ if "nav-chip" in home_nav:
     errors.append("header still uses outlined chips instead of solid buttons")
 if 'class="nav-destinations"' not in home_nav:
     errors.append("header is missing the Just launched and Form D primary button pair")
-if 'class="btn dest dest-launch" href="/launches/">Just launched</a>' not in home_nav:
+if 'class="btn dest dest-launch" href="/launches/#listings">Just launched</a>' not in home_nav:
     errors.append("header is missing the Just launched destination button")
-if 'class="btn dest dest-raise" href="/raises/">Form D filings (Just Raised)</a>' not in home_nav:
+if 'class="btn dest dest-raise" href="/raises/#listings">Form D filings (Just Raised)</a>' not in home_nav:
     errors.append("header is missing the Form D filings destination button")
-if 'class="btn dest dest-invest" href="/investors/">Investors</a>' not in home_nav:
+if 'class="btn dest dest-invest" href="/investors/#listings">Investors</a>' not in home_nav:
     errors.append("header is missing the Investors destination button")
-if 'class="btn dest dest-companies" href="/new-companies/">New companies</a>' not in home_nav:
+if 'class="btn dest dest-companies" href="/new-companies/#listings">New companies</a>' not in home_nav:
     errors.append("header is missing the New companies destination button")
-if 'class="btn dest dest-merged" href="/just-merged/">Just merged</a>' not in home_nav:
+if 'class="btn dest dest-merged" href="/just-merged/#listings">Just merged</a>' not in home_nav:
     errors.append("header is missing the Just merged destination button")
-if 'class="btn dest dest-acquired" href="/just-acquired/">Just acquired</a>' not in home_nav:
+if 'class="btn dest dest-acquired" href="/just-acquired/#listings">Just acquired</a>' not in home_nav:
     errors.append("header is missing the Just acquired destination button")
-if 'class="btn dest dest-hiring" href="/startups-hiring/">Just Announced Hiring</a>' not in home_nav:
+if 'class="btn dest dest-hiring" href="/startups-hiring/#listings">Just Announced Hiring</a>' not in home_nav:
     errors.append("header is missing the Just Announced Hiring destination button")
 # New section buttons sit directly beside Just launched in the same destination group.
 dest = home_nav.split('aria-label="Main destinations">', 1)[-1].split("</div>", 1)[0]
-order = ["/launches/", "/new-companies/", "/just-merged/", "/just-acquired/", "/startups-hiring/", "/raises/", "/investors/"]
+order = ["/launches/#listings", "/new-companies/#listings", "/just-merged/#listings", "/just-acquired/#listings", "/startups-hiring/#listings", "/raises/#listings", "/investors/#listings"]
 pos = [dest.find(f'href="{u}"') for u in order]
 if any(p < 0 for p in pos) or pos != sorted(pos):
     errors.append("destination buttons are not in the Just launched group, with New companies, Just merged, and Just acquired directly beside it")

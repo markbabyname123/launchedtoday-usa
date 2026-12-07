@@ -1,10 +1,26 @@
 {
  "acquired": 53,
- "count": 359,
- "generated_at": "2026-12-07T06:50:29.134290-05:00",
+ "count": 360,
+ "generated_at": "2026-12-07T07:13:15.347460-05:00",
  "lookback_days": 14,
- "merged": 306,
+ "merged": 307,
  "records": [
+  {
+   "accession": "0001213900-26-127033",
+   "acquirer": "Chicago Atlantic BDC, Inc. (LIEN)",
+   "cik": "1843162",
+   "filed": "2026-12-07",
+   "filer": "Chicago Atlantic BDC, Inc. (LIEN)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1843162/000121390026127033/0001213900-26-127033-index.htm",
+   "form": "8-K",
+   "has_parties": false,
+   "id": "1843162-0001213900-26-127033",
+   "kind": "merged",
+   "slug": "chicago-atlantic-bdc-inc-lien-127033-20261207",
+   "source": "SEC EDGAR",
+   "summary": "On December 7, 2026, the Company issued a press release announcing the Amendment and the consent of Western Alliance Bank and WATC to the proposed merger (the “Merger”) of Chicago Atlantic Real Estate Finance, Inc. Additional Information and Where to Find It This communication includes information relating to the proposed Merger, along with related proposals for which stockholder approval will be sought, pursuant to the Agreement and Plan of Merger, dated as of June 17, 2026 (the “Merger Agreement”) by and between REFI and the Company.",
+   "target": ""
+  },
   {
    "accession": "0001628280-26-077530",
    "acquirer": "Brighthouse Financial, Inc. (BHF, BHFAL, BHFAM, BHFAN, BHFAO, BHFAP)",

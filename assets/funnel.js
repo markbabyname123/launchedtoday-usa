@@ -190,7 +190,7 @@
       method: "POST",
       headers: { "content-type": "application/json" },
       credentials: "same-origin",
-      body: JSON.stringify({ email: email, accept_terms: true, source: "hero" })
+      body: JSON.stringify({ email: email, accept_terms: true, source: t.getAttribute("data-source") || "hero" })
     }).then(function (r) { return r.json().then(function (d) { return { r: r, d: d }; }).catch(function () { return { r: r, d: {} }; }); })
       .then(function (x) {
         if (x.r.ok) { location.href = x.d.next || "/signup/password"; return; }

@@ -64,7 +64,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "TinyDVD shrinks DVDs by 75% while preserving menus and special features",
-   "points": 22,
+   "points": 23,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -142,7 +142,7 @@
    "type": "launch",
    "url": "https://foundrlist.com/product/brandwild",
    "usa": false,
-   "website": "https://brandwild.io/?utm_source=foundrlist&utm_medium=directory&utm_campaign=launch"
+   "website": "https://brandwild.io/"
   },
   {
    "city": "",

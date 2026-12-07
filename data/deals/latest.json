@@ -1,9 +1,9 @@
 {
  "acquired": 53,
- "count": 360,
- "generated_at": "2026-12-07T07:13:15.347460-05:00",
+ "count": 361,
+ "generated_at": "2026-12-07T07:25:10.158827-05:00",
  "lookback_days": 14,
- "merged": 307,
+ "merged": 308,
  "records": [
   {
    "accession": "0001213900-26-127033",
@@ -131,6 +131,22 @@
    "slug": "silicon-valley-acquisition-corp-svaq-svaqu-svaqw-126995-20261207",
    "source": "SEC EDGAR",
    "summary": "ACCESSION NUMBER: 0001213900-26-126995 CONFORMED SUBMISSION TYPE: 425 PUBLIC DOCUMENT COUNT: 2 FILED AS OF DATE: 20261207 DATE AS OF CHANGE: 20261204 SUBJECT COMPANY: COMPANY DATA: COMPANY CONFORMED NAME: Silicon Valley Acquisition Corp. SUITE 200, 2ND FLOOR CITY: PALO ALTO STATE: CA ZIP: 94306 FILED BY: COMPANY DATA: COMPANY CONFORMED NAME: Silicon Valley Acquisition Corp.",
+   "target": ""
+  },
+  {
+   "accession": "0001213900-26-127036",
+   "acquirer": "Chicago Atlantic BDC, Inc. (LIEN)",
+   "cik": "1843162",
+   "filed": "2026-12-07",
+   "filer": "Chicago Atlantic BDC, Inc. (LIEN)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1843162/000121390026127036/0001213900-26-127036-index.htm",
+   "form": "425",
+   "has_parties": false,
+   "id": "1843162-0001213900-26-127036",
+   "kind": "merged",
+   "slug": "chicago-atlantic-bdc-inc-lien-127036-20261207",
+   "source": "SEC EDGAR",
+   "summary": "On December 7, 2026, the Company issued a press release announcing the Amendment and the consent of Western Alliance Bank and WATC to the proposed merger (the “Merger”) of Chicago Atlantic Real Estate Finance, Inc. Additional Information and Where to Find It This communication includes information relating to the proposed Merger, along with related proposals for which stockholder approval will be sought, pursuant to the Agreement and Plan of Merger, dated as of June 17, 2026 (the “Merger Agreement”) by and between REFI and the Company.",
    "target": ""
   },
   {

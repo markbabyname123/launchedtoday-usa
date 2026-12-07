@@ -36,7 +36,7 @@
    "kind": "signup"
   },
   {
-   "selector": "#hero-signup",
+   "selector": "#hero-signup, .top-signup",
    "kind": "signup",
    "view": "sign_up_page_view"
   }
@@ -181,7 +181,7 @@
 
   // Hero email-only form: POST JSON so the fetch hook can record submit/success, then go to set-password.
   document.addEventListener("submit", function (e) {
-    var t = e.target; if (!t || t.id !== "hero-signup") return;
+    var t = e.target; if (!t || !(t.id === "hero-signup" || (t.classList && t.classList.contains("top-signup")))) return;
     e.preventDefault();
     var email = (t.email && t.email.value || "").trim();
     var msg = t.querySelector(".hero-err"); if (msg) msg.textContent = "";

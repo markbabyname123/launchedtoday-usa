@@ -129,11 +129,21 @@ SJ_TOPIC_JOBS = {
 }
 
 
+TOP_SIGNUP = (
+    '<form class="top-signup" method="post" action="/api/auth/register-email" data-source="top">'
+    '<label class="sr" for="top-email">Email</label>'
+    '<input id="top-email" name="email" type="email" required autocomplete="email" placeholder="Your email address" inputmode="email">'
+    '<button type="submit" class="btn">Get the daily list free</button>'
+    '<p class="top-note">Free. Unsubscribe anytime. By continuing you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>'
+    '<p class="hero-err" role="alert"></p></form>'
+)
+
+
 def sj_hub_links(paths=None):
     rows = [x for x in SJ_HUBS if paths is None or x[0] in paths]
     return "".join(f'<li><a href="{JOBS_BOARD_URL}{p}">{h(label)}</a></li>' for p, label in rows)
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261207-04"
+CSS_VERSION = "20261207-06"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -158,12 +168,17 @@ header.site{border-bottom:2px solid var(--fg)}
 .logo{font-family:Fraunces,Georgia,serif;font-size:2.25rem;text-decoration:none}.logo span{color:var(--primary)}
 .taglines{max-width:22rem}.tagline{max-width:22rem;font-size:.875rem;color:var(--muted);margin:0}
 .tagline + .tagline{margin-top:.35rem}.tagline a{color:var(--primary);text-decoration:underline;text-underline-offset:.12em}
-.fmenu{position:relative;display:inline-block;margin:.1rem 0}.fmenu summary{font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;padding:.3rem .6rem;border:1.5px solid var(--fg);border-radius:.5rem;background:var(--fg);color:var(--bg)}.fmenu summary::-webkit-details-marker{display:none}.fmenu summary:after{content:" \\25BE"}.fmenu[open] summary:after{content:" \\25B4"}
+.top-signup{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;margin:.1rem 0 .4rem;max-width:42rem}.top-signup .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.top-signup input[type=email]{flex:1 1 14rem;height:3rem;border:2px solid var(--fg);border-radius:.6rem;padding:0 1rem;font:inherit;font-size:1.05rem;background:var(--card);color:var(--fg);min-width:0}
+.top-signup button.btn{height:3rem;padding:0 1.3rem;font-size:1.05rem;font-weight:700;border-radius:.6rem;background:var(--primary);color:var(--pfg);border:1.5px solid var(--primary);cursor:pointer;margin:0;white-space:nowrap}
+.top-signup .top-note{flex:1 1 100%;margin:0;font-size:.78rem;color:var(--muted,#555)}.top-signup .hero-err{flex:1 1 100%;margin:0;min-height:0;font-size:.85rem;color:#8a1c1c}.top-signup .hero-err:empty{display:none}
+@media(max-width:720px){.top-signup{flex-direction:column;align-items:stretch;margin:.1rem 0 .6rem}.top-signup input[type=email]{flex:0 0 auto;width:100%;height:2.9rem}.top-signup button.btn{width:100%;height:2.9rem}}
+.fmenu{position:relative;display:flex;flex:0 1 auto;margin:0}.fmenu summary{font-weight:700;font-size:.95rem;cursor:pointer;list-style:none;min-height:2.5rem;padding:.5rem 1rem;border:1.5px solid var(--fg);border-radius:.5rem;background:var(--fg);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}.fmenu summary::-webkit-details-marker{display:none}.fmenu summary:after{content:" \\25BE"}.fmenu[open] summary:after{content:" \\25B4"}
 .fmenu-list{position:absolute;z-index:30;left:0;top:calc(100% + .3rem);min-width:13rem;background:var(--bg);border:1.5px solid var(--fg);border-radius:.5rem;padding:.35rem;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column}
 .fmenu-list a{padding:.55rem .7rem;margin:0;border-radius:.35rem;font-size:.95rem}.fmenu-list a:hover,.fmenu-list a:focus{background:var(--fg);color:var(--bg)}
 .fund-btns{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin-top:.75rem}
 .fbtn{display:flex;flex-direction:column;gap:.2rem;padding:.9rem 1rem;border:2px solid var(--fg);border-radius:.6rem;background:var(--fg);color:var(--bg);text-decoration:none;min-height:3.25rem}.fbtn strong{font-size:1.05rem}.fbtn span{font-size:.82rem;opacity:.9}.fbtn:hover,.fbtn:focus{filter:brightness(1.12);color:var(--bg)}.fbtn:visited{color:var(--bg)}
-@media(max-width:720px){.fmenu{display:block;width:100%}.fmenu summary{display:block;text-align:center;padding:.65rem}.fmenu-list{position:static;box-shadow:none;margin-top:.4rem}.fbtn{min-height:3.5rem}}
+@media(max-width:720px){.fmenu{display:block;flex:1 1 100%;width:100%}.fmenu summary{display:flex;min-height:2.75rem;padding:.45rem .7rem;line-height:1.2}.fmenu-list{position:static;box-shadow:none;margin-top:.75rem}.fbtn{min-height:3.5rem}}
 .navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem;min-width:0;max-width:100%}
 .nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem;flex:1 1 100%;min-width:0;max-width:100%}
 .nav-destinations a.btn{margin:0;min-height:2.5rem;height:auto;padding:.5rem 1rem;font-weight:700;font-size:.95rem;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex:0 1 auto}
@@ -793,7 +808,7 @@ class Site:
             current = path == prefix or (prefix != "/" and path.startswith(prefix))
             aria = ' aria-current="page"' if current else ""
             bits.append(f'<a class="btn dest {cls}" href="{href}"{aria}>{label}</a>')
-        return '<div class="nav-destinations" aria-label="Main destinations">' + "".join(bits) + "</div>"
+        return '<div class="nav-destinations" aria-label="Main destinations">' + "".join(bits) + funding_menu() + "</div>"
 
     def page(self, path, title, body, desc=None, ld=None, crumbs_ld=None, noindex=False, lastmod=None):
 
@@ -830,8 +845,9 @@ class Site:
 <div class="taglines"><p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p>
 <p class="tagline"><a href="/investors/#emails">And a directory of venture backed funders, with emails.</a></p>
 {x_tagline}</div></div>
+{'' if path in ("/signup", "/signup/", "/login/", "/register/", "/app/", "/reset/", "/verify/") else TOP_SIGNUP}
 <div class="navrow">{self.dest_nav(path)}
-<nav aria-label="Primary"><a href="/">Today</a>{funding_menu()}<a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/">Investors</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<nav aria-label="Primary"><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/">Investors</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">
 <a class="btn" href="/pricing/#plans">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>

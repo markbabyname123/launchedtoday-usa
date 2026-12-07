@@ -133,7 +133,7 @@ def funding_menu():
     if not ls:
         return ""
     items = "".join(f'<a href="{href}">{h(label)}</a>' for _, label, href, _ in ls)
-    return f'<details class="fmenu"><summary>Funding Data</summary><div class="fmenu-list">{items}</div></details>'
+    return f'<details class="fmenu"><summary>Other Funding Sources</summary><div class="fmenu-list">{items}</div></details>'
 
 
 def funding_row(counts=None, anchor="funding-data"):

@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-07",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-07",
+   "description": "Free, open-source desktop AI coding agent & multi-agent orchestrator built in Rust. Mix Claude, ChatGPT, Gemini, Grok, and local models in one desktop app.",
+   "email": "",
+   "id": "ystartups-mixdog",
+   "industry": "Communication",
+   "kind": "YStartUps",
+   "name": "Mixdog",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Free open-source desktop AI coding agent & orchestrator.",
+   "type": "launch",
+   "url": "https://ystartups.com/products/mixdog",
+   "usa": false,
+   "website": ""
+  }
+ ],
+ "formd_published": false
+}

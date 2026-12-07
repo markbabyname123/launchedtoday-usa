@@ -10,7 +10,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "German Enigma Machine Walkthrough",
-   "points": 89,
+   "points": 101,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -46,7 +46,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "Opsh",
-   "points": 28,
+   "points": 29,
    "source": "hn",
    "state": "",
    "tagline": "A terminal AI assistant for Linux servers over SSH",
@@ -64,7 +64,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "TinyDVD shrinks DVDs by 75% while preserving menus and special features",
-   "points": 18,
+   "points": 19,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -106,7 +106,7 @@
    "type": "launch",
    "url": "https://foundrlist.com/product/brandwild",
    "usa": false,
-   "website": "https://brandwild.io/?utm_source=foundrlist&utm_medium=directory&utm_campaign=launch"
+   "website": "https://brandwild.io/"
   },
   {
    "city": "",

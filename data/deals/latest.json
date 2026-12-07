@@ -1,7 +1,7 @@
 {
- "acquired": 55,
- "count": 365,
- "generated_at": "2026-12-07T09:19:38.615451-05:00",
+ "acquired": 56,
+ "count": 366,
+ "generated_at": "2026-12-07T09:32:50.400092-05:00",
  "lookback_days": 14,
  "merged": 310,
  "records": [
@@ -35,6 +35,22 @@
    "slug": "chicago-atlantic-bdc-inc-lien-127033-20261207",
    "source": "SEC EDGAR",
    "summary": "On December 7, 2026, the Company issued a press release announcing the Amendment and the consent of Western Alliance Bank and WATC to the proposed merger (the “Merger”) of Chicago Atlantic Real Estate Finance, Inc. Additional Information and Where to Find It This communication includes information relating to the proposed Merger, along with related proposals for which stockholder approval will be sought, pursuant to the Agreement and Plan of Merger, dated as of June 17, 2026 (the “Merger Agreement”) by and between REFI and the Company.",
+   "target": ""
+  },
+  {
+   "accession": "0001062993-26-006418",
+   "acquirer": "ZeroStack Corp. (ZSTK)",
+   "cik": "1790169",
+   "filed": "2026-12-07",
+   "filer": "ZeroStack Corp. (ZSTK)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1790169/000106299326006418/0001062993-26-006418-index.htm",
+   "form": "8-K",
+   "has_parties": false,
+   "id": "1790169-0001062993-26-006418",
+   "kind": "acquired",
+   "slug": "zerostack-corp-zstk-006418-20261207",
+   "source": "SEC EDGAR",
+   "summary": "ZeroStack Corp. (ZSTK) filed an SEC 8-K on 2026-12-07. The short description below is limited to what the filing itself states. Open the official filing for the complete record.",
    "target": ""
   },
   {

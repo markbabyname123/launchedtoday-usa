@@ -237,6 +237,7 @@ def _write_new_companies_hubs(site, data, records, detail_ids, matches):
     since = data.get("since") or ""
     until = data.get("until") or ""
     body = (
+        '<section id="listings">'
         f'<h1>New companies registered in the USA</h1>'
         f'<p class="lead">{len(records)} newly registered LLCs, corporations, limited partnerships, and nonprofits '
         f'from free official state filings{(" between " + since + " and " + until) if since else ""}. '
@@ -247,6 +248,7 @@ def _write_new_companies_hubs(site, data, records, detail_ids, matches):
         + '<h2>By state</h2><ul class="list">' + (state_links or "<li>None in this window.</li>") + "</ul>"
         + '<h2>Newest filings</h2><ul class="list">' + "".join(rec_li(r) for r in recent) + "</ul>"
         + _sources_note(data)
+        + "</section>"
     )
     site.page("/new-companies/", "New Companies Registered in the USA | LaunchedToday USA", body,
               desc="Newly registered LLCs, corporations, limited partnerships, and nonprofits from free official US state filings. Updated daily.",
@@ -457,12 +459,14 @@ def _write_deal_hub(site, kind, rows):
                      f"{path}{d['slug']}/")
                     for d in rows if d.get("has_parties")][:30])
     body = (
+        '<section id="listings">'
         f"<h1>{h1}</h1>"
         f'<p class="lead">{len(rows)} {lead} Names and short summaries come only from the filing. '
         "Amounts are shown only when the filing itself states them, and nothing is invented.</p>"
         + ("".join(sections) if sections else "<p>No filings in the current window. The daily job checks EDGAR every morning.</p>")
         + '<p class="small">Source: <a href="https://www.sec.gov/search-filings">SEC EDGAR</a>. '
         "This section is rebuilt automatically each morning on GitHub Actions and Cloudflare Pages.</p>"
+        + "</section>"
     )
     site.page(path, f"{title_plain} | SEC filings | LaunchedToday USA", body,
               desc=f"{title_plain} companies from recent SEC EDGAR filings. Updated daily from official records.",

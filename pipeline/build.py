@@ -31,7 +31,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261206-09"
+CSS_VERSION = "20261206-10"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -64,6 +64,7 @@ header.site{border-bottom:2px solid var(--fg)}
 .nav-destinations a.dest-raise,.nav-destinations a.dest-invest{margin-left:0}
 .nav-destinations a.btn:hover,.nav-destinations a.btn:focus,.nav-destinations a.btn:active{filter:brightness(1.08);color:var(--bg)}.nav-destinations a.btn:visited{color:var(--bg)}
 .nav-destinations a.btn[aria-current="page"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+#listings{scroll-margin-top:1.25rem}
 .navrow>nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .95rem;flex:1 1 100%;min-width:0;max-width:100%}
 nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-space:nowrap;padding:.25rem .3rem;margin:.1rem -.3rem}nav a.ad{color:var(--afg)}
 .nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin-left:auto;padding-left:1.15rem;border-left:2px solid var(--fg)}
@@ -632,13 +633,13 @@ class Site:
     def dest_nav(self, path):
         """Primary destination buttons, including Just launched and the three new section buttons beside it."""
         items = (
-            ("/launches/", "dest-launch", "Just launched", "/launches/"),
-            ("/new-companies/", "dest-companies", "New companies", "/new-companies/"),
-            ("/just-merged/", "dest-merged", "Just merged", "/just-merged/"),
-            ("/just-acquired/", "dest-acquired", "Just acquired", "/just-acquired/"),
-            ("/startups-hiring/", "dest-hiring", "Just Announced Hiring", "/startups-hiring/"),
-            ("/raises/", "dest-raise", "Form D filings (Just Raised)", "/raises/"),
-            ("/investors/", "dest-invest", "Investors", "/investors/"),
+            ("/launches/", "dest-launch", "Just launched", "/launches/#listings"),
+            ("/new-companies/", "dest-companies", "New companies", "/new-companies/#listings"),
+            ("/just-merged/", "dest-merged", "Just merged", "/just-merged/#listings"),
+            ("/just-acquired/", "dest-acquired", "Just acquired", "/just-acquired/#listings"),
+            ("/startups-hiring/", "dest-hiring", "Just Announced Hiring", "/startups-hiring/#listings"),
+            ("/raises/", "dest-raise", "Form D filings (Just Raised)", "/raises/#listings"),
+            ("/investors/", "dest-invest", "Investors", "/investors/#listings"),
         )
         bits = []
         for prefix, cls, label, href in items:
@@ -933,11 +934,13 @@ class Site:
     def launches_page(self):
         n = len(self.launches)
         body = (
+            '<section id="listings">'
             f'<h1>Just launched</h1>'
             f'<p class="lead">{n} public product {"launch" if n == 1 else "launches"} from Hacker News Show HN and Launch HN, '
             "Lobsters Show, FoundrList, and YStartUps. Form D offering notices are listed separately under New Form D filings and are not launches. "
             "A USA tag appears only when the source text names a US place.</p>"
             + (self.dated_list(self.launches) if self.launches else "<p>No launches in the current directory.</p>")
+            + "</section>"
         )
         self.page("/launches/", "New Startup Product Launches Today", body,
                   desc=f"{n} recent US startup product launches from Hacker News Show HN, Lobsters, FoundrList and YStartUps. Updated daily. Form D filings are not included here.",
@@ -946,11 +949,13 @@ class Site:
     def raises_page(self):
         n = len(self.raises)
         body = (
+            '<section id="listings">'
             f'<h1>New Form D filings (Just Raised)</h1>'
             f'<p class="lead">{n} young US {"company" if n == 1 else "companies"} with a new SEC Form D filing. '
             "A Form D is a notice that a company is raising money, not a product launch, and not a statement that a raise closed. "
             "Amounts appear only when the filing states them.</p>"
             + (self.dated_list(self.raises) if self.raises else "<p>No Form D filings in the current directory.</p>")
+            + "</section>"
         )
         self.page("/raises/", "Startups Raising Money: New SEC Form D Filings", body,
                   desc=f"{n} young US companies with a new SEC Form D fundraising notice, updated daily. A Form D is not a product launch and does not mean a raise closed.",
@@ -1388,11 +1393,13 @@ class Site:
         crumbs = [("Today", "/"), ("Just announced hiring", "/startups-hiring/")]
         body = (
             self.crumbs_html(crumbs)
+            + '<section id="listings">'
             + "<h1>Just Announced Hiring</h1>"
             + '<p class="lead">This directory does not keep its own jobs list. For current US startup roles, use Startup Jobs USA, a USA-only job board.</p>'
             + f'<p><a class="btn" href="{JOBS_BOARD_URL}">Browse startup jobs</a></p>'
             + f'<p class="small">The board is at <a href="{JOBS_BOARD_URL}">{JOBS_BOARD_URL.replace("https://", "")}</a>. It lists startup jobs in the United States only. '
             "A listing in this directory, or a Form D filing, does not mean the company is hiring.</p>"
+            + "</section>"
         )
         self.page("/startups-hiring/", "Just Announced Hiring: Browse US Startup Jobs | LaunchedToday USA", body,
                   desc="Browse US startup jobs on Startup Jobs USA, a USA-only job board. LaunchedToday USA does not keep a separate jobs list.",
@@ -1542,7 +1549,7 @@ class Site:
         tabs_html = "".join(
             f'<a class="hub-tab" role="tab" id="tab-{k}" href="#{k}" aria-controls="{k}" aria-selected="{"true" if k == "emails" else "false"}">{lab}</a>'
             for k, lab in tabs)
-        body = f"""<h1 id="investors-top">US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders</h1>
+        body = f"""<section id="listings"><h1 id="investors-top">US Investor Directory: VCs, Angels, and Funds for Early-Stage Founders</h1>
 <div class="hub-tabs" id="hub-tabs" role="tablist" aria-label="Investor lists">{tabs_html}</div>
 {self._investor_db_line(n_em)}
 <noscript><style>.hub-panel[hidden]{{display:block}}</style></noscript>
@@ -1564,6 +1571,7 @@ class Site:
 <p class="small">Pre-revenue, check size, and founder-fit notes quote the firm&rsquo;s own site and link the page. &ldquo;Unknown&rdquo; means the firm did not state it, not that the answer is no. Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>
 </section>
 {x_section}
+</section>
 <script src="/assets/funders.js?v={CSS_VERSION}" defer></script>
 <script src="/assets/investors.js?v={CSS_VERSION}" defer></script>
 <script src="/assets/venture-investors-x.js?v={CSS_VERSION}" defer></script>

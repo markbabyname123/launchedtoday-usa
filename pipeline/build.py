@@ -33,6 +33,7 @@ BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 # Job hubs on Startup Jobs USA (sister site). Links only; no jobs are stored in this repo or in D1.
 SJ_HUBS = [
+    ("/alerts", "Free startup job alerts by email"),
     ("/locations/remote", "Remote startup jobs (USA)"),
     ("/locations", "Startup jobs by US city and state"),
     ("/locations/california", "Startup jobs in California"),
@@ -49,7 +50,6 @@ SJ_HUBS = [
     ("/roles/legal", "Startup legal and compliance jobs"),
     ("/guides/startup-internships", "Startup internships"),
     ("/guides/startup-jobs-with-no-experience", "Entry-level startup jobs"),
-    ("/alerts", "Free startup job alerts by email"),
 ]
 SJ_CACHE = os.path.join(DATA, "startboard-companies.json")
 
@@ -796,7 +796,7 @@ class Site:
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
 <div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">Investors hub (funders with emails, directory, X)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
 <div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/sba-loans/">SBA loans by state and city</a></li><li><a href="/crowdfunding/">Crowdfunding offerings</a></li><li><a href="/going-public/">Companies filing to go public</a></li><li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
-<div><p class="h">Startup jobs (Startup Jobs USA)</p><ul>{sj_hub_links(("/locations/remote", "/locations", "/locations/california", "/locations/new-york", "/locations/texas", "/roles/engineering", "/roles/sales", "/roles/legal", "/guides/startup-internships", "/alerts"))}</ul></div>
+<div><p class="h">Startup jobs (Startup Jobs USA)</p><ul>{sj_hub_links(("/alerts", "/locations/remote", "/locations", "/locations/california", "/locations/new-york", "/locations/texas", "/roles/engineering", "/roles/sales", "/roles/legal", "/guides/startup-internships"))}</ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
 </body></html>"""
@@ -1512,6 +1512,7 @@ class Site:
             + '<section id="listings">'
             + "<h1>Just Announced Hiring</h1>"
             + '<p class="lead">This directory does not keep its own jobs list. For current US startup roles, use Startup Jobs USA, a USA-only job board.</p>'
+            + f'<div class="sj-cta" style="border:1px solid #e6e8ec;background:#eff4ff;border-radius:14px;padding:16px 18px;margin:16px 0 18px"><strong>Get new startup jobs by email — free.</strong><span class="small" style="display:block;margin:4px 0 10px">One daily digest on days with new matches, from Startup Jobs USA. Confirm by email; unsubscribe any time.</span><a class="btn" href="{JOBS_BOARD_URL}/alerts?src=lt-hiring">Create a free job alert</a></div>'
             + f'<p><a class="btn" href="{JOBS_BOARD_URL}">Browse startup jobs</a></p>'
             + f'<p class="small">The board is at <a href="{JOBS_BOARD_URL}">{JOBS_BOARD_URL.replace("https://", "")}</a>. It lists startup jobs in the United States only. '
             "A listing in this directory, or a Form D filing, does not mean the company is hiring.</p>"

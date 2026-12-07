@@ -10,7 +10,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "German Enigma Machine Walkthrough",
-   "points": 154,
+   "points": 156,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -126,6 +126,24 @@
    "url": "https://news.ycombinator.com/item?id=50788836",
    "usa": false,
    "website": "https://www.henryspeiser.com/projects/custom-rocket"
+  },
+  {
+   "city": "San Francisco",
+   "date": "2026-12-06",
+   "description": "I&#x27;ve lived in San Francisco for over 15 years and wanted a different way to discover the city&#x27;s live music scene. What if the city itself curated a radio station every day? I built WhatUpSF, a web radio app that follows the calendars of local music venues and continuously plays music from artists performing across the city that evening. An interactive map lets you discover who&#x27;s…",
+   "email": "",
+   "id": "hn-50789458",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "WhatUpSF",
+   "points": 10,
+   "source": "hn",
+   "state": "CA",
+   "tagline": "A web radio app that plays artists performing in SF tonight",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50789458",
+   "usa": true,
+   "website": "https://www.whatupsf.com/"
   },
   {
    "city": "",

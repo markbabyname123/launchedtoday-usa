@@ -3330,23 +3330,6 @@
   {
    "city": "",
    "date": "2026-11-30",
-   "description": "Pageree enables your AI assistant to create, publish, and optimize landing pages that capture leads and analyze visitor behavior. Users connect their existing AI assistant, such as ChatGPT or Claude, to Pageree, which then plans the page structure, builds the lead capture form, hosts the page, and manages lead submissions by sending them directly to your inbox. This service is designed for…",
-   "email": "",
-   "id": "foundrlist-pageree",
-   "industry": "AI",
-   "kind": "FoundrList",
-   "name": "Pageree",
-   "source": "foundrlist",
-   "state": "",
-   "tagline": "AI assistant publishes and improves landing pages",
-   "type": "launch",
-   "url": "https://foundrlist.com/product/pageree",
-   "usa": false,
-   "website": "https://pageree.com/"
-  },
-  {
-   "city": "",
-   "date": "2026-11-30",
    "description": "A managed website assistant for service businesses. It answers questions using company content in German and English, then directs customers to a booking link or sends their enquiry to staff.",
    "email": "",
    "id": "ystartups-webdrift-website-assistant",

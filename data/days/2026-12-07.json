@@ -4,6 +4,23 @@
   {
    "city": "",
    "date": "2026-12-07",
+   "description": "The #1 social search agent. Search public social media, run 200+ research workflows and schedule monitors on paid plans.",
+   "email": "",
+   "id": "ystartups-superlurk",
+   "industry": "AI",
+   "kind": "YStartUps",
+   "name": "Superlurk",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "We lurk so you don't have to.",
+   "type": "launch",
+   "url": "https://ystartups.com/products/superlurk",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-07",
    "description": "Free, open-source desktop AI coding agent & multi-agent orchestrator built in Rust. Mix Claude, ChatGPT, Gemini, Grok, and local models in one desktop app.",
    "email": "",
    "id": "ystartups-mixdog",

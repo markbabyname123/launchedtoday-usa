@@ -10,7 +10,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "German Enigma Machine Walkthrough",
-   "points": 148,
+   "points": 149,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -130,6 +130,23 @@
   {
    "city": "",
    "date": "2026-12-06",
+   "description": "MyZucoins is a community to accelerate the adoption of Zucoin and its Splitchain network. It provides tools, services and developer resources for Zucoin's Splitchain layer 1 network. Its open Model Context Protocol (MCP) server at https://myzucoins.org/mcp connects AI coding assistants and agents to Splitchain guides, wallet help, developer tutorials and ecosystem news. MyZucoins needs no…",
+   "email": "",
+   "id": "foundrlist-myzucoins",
+   "industry": "Developer Tools",
+   "kind": "FoundrList",
+   "name": "MyZucoins",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Crypto infrastructure for easier everyday use, with MCP",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/myzucoins",
+   "usa": false,
+   "website": "https://myzucoins.org/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-06",
    "description": "BrandWild is a digital brand management platform that gives businesses, creative agencies, and designers one clear, living source for their brand. Create beautiful, interactive digital brand guidelines that bring logos, colors, typography, imagery, brand assets, and usage guidelines together in one centralized, easy-to-share experience. Replace static PDFs, scattered files, outdated logos, and…",
    "email": "",
    "id": "foundrlist-brandwild",
@@ -142,7 +159,7 @@
    "type": "launch",
    "url": "https://foundrlist.com/product/brandwild",
    "usa": false,
-   "website": "https://brandwild.io/"
+   "website": "https://brandwild.io/?utm_source=foundrlist&utm_medium=directory&utm_campaign=launch"
   },
   {
    "city": "",

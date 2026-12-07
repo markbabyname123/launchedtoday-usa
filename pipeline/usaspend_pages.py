@@ -1,6 +1,7 @@
 """Federal contracts won by small businesses: national, state, city, agency and industry hubs (USAspending.gov)."""
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 
 from common import slugify
@@ -209,9 +210,9 @@ def page_specs(site):
         subs = join_and([f"{h(k)} ({v:,})" for k, v in top(s["sub"], 8)])
         body = (
             f'<p class="kicker">Public records · USAspending.gov</p><h1>{h(ag)}: contracts to small businesses</h1>'
-            + narrative(s, "the United States", since, through, parent=("the United States", nat["n"])).replace(
-                "Federal agencies made", f"The {h(ag)} made", 1).replace("in the United States between", "between", 1)
-              .replace("The busiest buyers were", "The busiest buying offices were", 1)
+            + re.sub(r" The busiest buyers were [^.]*\.", "", narrative(s, "the United States", since, through,
+                     parent=("the United States", nat["n"])).replace("Federal agencies made", f"The {h(ag)} made", 1)
+                     .replace("in the United States between", "between", 1))
             + (f"<p>Buying offices: {subs}. Leading recipient states: {sts}.</p>")
             + cta("fc-agency", "Get new US companies, funding filings and contract data in a free daily list.")
             + "<h2>Most recent awards</h2>" + award_table("fc-ag", rs, [])

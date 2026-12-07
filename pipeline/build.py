@@ -158,7 +158,7 @@ header.site{border-bottom:2px solid var(--fg)}
 .logo{font-family:Fraunces,Georgia,serif;font-size:2.25rem;text-decoration:none}.logo span{color:var(--primary)}
 .taglines{max-width:22rem}.tagline{max-width:22rem;font-size:.875rem;color:var(--muted);margin:0}
 .tagline + .tagline{margin-top:.35rem}.tagline a{color:var(--primary);text-decoration:underline;text-underline-offset:.12em}
-.fmenu{position:relative;display:inline-block;margin:.1rem 0}.fmenu summary{font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;padding:.3rem .6rem;border:1.5px solid var(--fg);border-radius:.5rem;background:var(--fg);color:var(--bg)}.fmenu summary::-webkit-details-marker{display:none}.fmenu summary:after{content:" \25BE"}.fmenu[open] summary:after{content:" \25B4"}
+.fmenu{position:relative;display:inline-block;margin:.1rem 0}.fmenu summary{font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;padding:.3rem .6rem;border:1.5px solid var(--fg);border-radius:.5rem;background:var(--fg);color:var(--bg)}.fmenu summary::-webkit-details-marker{display:none}.fmenu summary:after{content:" \\25BE"}.fmenu[open] summary:after{content:" \\25B4"}
 .fmenu-list{position:absolute;z-index:30;left:0;top:calc(100% + .3rem);min-width:13rem;background:var(--bg);border:1.5px solid var(--fg);border-radius:.5rem;padding:.35rem;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column}
 .fmenu-list a{padding:.55rem .7rem;margin:0;border-radius:.35rem;font-size:.95rem}.fmenu-list a:hover,.fmenu-list a:focus{background:var(--fg);color:var(--bg)}
 .fund-btns{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin-top:.75rem}
@@ -1050,6 +1050,7 @@ class Site:
             "This is a daily list of new websites launched today and new companies launched today in the USA, plus young US companies that just filed an SEC Form D fundraising notice. "
             "Form D filings are not product launches.</p>"
             f'<p><a class="btn dest dest-invest" href="/investors/">Browse the US investor directory</a></p>'
+            f'{funding_row(section_counts(), "funding-data-top")}'
             f'<nav class="tabs" aria-label="On this page">'
             f'<a href="#just-launched">Just launched ({len(recent_launches)})</a>'
             f'<a href="#just-raised">New Form D filings (Just Raised) ({len(latest_raises)})</a>'

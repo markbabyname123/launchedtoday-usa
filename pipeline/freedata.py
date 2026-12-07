@@ -107,9 +107,9 @@ def dataset_ld(path, name, desc, source_name, source_url, license_text, date_mod
 
 
 # Sections that are deployed and live-tested. The nav, homepage row and company-page links only show these.
-LIVE = ["sba", "crowdfunding", "going-public"]
+LIVE = ["sba", "crowdfunding", "going-public", "federal-contracts"]
 # Sections whose pages are built. Add a section here when its data is complete, and to LIVE once it is deployed and tested.
-BUILD = ["sba", "crowdfunding", "going-public"]
+BUILD = ["sba", "crowdfunding", "going-public", "federal-contracts"]
 SECTIONS = [  # key, menu label, href, short blurb for the homepage buttons
     ("sba", "SBA Loans", "/sba-loans/", "SBA 7(a) and 504 loans by state and city"),
     ("crowdfunding", "Crowdfunding", "/crowdfunding/", "Reg CF and Reg A raises filed with the SEC"),
@@ -136,7 +136,7 @@ def funding_menu():
     return f'<details class="fmenu"><summary>Funding Data</summary><div class="fmenu-list">{items}</div></details>'
 
 
-def funding_row(counts=None):
+def funding_row(counts=None, anchor="funding-data"):
     """Homepage 'Browse startups by funding' button row."""
     ls = live_sections()
     if not ls:
@@ -146,7 +146,7 @@ def funding_row(counts=None):
         f'<a class="fbtn" href="{href}"><strong>{h(label)}</strong>'
         f'<span>{h(counts.get(key) + " · " if counts.get(key) else "")}{h(blurb)}</span></a>'
         for key, label, href, blurb in ls)
-    return ('<section class="block fund-row" id="funding-data"><h2>Browse startups by funding</h2>'
+    return (f'<section class="block fund-row" id="{anchor}"><h2>Browse startups by funding</h2>'
             '<p class="small">Free public records, updated daily: who got money, from where, and how much.</p>'
             f'<div class="fund-btns">{btns}</div></section>')
 

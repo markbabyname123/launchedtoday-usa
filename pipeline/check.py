@@ -20,7 +20,7 @@ def read(rel):
 
 HUBS = ["recently-funded/", "startups-hiring/", "roundups/", "state/ny/", "state/ca/",
         "healthcare-startups/", "fintech-startups/", "ai-startups/", "founders/", "pricing/", "investors/", "funders/",
-        "new-companies/", "just-merged/", "just-acquired/", "sba-loans/"]
+        "new-companies/", "just-merged/", "just-acquired/", "sba-loans/", "crowdfunding/", "going-public/"]
 NOINDEX = ["search/", "export/", "subscribe/thanks/", "app/", "login/", "register/", "reset/", "verify/"]
 
 for p in ["index.html", "about/index.html", "archive/index.html", "launches/index.html",
@@ -32,6 +32,10 @@ for p in ["index.html", "about/index.html", "archive/index.html", "launches/inde
 for _p in ("sba-loans/new-businesses/index.html", "sba-loans/california/index.html"):
     if not read(_p):
         errors.append(f"missing {_p}")
+for _p in ("crowdfunding/index.html", "going-public/index.html"):
+    _x = read(_p)
+    if _x and ("data-filter-table" not in _x or "hero-signup" not in _x or "EDGAR" not in _x):
+        errors.append(f"{_p} is missing the filter, the sign-up box, or the source note")
 _sba = read("sba-loans/index.html")
 if _sba and ("data-filter-table" not in _sba or "hero-signup" not in _sba or "SBA approved" not in _sba):
     errors.append("SBA hub is missing the filter, the sign-up box, or the data summary")

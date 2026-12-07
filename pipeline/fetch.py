@@ -26,6 +26,7 @@ from common import (DAYS, ET, STATES, http_get, load_json, now_et, save_json)  #
 from registries import fetch_new_companies  # noqa: E402
 from deals import fetch_deals  # noqa: E402
 from sba import fetch_sba  # noqa: E402
+from secoffer import fetch_sec_offerings  # noqa: E402
 
 EXCLUDE_NAME = re.compile(
     r"\b(,\|funds|spv|feeder|master fund|reit|dst|tic|tenant[s]? in common|mineral|"
@@ -723,6 +724,10 @@ def main():
         print("SBA loans:", fetch_sba())
     except Exception as ex:
         print("  SBA fetch failed:", ex)
+    try:
+        print("SEC offerings:", fetch_sec_offerings())
+    except Exception as ex:
+        print("  SEC offerings fetch failed:", ex)
 
 
 if __name__ == "__main__":

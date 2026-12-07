@@ -75,7 +75,7 @@ def cta(source, line):
     )
 
 
-def filter_box(table_id, noun_one, noun_many, selects=(), search_ph="Search"):
+def filter_box(table_id, noun_one, noun_many, selects=(), search_ph="Search", amount=True, amount_label="Minimum amount ($)"):
     """Instant filter bar. Rows need data-t (lowercase text), data-a (amount) and data-<key>."""
     sel = ""
     for key, label, options in selects:
@@ -84,11 +84,12 @@ def filter_box(table_id, noun_one, noun_many, selects=(), search_ph="Search"):
     return (
         f'<div class="dfilter" data-filter-table="{h(table_id)}" data-one="{h(noun_one)}" data-many="{h(noun_many)}">'
         f'<label>Search <input name="q" type="search" placeholder="{h(search_ph)}" autocomplete="off"></label>'
-        + sel +
-        '<label>Minimum amount ($) <input name="min" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>'
-        '<p class="dsum" aria-live="polite">Showing <strong data-out="n">0</strong> · total <strong data-out="sum">$0</strong>'
-        ' · median <strong data-out="med">$0</strong> · average <strong data-out="avg">$0</strong></p>'
-        '</div>'
+        + sel
+        + ((f'<label>{h(amount_label)} <input name="min" type="number" min="0" step="1000" inputmode="numeric" placeholder="0"></label>'
+            '<p class="dsum" aria-live="polite">Showing <strong data-out="n">0</strong> · total <strong data-out="sum">$0</strong>'
+            ' · median <strong data-out="med">$0</strong> · average <strong data-out="avg">$0</strong></p>') if amount else
+           '<p class="dsum" aria-live="polite">Showing <strong data-out="n">0</strong></p>')
+        + '</div>'
     )
 
 
@@ -107,7 +108,8 @@ def dataset_ld(path, name, desc, source_name, source_url, license_text, date_mod
 
 def add_freedata_pages(site):
     import sba_pages
-    sections = [("SBA loans", sba_pages.page_specs)]
+    import secoffer_pages
+    sections = [("SBA loans", sba_pages.page_specs), ("SEC offerings", secoffer_pages.page_specs)]
     specs = []
     for label, fn in sections:
         try:

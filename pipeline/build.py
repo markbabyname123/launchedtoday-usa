@@ -31,7 +31,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261206-11"
+CSS_VERSION = "20261207-02"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -174,6 +174,42 @@ section.block>h2{margin-bottom:.35rem}
 .hub-panel h2{margin:.25rem 0 .5rem}
 @media(max-width:600px){.hub-tab{flex:1 1 100%}}
 .hub-db{margin:.2rem 0 1rem;font-size:.95rem;max-width:60rem}
+
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .65rem;margin:.7rem 0 1rem;max-width:38rem}
+.hero-cta label.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.hero-cta input[type=email]{flex:1 1 14rem;height:3.15rem;border:1.5px solid var(--fg);border-radius:.6rem;padding:0 1rem;font:inherit;font-size:1.05rem;background:var(--card);color:var(--fg);min-width:0}
+.hero-cta button.hero-signup,.hero-cta a.btn.hero-signup{height:auto;min-height:3.15rem;padding:.7rem 1.35rem;font-size:1.15rem;font-weight:700;border-radius:.6rem;box-shadow:0 1px 0 rgba(37,30,21,.15);text-decoration:none;border:0;cursor:pointer}
+.hero-note{flex:1 1 100%;margin:0;font-size:1rem;color:var(--muted);font-weight:600}
+.hero-terms{flex:1 1 100%;margin:0;font-size:.85rem;color:var(--muted)}
+.hero-err{flex:1 1 100%;margin:0;font-size:.9rem;color:#8a1c1c;min-height:1.2rem}
+a.hero-secondary{font-weight:600;font-size:.95rem;color:var(--muted);text-decoration:underline;text-underline-offset:.14em}
+a.hero-secondary:hover{color:var(--primary)}
+.signup-bar{display:none}
+@media(max-width:720px){
+.taglines{display:none}
+.top{padding:.4rem 0 .3rem;gap:.35rem}
+.navrow{padding:.4rem 0 .55rem;gap:.45rem .75rem}
+.navrow>nav{gap:.2rem .7rem}
+nav a{font-size:.85rem;padding:.15rem .25rem}
+.nav-actions{padding-top:.45rem;gap:.5rem}
+.nav-actions a.btn{height:2.15rem;flex:1 1 calc(50% - .5rem);font-size:.85rem;padding:0 .7rem}
+.nav-destinations{gap:.4rem}
+.nav-destinations a.btn{min-height:2.15rem;padding:.3rem .5rem;font-size:.85rem;flex:1 1 calc(50% - .4rem)}
+form.search{max-width:100%}
+form.search input,form.search button{height:2.25rem}
+main{padding:1rem 0}body.has-signup-bar{padding-bottom:3.5rem}
+h1{font-size:1.7rem;line-height:1.15;margin:.15rem 0 .35rem}
+.kicker{margin:0}
+p.lead{font-size:1rem;margin:.4rem 0 .8rem}
+.hero-cta button.hero-signup,.hero-cta a.btn.hero-signup{width:100%;justify-content:center;min-height:3rem;font-size:1.1rem}
+.hero-cta input[type=email]{flex:1 1 100%;height:3rem}
+.hero-cta{flex-direction:column;align-items:stretch;gap:.4rem;margin:.45rem 0 .7rem}
+.hero-note,.hero-terms,a.hero-secondary{text-align:center}
+.signup-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;align-items:center;justify-content:space-between;gap:.75rem;padding:.45rem .9rem calc(.45rem + env(safe-area-inset-bottom));background:var(--fg);color:var(--bg);box-shadow:0 -1px 0 rgba(37,30,21,.2)}
+.signup-bar .note{font-size:.8rem;color:var(--bg);opacity:.9;margin:0}
+.signup-bar a.btn{margin:0 0 0 auto;height:2.25rem;padding:0 1rem;font-size:.9rem;background:var(--primary);color:var(--pfg);border:0;text-decoration:none;white-space:nowrap}
+.signup-bar a.btn:hover,.signup-bar a.btn:focus{color:var(--pfg)}
+}
 """
 
 
@@ -678,7 +714,7 @@ class Site:
         html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(full_title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{SITE_URL}{path}">
 <meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{h(full_title)}"><meta name="twitter:description" content="{h(desc)}">{robots_meta}
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}</head><body>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}</head><body{(" class=\"has-signup-bar\"" if path not in ("/", "/signup", "/signup/", "/login/", "/register/", "/app/", "/reset/", "/verify/") else "")}>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <div class="taglines"><p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p>
 <p class="tagline"><a href="/investors/#emails">And a directory of venture backed funders, with emails.</a></p>
@@ -693,6 +729,7 @@ class Site:
 </div>
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies or cities" aria-label="Search companies, products, or cities"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
+{'' if path in ("/", "/signup", "/signup/", "/login/", "/register/", "/app/", "/reset/", "/verify/") else '<div class="signup-bar" role="navigation" aria-label="Sign up"><p class="note">Free account. No card needed.</p><a class="btn" href="/signup">Sign up free</a></div>'}
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
 <div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">Investors hub (funders with emails, directory, X)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
 <div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
@@ -886,6 +923,15 @@ class Site:
         body = (
             f'<p class="kicker">Funding and launches · updated {fmt_date(today, False)}</p>'
             f'<h1>New websites launched today and new companies launched today in the USA</h1>'
+            '<form class="hero-cta" id="hero-signup" method="post" action="/api/auth/register-email">'
+            '<label class="sr" for="hero-email">Email</label>'
+            '<input id="hero-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" inputmode="email">'
+            '<button type="submit" class="btn hero-signup">Get the daily list free</button>'
+            '<p class="hero-note">Free account included. No card needed.</p>'
+            '<p class="hero-terms">Your free account includes the daily list of new US startups by email. By continuing you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</p>'
+            '<p class="hero-err" role="alert"></p>'
+            '<a class="hero-secondary" href="/signup">Or create your full account</a>'
+            '</form>'
             f'<p class="lead">{n_l} product {"launch" if n_l == 1 else "launches"} and {n_r} Form D {"filing" if n_r == 1 else "filings"} in the current directory. '
             "This is a daily list of new websites launched today and new companies launched today in the USA, plus young US companies that just filed an SEC Form D fundraising notice. "
             "Form D filings are not product launches.</p>"
@@ -909,9 +955,8 @@ class Site:
             '<p class="small">Venture funds, accelerators, angel networks, and angels, plus verified venture investors on X.</p>'
             '<p><a class="btn dest dest-invest" href="/investors/">Browse investors</a></p></div>'
             f'{self.ad_slot("home")}{self.featured_block()}'
-            f'<div class="card" style="margin-top:1rem"><strong>Get the daily list</strong>'
-            f'<p class="small">A short weekday email of products that just launched and companies that just filed a Form D.</p>'
-            f'<a class="btn" href="/subscribe/">Get the daily list</a></div>'
+            f'<div class="card" style="margin-top:1rem"><strong>Daily list</strong>'
+            f'<p class="small">A free account includes a short weekday email of products that just launched and companies that just filed a Form D. Use the form at the top of this page, or <a href="/signup">create your full account</a>.</p></div>'
             '<div class="card" style="margin-top:1rem"><strong>Explore</strong><ul class="list">'
             '<li style="padding:.3rem 0"><a href="/investors/">US investor directory</a></li>'
             '<li style="padding:.3rem 0"><a href="/browse/">Browse new companies launched today</a></li>'
@@ -929,7 +974,8 @@ class Site:
             '<li style="padding:.3rem 0"><a href="/roundups/">Daily and weekly roundups</a></li></ul></div></div></div>'
         )
         self.page("/", "New Websites Launched Today and New Companies Launched Today USA | LaunchedToday USA", body,
-                  desc="New websites launched today and new companies launched today in the USA. A free daily directory of public product launches and SEC Form D filings, updated from public records.")
+                  desc="New websites launched today and new companies launched today in the USA. A free daily directory of public product launches and SEC Form D filings, updated from public records.",
+                  lastmod=self.run.strftime("%Y-%m-%d"))
 
     def launches_page(self):
         n = len(self.launches)
@@ -1947,7 +1993,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                   noindex=True)
         self.page("/register/", "Create an account",
                   '<section id="account"><h1>Create an account</h1>'
-                  '<p class="lead">The public directory stays free to read. A free account is free forever: no card, no trial and no expiry. Upgrade any time for more.</p>'
+                  '<p class="lead">The public directory stays free to read. A free account is free forever: no card, no trial and no expiry. Your free account includes the daily list of new US startups by email. Upgrade any time for more.</p>'
                   '<form class="authbox" id="f">'
                   '<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>'
                   '<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required>'
@@ -1955,7 +2001,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                   '<p><label><input type="checkbox" name="accept_terms" required> I agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.</label></p>'
                   '<p class="msg" id="msg"></p><p><button type="submit">Create account</button></p>'
                   '<p class="small">Already have an account? <a href="/login/#account">Sign in</a>.</p></form></section>'
-                  '<script>function nextUrl(){const n=new URLSearchParams(location.search).get("next")||"";return /^\\/[a-z0-9]/i.test(n)?n:"/app/"}const f=document.getElementById("f"),msg=document.getElementById("msg");'
+                  '<script>function nextUrl(){const n=new URLSearchParams(location.search).get("next")||"";return /^\\/[a-z0-9]/i.test(n)?n:"/app/"}const f=document.getElementById("f"),msg=document.getElementById("msg");const e0=new URLSearchParams(location.search).get("email");if(e0&&f&&f.email)f.email.value=e0;'
                   'f.onsubmit=async e=>{e.preventDefault();msg.textContent="";'
                   'const r=await fetch("/api/auth/register",{method:"POST",headers:{"content-type":"application/json"},credentials:"same-origin",body:JSON.stringify({email:f.email.value,password:f.password.value,accept_terms:f.accept_terms.checked})});'
                   'const d=await r.json().catch(()=>({}));if(!r.ok){msg.textContent=d.error||"Could not create the account.";return;}location.href=nextUrl();};</script>',

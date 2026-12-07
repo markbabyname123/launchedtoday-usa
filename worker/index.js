@@ -3,6 +3,26 @@
 // 2) Forward /alerts* to the shared alerts hub when it is on.
 // 3) /api/* — accounts, Stripe billing (Form D plans: TEST; Investor Database plans: LIVE via STRIPE_LIVE_* secrets), saved searches, export, alert prefs, API keys.
 // 4) Everything else is the static site, so SEO pages stay as built.
+import { d1Store, handleSignupRoute, inviteAdmin, usable, originOk } from "./invite-core.js";
+import { withReferral } from "./referral.js";
+// Free-plan usage caps are OFF for now (Dec 6 2026, owner request: "want users"). Set to false to bring the cap back in one change:
+// 3 saved searches on the Free plan. Paid-only features (CSV export, digests, full Form D details, API, Investor Database) stay paid either way.
+const FREE_LIMITS_OFF = true;
+const FREE_SAVED_SEARCHES = FREE_LIMITS_OFF ? 1000 : 3; // 1000 is a safety ceiling, not an advertised limit
+const COPY_PAGES = new Set(["/", "/register/", "/pricing/", "/terms/", "/assets/app.js"]);
+const FREE_COPY = [
+  ["An account starts a 14-day trial of Pro with no card. After the trial, the account stays on the Free plan unless you upgrade.", "A free account is free forever: no card, no trial and no expiry. Upgrade any time for more."],
+  ["New accounts get a 14-day Pro trial with no card. After the trial, the account stays free unless you upgrade. ", "A free account is free forever, with no card, no trial and no expiry. "],
+  ["Start a 14-day trial", "Sign up free"],
+  ["New accounts include a 14-day Pro trial, no card.", "Free forever, no card."],
+  ["A new account includes a 14-day trial of the Pro tools with no card. After the trial the account stays on the Free plan unless you buy Plus or Pro.", "A new account is free forever on the Free plan, with no card, no trial and no expiry, unless you buy Plus or Pro."],
+  ["One saved search if you create an account", FREE_LIMITS_OFF ? "Unlimited saved searches with a free account" : "Three saved searches if you create a free account"],
+  ["Three saved searches if you create a free account", FREE_LIMITS_OFF ? "Unlimited saved searches with a free account" : "Three saved searches if you create a free account"],
+  ...(FREE_LIMITS_OFF ? [["<li>Everything in Free</li><li>25 saved searches</li>", "<li>Everything in Free</li>"], ["Paid plans add saved searches, CSV export,", "Paid plans add CSV export,"]] : []),
+  ["need Pro (or the trial).", "need Pro."],
+  [" 14-day trial, no card.", " Free account, no card."],
+  ["It is not included in the 14-day trial or in Plus or Pro.", "It is not included in the free plan, Plus or Pro."],
+];
 const HUB = "https://site-alerts-hub.daniel-c52.workers.dev";
 const SITE_KEY = "launchedtoday-usa";
 const COOKIE = "ltu_session", SESSION_DAYS = 30, TRIAL_DAYS = 14;
@@ -10,7 +30,7 @@ const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,24}$/i;
 const enc = new TextEncoder();
 
 export const PLANS = {
-  free: { name: "Free", monthly: 0,  annual: 0,   saved_searches: 1,   export_rows: 0,    alerts: false, contacts: false, history: false, api: false, api_daily: 0 },
+  free: { name: "Free", monthly: 0,  annual: 0,   saved_searches: FREE_SAVED_SEARCHES,   export_rows: 0,    alerts: false, contacts: false, history: false, api: false, api_daily: 0 },
   plus: { name: "Plus", monthly: 19, annual: 190, saved_searches: 25,  export_rows: 500,  alerts: true,  contacts: false, history: false, api: false, api_daily: 0 },
   pro:  { name: "Pro",  monthly: 39, annual: 390, saved_searches: 100, export_rows: 5000, alerts: true,  contacts: true,  history: true,  api: true,  api_daily: 1000 },
 };
@@ -24,10 +44,13 @@ export const INV_PLANS = {
 const INV_SELLABLE = ["inv_search", "inv_contacts"];
 const ACTIVE = ["active", "trialing", "past_due"];
 const priceId = (env, plan, interval) => env[`STRIPE_PRICE_${plan.toUpperCase()}_${interval === "year" ? "ANNUAL" : "MONTHLY"}`];
-const livePriceId = (env, plan) => env[`STRIPE_LIVE_PRICE_${plan.toUpperCase()}_MONTHLY`];
+const livePriceId = (env, plan, interval) => env[`STRIPE_LIVE_PRICE_${plan.toUpperCase()}_${interval === "year" ? "ANNUAL" : "MONTHLY"}`];
+// Form D plans (Plus, Pro) are billed in Stripe LIVE mode once STRIPE_FD_MODE is "live" and the live key, live webhook secret and live prices are set.
+const fdLive = (env) => (env.STRIPE_FD_MODE || "test") === "live" && /^(sk|rk)_live_/.test(env.STRIPE_LIVE_SECRET_KEY || "") && !!env.STRIPE_LIVE_WEBHOOK_SECRET;
 const invLive = (env) => (env.STRIPE_INV_MODE || "test") === "live" && /^(sk|rk)_live_/.test(env.STRIPE_LIVE_SECRET_KEY || "") && !!env.STRIPE_LIVE_WEBHOOK_SECRET;
 function livePlanForPrice(env, id) {
   for (const p of INV_SELLABLE) if (id && livePriceId(env, p) === id) return { plan: p, interval: "month" };
+  for (const p of PAID) for (const iv of ["month", "year"]) if (id && livePriceId(env, p, iv) === id) return { plan: p, interval: iv };
   return null;
 }
 function planForPrice(env, id) {
@@ -37,6 +60,13 @@ function planForPrice(env, id) {
 }
 
 const SEC_HEADERS = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY" };
+// The sign-up page has a locked-down CSP; allow only our own funnel script and the analytics beacon (no third-party scripts).
+function withFunnelCsp(r) {
+  const csp = r.headers.get("content-security-policy"); if (!csp) return r;
+  const h = new Headers(r.headers);
+  h.set("content-security-policy", csp.replace("default-src 'none';", "default-src 'none'; script-src 'self'; connect-src https://www.google-analytics.com;"));
+  return new Response(r.body, { status: r.status, headers: h });
+}
 function withSec(res) { const h = new Headers(res.headers); for (const [k, v] of Object.entries(SEC_HEADERS)) h.set(k, v); return new Response(res.body, { status: res.status, headers: h }); }
 const nowIso = () => new Date().toISOString();
 const clip = (v, n) => String(v ?? "").trim().slice(0, n);
@@ -155,9 +185,9 @@ async function newSessionCookie(env, userId) {
 async function access(env, u) {
   const sub = await env.DB.prepare("SELECT plan,interval,status,current_period_end,cancel_at_period_end FROM subscriptions WHERE user_id=? AND plan NOT LIKE 'inv_%' ORDER BY CASE WHEN status IN ('active','trialing','past_due') THEN 0 ELSE 1 END, updated_at DESC LIMIT 1").bind(u.id).first();
   const subActive = !!(sub && ACTIVE.includes(sub.status) && PLANS[sub.plan]);
-  const trialActive = !subActive && u.trial_ends_at && Date.parse(u.trial_ends_at) > Date.now();
-  const plan = subActive ? sub.plan : trialActive ? "pro" : "free";
-  return { plan, plan_name: PLANS[plan].name, trial: !!trialActive, trial_ends_at: u.trial_ends_at, subscription: sub || null, subscribed: subActive, limits: PLANS[plan] };
+  // Free forever: no trial. Accounts without an active paid or invite (comp) subscription stay on the Free plan with usage limits.
+  const plan = subActive ? sub.plan : "free";
+  return { plan, plan_name: PLANS[plan].name, trial: false, trial_ends_at: null, subscription: sub || null, subscribed: subActive, limits: PLANS[plan] };
 }
 async function invAccess(env, u) {
   if (!u) return { level: 0, plan: null };
@@ -268,9 +298,42 @@ async function forwardAlerts(request, env, url) {
   return env.ASSETS.fetch(request);
 }
 
-export default {
+// Referral test layer (Dec 6, 2026): wraps the default export; see /workspace/referral-test/README.md
+const __siteDefault = {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/admin/invites")) { const r = await inviteAdmin(request, url, d1Store(env.DB), env.INVITE_ADMIN_TOKEN); if (r) return r; }
+    if (url.pathname === "/signup/password" || url.pathname === "/signup/password/") {
+      const r = await handleSetPasswordPage(request, env, url);
+      if (r) return withSec(withFunnelCsp(r));
+    }
+    if (url.pathname === "/unsubscribe" || url.pathname === "/unsubscribe/") {
+      const r = await handleUnsubscribePage(request, env, url);
+      if (r) return withSec(r);
+    }
+    if (url.pathname === "/signup" || url.pathname === "/signup/" || url.pathname === "/signup/join") {
+      const r = await handleSignupRoute(request, url, {
+        extraHead: '<script src="/assets/funnel.js" defer></script>',
+        store: d1Store(env.DB), brand: "LaunchedToday USA", accent: "#1d4ed8", fallback: "/register/", afterSignup: "/app/",
+        blurb: "You were invited to use LaunchedToday USA with the Pro plan and the Investor Database, free. No card is needed.",
+        freeBlurb: "Create a free account to save searches and track new US startups. Your free account includes the daily list of new US startups by email. Email and password only, no card.",
+        fields: [{ name: "email", label: "Email", type: "email", required: true, autocomplete: "email" }, { name: "password", label: "Password (10+ characters)", type: "password", required: true, minlength: 10, autocomplete: "new-password" }],
+        terms: 'I agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy Policy</a>.',
+        create: (rq, f, code) => api(new Request(new URL("/api/auth/register", url.origin), { method: "POST", headers: { "content-type": "application/json", origin: url.origin, "cf-connecting-ip": ipOf(rq) }, body: JSON.stringify({ email: f.email, password: f.password, accept_terms: true, invite: code }) }), env, new URL("/api/auth/register", url.origin)),
+      });
+      if (r) return withSec(withFunnelCsp(r));
+    }
+    if (request.method === "GET" && COPY_PAGES.has(url.pathname) && !url.hostname.endsWith("workers.dev")) { // free forever: no trial wording; primary call to action is the free sign-up page
+      const page = await fetch(request);
+      const ct = page.headers.get("content-type") || "";
+      if (!page.ok || !/html|javascript/.test(ct)) return page;
+      let txt = await page.text();
+      for (const [a, b] of FREE_COPY) txt = txt.split(a).join(b);
+      const h = new Headers(page.headers); h.delete("content-length"); h.delete("etag");
+      let out = new Response(txt, { status: page.status, headers: h });
+      if (url.pathname === "/") out = new HTMLRewriter().on('a[href="/register/"]', { element(e) { e.setAttribute("href", "/signup"); e.setInnerContent("Sign up free"); } }).transform(out);
+      return out;
+    }
     if (url.pathname === "/api/health" || url.pathname.startsWith("/api/")) {
       try { return withSec(await api(request, env, url)); }
       catch (e) { console.log("error", url.pathname, e && e.message); return withSec(err(500, "Something went wrong. Please try again.")); }
@@ -279,21 +342,228 @@ export default {
   },
 };
 
+
+async function newsletterSubscribe(req, env) {
+  const ct = req.headers.get("content-type") || "";
+  let email = "", source = "form", honey = "", next = "";
+  if (ct.includes("application/json")) {
+    const b = await readJson(req); if (!b) return err(400, "Invalid request.");
+    email = String(b.email || ""); source = String(b.source || "api");
+  } else {
+    const raw = await req.text();
+    const p = new URLSearchParams(raw);
+    email = p.get("email") || ""; source = p.get("source") || "form"; honey = p.get("_honey") || ""; next = p.get("_next") || "";
+  }
+  const thanks = "https://launchedtodayusa.com/subscribe/thanks/";
+  const allowedNext = (u) => { try { const x = new URL(u, "https://launchedtodayusa.com"); return x.origin === "https://launchedtodayusa.com" && x.pathname.startsWith("/subscribe/thanks"); } catch { return false; } };
+  const dest = allowedNext(next) ? next : thanks;
+  const doneForm = () => Response.redirect(dest, 303);
+  const doneJson = () => json({ ok: true });
+  const okRes = () => ct.includes("application/json") ? doneJson() : doneForm();
+  if (honey && honey.trim()) return okRes();
+  email = String(email).trim().toLowerCase();
+  if (!EMAIL_RE.test(email)) return err(400, "Please enter a valid email address.");
+  if (!(await rateLimit(env, "news:" + ipOf(req), 20, 3600))) return limited();
+  if (!(await rateLimit(env, "newse:" + email, 8, 3600))) return limited();
+  try {
+    await env.DB.prepare("INSERT INTO newsletter_signups (email, source, created_at) VALUES (?, ?, datetime('now')) ON CONFLICT(email) DO NOTHING").bind(email, String(source).slice(0, 80)).run();
+  } catch (e) {
+    console.log("newsletter insert", e && e.message);
+    return err(500, "Could not save that address. Please try again.");
+  }
+  return okRes();
+}
+
+let schemaReady = false;
+async function ensureUserExtras(env) {
+  if (schemaReady) return;
+  try { await env.DB.prepare("ALTER TABLE users ADD COLUMN password_pending INTEGER NOT NULL DEFAULT 0").run(); } catch { /* already present */ }
+  try { await env.DB.prepare("ALTER TABLE newsletter_signups ADD COLUMN unsub_token TEXT").run(); } catch { /* already present */ }
+  try { await env.DB.prepare("ALTER TABLE newsletter_signups ADD COLUMN unsub_at TEXT").run(); } catch { /* already present */ }
+  try { await env.DB.prepare("CREATE UNIQUE INDEX IF NOT EXISTS idx_newsletter_unsub_token ON newsletter_signups(unsub_token)").run(); } catch { /* already present */ }
+  schemaReady = true;
+}
+
+async function addToDailyList(env, email, source) {
+  await ensureUserExtras(env);
+  const tok = randomToken(18);
+  try {
+    await env.DB.prepare("INSERT INTO newsletter_signups (email, source, created_at, unsub_token) VALUES (?, ?, datetime('now'), ?) ON CONFLICT(email) DO NOTHING").bind(email, String(source || "account-signup").slice(0, 80), tok).run();
+    await env.DB.prepare("UPDATE newsletter_signups SET unsub_token=? WHERE email=? AND (unsub_token IS NULL OR unsub_token='')").bind(tok, email).run();
+  } catch (e) {
+    console.log("addToDailyList", e && e.message);
+  }
+}
+
+async function sendSetPasswordMail(env, u) {
+  const tok = randomToken(24);
+  await env.DB.prepare("INSERT INTO tokens (token_hash,user_id,purpose,expires_at) VALUES (?,?,?,?)").bind(await sha256(tok), u.id, "setpw", new Date(Date.now() + 24 * 3600000).toISOString()).run();
+  await sendMail(env, u.email, "Finish your LaunchedToday USA account", `Finish your LaunchedToday USA account and set a password:\n${env.APP_URL}/signup/password?t=${tok}\n\nYour free account includes the daily list of new US startups by email. This link expires in 24 hours. If you did not ask for this, you can ignore the email.`);
+}
+
+async function registerEmailOnly(req, env, b, wantsJson) {
+  await ensureUserExtras(env);
+  const ip = ipOf(req);
+  const email = clip(b && b.email, 254).toLowerCase();
+  if (!EMAIL_RE.test(email)) return err(400, "Enter a valid email.");
+  if (b && b.accept_terms === false) return err(400, "Please accept the Terms and Privacy Policy.");
+  if (!(await rateLimit(env, "reg:" + ip, 20, 3600))) return limited();
+  if (!(await rateLimit(env, "rege:" + email, 8, 3600))) return limited();
+  const existing = await env.DB.prepare("SELECT * FROM users WHERE email=?").bind(email).first();
+  if (existing) {
+    await addToDailyList(env, email, "account-signup");
+    if (existing.password_pending) {
+      const headers = { "set-cookie": await newSessionCookie(env, existing.id) };
+      if (emailOn(env)) await sendSetPasswordMail(env, { id: existing.id, email: existing.email });
+      return wantsJson
+        ? json({ ok: true, next: "/signup/password", pending: true, email_sending: emailOn(env) }, 200, headers)
+        : new Response(null, { status: 303, headers: { location: "/signup/password", ...headers } });
+    }
+    return err(409, "That email already has an account. Sign in or reset your password.");
+  }
+  const salt = randomToken(16);
+  const pw = randomToken(24);
+  const admins = String(env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
+  const verified = !emailOn(env) ? 1 : 0;
+  const r = await env.DB.prepare("INSERT INTO users (email,pw,salt,trial_ends_at,is_admin,email_verified,password_pending) VALUES (?,?,?,?,?,?,1)").bind(email, await hashPassword(pw, salt), salt, null, admins.includes(email) ? 1 : 0, verified).run();
+  const u = { id: r.meta.last_row_id, email };
+  await addToDailyList(env, email, "account-signup");
+  await sendSetPasswordMail(env, u);
+  const headers = { "set-cookie": await newSessionCookie(env, u.id) };
+  return wantsJson
+    ? json({ ok: true, next: "/signup/password", pending: true, email_sending: emailOn(env) }, 201, headers)
+    : new Response(null, { status: 303, headers: { location: "/signup/password", ...headers } });
+}
+
+async function setPasswordApi(req, env, b) {
+  const u = await currentUser(env, req);
+  if (!u) return err(401, "Please sign in to set your password.");
+  const pw = String(b && b.password || "");
+  if (pw.length < 10 || pw.length > 200) return err(400, "Password must be 10 to 200 characters.");
+  await ensureUserExtras(env);
+  const salt = randomToken(16);
+  await env.DB.prepare("UPDATE users SET pw=?, salt=?, password_pending=0, email_verified=1 WHERE id=?").bind(await hashPassword(pw, salt), salt, u.id).run();
+  return json({ ok: true, next: "/app/" });
+}
+
+function accountShellPage({ title, body, extraHead = "" }) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="same-origin"><title>${escHtml(title)} | LaunchedToday USA</title>
+<style>*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f4f6fa;color:#111827;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}.card{background:#fff;border:1px solid #e5e7eb;border-radius:14px;max-width:440px;width:100%;padding:28px;box-shadow:0 8px 30px rgba(0,0,0,.06)}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 14px;color:#4b5563}label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}input[type=password]{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}button{margin-top:18px;width:100%;background:#2563eb;color:#fff;border:0;border-radius:8px;padding:12px;font:600 16px system-ui;cursor:pointer}.err{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:14px}.small{font-size:12px;color:#6b7280;margin-top:14px}a{color:#2563eb}</style>${extraHead}</head><body><main class="card">${body}</main></body></html>`;
+}
+
+function escHtml(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function htmlPage(body, status = 200, extraHeaders = {}) {
+  return new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...extraHeaders } });
+}
+
+async function lookupSetPwToken(env, tok) {
+  if (!tok) return null;
+  const row = await env.DB.prepare("SELECT * FROM tokens WHERE token_hash=? AND purpose='setpw' AND used=0 AND expires_at>?").bind(await sha256(tok), nowIso()).first();
+  if (!row) return null;
+  const u = await env.DB.prepare("SELECT * FROM users WHERE id=?").bind(row.user_id).first();
+  return u ? { u, row } : null;
+}
+
+function setPasswordHtml({ error, email, token, signedOut }) {
+  const err = error ? `<div class="err" role="alert">${escHtml(error)}</div>` : "";
+  if (signedOut) {
+    return accountShellPage({ title: "Set your password", body: `<h1>Set your password</h1>${err}<p>Sign in if you already finished your account, or enter your email on the <a href="/">homepage</a> to get a new link.</p><p class="small"><a href="/login/">Sign in</a></p>` });
+  }
+  return accountShellPage({
+    title: "Set your password",
+    extraHead: '<script src="/assets/funnel.js" defer></script>',
+    body: `<h1>Set your password</h1><p>Your free account is ready${email ? " for " + escHtml(email) : ""}. Choose a password (at least 10 characters) to finish signing up. The daily list is already included.</p>${err}<form id="f" method="post" action="/signup/password">${token ? `<input type="hidden" name="t" value="${escHtml(token)}">` : ""}<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required><button type="submit">Save password and continue</button></form><p class="small"><a href="/app/">Skip for now</a> — you can set a password later.</p>`
+  });
+}
+
+async function handleSetPasswordPage(req, env, url) {
+  await ensureUserExtras(env);
+  let u = await currentUser(env, req);
+  const t = String(url.searchParams.get("t") || "");
+  let setCookie = null;
+  if (!u && t) {
+    const found = await lookupSetPwToken(env, t);
+    if (found) { u = found.u; setCookie = await newSessionCookie(env, u.id); }
+  }
+  const headers = setCookie ? { "set-cookie": setCookie } : {};
+  if (req.method === "GET" || req.method === "HEAD") {
+    if (!u) return htmlPage(setPasswordHtml({ signedOut: true, error: t ? "That link is invalid or has expired. Enter your email on the homepage to get a new one." : "" }), t ? 400 : 200, headers);
+    return htmlPage(setPasswordHtml({ email: u.email, token: t }), 200, headers);
+  }
+  if (req.method !== "POST") return new Response("Method not allowed", { status: 405 });
+  if (!originOk(req, url, [env.APP_URL, "https://launchedtodayusa.com"].filter(Boolean))) {
+    return htmlPage(setPasswordHtml({ error: "Your browser blocked this request. Reload and try again.", email: u && u.email, token: t, signedOut: !u }), 403, headers);
+  }
+  const form = await req.formData().catch(() => null);
+  if (!u && form) {
+    const found = await lookupSetPwToken(env, String(form.get("t") || t || ""));
+    if (found) { u = found.u; setCookie = await newSessionCookie(env, u.id); }
+  }
+  if (!u) return htmlPage(setPasswordHtml({ signedOut: true, error: "Sign in, or enter your email on the homepage to finish your account." }), 401);
+  const pw = String((form && form.get("password")) || "");
+  if (pw.length < 10 || pw.length > 200) return htmlPage(setPasswordHtml({ error: "Password must be 10 to 200 characters.", email: u.email, token: t }), 400, headers);
+  const salt = randomToken(16);
+  await env.DB.prepare("UPDATE users SET pw=?, salt=?, password_pending=0, email_verified=1 WHERE id=?").bind(await hashPassword(pw, salt), salt, u.id).run();
+  if (t) {
+    try { await env.DB.prepare("UPDATE tokens SET used=1 WHERE token_hash=? AND purpose='setpw'").bind(await sha256(t)).run(); } catch { /* optional */ }
+  }
+  const h = new Headers({ location: "/app/", "cache-control": "no-store" });
+  if (setCookie) h.set("set-cookie", setCookie);
+  return new Response(null, { status: 303, headers: h });
+}
+
+async function newsletterUnsubscribe(req, env, url) {
+  await ensureUserExtras(env);
+  let tok = url.searchParams.get("t") || "";
+  if (req.method === "POST") {
+    const ct = req.headers.get("content-type") || "";
+    if (ct.includes("application/json")) {
+      const b = await readJson(req); if (b && b.t) tok = String(b.t);
+    } else {
+      const raw = await req.text();
+      tok = new URLSearchParams(raw).get("t") || tok;
+    }
+  }
+  tok = String(tok || "").trim();
+  if (!tok) return err(400, "Missing unsubscribe token.");
+  const row = await env.DB.prepare("SELECT * FROM newsletter_signups WHERE unsub_token=?").bind(tok).first();
+  if (!row) return err(404, "That unsubscribe link is invalid or has already been used.");
+  await env.DB.prepare("UPDATE newsletter_signups SET unsub_at=datetime('now') WHERE unsub_token=? AND unsub_at IS NULL").bind(tok).run();
+  return json({ ok: true, unsubscribed: true });
+}
+
+async function handleUnsubscribePage(req, env, url) {
+  await ensureUserExtras(env);
+  const tok = String(url.searchParams.get("t") || "").trim();
+  const page = (title, msg, status = 200) => htmlPage(accountShellPage({ title, body: `<h1>${escHtml(title)}</h1><p>${msg}</p><p class="small"><a href="/">Back to LaunchedToday USA</a></p>` }), status);
+  if (!tok) return page("Unsubscribe", "That unsubscribe link is missing. If you have a daily-list email, use the link in the footer.", 400);
+  const row = await env.DB.prepare("SELECT * FROM newsletter_signups WHERE unsub_token=?").bind(tok).first();
+  if (!row) return page("Unsubscribe", "That unsubscribe link is invalid or has already been used.", 404);
+  if (req.method === "POST" || req.method === "GET") {
+    await env.DB.prepare("UPDATE newsletter_signups SET unsub_at=datetime('now') WHERE unsub_token=? AND unsub_at IS NULL").bind(tok).run();
+    return page("Unsubscribed", "You're unsubscribed from the LaunchedToday USA daily list. You can subscribe again any time from the homepage.");
+  }
+  return new Response("Method not allowed", { status: 405 });
+}
+
 async function api(req, env, url) {
   const p = url.pathname, m = req.method;
-  if (p === "/api/health" && m === "GET") return json({ ok: true, stripe_mode: env.STRIPE_MODE || "test", email_sending: emailOn(env) });
-  if (p === "/api/plans" && m === "GET") return json({ plans: PLANS, trial_days: TRIAL_DAYS, stripe_mode: env.STRIPE_MODE || "test", email_sending: emailOn(env), annual_note: "Annual = 10 months' price (2 months free)" });
+  if (p === "/api/health" && m === "GET") return json({ ok: true, stripe_mode: fdLive(env) ? "live" : (env.STRIPE_MODE || "test"), email_sending: emailOn(env) });
+  if (p === "/api/plans" && m === "GET") return json({ plans: PLANS, trial_days: 0, stripe_mode: fdLive(env) ? "live" : (env.STRIPE_MODE || "test"), email_sending: emailOn(env), annual_note: "Annual = 10 months' price (2 months free)" });
   if (p === "/api/stripe/webhook" && m === "POST") return webhook(req, env);
   if (p === "/api/billing/webhook" && m === "POST") return liveWebhook(req, env);
 
   if (p.startsWith("/api/v1/")) return apiV1(req, env, url);
 
   if (m !== "GET" && m !== "HEAD") {
-    const origin = req.headers.get("origin");
-    const allowed = new Set([url.origin, env.APP_URL, "https://launchedtodayusa.com"].filter(Boolean));
-    if (!origin || !allowed.has(origin)) return err(403, "Bad origin");
+    if (!originOk(req, url, [env.APP_URL, "https://launchedtodayusa.com"].filter(Boolean))) return err(403, "Your browser blocked this request. Reload the page and try again.");
   }
   if (p.startsWith("/api/auth/")) return auth(req, env, url);
+  if (p === "/api/newsletter/subscribe" && m === "POST") return newsletterSubscribe(req, env);
+  if (p === "/api/newsletter/unsubscribe" && (m === "GET" || m === "POST")) return newsletterUnsubscribe(req, env, url);
   if (p.startsWith("/api/investors/")) return investorsApi(req, env, url, await currentUser(env, req));
 
   const u = await currentUser(env, req);
@@ -301,7 +571,7 @@ async function api(req, env, url) {
   const acc = await access(env, u);
   const lim = acc.limits;
 
-  if (p === "/api/me" && m === "GET") return json({ user: { email: u.email, email_verified: !!u.email_verified, is_admin: !!u.is_admin, created_at: u.created_at, has_customer: !!u.stripe_customer_id }, access: acc, email_sending: emailOn(env), stripe_mode: env.STRIPE_MODE || "test" });
+  if (p === "/api/me" && m === "GET") return json({ user: { email: u.email, email_verified: !!u.email_verified, is_admin: !!u.is_admin, created_at: u.created_at, has_customer: !!u.stripe_customer_id }, access: acc, email_sending: emailOn(env), stripe_mode: fdLive(env) ? "live" : (env.STRIPE_MODE || "test") });
   if (p === "/api/account" && m === "DELETE") {
     const b = await readJson(req); if (!b) return err(400, "Bad request");
     if (!(await rateLimit(env, "del:" + u.id, 5, 900))) return limited();
@@ -355,7 +625,7 @@ async function api(req, env, url) {
   if (p === "/api/saved-searches" && m === "POST") {
     const b = await readJson(req); if (!b) return err(400, "Bad request");
     const n = (await env.DB.prepare("SELECT COUNT(*) n FROM saved_searches WHERE user_id=?").bind(u.id).first()).n;
-    if (n >= lim.saved_searches) return upgrade("saved_searches", acc, `Your ${acc.plan_name} plan includes ${lim.saved_searches} saved ${lim.saved_searches === 1 ? "search" : "searches"}. Upgrade to save more.`);
+    if (n >= lim.saved_searches) return upgrade("saved_searches", acc, acc.plan === "free" ? `You have used all ${lim.saved_searches} saved searches on the free plan. Upgrade to Plus ($19 a month) for 25 saved searches, CSV export and digest preferences: https://launchedtodayusa.com/pricing/` : `Your ${acc.plan_name} plan includes ${lim.saved_searches} saved ${lim.saved_searches === 1 ? "search" : "searches"}. Upgrade to save more.`);
     const name = clip(b.name, 120) || "Untitled search";
     const r = await env.DB.prepare("INSERT INTO saved_searches (user_id,name,query,industry,state,kind) VALUES (?,?,?,?,?,?)")
       .bind(u.id, name, clip(b.query, 200), clip(b.industry, 80), clip(b.state, 2).toUpperCase(), clip(b.kind, 20)).run();
@@ -369,7 +639,7 @@ async function api(req, env, url) {
   }
 
   if (p === "/api/export" && m === "POST") {
-    if (!lim.export_rows) return upgrade("export", acc, "CSV export is on the Plus and Pro plans.");
+    if (!lim.export_rows) return upgrade("export", acc, "CSV export is on the Plus and Pro plans. Your free account is free forever; upgrade any time at https://launchedtodayusa.com/pricing/");
     const b = await readJson(req) || {};
     const data = await loadData(env, req);
     const q = clip(b.query, 200), industry = clip(b.industry, 80), state = clip(b.state, 2).toUpperCase(), kind = clip(b.kind, 20);
@@ -426,7 +696,8 @@ async function api(req, env, url) {
     const inv = INV_SELLABLE.includes(b.plan);
     const plan = b.plan === "plus" || b.plan === "pro" || inv ? b.plan : "";
     const interval = inv ? "month" : b.interval === "year" ? "year" : "month";
-    const price = plan && priceId(env, plan, interval);
+    const fdl = !inv && fdLive(env);
+    const price = plan && (fdl ? livePriceId(env, plan, interval) : priceId(env, plan, interval));
     if (!price) return err(400, "Choose a plan.");
     if (inv) {
       // Investor Database plans are billed in LIVE mode. Form D plans below stay in TEST.
@@ -452,6 +723,25 @@ async function api(req, env, url) {
       });
       return json({ url: ls.url });
     }
+    if (fdl) {
+      // Form D plans in LIVE mode: live customer, live price, live Checkout.
+      if (!(await rateLimit(env, "fdco:" + u.id, 10, 3600))) return limited();
+      let fcust = u.stripe_live_customer_id;
+      if (!fcust) {
+        const c = await stripeLive(env, "POST", "customers", { email: u.email, metadata: { app: "launchedtoday-usa", user_id: String(u.id) } });
+        fcust = c.id;
+        await env.DB.prepare("UPDATE users SET stripe_live_customer_id=? WHERE id=?").bind(fcust, u.id).run();
+      }
+      const fbase = env.APP_URL || url.origin;
+      const fs = await stripeLive(env, "POST", "checkout/sessions", {
+        mode: "subscription", customer: fcust, client_reference_id: String(u.id),
+        "line_items[0][price]": price, "line_items[0][quantity]": 1, allow_promotion_codes: "true",
+        "metadata[app]": "launchedtoday-usa", "metadata[plan]": plan,
+        "subscription_data[metadata][app]": "launchedtoday-usa", "subscription_data[metadata][plan]": plan,
+        success_url: `${fbase}/app/?checkout=success`, cancel_url: `${fbase}/pricing/?checkout=cancel`,
+      });
+      return json({ url: fs.url });
+    }
     if (!(env.STRIPE_SECRET_KEY || "").startsWith("sk_test_")) return err(503, "Checkout is in test mode and is not ready yet.");
     let cust = u.stripe_customer_id;
     if (!cust) {
@@ -473,6 +763,11 @@ async function api(req, env, url) {
       if (!invLive(env) || !u.stripe_live_customer_id) return err(400, "No investor billing account yet. Choose an Investor Database plan first.");
       const ps = await stripeLive(env, "POST", "billing_portal/sessions", { customer: u.stripe_live_customer_id, return_url: `${env.APP_URL || url.origin}/investor-database/` });
       return json({ url: ps.url });
+    }
+    if (fdLive(env)) {
+      if (!u.stripe_live_customer_id) return err(400, "No billing account yet. Choose a paid plan first.");
+      const fps = await stripeLive(env, "POST", "billing_portal/sessions", { customer: u.stripe_live_customer_id, return_url: `${env.APP_URL || url.origin}/app/` });
+      return json({ url: fps.url });
     }
     if (!u.stripe_customer_id) return err(400, "No billing account yet. Choose a paid plan first.");
     const base = env.APP_URL || url.origin;
@@ -539,13 +834,32 @@ async function auth(req, env, url) {
     if (pw.length < 10 || pw.length > 200) return err(400, "Password must be 10 to 200 characters.");
     if (!b.accept_terms) return err(400, "Please accept the Terms and Privacy Policy.");
     if (await env.DB.prepare("SELECT id FROM users WHERE email=?").bind(email).first()) return err(409, "That email already has an account. Sign in or reset your password.");
-    const salt = randomToken(16); const trial = new Date(Date.now() + TRIAL_DAYS * 86400000).toISOString();
+    const salt = randomToken(16); const trial = null; // free forever, no trial
     const admins = String(env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
-    const verified = emailOn(env) ? 0 : 1;
+    const inviteStore = d1Store(env.DB);
+    const invCode = typeof b.invite === "string" ? b.invite : "";
+    const invOk = invCode ? usable(await inviteStore.get(invCode)) : false;
+    const verified = invOk || !emailOn(env) ? 1 : 0;
     const r = await env.DB.prepare("INSERT INTO users (email,pw,salt,trial_ends_at,is_admin,email_verified) VALUES (?,?,?,?,?,?)").bind(email, await hashPassword(pw, salt), salt, trial, admins.includes(email) ? 1 : 0, verified).run();
     const u = { id: r.meta.last_row_id, email };
+    await addToDailyList(env, email, "account-signup");
+    if (invOk) {
+      // Invite link: complimentary Pro plan plus the Investor Contacts tier, no Stripe, no expiry (rows are marked comp_ in the id).
+      await env.DB.batch([
+        env.DB.prepare("INSERT INTO subscriptions (id,user_id,plan,interval,status,current_period_end) VALUES (?,?,?,?,?,?)").bind(`comp_${u.id}_pro`, u.id, "pro", "month", "active", "2099-12-31T00:00:00.000Z"),
+        env.DB.prepare("INSERT INTO subscriptions (id,user_id,plan,interval,status,current_period_end) VALUES (?,?,?,?,?,?)").bind(`comp_${u.id}_inv`, u.id, "inv_contacts", "month", "active", "2099-12-31T00:00:00.000Z"),
+      ]);
+      await inviteStore.redeem(invCode, email, u.id);
+      return json({ ok: true, invited: true, email_sending: emailOn(env) }, 201, { "set-cookie": await newSessionCookie(env, u.id) });
+    }
     await sendVerify(env, u);
-    return json({ ok: true, trial_ends_at: trial, email_sending: emailOn(env) }, 201, { "set-cookie": await newSessionCookie(env, u.id) });
+    return json({ ok: true, trial_ends_at: null, email_sending: emailOn(env) }, 201, { "set-cookie": await newSessionCookie(env, u.id) });
+  }
+  if (p === "/api/auth/register-email") {
+    return registerEmailOnly(req, env, b, true);
+  }
+  if (p === "/api/auth/set-password") {
+    return setPasswordApi(req, env, b);
   }
   if (p === "/api/auth/login") {
     const email = clip(b.email, 254).toLowerCase();
@@ -608,7 +922,8 @@ async function webhook(req, env) {
 async function syncSub(env, subId, userIdHint) {
   const sub = typeof subId === "string" ? await stripe(env, "GET", `subscriptions/${subId}`) : subId;
   const price = sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].price && sub.items.data[0].price.id;
-  const mapped = planForPrice(env, price) || { plan: "pro", interval: sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].price && sub.items.data[0].price.recurring && sub.items.data[0].price.recurring.interval || "month" };
+  const mapped = planForPrice(env, price);
+  if (!mapped) return; // shared Stripe account: never default an unknown price to a paid plan
   let userId = userIdHint ? Number(userIdHint) : null;
   if (!userId) {
     const u = await env.DB.prepare("SELECT id FROM users WHERE stripe_customer_id=?").bind(sub.customer).first();
@@ -666,3 +981,4 @@ async function syncSubLive(env, subId, userIdHint) {
     }
   }
 }
+export default withReferral(__siteDefault);

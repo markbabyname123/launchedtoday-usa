@@ -33,6 +33,12 @@ export default {
     if (url.pathname === "/alerts" || url.pathname.startsWith("/alerts/") || url.pathname.startsWith("/api/alerts/")) {
       return forwardAlerts(request, env, url);
     }
+    if (url.pathname === "/unsubscribe" || url.pathname.startsWith("/unsubscribe/") || url.pathname === "/signup/password" || url.pathname.startsWith("/signup/password/") || url.pathname === "/signup/start") {
+      try {
+        const res = await forward(request, url, API);
+        if (res.status < 502) return res;
+      } catch { /* fall through to static */ }
+    }
     if (url.pathname.startsWith("/api/")) {
       try {
         const res = await forward(request, url, API);

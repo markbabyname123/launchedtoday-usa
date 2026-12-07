@@ -7,7 +7,7 @@
  "gaId": "G-YFFJQ7Y29Z",
  "kinds": {
   "signup": {
-   "api": "^/api/auth/register$",
+   "api": "^/api/auth/register(-email)?$",
    "submit": "sign_up_submit",
    "success": "sign_up_success",
    "error": "sign_up_error",
@@ -34,6 +34,17 @@
   {
    "selector": "#f[action=\"/signup/join\"]",
    "kind": "signup"
+  },
+  {
+   "selector": "#hero-signup",
+   "kind": "signup",
+   "view": "sign_up_page_view"
+  }
+ ],
+ "viewForms": [
+  {
+   "selector": "#hero-signup",
+   "view": "sign_up_page_view"
   }
  ],
  "successPath": {
@@ -167,6 +178,38 @@
       ev(c.event || "checkout_click", x);
     }, true);
   });
+
+  // Hero email-only form: POST JSON so the fetch hook can record submit/success, then go to set-password.
+  document.addEventListener("submit", function (e) {
+    var t = e.target; if (!t || t.id !== "hero-signup") return;
+    e.preventDefault();
+    var email = (t.email && t.email.value || "").trim();
+    var msg = t.querySelector(".hero-err"); if (msg) msg.textContent = "";
+    var btn = t.querySelector("[type=submit]"); if (btn) { btn.disabled = true; }
+    fetch("/api/auth/register-email", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ email: email, accept_terms: true, source: "hero" })
+    }).then(function (r) { return r.json().then(function (d) { return { r: r, d: d }; }).catch(function () { return { r: r, d: {} }; }); })
+      .then(function (x) {
+        if (x.r.ok) { location.href = x.d.next || "/signup/password"; return; }
+        if (msg) msg.textContent = x.d.error || "Could not create the account. Please try again.";
+        if (btn) btn.disabled = false;
+      })
+      .catch(function () {
+        if (msg) msg.textContent = "Could not create the account. Please try again.";
+        if (btn) btn.disabled = false;
+      });
+  }, true);
+  (function () {
+    var f = document.getElementById("hero-signup");
+    var a = document.querySelector("a.hero-secondary[href^='/signup']");
+    if (!f || !a || !f.email) return;
+    function u() { var v = (f.email.value || "").trim(); a.href = v ? ("/signup?email=" + encodeURIComponent(v)) : "/signup"; }
+    f.email.addEventListener("input", u); u();
+  })();
+
   function init() { pageView(); viewForms(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
   window.addEventListener("hashchange", pageView);

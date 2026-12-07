@@ -102,5 +102,10 @@ CREATE TABLE IF NOT EXISTS newsletter_signups(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   email TEXT UNIQUE NOT NULL,
   source TEXT,
-  created_at TEXT DEFAULT (datetime('now'))
+  created_at TEXT DEFAULT (datetime('now')),
+  unsub_token TEXT,
+  unsub_at TEXT
 );
+CREATE UNIQUE INDEX IF NOT EXISTS idx_newsletter_unsub_token ON newsletter_signups(unsub_token);
+-- Pending / email-only accounts (hero "Get the daily list free") set a password later:
+-- ALTER TABLE users ADD COLUMN password_pending INTEGER NOT NULL DEFAULT 0;

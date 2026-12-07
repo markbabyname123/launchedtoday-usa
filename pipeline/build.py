@@ -31,7 +31,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261206-08"
+CSS_VERSION = "20261206-09"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -62,10 +62,10 @@ header.site{border-bottom:2px solid var(--fg)}
 .nav-destinations a.dest-raise{margin-left:1.5rem}
 .nav-destinations a.dest-invest{margin-left:1.5rem}
 .nav-destinations a.dest-raise,.nav-destinations a.dest-invest{margin-left:0}
-.nav-destinations a.btn:hover{filter:brightness(1.08);color:inherit}
+.nav-destinations a.btn:hover,.nav-destinations a.btn:focus,.nav-destinations a.btn:active{filter:brightness(1.08);color:var(--bg)}.nav-destinations a.btn:visited{color:var(--bg)}
 .nav-destinations a.btn[aria-current="page"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
 .navrow>nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .95rem;flex:1 1 100%;min-width:0;max-width:100%}
-nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-space:nowrap}nav a.ad{color:var(--afg)}
+nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-space:nowrap;padding:.25rem .3rem;margin:.1rem -.3rem}nav a.ad{color:var(--afg)}
 .nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin-left:auto;padding-left:1.15rem;border-left:2px solid var(--fg)}
 .nav-actions a.btn{margin:0;text-decoration:none;font-weight:600;font-size:.9rem;height:2.25rem;padding:0 1rem;border-radius:.5rem;display:inline-flex;align-items:center;white-space:nowrap;background:var(--primary);color:var(--pfg);border:1.5px solid var(--primary)}
 .nav-actions a.btn:hover{filter:brightness(1.08);color:var(--pfg)}

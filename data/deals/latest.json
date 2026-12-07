@@ -1,9 +1,9 @@
 {
  "acquired": 53,
- "count": 344,
- "generated_at": "2026-12-07T00:08:05.107720-05:00",
+ "count": 351,
+ "generated_at": "2026-12-07T00:28:28.706018-05:00",
  "lookback_days": 14,
- "merged": 291,
+ "merged": 298,
  "records": [
   {
    "accession": "0001193125-26-487689",
@@ -515,6 +515,54 @@
    "slug": "bluerock-acquisition-corp-blrk-blrku-blrkw-126533-20261203",
    "source": "SEC EDGAR",
    "summary": "ACCESSION NUMBER: 0001213900-26-126533 CONFORMED SUBMISSION TYPE: S-4 PUBLIC DOCUMENT COUNT: 70 FILED AS OF DATE: 20261203 DATE AS OF CHANGE: 20261203 FILER: COMPANY DATA: COMPANY CONFORMED NAME: Bluerock Acquisition Corp. ES: FORM TYPE: S-4 SEC ACT: 1933 Act SEC FILE NUMBER: 333-300404 FILM NUMBER: 261624819 BUSINESS ADDRESS: STREET 1: 27777 FRANKLIN ROAD, SUITE 900 CITY: SOUTHFIELD STATE: MI ZIP: 48034 BUSINESS PHONE: 212-843-1601 MAIL ADDRESS: STREET 1: 27777 FRANKLIN ROAD, SUITE 900 CITY: SOUTHFIELD STATE: MI ZIP: 48034 FORMER COMPANY: FORMER CONFORMED NAME: Bluerock AI 500 Acquisition Cor",
+   "target": ""
+  },
+  {
+   "accession": "0001213900-26-126534",
+   "acquirer": "Silicon Valley Acquisition Corp. (SVAQ, SVAQU, SVAQW)",
+   "cik": "2085659",
+   "filed": "2026-12-03",
+   "filer": "Silicon Valley Acquisition Corp. (SVAQ, SVAQU, SVAQW)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/2085659/000121390026126534/0001213900-26-126534-index.htm",
+   "form": "DEFM14A",
+   "has_parties": false,
+   "id": "2085659-0001213900-26-126534",
+   "kind": "merged",
+   "slug": "silicon-valley-acquisition-corp-svaq-svaqu-svaqw-126534-20261203",
+   "source": "SEC EDGAR",
+   "summary": "FOLLOWING DOMESTICATION IN THE STATE OF DELAWARE AND IN CONNECTION WITH THE BUSINESS COMBINATION DESCRIBED HEREIN) On June 16, 2026, the board of directors (“ SVAQ Board ”) of Silicon Valley Acquisition Corp. Cayman Islands exempted company (“ SVAQ ,” “ we ,” “ us ” or “ our ”), approved the Business Combination Agreement, dated June 17, 2026, by and among SVAQ, SVAQ Merger Sub Inc.",
+   "target": ""
+  },
+  {
+   "accession": "0001193125-26-487033",
+   "acquirer": "ALTA EQUIPMENT GROUP INC. (ALTG, ALTG-PA)",
+   "cik": "1759824",
+   "filed": "2026-12-03",
+   "filer": "ALTA EQUIPMENT GROUP INC. (ALTG, ALTG-PA)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1759824/000119312526487033/0001193125-26-487033-index.htm",
+   "form": "DEFM14A",
+   "has_parties": false,
+   "id": "1759824-0001193125-26-487033",
+   "kind": "merged",
+   "slug": "alta-equipment-group-inc-altg-altg-pa-487033-20261203",
+   "source": "SEC EDGAR",
+   "summary": "On the terms and subject to the conditions set forth in the Asset Purchase Agreement, Alta Sub and the other subsidiaries of Alta listed therein (collectively, the “Buyers”) agreed to acquire substantially all the assets and assume certain specified liabilities of the Sellers’ business in a transaction valued at approximately $398. Upon consummation of the Acquisition (the “Closing”), Alta will pay $30,000,000 of the aggregate purchase price in the form of shares of Alta common stock, par value $0.",
+   "target": ""
+  },
+  {
+   "accession": "0001628280-26-077117",
+   "acquirer": "GoPro, Inc. (GPRO)",
+   "cik": "1500435",
+   "filed": "2026-12-03",
+   "filer": "GoPro, Inc. (GPRO)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1500435/000162828026077117/0001628280-26-077117-index.htm",
+   "form": "DEFM14A",
+   "has_parties": false,
+   "id": "1500435-0001628280-26-077117",
+   "kind": "merged",
+   "slug": "gopro-inc-gpro-077117-20261203",
+   "source": "SEC EDGAR",
+   "summary": "Agreement and Plan of Merger (as amended by the First Amendment to the Merger Agreement dated as of November 6, 2026 and as it may be further amended from time to time, which we refer to as the “Merger Agreement”), dated as of September 1, 2026, by and among GoPro, Action Acquisition LLC, a Delaware limited liability company (“Parent”), and Starman Optical, Inc. Delaware corporation and a wholly-owned subsidiary of Parent (“Merger Sub”) (which we refer to as the “Merger Proposal”).",
    "target": ""
   },
   {
@@ -1254,6 +1302,22 @@
    "target": "Illinois State and its wholly-owned banking subsidiaries"
   },
   {
+   "accession": "0001628280-26-076564",
+   "acquirer": "ADT Inc. (ADT)",
+   "cik": "1703056",
+   "filed": "2026-12-02",
+   "filer": "ADT Inc. (ADT)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1703056/000162828026076564/0001628280-26-076564-index.htm",
+   "form": "DEFM14A",
+   "has_parties": false,
+   "id": "1703056-0001628280-26-076564",
+   "kind": "merged",
+   "slug": "adt-inc-adt-076564-20261202",
+   "source": "SEC EDGAR",
+   "summary": "Delaware corporation and a wholly owned subsidiary of Parent (“Merger Sub”), providing for, subject to the satisfaction or waiver (to the extent permitted by law) of specified conditions, the acquisition of the Company by Parent at a price of $10. As previously announced, on October 29, 2026, the Company entered into an Agreement and Plan of Merger (the “merger agreement”) with Abode Parent, LLC, a Delaware limited liability company (“Parent”), and Abode Merger Sub, Inc.",
+   "target": ""
+  },
+  {
    "accession": "0001140361-26-046489",
    "acquirer": "AES CORP (AES)",
    "cik": "874761",
@@ -1958,6 +2022,22 @@
    "target": "Lumentum through"
   },
   {
+   "accession": "0001104659-26-133447",
+   "acquirer": "Accelerant Holdings (ARX)",
+   "cik": "1997350",
+   "filed": "2026-12-01",
+   "filer": "Accelerant Holdings (ARX)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1997350/000110465926133447/0001104659-26-133447-index.htm",
+   "form": "DEFM14A",
+   "has_parties": false,
+   "id": "1997350-0001104659-26-133447",
+   "kind": "merged",
+   "slug": "accelerant-holdings-arx-133447-20261201",
+   "source": "SEC EDGAR",
+   "summary": "Parent (“Merger Sub”), pursuant to which, on the terms and subject to the conditions of the Merger Agreement, Merger Sub will merge with and into the Company (the “Merger”), the separate existence of Merger Sub will thereupon cease and the Company will continue as the surviving company (the “Surviving Company”) and become a wholly owned subsidiary of Parent. Parent and Merger Sub are affiliates of Thoma Bravo Discover Fund V, L.",
+   "target": ""
+  },
+  {
    "accession": "0001437749-26-038509",
    "acquirer": "Trump Media & Technology Group Corp. (DJT, DJTWW)",
    "cik": "1849635",
@@ -2643,6 +2723,38 @@
    "slug": "adc-therapeutics-sa-adct-018502-20261130",
    "source": "SEC EDGAR",
    "summary": "ADC Therapeutics SA (ADCT) filed an SEC S-4/A on 2026-11-30. The short description below is limited to what the filing itself states. Open the official filing for the complete record.",
+   "target": ""
+  },
+  {
+   "accession": "0001140361-26-045928",
+   "acquirer": "CCC Intelligent Solutions Holdings Inc. (CCC)",
+   "cik": "1818201",
+   "filed": "2026-11-30",
+   "filer": "CCC Intelligent Solutions Holdings Inc. (CCC)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1818201/000114036126045928/0001140361-26-045928-index.htm",
+   "form": "DEFM14A",
+   "has_parties": false,
+   "id": "1818201-0001140361-26-045928",
+   "kind": "merged",
+   "slug": "ccc-intelligent-solutions-holdings-inc-ccc-045928-20261130",
+   "source": "SEC EDGAR",
+   "summary": "Agreement and Plan of Merger, dated as of October 14, 2026, as amended on November 20, 2026 (and as it may be further amended, supplemented or otherwise modified from time to time, the “Merger Agreement”), by and among the Company, Mozart Parent, LLC, a Delaware limited liability company (“Parent”), and Mozart Merger Sub (DE), Inc. Parent (“Merger Sub”), which provides for the merger of Merger Sub with and into the Company, with the Company continuing as the surviving corporation and as a wholly owned subsidiary of Parent (the “Merger”) in accordance with the General Corporation Law of the Sta",
+   "target": ""
+  },
+  {
+   "accession": "0001140361-26-045933",
+   "acquirer": "Braze, Inc. (BRZE)",
+   "cik": "1676238",
+   "filed": "2026-11-30",
+   "filer": "Braze, Inc. (BRZE)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1676238/000114036126045933/0001140361-26-045933-index.htm",
+   "form": "DEFM14A",
+   "has_parties": false,
+   "id": "1676238-0001140361-26-045933",
+   "kind": "merged",
+   "slug": "braze-inc-brze-045933-20261130",
+   "source": "SEC EDGAR",
+   "summary": "Salesforce (referred to as “Banff Acquisition Sub”), entered into an Agreement and Plan of Merger that provides for the acquisition of Braze by Salesforce (such agreement, as it may be amended, supplemented or modified from time to time, referred to as the “Merger Agreement”). Pursuant to the terms of the Merger Agreement, Banff Acquisition Sub will merge with and into Braze (referred to as the “Merger”), with Braze surviving the Merger as a wholly owned subsidiary of Salesforce.",
    "target": ""
   },
   {

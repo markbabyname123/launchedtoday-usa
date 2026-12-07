@@ -107,9 +107,9 @@ def dataset_ld(path, name, desc, source_name, source_url, license_text, date_mod
 
 
 # Sections that are deployed and live-tested. The nav, homepage row and company-page links only show these.
-LIVE = ["sba", "crowdfunding", "going-public", "federal-contracts"]
+LIVE = ["sba", "crowdfunding", "going-public", "federal-contracts", "sbir"]
 # Sections whose pages are built. Add a section here when its data is complete, and to LIVE once it is deployed and tested.
-BUILD = ["sba", "crowdfunding", "going-public", "federal-contracts"]
+BUILD = ["sba", "crowdfunding", "going-public", "federal-contracts", "sbir"]
 SECTIONS = [  # key, menu label, href, short blurb for the homepage buttons
     ("sba", "SBA Loans", "/sba-loans/", "SBA 7(a) and 504 loans by state and city"),
     ("crowdfunding", "Crowdfunding", "/crowdfunding/", "Reg CF and Reg A raises filed with the SEC"),

@@ -28,6 +28,7 @@ from deals import fetch_deals  # noqa: E402
 from sba import fetch_sba  # noqa: E402
 from secoffer import fetch_sec_offerings  # noqa: E402
 from usaspend import fetch_usaspending  # noqa: E402
+from sbir import fetch_sbir  # noqa: E402
 
 EXCLUDE_NAME = re.compile(
     r"\b(,\|funds|spv|feeder|master fund|reit|dst|tic|tenant[s]? in common|mineral|"
@@ -733,6 +734,10 @@ def main():
         print("USAspending:", fetch_usaspending())
     except Exception as ex:
         print("  USAspending fetch failed:", ex)
+    try:
+        print("SBIR:", fetch_sbir())
+    except Exception as ex:
+        print("  SBIR fetch failed:", ex)
 
 
 if __name__ == "__main__":

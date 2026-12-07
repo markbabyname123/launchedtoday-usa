@@ -3,7 +3,7 @@
   const nav = document.getElementById("nav");
   const out = document.getElementById("out");
   const me = await fetch("/api/me", { credentials: "same-origin" });
-  if (me.status === 401) { location.href = "/login/"; return; }
+  if (me.status === 401) { location.href = "/login/#account"; return; }
   const data = await me.json();
   if (!me.ok) { status.textContent = data.error || "Could not load your account."; return; }
   const acc = data.access || {};

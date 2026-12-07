@@ -293,10 +293,10 @@ if '<ul class="list">' in hiring_html:
 home_nav = read("index.html")
 if "nav-actions" not in home_nav:
     errors.append("header is missing the account button group")
-for label, href in (("Pricing", "/pricing/"), ("Email alerts", "/alerts/"), ("Sign in", "/app/"), ("Sign up", "/register/")):
+for label, href in (("Pricing", "/pricing/#plans"), ("Email alerts", "/alerts/"), ("Sign in", "/login/#account"), ("Sign up free", "/signup")):
     if f'class="btn" href="{href}">{label}</a>' not in home_nav:
         errors.append(f"header is missing a solid {label} button")
-if 'href="/app/">Sign in</a>' not in home_nav or home_nav.split('href="/app/">Sign in</a>', 1)[-1].lstrip()[: len('class="btn" href="/register/">Sign up</a>') + 3].find('href="/register/">Sign up</a>') < 0:
+if 'href="/login/#account">Sign in</a>' not in home_nav or home_nav.split('href="/login/#account">Sign in</a>', 1)[-1].lstrip()[: len('class="btn" href="/signup">Sign up free</a>') + 3].find('href="/signup">Sign up free</a>') < 0:
     errors.append("Sign up is not placed next to Sign in")
 if "nav-chip" in home_nav:
     errors.append("header still uses outlined chips instead of solid buttons")

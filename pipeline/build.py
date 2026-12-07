@@ -31,7 +31,7 @@ OWNER = "Daniel Vahab"
 BRAND = "DRV Staffing"
 JOBS_BOARD_URL = "https://startupjobsusa.com"  # USA-only job board; verified live
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261206-10"
+CSS_VERSION = "20261206-11"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -64,12 +64,12 @@ header.site{border-bottom:2px solid var(--fg)}
 .nav-destinations a.dest-raise,.nav-destinations a.dest-invest{margin-left:0}
 .nav-destinations a.btn:hover,.nav-destinations a.btn:focus,.nav-destinations a.btn:active{filter:brightness(1.08);color:var(--bg)}.nav-destinations a.btn:visited{color:var(--bg)}
 .nav-destinations a.btn[aria-current="page"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
-#listings{scroll-margin-top:1.25rem}
+#listings,#plans,#account{scroll-margin-top:1.25rem}
 .navrow>nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .95rem;flex:1 1 100%;min-width:0;max-width:100%}
 nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-space:nowrap;padding:.25rem .3rem;margin:.1rem -.3rem}nav a.ad{color:var(--afg)}
 .nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin-left:auto;padding-left:1.15rem;border-left:2px solid var(--fg)}
 .nav-actions a.btn{margin:0;text-decoration:none;font-weight:600;font-size:.9rem;height:2.25rem;padding:0 1rem;border-radius:.5rem;display:inline-flex;align-items:center;white-space:nowrap;background:var(--primary);color:var(--pfg);border:1.5px solid var(--primary)}
-.nav-actions a.btn:hover{filter:brightness(1.08);color:var(--pfg)}
+.nav-actions a.btn:hover,.nav-actions a.btn:focus,.nav-actions a.btn:active{filter:brightness(1.08);color:var(--pfg)}.nav-actions a.btn:visited{color:var(--pfg)}
 .nav-actions a.btn.outline{background:var(--bg);color:var(--fg);border:1.5px solid var(--fg)}
 .nav-actions a.btn.outline:hover{filter:brightness(.97);color:var(--fg)}
 @media(max-width:720px){
@@ -686,10 +686,10 @@ class Site:
 <div class="navrow">{self.dest_nav(path)}
 <nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/">Investors</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">
-<a class="btn" href="/pricing/">Pricing</a>
+<a class="btn" href="/pricing/#plans">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>
-<a class="btn" href="/app/">Sign in</a>
-<a class="btn" href="/register/">Sign up</a>
+<a class="btn" href="/login/#account">Sign in</a>
+<a class="btn" href="/signup">Sign up free</a>
 </div>
 <form class="search" role="search" action="/search/" method="get"><input type="search" name="q" placeholder="Search companies or cities" aria-label="Search companies, products, or cities"><button type="submit">Search</button></form></div></div></header>
 <main id="content"><div class="wrap">{body}</div></main>
@@ -1896,6 +1896,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 
     def pricing_body(self):
         return (
+            '<section id="plans">'
             '<p class="kicker">Plans</p>'
             "<h1>Free to read, paid tools if you need them</h1>"
             '<p class="lead">The public directory, including company pages and the founders directory, stays free and open to search engines. '
@@ -1906,16 +1907,16 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
             '<div class="plan"><h2>Free</h2><div class="price">$0</div><p class="small">The public site</p>'
             "<ul><li>Read the launches, Form D filings (Just Raised), state and industry hubs, and founders directory</li>"
             "<li>Three saved searches if you create a free account</li><li>No CSV export, digest preferences, or API</li></ul>"
-            '<a class="btn outline" href="/register/">Create a free account</a></div>'
+            '<a class="btn outline" href="/signup">Create a free account</a></div>'
             '<div class="plan"><h2>Plus</h2><div class="price">$19<span class="small">/month</span></div><p class="small">$190 a year</p>'
             "<ul><li>Everything in Free</li><li>25 saved searches</li><li>CSV export, up to 500 rows</li>"
             "<li>Daily or weekly digest preferences by industry, state, or keyword (email is off until delivery is turned on)</li></ul>"
-            '<a class="btn outline" href="/register/">Sign up free</a></div>'
+            '<a class="btn outline" href="/signup">Sign up free</a></div>'
             '<div class="plan feat"><h2>Pro</h2><div class="price">$39<span class="small">/month</span></div><p class="small">$390 a year</p>'
             "<ul><li>Everything in Plus</li><li>Full Form D details and filing history in the app and API</li>"
             "<li>Issuer phone and email where the public record lists them, labeled as such</li>"
             "<li>API access, 1,000 requests a day</li><li>CSV export up to 5,000 rows</li></ul>"
-            '<a class="btn" href="/register/">Sign up free</a></div></div>'
+            '<a class="btn" href="/signup">Sign up free</a></div></div>'
             '<p class="small" style="margin-top:1.5rem">Prices are set below Crunchbase Pro, which was $49 per user per month when billed annually '
             "($99 month-to-month) on Crunchbase's published pages as of September 2026. This directory covers only US public records "
             "(SEC Form D and public launch posts), not a global commercial database, so Plus is $19 and Pro is $39. "
@@ -1924,6 +1925,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
             '<p class="small">A Form D is a notice of an exempt securities offering, not proof that a raise closed. '
             "Contact fields are copied from the public filing or launch post when they are present. They are not skip-traced. "
             "Not investment advice and not an offer of securities.</p>"
+            "</section>"
         )
 
     def app_pages(self):
@@ -1944,7 +1946,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                   'const d=await r.json().catch(()=>({}));if(!r.ok){msg.textContent=d.error||"Could not sign in.";return;}location.href=nextUrl();};</script>',
                   noindex=True)
         self.page("/register/", "Create an account",
-                  '<h1>Create an account</h1>'
+                  '<section id="account"><h1>Create an account</h1>'
                   '<p class="lead">The public directory stays free to read. A free account is free forever: no card, no trial and no expiry. Upgrade any time for more.</p>'
                   '<form class="authbox" id="f">'
                   '<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" required>'

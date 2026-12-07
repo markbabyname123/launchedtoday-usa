@@ -20,7 +20,7 @@ def read(rel):
 
 HUBS = ["recently-funded/", "startups-hiring/", "roundups/", "state/ny/", "state/ca/",
         "healthcare-startups/", "fintech-startups/", "ai-startups/", "founders/", "pricing/", "investors/", "funders/",
-        "new-companies/", "just-merged/", "just-acquired/", "sba-loans/", "crowdfunding/", "going-public/", "federal-contracts/", "sbir/"]
+        "new-companies/", "just-merged/", "just-acquired/", "sba-loans/", "crowdfunding/", "going-public/", "federal-contracts/", "sbir/", "credits/"]
 NOINDEX = ["search/", "export/", "subscribe/thanks/", "app/", "login/", "register/", "reset/", "verify/"]
 
 for p in ["index.html", "about/index.html", "archive/index.html", "launches/index.html",

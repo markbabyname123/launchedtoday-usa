@@ -107,15 +107,16 @@ def dataset_ld(path, name, desc, source_name, source_url, license_text, date_mod
 
 
 # Sections that are deployed and live-tested. The nav, homepage row and company-page links only show these.
-LIVE = ["sba", "crowdfunding", "going-public", "federal-contracts", "sbir"]
+LIVE = ["sba", "crowdfunding", "going-public", "federal-contracts", "sbir", "credits"]
 # Sections whose pages are built. Add a section here when its data is complete, and to LIVE once it is deployed and tested.
-BUILD = ["sba", "crowdfunding", "going-public", "federal-contracts", "sbir"]
+BUILD = ["sba", "crowdfunding", "going-public", "federal-contracts", "sbir", "credits"]
 SECTIONS = [  # key, menu label, href, short blurb for the homepage buttons
     ("sba", "SBA Loans", "/sba-loans/", "SBA 7(a) and 504 loans by state and city"),
     ("crowdfunding", "Crowdfunding", "/crowdfunding/", "Reg CF and Reg A raises filed with the SEC"),
     ("going-public", "Going Public", "/going-public/", "S-1 and F-1 filings: IPO candidates"),
     ("federal-contracts", "Federal Contracts", "/federal-contracts/", "New federal contracts won by small businesses"),
     ("sbir", "SBIR Grants", "/sbir/", "SBIR and STTR research awards"),
+    ("credits", "Startup Credits", "/credits/", "Free credits from cloud, AI and data vendors"),
 ]
 
 
@@ -172,6 +173,9 @@ def section_counts():
     m = load_json(os.path.join(DATA, "sbir", "meta.json"), {})
     if m.get("count"):
         out["sbir"] = f"{m['count']:,} awards"
+    cr = load_json(os.path.join(DATA, "credits", "programs.json"), {}).get("programs", [])
+    if cr:
+        out["credits"] = f"{len(cr)} programs"
     return out
 
 
@@ -278,8 +282,10 @@ def prepare_freedata(site, norm):
     import secoffer_pages
     import usaspend_pages
     import sbir_pages
+    import credits_pages
     sections = [("sba", "SBA loans", sba_pages.page_specs), ("crowdfunding", "SEC offerings", secoffer_pages.page_specs),
-                ("federal-contracts", "Federal contracts", usaspend_pages.page_specs), ("sbir", "SBIR/STTR", sbir_pages.page_specs)]
+                ("federal-contracts", "Federal contracts", usaspend_pages.page_specs), ("sbir", "SBIR/STTR", sbir_pages.page_specs),
+                ("credits", "Startup credits", credits_pages.page_specs)]
     specs = []
     for key, label, fn in sections:
         if key not in BUILD:

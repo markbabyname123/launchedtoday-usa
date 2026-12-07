@@ -911,7 +911,7 @@ class Site:
             f'{self.ad_slot("home")}{self.featured_block()}'
             f'<div class="card" style="margin-top:1rem"><strong>Get the daily list</strong>'
             f'<p class="small">A short weekday email of products that just launched and companies that just filed a Form D.</p>'
-            f'<a class="btn" href="/subscribe/">Sign up free</a></div>'
+            f'<a class="btn" href="/subscribe/">Get the daily list</a></div>'
             '<div class="card" style="margin-top:1rem"><strong>Explore</strong><ul class="list">'
             '<li style="padding:.3rem 0"><a href="/investors/">US investor directory</a></li>'
             '<li style="padding:.3rem 0"><a href="/browse/">Browse new companies launched today</a></li>'
@@ -1737,7 +1737,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
                       crumbs_ld=[("Today", "/"), ("Industries", "/industries/"), (i, f"/industry/{slugify(i)}/")])
 
     def signup_form(self, source):
-        return (f'<form action="https://formsubmit.co/{FORMSUBMIT_ID}" method="POST" style="max-width:28rem" referrerpolicy="origin">'
+        return (f'<form action="/api/newsletter/subscribe" method="POST" style="max-width:28rem" referrerpolicy="origin">'
                 f'<input type="hidden" name="_subject" value="LaunchedToday signup ({source})"><input type="hidden" name="_template" value="table">'
                 f'<input type="hidden" name="_captcha" value="false"><input type="hidden" name="source" value="{source}">'
                 f'<input type="hidden" name="_next" value="{SITE_URL}/subscribe/thanks/">'

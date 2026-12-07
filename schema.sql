@@ -97,3 +97,10 @@ CREATE TABLE IF NOT EXISTS inv_data(
 );
 -- Investor Database plans are billed in Stripe LIVE mode; the live customer is kept apart from the TEST customer above.
 -- (Applied to the live database with: ALTER TABLE users ADD COLUMN stripe_live_customer_id TEXT;)
+
+CREATE TABLE IF NOT EXISTS newsletter_signups(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT UNIQUE NOT NULL,
+  source TEXT,
+  created_at TEXT DEFAULT (datetime('now'))
+);

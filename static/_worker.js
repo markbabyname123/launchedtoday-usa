@@ -41,6 +41,14 @@ export default {
       if (url.pathname === "/api/health") return new Response(JSON.stringify({ ok: false, api: "unreachable" }), { status: 503, headers: { "content-type": "application/json; charset=utf-8" } });
       return new Response(JSON.stringify({ error: "The accounts service is temporarily unavailable." }), { status: 503, headers: { "content-type": "application/json; charset=utf-8" } });
     }
-    return env.ASSETS.fetch(request);
+    const page = await env.ASSETS.fetch(request);
+    const ct = page.headers.get("content-type") || "";
+    if (request.method === "GET" && /text\/html/i.test(ct)) {
+      return new HTMLRewriter()
+        .on('form[action*="formsubmit.co"]', { element(e) { e.setAttribute("action", "/api/newsletter/subscribe"); } })
+        .on('a.btn[href="/subscribe/"]', { text(node) { if (node.text.includes("Sign up free")) node.replace("Get the daily list"); } })
+        .transform(page);
+    }
+    return page;
   },
 };

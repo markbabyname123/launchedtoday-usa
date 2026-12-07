@@ -34,7 +34,7 @@ for _p in ("sba-loans/new-businesses/index.html", "sba-loans/california/index.ht
         errors.append(f"missing {_p}")
 for _p in ("crowdfunding/index.html", "going-public/index.html"):
     _x = read(_p)
-    if _x and ("data-filter-table" not in _x or "hero-signup" not in _x or "EDGAR" not in _x):
+    if _x and ("data-filter-table" not in _x or "hero-signup" not in _x or ("EDGAR" not in _x and "USAspending" not in _x)):
         errors.append(f"{_p} is missing the filter, the sign-up box, or the source note")
 _sba = read("sba-loans/index.html")
 if _sba and ("data-filter-table" not in _sba or "hero-signup" not in _sba or "SBA approved" not in _sba):

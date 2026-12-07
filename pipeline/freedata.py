@@ -106,12 +106,184 @@ def dataset_ld(path, name, desc, source_name, source_url, license_text, date_mod
     return d
 
 
-def add_freedata_pages(site):
+# Sections that are deployed and live-tested. The nav, homepage row and company-page links only show these.
+LIVE = ["sba", "crowdfunding", "going-public"]
+# Sections whose pages are built. Add a section here when its data is complete, and to LIVE once it is deployed and tested.
+BUILD = ["sba", "crowdfunding", "going-public"]
+SECTIONS = [  # key, menu label, href, short blurb for the homepage buttons
+    ("sba", "SBA Loans", "/sba-loans/", "SBA 7(a) and 504 loans by state and city"),
+    ("crowdfunding", "Crowdfunding", "/crowdfunding/", "Reg CF and Reg A raises filed with the SEC"),
+    ("going-public", "Going Public", "/going-public/", "S-1 and F-1 filings: IPO candidates"),
+    ("federal-contracts", "Federal Contracts", "/federal-contracts/", "New federal contracts won by small businesses"),
+    ("sbir", "SBIR Grants", "/sbir/", "SBIR and STTR research awards"),
+]
+
+
+def footer_funding_links():
+    return "".join(f'<li><a href="{href}">{h(blurb)}</a></li>' for _, _, href, blurb in live_sections())
+
+
+def live_sections():
+    return [x for x in SECTIONS if x[0] in LIVE]
+
+
+def funding_menu():
+    """Top-nav dropdown (native <details>, no JavaScript needed, works on mobile)."""
+    ls = live_sections()
+    if not ls:
+        return ""
+    items = "".join(f'<a href="{href}">{h(label)}</a>' for _, label, href, _ in ls)
+    return f'<details class="fmenu"><summary>Funding Data</summary><div class="fmenu-list">{items}</div></details>'
+
+
+def funding_row(counts=None):
+    """Homepage 'Browse startups by funding' button row."""
+    ls = live_sections()
+    if not ls:
+        return ""
+    counts = counts or {}
+    btns = "".join(
+        f'<a class="fbtn" href="{href}"><strong>{h(label)}</strong>'
+        f'<span>{h(counts.get(key) + " · " if counts.get(key) else "")}{h(blurb)}</span></a>'
+        for key, label, href, blurb in ls)
+    return ('<section class="block fund-row" id="funding-data"><h2>Browse startups by funding</h2>'
+            '<p class="small">Free public records, updated daily: who got money, from where, and how much.</p>'
+            f'<div class="fund-btns">{btns}</div></section>')
+
+
+def section_counts():
+    import os
+    from common import DATA, load_json
+    out = {}
+    m = load_json(os.path.join(DATA, "sba", "meta.json"), {})
+    if m.get("count"):
+        out["sba"] = f"{m['count']:,} loans"
+    st = load_json(os.path.join(DATA, "sec", "offerings.json"), {})
+    recs = (st.get("records") or {}).values()
+    cf = sum(1 for r in recs if r.get("kind") in ("cf", "rega"))
+    gp = sum(1 for r in recs if r.get("kind") == "ipo")
+    if cf:
+        out["crowdfunding"] = f"{cf:,} offerings"
+    if gp:
+        out["going-public"] = f"{gp:,} filings"
+    m = load_json(os.path.join(DATA, "usaspending", "meta.json"), {})
+    if m.get("count"):
+        out["federal-contracts"] = f"{m['count']:,} awards"
+    m = load_json(os.path.join(DATA, "sbir", "meta.json"), {})
+    if m.get("count"):
+        out["sbir"] = f"{m['count']:,} awards"
+    return out
+
+
+def _company_index(site, norm, built):
+    """(normalized name, state) -> list of (label, href) for companies that appear in a live data section."""
+    from collections import defaultdict
+    idx = defaultdict(list)
+
+    def put(name, st, label, href):
+        k = (norm(name), st)
+        if k[0] and not any(h2 == href and l2[:12] == label[:12] for l2, h2 in idx[k]):
+            idx[k].append((label, href))
+
+    def st_href(base, st, fallback):
+        from common import slugify
+        p = f"{base}{slugify(STATES.get(st, st))}/"
+        return p if p in built else fallback
+
+    if "sba" in LIVE:
+        try:
+            from sba import load_sba
+            _, rows = load_sba()
+            agg = {}
+            for r in rows:
+                if r["name"] and r["state"]:
+                    a = agg.setdefault((norm(r["name"]), r["state"]), [0, 0, "", r["state"]])
+                    a[0] += 1
+                    a[1] += r["amount"]
+                    a[2] = max(a[2], r["date"])
+            for (n, st), (cnt, tot, dt, _) in agg.items():
+                label = (f"Got an SBA loan ({usd(tot)}, approved {dt})" if cnt == 1
+                         else f"Got {cnt} SBA loans ({usd(tot)} total, latest {dt})")
+                idx[(n, st)].append((label, st_href("/sba-loans/", st, "/sba-loans/")))
+        except Exception as e:
+            print("company links: SBA skipped:", e)
+    if "crowdfunding" in LIVE or "going-public" in LIVE:
+        try:
+            from secoffer import load_sec_offerings
+            import secoffer_pages as sp
+            recs, _ = load_sec_offerings()
+            latest = {}
+            for r in recs:
+                if r["kind"] in ("cf", "rega") and r["cik"] not in latest:
+                    latest[r["cik"]] = r
+                if r["kind"] == "ipo" and "going-public" in LIVE and r.get("state"):
+                    href = st_href("/going-public/", r["state"], "/going-public/")
+                    put(r["name"], r["state"], f"Filed an {r['form']} to go public ({r['date']})", href)
+            if "crowdfunding" in LIVE:
+                for r in latest.values():
+                    path = sp.cf_slug(r)
+                    href = path if path in built else st_href("/crowdfunding/", r["state"], "/crowdfunding/")
+                    kind = "Form C crowdfunding offering" if r["form"] == "C" else "Reg A offering (Form 1-A)"
+                    put(r["name"], r["state"], f"Filed a {kind} ({r['date']})", href)
+        except Exception as e:
+            print("company links: SEC skipped:", e)
+    if "federal-contracts" in LIVE:
+        try:
+            from usaspend import load_usaspending
+            _, rows = load_usaspending()
+            agg = {}
+            for r in rows:
+                if r["state"]:
+                    a = agg.setdefault((norm(r["name"]), r["state"]), [0, 0])
+                    a[0] += 1
+                    a[1] += r["amount"]
+            for (n, st), (cnt, tot) in agg.items():
+                idx[(n, st)].append((f"Won {cnt} federal contract{'s' if cnt != 1 else ''} ({usd(tot)})",
+                                     st_href("/federal-contracts/", st, "/federal-contracts/")))
+        except Exception as e:
+            print("company links: USAspending skipped:", e)
+    if "sbir" in LIVE:
+        try:
+            from sbir import load_sbir
+            import sbir_pages as bp
+            _, rows, comps = load_sbir()
+            seen = set()
+            for r in rows:
+                if r["state"] and r["key"] not in seen:
+                    seen.add(r["key"])
+                    path = bp.comp_path(r["company"], r["key"])
+                    c = comps.get(r["key"], {})
+                    href = path if path in built else st_href("/sbir/", r["state"], "/sbir/")
+                    put(r["company"], r["state"], f"Won SBIR/STTR research awards ({c.get('n', 1)} on record)", href)
+        except Exception as e:
+            print("company links: SBIR skipped:", e)
+    return idx
+
+
+def company_links_html(site, c, norm):
+    idx = getattr(site, "fd_company", None)
+    if not idx or not c.get("state"):
+        return ""
+    items = idx.get((norm(c.get("name")), c["state"]))
+    if not items:
+        return ""
+    lis = "".join(f'<li><a href="{href}">{h(label)}</a></li>' for label, href in items[:4])
+    return ('<div class="card fd-links" style="margin-top:1rem"><strong>In the public funding data</strong>'
+            f'<ul class="list">{lis}</ul><p class="small">Matched to public records by company name and state; confirm the match before relying on it.</p></div>')
+
+
+def prepare_freedata(site, norm):
+    """Phase 1: build page specs, decide which are indexable, and index companies for cross-links."""
     import sba_pages
     import secoffer_pages
-    sections = [("SBA loans", sba_pages.page_specs), ("SEC offerings", secoffer_pages.page_specs)]
+    import usaspend_pages
+    import sbir_pages
+    sections = [("sba", "SBA loans", sba_pages.page_specs), ("crowdfunding", "SEC offerings", secoffer_pages.page_specs),
+                ("federal-contracts", "Federal contracts", usaspend_pages.page_specs), ("sbir", "SBIR/STTR", sbir_pages.page_specs)]
     specs = []
-    for label, fn in sections:
+    for key, label, fn in sections:
+        if key not in BUILD:
+            continue
         try:
             got = fn(site)
         except Exception as e:  # one broken source must not take the site down; check.py catches missing hubs
@@ -125,6 +297,15 @@ def add_freedata_pages(site):
     st, indexable, newly, pending = unlock.plan(cands)
     unlock.save(st)
     site.freedata_indexable = indexable
+    site.fd_specs = specs
+    site.fd_stats = (st, indexable, newly, pending)
+    site.fd_company = _company_index(site, norm, {s["path"] for s in specs})
+    print(f"Free-data company cross-links: {len(site.fd_company)} companies matched")
+
+
+def add_freedata_pages(site):
+    """Phase 2: write the pages."""
+    specs, (st, indexable, newly, pending) = site.fd_specs, site.fd_stats
     for s in specs:
         site.page(s["path"], s["title"], s["body"], desc=s.get("desc"), ld=s.get("ld"),
                   crumbs_ld=s.get("crumbs"), noindex=s["path"] not in indexable, lastmod=s.get("lastmod"))

@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import (CONTACT_EMAIL, FORMSUBMIT_ID, DATA, ROOT, SITE_URL, STATES, load_all_days, load_json,  # noqa: E402
                     now_et, slugify)
 from registry_pages import add_registry_pages
-from freedata import add_freedata_pages
+from freedata import add_freedata_pages, company_links_html, funding_menu, footer_funding_links, funding_row, prepare_freedata, section_counts
 import hiring  # noqa: E402
 
 OUT = os.path.join(ROOT, "_site")
@@ -133,7 +133,7 @@ def sj_hub_links(paths=None):
     rows = [x for x in SJ_HUBS if paths is None or x[0] in paths]
     return "".join(f'<li><a href="{JOBS_BOARD_URL}{p}">{h(label)}</a></li>' for p, label in rows)
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261207-03"
+CSS_VERSION = "20261207-04"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -158,6 +158,12 @@ header.site{border-bottom:2px solid var(--fg)}
 .logo{font-family:Fraunces,Georgia,serif;font-size:2.25rem;text-decoration:none}.logo span{color:var(--primary)}
 .taglines{max-width:22rem}.tagline{max-width:22rem;font-size:.875rem;color:var(--muted);margin:0}
 .tagline + .tagline{margin-top:.35rem}.tagline a{color:var(--primary);text-decoration:underline;text-underline-offset:.12em}
+.fmenu{position:relative;display:inline-block;margin:.1rem 0}.fmenu summary{font-weight:700;font-size:.9rem;cursor:pointer;list-style:none;padding:.3rem .6rem;border:1.5px solid var(--fg);border-radius:.5rem;background:var(--fg);color:var(--bg)}.fmenu summary::-webkit-details-marker{display:none}.fmenu summary:after{content:" \25BE"}.fmenu[open] summary:after{content:" \25B4"}
+.fmenu-list{position:absolute;z-index:30;left:0;top:calc(100% + .3rem);min-width:13rem;background:var(--bg);border:1.5px solid var(--fg);border-radius:.5rem;padding:.35rem;box-shadow:0 6px 20px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.fmenu-list a{padding:.55rem .7rem;margin:0;border-radius:.35rem;font-size:.95rem}.fmenu-list a:hover,.fmenu-list a:focus{background:var(--fg);color:var(--bg)}
+.fund-btns{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));margin-top:.75rem}
+.fbtn{display:flex;flex-direction:column;gap:.2rem;padding:.9rem 1rem;border:2px solid var(--fg);border-radius:.6rem;background:var(--fg);color:var(--bg);text-decoration:none;min-height:3.25rem}.fbtn strong{font-size:1.05rem}.fbtn span{font-size:.82rem;opacity:.9}.fbtn:hover,.fbtn:focus{filter:brightness(1.12);color:var(--bg)}.fbtn:visited{color:var(--bg)}
+@media(max-width:720px){.fmenu{display:block;width:100%}.fmenu summary{display:block;text-align:center;padding:.65rem}.fmenu-list{position:static;box-shadow:none;margin-top:.4rem}.fbtn{min-height:3.5rem}}
 .navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem;min-width:0;max-width:100%}
 .nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem;flex:1 1 100%;min-width:0;max-width:100%}
 .nav-destinations a.btn{margin:0;min-height:2.5rem;height:auto;padding:.5rem 1rem;font-weight:700;font-size:.95rem;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex:0 1 auto}
@@ -825,7 +831,7 @@ class Site:
 <p class="tagline"><a href="/investors/#emails">And a directory of venture backed funders, with emails.</a></p>
 {x_tagline}</div></div>
 <div class="navrow">{self.dest_nav(path)}
-<nav aria-label="Primary"><a href="/">Today</a><a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/">Investors</a><a href="/advertise/" class="ad">Advertise</a></nav>
+<nav aria-label="Primary"><a href="/">Today</a>{funding_menu()}<a href="/recently-funded/">Recently funded</a><a href="/ai-startups/">AI</a><a href="/healthcare-startups/">Healthcare</a><a href="/fintech-startups/">Fintech</a><a href="/states/">States</a><a href="/roundups/">Roundups</a><a href="/founders/">Founders</a><a href="/investors/">Investors</a><a href="/advertise/" class="ad">Advertise</a></nav>
 <div class="nav-actions" aria-label="Account and plans">
 <a class="btn" href="/pricing/#plans">Pricing</a>
 <a class="btn" href="/alerts/">Email alerts</a>
@@ -837,7 +843,7 @@ class Site:
 {'' if path in ("/", "/signup", "/signup/", "/login/", "/register/", "/app/", "/reset/", "/verify/") else '<div class="signup-bar" role="navigation" aria-label="Sign up"><p class="note">Free account. No card needed.</p><a class="btn" href="/signup">Sign up free</a></div>'}
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
 <div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">Investors hub (funders with emails, directory, X)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
-<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li><li><a href="/sba-loans/">SBA loans by state and city</a></li><li><a href="/crowdfunding/">Crowdfunding offerings</a></li><li><a href="/going-public/">Companies filing to go public</a></li><li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
+<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li>{footer_funding_links()}<li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">Startup jobs (Startup Jobs USA)</p><ul>{sj_hub_links(("/alerts", "/locations/remote", "/locations", "/locations/california", "/locations/new-york", "/locations/texas", "/roles/engineering", "/roles/sales", "/roles/legal", "/guides/startup-internships"))}</ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
@@ -964,6 +970,7 @@ class Site:
         with open(os.path.join(OUT, "assets", "site.css"), "w") as f:
             f.write(CSS)
         shutil.copy(os.path.join(ROOT, "assets", "icon.svg"), os.path.join(OUT, "icon.svg"))
+        prepare_freedata(self, norm_co)
         self.home()
         self.launches_page()
         self.raises_page()
@@ -1054,6 +1061,7 @@ class Site:
             f'<a href="/investors/">Investors</a></nav>'
             f'<div class="grid"><div>'
             f'<section class="block" id="just-launched"><h2>Just launched</h2>{launch_body}</section>'
+            f'{funding_row(section_counts())}'
             f'<section class="block" id="just-raised"><h2>New Form D filings (Just Raised)</h2>{raise_body}</section>'
             f'{self.newest_profiles_html(12)}'
             f'<section class="block" id="recent"><h2>Recent</h2>{recent_body}</section>'
@@ -1218,6 +1226,7 @@ class Site:
             body += (f'<div class="card" style="margin-top:1rem"><strong>Hiring now:</strong> {sj["open"]} open US job{"s" if sj["open"] != 1 else ""} at '
                      f'<a href="{JOBS_BOARD_URL}/companies/{h(sj["slug"])}">{h(sj["name"])} on Startup Jobs USA</a>, '
                      'linked to the official postings. <span class="small">Matched by company name; check the employer before applying.</span></div>')
+        body += company_links_html(self, c, norm_co)
         self.page(f'/company/{c["slug"]}/', company_doc_title(c), body, desc=company_meta(c), lastmod=c["date"],
                   crumbs_ld=[("Today", "/"), ("Just launched" if is_launch(c) else "Form D filings (Just Raised)", "/launches/" if is_launch(c) else "/raises/"),
                              (c["name"], f'/company/{c["slug"]}/')])

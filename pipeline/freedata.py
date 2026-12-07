@@ -121,7 +121,7 @@ SECTIONS = [  # key, menu label, href, short blurb for the homepage buttons
 
 
 def footer_funding_links():
-    return "".join(f'<li><a href="{href}">{h(blurb)}</a></li>' for _, _, href, blurb in live_sections())
+    return "".join(f'<li><a href="{href}#content">{h(blurb)}</a></li>' for _, _, href, blurb in live_sections())
 
 
 def live_sections():
@@ -133,7 +133,7 @@ def funding_menu():
     ls = live_sections()
     if not ls:
         return ""
-    items = "".join(f'<a href="{href}">{h(label)}</a>' for _, label, href, _ in ls)
+    items = "".join(f'<a href="{href}#content">{h(label)}</a>' for _, label, href, _ in ls)
     return f'<details class="fmenu"><summary>Other Funding Sources</summary><div class="fmenu-list">{items}</div></details>'
 
 
@@ -144,7 +144,7 @@ def funding_row(counts=None, anchor="funding-data"):
         return ""
     counts = counts or {}
     btns = "".join(
-        f'<a class="fbtn" href="{href}"><strong>{h(label)}</strong>'
+        f'<a class="fbtn" href="{href}#content"><strong>{h(label)}</strong>'
         f'<span>{h(counts.get(key) + " · " if counts.get(key) else "")}{h(blurb)}</span></a>'
         for key, label, href, blurb in ls)
     return (f'<section class="block fund-row" id="{anchor}"><h2>Browse startups by funding</h2>'

@@ -143,7 +143,7 @@ def sj_hub_links(paths=None):
     rows = [x for x in SJ_HUBS if paths is None or x[0] in paths]
     return "".join(f'<li><a href="{JOBS_BOARD_URL}{p}">{h(label)}</a></li>' for p, label in rows)
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261207-06"
+CSS_VERSION = "20261207-07"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -188,7 +188,7 @@ header.site{border-bottom:2px solid var(--fg)}
 .nav-destinations a.dest-raise,.nav-destinations a.dest-invest{margin-left:0}
 .nav-destinations a.btn:hover,.nav-destinations a.btn:focus,.nav-destinations a.btn:active{filter:brightness(1.08);color:var(--bg)}.nav-destinations a.btn:visited{color:var(--bg)}
 .nav-destinations a.btn[aria-current="page"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
-#listings,#plans,#account{scroll-margin-top:1.25rem}
+#content,#listings,#plans,#account{scroll-margin-top:1.25rem}
 .navrow>nav{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .95rem;flex:1 1 100%;min-width:0;max-width:100%}
 nav a{font-weight:600;font-size:.9rem;text-decoration:none;margin-right:0;white-space:nowrap;padding:.25rem .3rem;margin:.1rem -.3rem}nav a.ad{color:var(--afg)}
 .nav-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;margin-left:auto;padding-left:1.15rem;border-left:2px solid var(--fg)}

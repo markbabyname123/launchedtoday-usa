@@ -1,9 +1,9 @@
 {
  "acquired": 55,
- "count": 364,
- "generated_at": "2026-12-07T07:58:32.000076-05:00",
+ "count": 365,
+ "generated_at": "2026-12-07T08:20:52.838697-05:00",
  "lookback_days": 14,
- "merged": 309,
+ "merged": 310,
  "records": [
   {
    "accession": "0001193125-26-488907",
@@ -195,6 +195,22 @@
    "slug": "chicago-atlantic-bdc-inc-lien-127036-20261207",
    "source": "SEC EDGAR",
    "summary": "On December 7, 2026, the Company issued a press release announcing the Amendment and the consent of Western Alliance Bank and WATC to the proposed merger (the “Merger”) of Chicago Atlantic Real Estate Finance, Inc. Additional Information and Where to Find It This communication includes information relating to the proposed Merger, along with related proposals for which stockholder approval will be sought, pursuant to the Agreement and Plan of Merger, dated as of June 17, 2026 (the “Merger Agreement”) by and between REFI and the Company.",
+   "target": ""
+  },
+  {
+   "accession": "0001140361-26-047110",
+   "acquirer": "Cherry Hill Mortgage Investment Corp (CHMI, CHMI-PA, CHMI-PB)",
+   "cik": "1571776",
+   "filed": "2026-12-07",
+   "filer": "Cherry Hill Mortgage Investment Corp (CHMI, CHMI-PA, CHMI-PB)",
+   "filing_url": "https://www.sec.gov/Archives/edgar/data/1571776/000114036126047110/0001140361-26-047110-index.htm",
+   "form": "425",
+   "has_parties": false,
+   "id": "1571776-0001140361-26-047110",
+   "kind": "merged",
+   "slug": "cherry-hill-mortgage-investment-corp-chmi-chmi-pa-chmi-pb-047110-20261207",
+   "source": "SEC EDGAR",
+   "summary": "Cherry Hill Mortgage Investment Corp (CHMI, CHMI-PA, CHMI-PB) filed an SEC 425 on 2026-12-07. The short description below is limited to what the filing itself states. Open the official filing for the complete record.",
    "target": ""
   },
   {

@@ -1,0 +1,45 @@
+name: Deploy to Cloudflare
+# Deploys this repo to Daniel's Cloudflare account on every push to main (and on demand).
+# Needs repo secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. Until the token is added, each run only
+# validates the build (wrangler --dry-run) and deploys nothing.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", ".github/workflows/importers.yml", ".github/workflows/attorney-growth.yml", ".github/workflows/daily*.yml", ".github/workflows/update*.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: { group: cloudflare-deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Deploy mode
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then echo "DEPLOY=1" >> "$GITHUB_ENV"; echo "Deploying to Cloudflare.";
+          else echo "DEPLOY=0" >> "$GITHUB_ENV"; echo "::notice::CLOUDFLARE_API_TOKEN is not set yet, so this run only validates and deploys nothing."; fi
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build static site from committed data
+        working-directory: .
+        run: |
+          pip install -r requirements.txt 2>/dev/null || true
+          python pipeline/build.py
+      - name: Pages (launchedtoday-usa)
+        working-directory: .
+        run: |
+          test -f "_site/index.html" || { echo "missing _site/index.html"; exit 1; }
+          echo "files: $(find _site -type f | wc -l)"
+          if [ "$DEPLOY" = 1 ]; then npx --yes wrangler@4 pages deploy _site --project-name launchedtoday-usa --branch main --commit-dirty=true; fi
+      - name: Worker (worker)
+        working-directory: worker
+        run: |
+          if [ "$DEPLOY" = 1 ]; then npx --yes wrangler@4 deploy; else npx --yes wrangler@4 deploy --dry-run --outdir /tmp/dry-$RANDOM; fi

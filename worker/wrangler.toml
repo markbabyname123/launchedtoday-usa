@@ -5,6 +5,9 @@ workers_dev = true
 preview_urls = false
 
 [vars]
+# Share-reward panel switch (Dec 8, 2026). "true" (or unset) hides the "Give $5, get $5" card, sign-up reward banner,
+# post-link claim and PayPal payout email endpoints. Set to "false" and redeploy to show rewards again.
+REWARDS_OFF = "true"
 APP_URL = "https://launchedtodayusa.com"
 CONTACT_EMAIL = "daniel@drvstaffing.com"
 STRIPE_MODE = "test"

@@ -1,6 +1,16 @@
 // GENERATED from /workspace/referral-test (referral-core.js + sites.py). Do not edit here; run /workspace/referral-test/sync_sources.py.
 // ===== Referral test (Dec 6, 2026) =====
 var RF_VERSION = "rf-1206-v4";
+// Rewards switch (Dec 8, 2026): hides the "Give $5, get $5" share-reward card, the sign-up reward banner and the card on
+// the sign-up success page, and turns off POST /signup/rf/share (post-link claim) and POST /signup/rf/paypal (payout email).
+// Default is HIDDEN. To show rewards again on a site: set the Worker variable REWARDS_OFF = "false" for that Worker and redeploy
+// (or change it in the Cloudflare dashboard). Code and stored referral/payout data are untouched; admin pages keep working.
+function rfRewardsOff(env) { return String((env && env.REWARDS_OFF) ?? "true").trim().toLowerCase() !== "false"; }
+function rfRewardsPaused(req) {
+  const h = { "cache-control": "no-store", "x-robots-tag": "noindex" };
+  if (/json/.test(req.headers.get("accept") || "")) return rfJson({ ok: false, error: "Rewards are paused." }, 410, h);
+  return new Response("Rewards are paused.", { status: 410, headers: { "content-type": "text/plain; charset=utf-8", ...h } });
+}
 // Shared across 7 Workers. Storage: one D1 database "saas-referrals" bound as REFDB. Global ledger enforces the $2,500 budget.
 // Money never moves here: every reward is a ledger row that Daniel approves and pays by hand. No emails are sent.
 var RF_BUDGET_CENTS = 250000, RF_REFEREE_CENTS = 500, RF_REFERRER_CENTS = 500, RF_PER_REFERRER = 25, RF_SOCIAL_CENTS = 100, RF_SOCIAL_MAX = 5;
@@ -556,6 +566,7 @@ function wrapReferral(inner, cfg) {
     const pass = () => inner.fetch.call(inner, req, env, ctx);
     if (!env.REFDB) return pass();
     rfSetProv(env);
+    const rewardsOff = rfRewardsOff(env);
     const url = new URL(req.url), p = url.pathname, m = req.method;
     let served = null;
     try {
@@ -571,6 +582,7 @@ function wrapReferral(inner, cfg) {
         return new Response(null, { status: 204 });
       }
       if (p === "/signup/rf/paypal" && m === "POST") {
+        if (rewardsOff) return rfRewardsPaused(req);
         const email = await rfWhoami(inner, req, env, ctx, cfg);
         const f = await rfReadForm(req);
         const back = cfg.cardPath || "/app/";
@@ -580,6 +592,7 @@ function wrapReferral(inner, cfg) {
         return new Response(null, { status: 303, headers: { location: back + (back.includes("?") ? "&" : "?") + "rf=" + (r.ok ? "paypal" : "paypal_error"), "set-cookie": rfCk("rf_msg", r.ok ? rfW("Saved. Rewards will be paid by PayPal after DRV Staffing approves them.", "Saved. Rewards will be emailed to you after DRV Staffing approves them.") : r.error, 1).replace(/Max-Age=\d+/, "Max-Age=120"), "cache-control": "no-store" } });
       }
       if (p === "/signup/rf/share" && m === "POST") {
+        if (rewardsOff) return rfRewardsPaused(req);
         const email = await rfWhoami(inner, req, env, ctx, cfg);
         const f = await rfReadForm(req);
         const back = cfg.cardPath || "/app/";
@@ -588,8 +601,9 @@ function wrapReferral(inner, cfg) {
         if (/json/.test(req.headers.get("accept") || "")) return rfJson(r, r.ok ? 200 : 400);
         return new Response(null, { status: 303, headers: { location: back + (back.includes("?") ? "&" : "?") + "rf=" + (r.ok ? "shared" : "share_error"), "set-cookie": rfCk("rf_msg", r.ok ? "Thanks! Your post link is in for review." : r.error, 1).replace(/Max-Age=\d+/, "Max-Age=120"), "cache-control": "no-store" } });
       }
-      if (p === "/signup/rf/card.js") return new Response(RF_CARD_JS, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
+      if (p === "/signup/rf/card.js") return new Response(rewardsOff ? "/* rewards hidden (REWARDS_OFF) */" : RF_CARD_JS, { headers: { "content-type": "text/javascript; charset=utf-8", "cache-control": "public, max-age=300" } });
       if (p === "/signup/rf/card" && m === "GET") { // card markup for apps that render client-side (added after the page has loaded)
+        if (rewardsOff) return new Response("", { status: 204, headers: { "cache-control": "no-store" } });
         const email = await rfWhoami(inner, req, env, ctx, cfg); if (!email) return new Response("", { status: 204 });
         if (cfg.onCardView) { try { await cfg.onCardView(env, req, ctx, email); } catch (e) { console.error("rf onCardView", e && e.message); } }
         const msg = rfCookie(req, "rf_msg") || "";
@@ -615,7 +629,7 @@ function wrapReferral(inner, cfg) {
           if (row && st && st.referral_open) {
             rfGa(req, ctx, cfg, "referral_link_view", { signup_source: arm });
             if (arm === "referral") h.append("set-cookie", rfCk("rf_ref", row.code, 30));
-            rw = rw.on('form[action="/signup/join"]', { element(e) { e.before(rfBannerHtml(cfg, arm), { html: true }); e.prepend(`<input type="hidden" name="ref" value="${rfEsc(row.code)}">`, { html: true }); } });
+            rw = rw.on('form[action="/signup/join"]', { element(e) { if (!rewardsOff) e.before(rfBannerHtml(cfg, arm), { html: true }); e.prepend(`<input type="hidden" name="ref" value="${rfEsc(row.code)}">`, { html: true }); } });
           }
         }
         return rw.transform(new Response(res.body, { status: res.status, statusText: res.statusText, headers: h }));
@@ -639,7 +653,7 @@ function wrapReferral(inner, cfg) {
         if (refCode) cookies.push("rf_ref=; Path=/; Max-Age=0; Secure; SameSite=Lax; HttpOnly");
         let out = rfWithCookies(res, cookies);
         if (test) { const h = new Headers(out.headers); h.set("x-referral-result", JSON.stringify(rec || {})); out = new Response(out.body, { status: out.status, headers: h }); }
-        if (cfg.cardOnSuccessPage && res.status === 200) {
+        if (!rewardsOff && cfg.cardOnSuccessPage && res.status === 200) {
           const d = await rfCardData(env, cfg, String(f.email || "").trim().toLowerCase(), url.origin);
           const html = rfCardHtml(cfg, d, ""); if (html) { const h = new Headers(out.headers); h.delete("content-length"); out = new HTMLRewriter().on("main", { element(e) { e.after(html, { html: true }); } }).transform(new Response(out.body, { status: out.status, headers: h })); }
         }
@@ -661,6 +675,7 @@ function wrapReferral(inner, cfg) {
       if (cfg.cardPassthrough && cfg.cardRe && cfg.cardRe.test(p) && m !== "GET") return fetch(req); // routed only for the card: everything else goes to the app untouched
       // Logged-in pages: add the Refer and earn card.
       if (m === "GET" && cfg.cardRe && cfg.cardRe.test(p)) {
+        if (rewardsOff) return cfg.cardPassthrough ? await fetch(req) : await pass(); // rewards hidden: page served untouched
         const res = served = cfg.cardPassthrough ? await fetch(req) : await pass();
         if (cfg.cardViaScript) {
           if (res.status !== 200 || !/text\/html/.test(res.headers.get("content-type") || "") || !req.headers.get("cookie")) return res;

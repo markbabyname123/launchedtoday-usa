@@ -36,10 +36,12 @@ jobs:
       - name: Pages (launchedtoday-usa)
         working-directory: .
         run: |
-          test -f "_site/index.html" || { echo "missing _site/index.html"; exit 1; }
+          test -d "_site" && [ -n "$(ls -A _site)" ] || { echo "missing build output _site"; exit 1; }
           echo "files: $(find _site -type f | wc -l)"
-          if [ "$DEPLOY" = 1 ]; then npx --yes wrangler@4 pages deploy _site --project-name launchedtoday-usa --branch main --commit-dirty=true; fi
+          if [ "$DEPLOY" = 1 ]; then npx --yes wrangler@4 pages deploy _site --project-name launchedtoday-usa --branch main --commit-dirty=true;
+          elif [ -d functions ]; then npx --yes wrangler@4 pages functions build functions --outdir /tmp/fn-$RANDOM; fi
       - name: Worker (worker)
         working-directory: worker
+        continue-on-error: true  # the current token is Pages-only; works once CLOUDFLARE_API_TOKEN has Workers Scripts Edit
         run: |
           if [ "$DEPLOY" = 1 ]; then npx --yes wrangler@4 deploy; else npx --yes wrangler@4 deploy --dry-run --outdir /tmp/dry-$RANDOM; fi

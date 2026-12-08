@@ -107,6 +107,8 @@ async function rfRecordSignup(env, req, ctx, cfg, { email, source, refCode, test
 }
 // First real use by a referred user: reserve $15 atomically against the $2,500 budget and the referrer's 25 cap, in one transaction.
 async function rfMarkUsed(env, req, ctx, cfg, email, evidence, test) {
+  // Rewards paused: no new reward rows (first use of a referred or offer sign-up) while REWARDS_OFF is on (Dec 8, 2026). The referral stays "awaiting_use", so it can be credited later if rewards return.
+  if (rfRewardsOff(env)) return null;
   const db = env.REFDB; await rfEnsure(db); email = String(email || "").toLowerCase();
   const r = await db.prepare("SELECT * FROM rf_referrals WHERE site=? AND referee_email=? AND status='awaiting_use'").bind(cfg.site, email).first();
   if (!r) return null;
@@ -133,6 +135,8 @@ async function rfMarkUsed(env, req, ctx, cfg, email, evidence, test) {
   return after && after.status;
 }
 async function rfSubmitShare(env, req, ctx, cfg, email, postUrl, test) {
+  // Rewards paused: no new reward rows (post-link share reward) while REWARDS_OFF is on (Dec 8, 2026).
+  if (rfRewardsOff(env)) return { ok: false, error: "Rewards are paused." };
   const db = env.REFDB; await rfEnsure(db);
   let u; try { u = new URL(String(postUrl || "").trim()); } catch { return { ok: false, error: "Paste the full link to your post (starting with https://)." }; }
   if (u.protocol !== "https:" || !RF_SOCIAL_HOSTS.test(u.hostname) || u.pathname.length < 2) return { ok: false, error: "Only public posts on LinkedIn, X (Twitter) or Facebook count. Paste the link to the post itself." };

@@ -64,7 +64,7 @@ const SEC_HEADERS = { "x-content-type-options": "nosniff", "referrer-policy": "s
 function withFunnelCsp(r) {
   const csp = r.headers.get("content-security-policy"); if (!csp) return r;
   const h = new Headers(r.headers);
-  h.set("content-security-policy", csp.replace("default-src 'none';", "default-src 'none'; script-src 'self'; connect-src https://www.google-analytics.com;"));
+  h.set("content-security-policy", csp.replace("default-src 'none';", "default-src 'none'; script-src 'self'; connect-src https://www.google-analytics.com https://api2.amplitude.com;"));
   return new Response(r.body, { status: r.status, headers: h });
 }
 function withSec(res) { const h = new Headers(res.headers); for (const [k, v] of Object.entries(SEC_HEADERS)) h.set(k, v); return new Response(res.body, { status: res.status, headers: h }); }
@@ -313,7 +313,7 @@ const __siteDefault = {
     }
     if (url.pathname === "/signup" || url.pathname === "/signup/" || url.pathname === "/signup/join") {
       const r = await handleSignupRoute(request, url, {
-        extraHead: '<script src="/assets/funnel.js" defer></script>',
+        extraHead: '<script src="/assets/funnel.js" defer></script><script src="/assets/amplitude.js" defer></script>',
         store: d1Store(env.DB), brand: "LaunchedToday USA", accent: "#1d4ed8", fallback: "/register/", afterSignup: "/app/",
         blurb: "You were invited to use LaunchedToday USA with the Pro plan and the Investor Database, free. No card is needed.",
         freeBlurb: "Create a free account to save searches and track new US startups. Your free account includes the daily list of new US startups by email. Email and password only, no card.",
@@ -474,7 +474,7 @@ function setPasswordHtml({ error, email, token, signedOut }) {
   }
   return accountShellPage({
     title: "Set your password",
-    extraHead: '<script src="/assets/funnel.js" defer></script>',
+    extraHead: '<script src="/assets/funnel.js" defer></script><script src="/assets/amplitude.js" defer></script>',
     body: `<h1>Set your password</h1><p>Your free account is ready${email ? " for " + escHtml(email) : ""}. Choose a password (at least 10 characters) to finish signing up. The daily list is already included.</p>${err}<form id="f" method="post" action="/signup/password">${token ? `<input type="hidden" name="t" value="${escHtml(token)}">` : ""}<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="10" required><button type="submit">Save password and continue</button></form><p class="small"><a href="/app/">Skip for now</a> — you can set a password later.</p>`
   });
 }

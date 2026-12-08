@@ -21,8 +21,19 @@ STRIPE_PRICE_INV_CONTACTS_MONTHLY = "price_1UjL5qA4lfLJgzXhhN6j7ve8"
 STRIPE_INV_MODE = "live"
 STRIPE_LIVE_PRICE_INV_SEARCH_MONTHLY = "price_1UjMg7A4lfLJgzXhzLjdptFv"
 STRIPE_LIVE_PRICE_INV_CONTACTS_MONTHLY = "price_1UjMg9A4lfLJgzXhkgMkDH6I"
+STRIPE_FD_MODE = "live"
+STRIPE_LIVE_PRICE_PLUS_MONTHLY = "price_1UjnKrA4lfLJgzXh8bNLKjkR"
+STRIPE_LIVE_PRICE_PLUS_ANNUAL = "price_1UjnKsA4lfLJgzXh2NglETFq"
+STRIPE_LIVE_PRICE_PRO_MONTHLY = "price_1UjnKtA4lfLJgzXhlwOu1ZD6"
+STRIPE_LIVE_PRICE_PRO_ANNUAL = "price_1UjnKuA4lfLJgzXhiIq8XhXP"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "launchedtoday-usa"
 database_id = "bcf851e1-8fef-4d8e-b4ba-04b7ce34ad28"
+
+# Referral layer D1 (restored Dec 7, 2026 after a deploy dropped it)
+[[d1_databases]]
+binding = "REFDB"
+database_name = "saas-referrals"
+database_id = "d9076414-9052-4415-980f-f1f1a885b5c5"

@@ -150,6 +150,7 @@ GA_TAG = (
     f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>'
     f"<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA_MEASUREMENT_ID}');</script>"
     '<script src="/assets/funnel.js" defer></script>'
+    '<script src="/assets/amplitude.js" defer></script>'
 )
 
 CSS = """

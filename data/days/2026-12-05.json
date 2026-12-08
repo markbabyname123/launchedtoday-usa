@@ -10,7 +10,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "Post-quantum secure boot for the ESP32 and Pico 2",
-   "points": 92,
+   "points": 96,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -18,6 +18,24 @@
    "url": "https://news.ycombinator.com/item?id=50772972",
    "usa": false,
    "website": "https://github.com/microtun/microtun-boot"
+  },
+  {
+   "city": "",
+   "date": "2026-12-05",
+   "description": "Hi HackerNews, I&#x27;m the author of gvx. I created gvx to execute Linux containers on macOS, Windows, Linux, and Android inside a unprivileged process. It runs gVisor&#x27;s Sentry application kernel in userspace. It supports standard OCI containers, dind, and local k3s clusters, and provides a docker cli-style standalone CLI (rungvx), an embeddable Go library, and a desktop GUI for macOS and…",
+   "email": "",
+   "id": "hn-50774390",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "GVX",
+   "points": 70,
+   "source": "hn",
+   "state": "",
+   "tagline": "Unprivileged Linux Containers via gVisor (macOS, Windows, Android)",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50774390",
+   "usa": false,
+   "website": "https://github.com/gfire-sigs/gvx"
   },
   {
    "city": "",
@@ -106,23 +124,6 @@
    "url": "https://foundrlist.com/product/agentcenter",
    "usa": false,
    "website": "https://agentcenter.sh/"
-  },
-  {
-   "city": "",
-   "date": "2026-12-05",
-   "description": "Zara is the online store and shopping app of the Zara fashion brand, developed by Industria de Diseño Textil, S.A. (Inditex). It is for shoppers buying clothing and accessories. The app lets you browse Zara collections for Woman, Man, and Kids, and shop new collections and fashion campaigns. Beyond the permanent collections, it also carries special releases, a beauty category, and lingerie.…",
-   "email": "",
-   "id": "foundrlist-zara",
-   "industry": "E-Commerce",
-   "kind": "FoundrList",
-   "name": "Zara",
-   "source": "foundrlist",
-   "state": "",
-   "tagline": "Shop Zara fashion for Woman, Man and Kids",
-   "type": "launch",
-   "url": "https://foundrlist.com/product/zara",
-   "usa": false,
-   "website": "https://zara.com/"
   },
   {
    "city": "",

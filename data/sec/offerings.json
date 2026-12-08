@@ -3030,12 +3030,6 @@
     "2026-03-20"
    ]
   ],
-  "1940590": [
-   [
-    "withdrawn",
-    "2025-12-02"
-   ]
-  ],
   "1940832": [
    [
     "progress",
@@ -5872,12 +5866,6 @@
     "2026-06-03"
    ]
   ],
-  "2082542": [
-   [
-    "priced",
-    "2025-12-02"
-   ]
-  ],
   "2082729": [
    [
     "withdrawn",
@@ -6063,10 +6051,6 @@
    ]
   ],
   "2084274": [
-   [
-    "progress",
-    "2025-12-02"
-   ],
    [
     "progress",
     "2026-06-10"
@@ -19672,54 +19656,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
    "website": ""
   },
-  "0001213900-25-116978": {
-   "acc": "0001213900-25-116978",
-   "cik": "1990251",
-   "city": "Hong Kong",
-   "country": "China",
-   "date": "2025-12-02",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "F-1",
-   "industry": "Services-Prepackaged Software",
-   "juris": "",
-   "kind": "ipo",
-   "name": "Wellchange Holdings Co Ltd",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "7372",
-   "state": "",
-   "tickers": [
-    "WCT"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1990251/000121390025116978/0001213900-25-116978-index.htm",
-   "website": ""
-  },
-  "0001213900-25-117268": {
-   "acc": "0001213900-25-117268",
-   "cik": "1141284",
-   "city": "Fremont",
-   "country": "",
-   "date": "2025-12-02",
-   "exchanges": [
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Communications Equipment, NEC",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Actelis Networks INC",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3669",
-   "state": "CA",
-   "tickers": [
-    "ASNS"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1141284/000121390025117268/0001213900-25-117268-index.htm",
-   "website": ""
-  },
   "0001213900-25-117845": {
    "acc": "0001213900-25-117845",
    "cik": "2077709",
@@ -31191,30 +31127,6 @@
    "target": 19998.0,
    "url": "https://www.sec.gov/Archives/edgar/data/1474232/000147423226000013/0001474232-26-000013-index.htm",
    "website": "https://innovega.io/"
-  },
-  "0001477932-25-008717": {
-   "acc": "0001477932-25-008717",
-   "cik": "1775194",
-   "city": "Tampa",
-   "country": "",
-   "date": "2025-12-02",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Finance Services",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Upexi, INC.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "6199",
-   "state": "FL",
-   "tickers": [
-    "UPXI"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1775194/000147793225008717/0001477932-25-008717-index.htm",
-   "website": ""
   },
   "0001477932-25-008787": {
    "acc": "0001477932-25-008787",
@@ -46293,26 +46205,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1827698/000182769826000001/0001827698-26-000001-index.htm",
    "website": "https://solarroadways.com"
   },
-  "0001829126-25-009598": {
-   "acc": "0001829126-25-009598",
-   "cik": "2087717",
-   "city": "Minhang District, Shanghai",
-   "country": "China",
-   "date": "2025-12-02",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Mammon Omicron Acquisition Corp",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2087717/000182912625009598/0001829126-25-009598-index.htm",
-   "website": ""
-  },
   "0001829126-25-009965": {
    "acc": "0001829126-25-009965",
    "cik": "1979414",
@@ -54607,34 +54499,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2095537/000209553725000001/0002095537-25-000001-index.htm",
    "website": "https://www.gogoipo.com"
   },
-  "0002095539-25-000001": {
-   "acc": "0002095539-25-000001",
-   "assets": 19184.05,
-   "cash": 0.0,
-   "cik": "2095539",
-   "city": "Nashville",
-   "date": "2025-12-02",
-   "deadline": "2026-04-30",
-   "debt": 9238.23,
-   "employees": 3.0,
-   "form": "C",
-   "inc": "2018-07-19",
-   "juris": "TN",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 50000.0,
-   "name": "The Lakeside Group LLC",
-   "net_income": -10240.54,
-   "portal": "Wefunder Portal LLC",
-   "price": 1.0,
-   "revenue": 141881.0,
-   "revenue_prior": 69558.57,
-   "sec": "Preferred Stock",
-   "state": "TN",
-   "target": 40000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2095539/000209553925000001/0002095539-25-000001-index.htm",
-   "website": "https://hometeamnash.com"
-  },
   "0002095549-26-000002": {
    "acc": "0002095549-26-000002",
    "assets": 5086281.0,
@@ -54662,34 +54526,6 @@
    "target": 19999.65,
    "url": "https://www.sec.gov/Archives/edgar/data/2095549/000209554926000002/0002095549-26-000002-index.htm",
    "website": "https://www.arctic7.com/"
-  },
-  "0002095665-25-000001": {
-   "acc": "0002095665-25-000001",
-   "assets": 22497480.0,
-   "cash": 421664.0,
-   "cik": "2095665",
-   "city": "Irving",
-   "date": "2025-12-02",
-   "deadline": "2026-03-30",
-   "debt": 10485245.0,
-   "employees": 320.0,
-   "form": "C",
-   "inc": "2017-07-19",
-   "juris": "NV",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 2000000.0,
-   "name": "151 Coffee LLC",
-   "net_income": -1264025.0,
-   "portal": "Jumpstart Micro, Inc. d/b/a Issuance Express",
-   "price": 1.0,
-   "revenue": 13931915.0,
-   "revenue_prior": 11612946.0,
-   "sec": "Class B Non-Voting Shares",
-   "state": "TX",
-   "target": 25000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2095665/000209566525000001/0002095665-25-000001-index.htm",
-   "website": "151coffee.com"
   },
   "0002095665-26-000005": {
    "acc": "0002095665-26-000005",
@@ -55075,34 +54911,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2097984/000209798425000001/0002097984-25-000001-index.htm",
    "website": "https://Swayzeapp.com"
-  },
-  "0002098002-25-000001": {
-   "acc": "0002098002-25-000001",
-   "assets": 0.0,
-   "cash": 0.0,
-   "cik": "2098002",
-   "city": "New York",
-   "date": "2025-12-02",
-   "deadline": "2026-04-30",
-   "debt": 0,
-   "employees": 6.0,
-   "form": "C",
-   "inc": "2025-02-19",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 5000000.0,
-   "name": "Oner Network, Inc.",
-   "net_income": -248.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 1.0,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Simple Agreement for Future Equity (SAFE)",
-   "state": "NY",
-   "target": 50000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2098002/000209800225000001/0002098002-25-000001-index.htm",
-   "website": "https://oner.network"
   },
   "0002098002-26-000003": {
    "acc": "0002098002-26-000003",
@@ -68146,5 +67954,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-07"
+ "updated": "2026-12-08"
 }

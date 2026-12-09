@@ -805,10 +805,6 @@
   "1589150": [
    [
     "qualified",
-    "2025-12-03"
-   ],
-   [
-    "qualified",
     "2026-01-12"
    ]
   ],
@@ -2512,12 +2508,6 @@
     "2026-05-06"
    ]
   ],
-  "1877184": [
-   [
-    "priced",
-    "2025-12-03"
-   ]
-  ],
   "1878261": [
    [
     "progress",
@@ -3360,12 +3350,6 @@
     "2025-12-10"
    ]
   ],
-  "1976443": [
-   [
-    "withdrawn",
-    "2025-12-03"
-   ]
-  ],
   "1977837": [
    [
     "withdrawn",
@@ -3441,10 +3425,6 @@
    ]
   ],
   "1983146": [
-   [
-    "qualified",
-    "2025-12-03"
-   ],
    [
     "qualified",
     "2026-02-09"
@@ -5246,12 +5226,6 @@
     "2026-10-22"
    ]
   ],
-  "2069604": [
-   [
-    "priced",
-    "2025-12-03"
-   ]
-  ],
   "2069669": [
    [
     "progress",
@@ -5836,12 +5810,6 @@
     "2026-12-02"
    ]
   ],
-  "2081909": [
-   [
-    "priced",
-    "2025-12-03"
-   ]
-  ],
   "2082119": [
    [
     "priced",
@@ -6118,12 +6086,6 @@
    [
     "priced",
     "2026-02-05"
-   ]
-  ],
-  "2085408": [
-   [
-    "priced",
-    "2025-12-03"
    ]
   ],
   "2085470": [
@@ -19656,58 +19618,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
    "website": ""
   },
-  "0001213900-25-117845": {
-   "acc": "0001213900-25-117845",
-   "cik": "2077709",
-   "city": "Denver",
-   "country": "",
-   "date": "2025-12-03",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Services-Prepackaged Software",
-   "juris": "CO",
-   "kind": "ipo",
-   "name": "Rank One Computing Corp",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "7372",
-   "state": "CO",
-   "tickers": [
-    "ROC"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2077709/000121390025117845/0001213900-25-117845-index.htm",
-   "website": ""
-  },
-  "0001213900-25-117906": {
-   "acc": "0001213900-25-117906",
-   "cik": "2093484",
-   "city": "New York",
-   "country": "",
-   "date": "2025-12-03",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Muzero Acquisition Corp",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "NY",
-   "tickers": [
-    "MUZE",
-    "MUZEU",
-    "MUZEW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2093484/000121390025117906/0001213900-25-117906-index.htm",
-   "website": ""
-  },
   "0001213900-25-118735": {
    "acc": "0001213900-25-118735",
    "cik": "2086545",
@@ -31761,108 +31671,6 @@
    "tier": "Tier 2",
    "url": "https://www.sec.gov/Archives/edgar/data/1697831/000147793226007150/0001477932-26-007150-index.htm"
   },
-  "0001493152-25-025819": {
-   "acc": "0001493152-25-025819",
-   "cik": "1847345",
-   "city": "Estero",
-   "country": "",
-   "date": "2025-12-03",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Aspire-Lakewood Holdings, Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "FL",
-   "tickers": [
-    "ASBP",
-    "ASBPW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1847345/000149315225025819/0001493152-25-025819-index.htm",
-   "website": ""
-  },
-  "0001493152-25-025837": {
-   "acc": "0001493152-25-025837",
-   "cik": "2098669",
-   "city": "Boca Raton",
-   "country": "",
-   "date": "2025-12-03",
-   "exchanges": [
-    "NYSE",
-    "NYSE",
-    "NYSE"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "United Acquisition Corp. I",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "FL",
-   "tickers": [
-    "UAC",
-    "UAC-UN",
-    "UAC-WT"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2098669/000149315225025837/0001493152-25-025837-index.htm",
-   "website": ""
-  },
-  "0001493152-25-025925": {
-   "acc": "0001493152-25-025925",
-   "cik": "2059702",
-   "city": "Hong Kong",
-   "country": "China",
-   "date": "2025-12-03",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Services-Advertising Agencies",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Mediaon Group INC.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "7311",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2059702/000149315225025925/0001493152-25-025925-index.htm",
-   "website": ""
-  },
-  "0001493152-25-026017": {
-   "acc": "0001493152-25-026017",
-   "cik": "2099093",
-   "city": "Zephyr Cove",
-   "country": "",
-   "date": "2025-12-03",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "Hennessy Capital Investment Corp. VIII",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "NV",
-   "tickers": [
-    "HCIC",
-    "HCICR",
-    "HCICU"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2099093/000149315225026017/0001493152-25-026017-index.htm",
-   "website": ""
-  },
   "0001493152-25-026046": {
    "acc": "0001493152-25-026046",
    "cik": "1460702",
@@ -41761,34 +41569,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026077513/0001628280-26-077513-index.htm",
    "website": ""
   },
-  "0001640334-25-002246": {
-   "acc": "0001640334-25-002246",
-   "assets": 1845105.0,
-   "cash": 1839565.0,
-   "cik": "2098209",
-   "city": "Indianapolis",
-   "date": "2025-12-03",
-   "deadline": "2026-12-03",
-   "debt": 2310734.0,
-   "employees": 0.0,
-   "form": "C",
-   "inc": "2024-06-14",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 4999998.52,
-   "name": "Carnyx Therapeutics, Ltd",
-   "net_income": -547219.0,
-   "portal": "Equifund Crowd Funding Portal Inc.",
-   "price": 1.87,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Common Stock",
-   "state": "IN",
-   "target": 19999.65,
-   "url": "https://www.sec.gov/Archives/edgar/data/2098209/000164033425002246/0001640334-25-002246-index.htm",
-   "website": "https://www.carnyxtx.com"
-  },
   "0001640334-25-002367": {
    "acc": "0001640334-25-002367",
    "cik": "1506929",
@@ -47620,34 +47400,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1872421/000187242126000011/0001872421-26-000011-index.htm",
    "website": "https://www.globalaircylinderwheels.com/"
   },
-  "0001872856-25-000047": {
-   "acc": "0001872856-25-000047",
-   "assets": 0.0,
-   "cash": 0.0,
-   "cik": "2091245",
-   "city": "Miami",
-   "date": "2025-12-03",
-   "deadline": "2026-12-02",
-   "debt": 0,
-   "employees": 3.0,
-   "form": "C",
-   "inc": "2025-05-08",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 4999999.5,
-   "name": "United States Tungsten, LLC",
-   "net_income": 0.0,
-   "portal": "Dealmaker Securities LLC",
-   "price": 2.25,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Class B Units",
-   "state": "FL",
-   "target": 4999.5,
-   "url": "https://www.sec.gov/Archives/edgar/data/2091245/000187285625000047/0001872856-25-000047-index.htm",
-   "website": "www.unitedstatestungsten.com"
-  },
   "0001872856-25-000054": {
    "acc": "0001872856-25-000054",
    "assets": 706000.0,
@@ -52642,34 +52394,6 @@
    "target": 9999.2,
    "url": "https://www.sec.gov/Archives/edgar/data/2069656/000206965626000002/0002069656-26-000002-index.htm",
    "website": "https://www.valleywellnesstreatment.com/"
-  },
-  "0002069898-25-000003": {
-   "acc": "0002069898-25-000003",
-   "assets": 304562.0,
-   "cash": 130792.0,
-   "cik": "2069898",
-   "city": "Hanford",
-   "date": "2025-12-03",
-   "deadline": "2026-03-03",
-   "debt": 3416887.0,
-   "employees": 3.0,
-   "form": "C",
-   "inc": "2023-05-04",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 1234999.08,
-   "name": "My Diabetes Health, Inc.",
-   "net_income": -1754639.0,
-   "portal": "StartEngine Primary, LLC",
-   "price": 0.93,
-   "revenue": 1284953.0,
-   "revenue_prior": 673567.0,
-   "sec": "Series A Preferred Stock",
-   "state": "CA",
-   "target": 19999.65,
-   "url": "https://www.sec.gov/Archives/edgar/data/2069898/000206989825000003/0002069898-25-000003-index.htm",
-   "website": "www.mydiabetestutor.com"
   },
   "0002070024-26-000022": {
    "acc": "0002070024-26-000022",
@@ -67954,5 +67678,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-08"
+ "updated": "2026-12-09"
 }

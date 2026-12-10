@@ -550,12 +550,6 @@
     "2026-09-03"
    ]
   ],
-  "1493137": [
-   [
-    "withdrawn",
-    "2025-12-04"
-   ]
-  ],
   "1495648": [
    [
     "qualified",
@@ -1673,10 +1667,6 @@
   "1784440": [
    [
     "qualified",
-    "2025-12-04"
-   ],
-   [
-    "qualified",
     "2026-07-09"
    ]
   ],
@@ -1808,12 +1798,6 @@
    [
     "qualified",
     "2025-12-16"
-   ]
-  ],
-  "1804011": [
-   [
-    "qualified",
-    "2025-12-04"
    ]
   ],
   "1804181": [
@@ -2218,12 +2202,6 @@
    [
     "progress",
     "2025-12-16"
-   ]
-  ],
-  "1844342": [
-   [
-    "progress",
-    "2025-12-04"
    ]
   ],
   "1845509": [
@@ -5302,12 +5280,6 @@
     "2026-11-23"
    ]
   ],
-  "2070954": [
-   [
-    "priced",
-    "2025-12-04"
-   ]
-  ],
   "2071246": [
    [
     "progress",
@@ -5458,12 +5430,6 @@
     "2026-11-18"
    ]
   ],
-  "2074878": [
-   [
-    "priced",
-    "2025-12-04"
-   ]
-  ],
   "2074973": [
    [
     "priced",
@@ -5554,12 +5520,6 @@
    [
     "priced",
     "2026-10-06"
-   ]
-  ],
-  "2076739": [
-   [
-    "priced",
-    "2025-12-04"
    ]
   ],
   "2076975": [
@@ -5844,12 +5804,6 @@
    [
     "progress",
     "2026-09-02"
-   ]
-  ],
-  "2082844": [
-   [
-    "priced",
-    "2025-12-04"
    ]
   ],
   "2082847": [
@@ -6186,16 +6140,6 @@
    [
     "withdrawn",
     "2026-04-02"
-   ]
-  ],
-  "2087277": [
-   [
-    "withdrawn",
-    "2025-12-04"
-   ],
-   [
-    "qualified",
-    "2025-12-04"
    ]
   ],
   "2087361": [
@@ -30033,30 +29977,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1419208/000141920826000005/0001419208-26-000005-index.htm",
    "website": "https://www.clearpower.energy"
   },
-  "0001437749-25-036933": {
-   "acc": "0001437749-25-036933",
-   "cik": "948708",
-   "city": "Pittsburgh",
-   "country": "",
-   "date": "2025-12-04",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Services-Prepackaged Software",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Smith Micro Software, INC.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "7372",
-   "state": "PA",
-   "tickers": [
-    "SMSI"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/948708/000143774925036933/0001437749-25-036933-index.htm",
-   "website": ""
-  },
   "0001437749-25-037057": {
    "acc": "0001437749-25-037057",
    "cik": "2099103",
@@ -31038,34 +30958,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1474232/000147423226000013/0001474232-26-000013-index.htm",
    "website": "https://innovega.io/"
   },
-  "0001477932-25-008787": {
-   "acc": "0001477932-25-008787",
-   "cik": "2085485",
-   "city": "Houston",
-   "country": "",
-   "date": "2025-12-04",
-   "exchanges": [
-    "NYSE",
-    "NYSE",
-    "NYSE"
-   ],
-   "form": "S-1",
-   "industry": "Services-Computer Programming, Data Processing, Etc.",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "APEX Tech Acquisition Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "7370",
-   "state": "TX",
-   "tickers": [
-    "TRAD",
-    "TRAD-RI",
-    "TRAD-UN"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2085485/000147793225008787/0001477932-25-008787-index.htm",
-   "website": ""
-  },
   "0001477932-25-009097": {
    "acc": "0001477932-25-009097",
    "cik": "2076561",
@@ -31670,80 +31562,6 @@
    "state": "FL",
    "tier": "Tier 2",
    "url": "https://www.sec.gov/Archives/edgar/data/1697831/000147793226007150/0001477932-26-007150-index.htm"
-  },
-  "0001493152-25-026046": {
-   "acc": "0001493152-25-026046",
-   "cik": "1460702",
-   "city": "El Segundo",
-   "country": "",
-   "date": "2025-12-04",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Finance Services",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "FF EAI Robotics Ecosystem Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "6199",
-   "state": "CA",
-   "tickers": [
-    "FFR"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1460702/000149315225026046/0001493152-25-026046-index.htm",
-   "website": ""
-  },
-  "0001493152-25-026199": {
-   "acc": "0001493152-25-026199",
-   "cik": "1429764",
-   "city": "Bowie",
-   "country": "",
-   "date": "2025-12-04",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "Blink Charging Co.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3690",
-   "state": "MD",
-   "tickers": [
-    "BLNK"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1429764/000149315225026199/0001493152-25-026199-index.htm",
-   "website": ""
-  },
-  "0001493152-25-026209": {
-   "acc": "0001493152-25-026209",
-   "cik": "1959994",
-   "city": "Cootamundra",
-   "country": "Australia",
-   "date": "2025-12-04",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "F-1",
-   "industry": "Fats & Oils",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Australian Oilseeds Holdings Ltd",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2070",
-   "state": "",
-   "tickers": [
-    "COOT",
-    "COOTW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1959994/000149315225026209/0001493152-25-026209-index.htm",
-   "website": ""
   },
   "0001493152-25-026347": {
    "acc": "0001493152-25-026347",
@@ -52283,34 +52101,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2065224/000206522426000001/0002065224-26-000001-index.htm",
    "website": "https://snazzybeverages.com/"
   },
-  "0002065462-25-000001": {
-   "acc": "0002065462-25-000001",
-   "assets": 6766000.0,
-   "cash": 1592000.0,
-   "cik": "2065462",
-   "city": "Houston",
-   "date": "2025-12-04",
-   "deadline": "2026-03-31",
-   "debt": 1310000.0,
-   "employees": 45.0,
-   "form": "C",
-   "inc": "2021-03-03",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 5000000.0,
-   "name": "Ace Green Recycling, Inc.",
-   "net_income": -38980000.0,
-   "portal": "PicMii Crowdfunding LLC",
-   "price": 200.0,
-   "revenue": 25445000.0,
-   "revenue_prior": 24133000.0,
-   "sec": "Common Stock",
-   "state": "TX",
-   "target": 10000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2065462/000206546225000001/0002065462-25-000001-index.htm",
-   "website": "https://www.acegreenrecycling.com/"
-  },
   "0002067041-26-000001": {
    "acc": "0002067041-26-000001",
    "assets": 305294.0,
@@ -54831,34 +54621,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2098143/000209814326000001/0002098143-26-000001-index.htm",
    "website": "https://www.autismoptimism-il.com"
-  },
-  "0002098236-25-000001": {
-   "acc": "0002098236-25-000001",
-   "assets": 75.0,
-   "cash": 75.0,
-   "cik": "2098236",
-   "city": "Apopka",
-   "date": "2025-12-04",
-   "deadline": "2026-05-31",
-   "debt": 0,
-   "employees": 3.0,
-   "form": "C",
-   "inc": "2020-01-10",
-   "juris": "FL",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 1500000.0,
-   "name": "Triple Double Crown, LLC",
-   "net_income": 0.0,
-   "portal": "WeVidIt, Inc.",
-   "price": 1.0,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Revenue Participation Rights",
-   "state": "FL",
-   "target": 100000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2098236/000209823625000001/0002098236-25-000001-index.htm",
-   "website": "N/A"
   },
   "0002098450-26-000001": {
    "acc": "0002098450-26-000001",
@@ -67678,5 +67440,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-09"
+ "updated": "2026-12-10"
 }

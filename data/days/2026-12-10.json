@@ -1,0 +1,24 @@
+{
+ "date": "2026-12-10",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-10",
+   "description": "an introduction to magical technology known as ultra-wideband(uwb).",
+   "email": "",
+   "id": "hn-50833907",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Ultra-wideband pt. 1",
+   "points": 43,
+   "source": "hn",
+   "state": "",
+   "tagline": "how it works",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50833907",
+   "usa": false,
+   "website": "https://awill.co/uwb-pt1"
+  }
+ ],
+ "formd_published": false
+}

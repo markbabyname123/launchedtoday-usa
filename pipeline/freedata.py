@@ -96,9 +96,12 @@ def filter_box(table_id, noun_one, noun_many, selects=(), search_ph="Search", am
 FILTER_JS = '<script src="/assets/datafilter.js?v=1" defer></script>'
 
 
+PUBLIC_DOMAIN_LICENSE_URL = "https://creativecommons.org/publicdomain/mark/1.0/"
+
+
 def dataset_ld(path, name, desc, source_name, source_url, license_text, date_modified=None):
     d = {"@type": "Dataset", "name": name, "description": desc, "url": SITE_URL + path,
-         "isAccessibleForFree": True, "license": license_text,
+         "isAccessibleForFree": True, "license": PUBLIC_DOMAIN_LICENSE_URL,  # URL per Google Dataset spec
          "creator": {"@type": "Organization", "name": source_name, "url": source_url},
          "isBasedOn": source_url}
     if date_modified:

@@ -323,8 +323,9 @@ const __siteDefault = {
       });
       if (r) return withSec(withFunnelCsp(r));
     }
-    if (request.method === "GET" && COPY_PAGES.has(url.pathname) && !url.hostname.endsWith("workers.dev")) { // free forever: no trial wording; primary call to action is the free sign-up page
+    if ((request.method === "GET" || request.method === "HEAD") && COPY_PAGES.has(url.pathname) && !url.hostname.endsWith("workers.dev")) { // free forever: no trial wording; primary call to action is the free sign-up page
       const page = await fetch(request);
+      if (request.method === "HEAD") return page; // HEAD has no body to rewrite: return the origin's status and headers (it used to fall through to the 404 below)
       const ct = page.headers.get("content-type") || "";
       if (!page.ok || !/html|javascript/.test(ct)) return page;
       let txt = await page.text();

@@ -1,0 +1,4 @@
+# Company detail pages that already earn Google clicks. build publishes these even when they fall outside the
+# newest-first cut (pipeline/registry_pages.py). A pin only works while the filing is still in latest.json (about 14 days).
+tixnexus-ltd-co-20268478723        # 16 clicks, 107 impressions (Search Console, Nov 25 to Dec 9, 2026)
+surprising-supply-llc-ct-3560472   # 3 clicks, 10 impressions

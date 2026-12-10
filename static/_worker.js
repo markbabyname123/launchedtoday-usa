@@ -6,6 +6,17 @@ const HUB = "https://site-alerts-hub.daniel-c52.workers.dev";
 const SITE_KEY = "launchedtoday-usa";
 const API = "https://launchedtoday-usa-api.daniel-c52.workers.dev";
 
+// 4) A New Companies detail page that has aged out of the build (the site publishes the newest filings only, to stay
+//    under the Pages 20,000-file limit) is sent with a 301 to its state hub instead of a hard 404.
+const COMPANY_STATE_HUBS = { fl: "florida", ny: "new-york", co: "colorado", ct: "connecticut", pa: "pennsylvania", or: "oregon" };
+function agedOutCompanyRedirect(url) {
+  const m = /^\/new-companies\/company\/([^/]+)\/?$/.exec(url.pathname);
+  if (!m) return null;
+  const parts = m[1].split("-"); // slug = <name>-<state>-<registry id>
+  const hub = COMPANY_STATE_HUBS[parts.length >= 3 ? parts[parts.length - 2] : ""];
+  return "https://launchedtodayusa.com/new-companies/" + (hub ? hub + "/" : "");
+}
+
 async function forward(request, url, destBase) {
   const headers = new Headers();
   for (const h of ["content-type", "origin", "referer", "sec-fetch-site", "accept", "accept-language", "cookie", "authorization", "x-api-key", "stripe-signature"]) {
@@ -48,6 +59,10 @@ export default {
       return new Response(JSON.stringify({ error: "The accounts service is temporarily unavailable." }), { status: 503, headers: { "content-type": "application/json; charset=utf-8" } });
     }
     const page = await env.ASSETS.fetch(request);
+    if (page.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
+      const dest = agedOutCompanyRedirect(url);
+      if (dest) return new Response(null, { status: 301, headers: { location: dest, "cache-control": "public, max-age=3600" } });
+    }
     const ct = page.headers.get("content-type") || "";
     if (request.method === "GET" && /text\/html/i.test(ct)) {
       return new HTMLRewriter()

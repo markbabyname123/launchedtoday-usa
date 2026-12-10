@@ -11,8 +11,15 @@ from registries import ALERTS_CTA, load_new_companies
 from deals import load_deals
 
 # Keep individual indexable pages bounded so the Pages file cap stays healthy.
-MAX_COMPANY_DETAIL = int(os.environ.get("MAX_NEW_COMPANY_PAGES", "4000"))
+# Cloudflare Pages allows at most 20,000 files per deployment. The cap below is only an upper bound: the
+# page count is also limited by SITE_FILE_CEILING (see _detail_budget), so the deploy can never go over.
+MAX_COMPANY_DETAIL = int(os.environ.get("MAX_NEW_COMPANY_PAGES", "9300"))
 MAX_DEAL_DETAIL = int(os.environ.get("MAX_DEAL_PAGES", "800"))
+# Total files we allow in _site/ (Pages limit 20,000; pipeline/check.py fails the run above 19,500).
+SITE_FILE_CEILING = int(os.environ.get("SITE_FILE_CEILING", "18500"))
+# Room kept for files written after the company detail pages: registry hubs (about 120 today), deal pages
+# (about 12 today, bounded by MAX_DEAL_DETAIL), the sitemap and root files.
+OTHER_FILES_RESERVE = int(os.environ.get("SITE_FILE_RESERVE", "600"))
 
 TYPE_SLUGS = {
     "LLC": "llc",
@@ -158,6 +165,30 @@ def _org(r):
     return org
 
 
+PINNED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "new-companies", "pinned.txt")
+
+
+def _load_pinned():
+    """Slugs that already earn Google traffic. They are published ahead of the newest-first cut, as long as the
+    filing is still in data/new-companies/latest.json. One slug per line; # starts a comment."""
+    try:
+        with open(PINNED_PATH, encoding="utf-8") as f:
+            return [ln.split("#")[0].strip() for ln in f if ln.split("#")[0].strip()]
+    except OSError:
+        return []
+
+
+def _detail_budget(site):
+    """How many company detail pages fit under SITE_FILE_CEILING, newest filings first.
+
+    files already written + free-data pages still to be written + a reserve for the registry hubs, deal pages and
+    sitemap. If other sections grow, the oldest company pages are trimmed first so the deploy never fails
+    on the Pages file limit."""
+    pending_freedata = len(getattr(site, "fd_specs", None) or [])
+    room = SITE_FILE_CEILING - site.files - pending_freedata - OTHER_FILES_RESERVE
+    return max(0, min(MAX_COMPANY_DETAIL, room)), room
+
+
 def add_registry_pages(site):
     data = load_new_companies()
     deals = load_deals()
@@ -172,8 +203,17 @@ def add_registry_pages(site):
 
     indexable = [r for r in records if is_indexable_company(r)]
     indexable.sort(key=lambda r: (r["filing_date"], r["name"]), reverse=True)
-    detail = indexable[:MAX_COMPANY_DETAIL]
+    budget, room = _detail_budget(site)
+    pinned = set(_load_pinned())
+    pins = [r for r in indexable if r["slug"] in pinned][:budget]
+    detail = pins + [r for r in indexable if r["slug"] not in pinned][:max(0, budget - len(pins))]
+    detail.sort(key=lambda r: (r["filing_date"], r["name"]), reverse=True)
     detail_ids = {r["id"] for r in detail}
+    print(f"Registry company pages: {len(indexable)} indexable, cap {MAX_COMPANY_DETAIL}, file room {room} "
+          f"(ceiling {SITE_FILE_CEILING}, {site.files} files written so far, {len(getattr(site, 'fd_specs', None) or [])} free-data pages pending) "
+          f"-> publishing {len(detail)}")
+    if len(detail) < min(MAX_COMPANY_DETAIL, len(indexable)):
+        print(f"NOTE: file ceiling trimmed company pages to {len(detail)} (cap {MAX_COMPANY_DETAIL}); oldest filings dropped first")
 
     _write_new_companies_hubs(site, data, records, detail_ids, matches)
     extras = _title_extras(detail)

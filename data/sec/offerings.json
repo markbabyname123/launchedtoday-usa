@@ -144,12 +144,6 @@
     "2026-04-28"
    ]
   ],
-  "1140215": [
-   [
-    "priced",
-    "2025-12-05"
-   ]
-  ],
   "1141284": [
    [
     "priced",
@@ -3231,10 +3225,6 @@
   "1966710": [
    [
     "progress",
-    "2025-12-05"
-   ],
-   [
-    "progress",
     "2026-01-28"
    ],
    [
@@ -4780,12 +4770,6 @@
     "2025-12-18"
    ]
   ],
-  "2050934": [
-   [
-    "progress",
-    "2025-12-05"
-   ]
-  ],
   "2051820": [
    [
     "withdrawn",
@@ -5056,12 +5040,6 @@
     "2026-06-22"
    ]
   ],
-  "2065492": [
-   [
-    "withdrawn",
-    "2025-12-05"
-   ]
-  ],
   "2065636": [
    [
     "priced",
@@ -5255,10 +5233,6 @@
    ]
   ],
   "2070943": [
-   [
-    "progress",
-    "2025-12-05"
-   ],
    [
     "progress",
     "2026-01-12"
@@ -5864,12 +5838,6 @@
     "2025-12-22"
    ]
   ],
-  "2083185": [
-   [
-    "progress",
-    "2025-12-05"
-   ]
-  ],
   "2083196": [
    [
     "qualified",
@@ -5916,12 +5884,6 @@
    [
     "withdrawn",
     "2026-08-21"
-   ]
-  ],
-  "2083689": [
-   [
-    "priced",
-    "2025-12-05"
    ]
   ],
   "2083706": [
@@ -5988,12 +5950,6 @@
    [
     "progress",
     "2026-01-29"
-   ]
-  ],
-  "2084563": [
-   [
-    "priced",
-    "2025-12-05"
    ]
   ],
   "2084578": [
@@ -6458,12 +6414,6 @@
    [
     "progress",
     "2026-01-29"
-   ]
-  ],
-  "2092151": [
-   [
-    "progress",
-    "2025-12-05"
    ]
   ],
   "2092170": [
@@ -10537,57 +10487,6 @@
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2095898/000109991026000317/0001099910-26-000317-index.htm",
    "website": ""
-  },
-  "0001104659-25-118702": {
-   "acc": "0001104659-25-118702",
-   "cik": "1813783",
-   "city": "Boisbriand",
-   "country": "Canada (Federal Level)",
-   "date": "2025-12-05",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "F-1",
-   "industry": "Ship & Boat Building & Repairing",
-   "juris": "A8",
-   "kind": "ipo",
-   "name": "Vision Marine Technologies Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3730",
-   "state": "",
-   "tickers": [
-    "VMAR"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1813783/000110465925118702/0001104659-25-118702-index.htm",
-   "website": ""
-  },
-  "0001104659-25-118932": {
-   "acc": "0001104659-25-118932",
-   "assets": 28519000.0,
-   "audited": "Audited",
-   "auditor": "KPMG LLP. The above information is as of and for the six months ended June 30, 2",
-   "cash": 7241000.0,
-   "cik": "1803986",
-   "city": "Washington",
-   "date": "2025-12-05",
-   "debt": 0.0,
-   "employees": 0,
-   "form": "1-A",
-   "inc": "2020",
-   "industry": "Other",
-   "juris": "DE",
-   "kind": "rega",
-   "max": 75000000.0,
-   "name": "Fundrise Balanced eREIT II, LLC",
-   "net_income": -891000.0,
-   "price": 11.12,
-   "revenue": 0.0,
-   "sec": "Equity (common or preferred stock)",
-   "sic": "6798",
-   "state": "DC",
-   "tier": "Tier 2",
-   "url": "https://www.sec.gov/Archives/edgar/data/1803986/000110465925118932/0001104659-25-118932-index.htm"
   },
   "0001104659-25-121217": {
    "acc": "0001104659-25-121217",
@@ -15479,30 +15378,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2166322/000118518526005793/0001185185-26-005793-index.htm",
    "website": ""
   },
-  "0001193125-25-309828": {
-   "acc": "0001193125-25-309828",
-   "cik": "2034012",
-   "city": "Stamford",
-   "country": "",
-   "date": "2025-12-05",
-   "exchanges": [
-    "NYSE"
-   ],
-   "form": "S-1",
-   "industry": "Commodity Contracts Brokers & Dealers",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Grayscale Sui Staking ETF",
-   "ptype": "fund",
-   "reporting": false,
-   "sic": "6221",
-   "state": "CT",
-   "tickers": [
-    "GSUI"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2034012/000119312525309828/0001193125-25-309828-index.htm",
-   "website": ""
-  },
   "0001193125-25-312729": {
    "acc": "0001193125-25-312729",
    "cik": "2052568",
@@ -19560,86 +19435,6 @@
     "ILLUW"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
-   "website": ""
-  },
-  "0001213900-25-118735": {
-   "acc": "0001213900-25-118735",
-   "cik": "2086545",
-   "city": "Philadelphia",
-   "country": "",
-   "date": "2025-12-05",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Art Technology Acquisition Corp.",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "PA",
-   "tickers": [
-    "ARTC",
-    "ARTCU",
-    "ARTCW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2086545/000121390025118735/0001213900-25-118735-index.htm",
-   "website": ""
-  },
-  "0001213900-25-118817": {
-   "acc": "0001213900-25-118817",
-   "cik": "1870404",
-   "city": "South San Francisco",
-   "country": "",
-   "date": "2025-12-05",
-   "exchanges": [
-    "OTC",
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Biological Products, (No Diagnostic Substances)",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Cero Therapeutics Holdings, INC.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2836",
-   "state": "CA",
-   "tickers": [
-    "CERO",
-    "CEROW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1870404/000121390025118817/0001213900-25-118817-index.htm",
-   "website": ""
-  },
-  "0001213900-25-118825": {
-   "acc": "0001213900-25-118825",
-   "cik": "1907223",
-   "city": "Omaha",
-   "country": "",
-   "date": "2025-12-05",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Biological Products, (No Diagnostic Substances)",
-   "juris": "",
-   "kind": "ipo",
-   "name": "Greenland Mines Ltd",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2836",
-   "state": "NE",
-   "tickers": [
-    "GRML",
-    "GRMLW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1907223/000121390025118825/0001213900-25-118825-index.htm",
    "website": ""
   },
   "0001213900-25-118896": {
@@ -29666,33 +29461,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1875091/000121390026126046/0001213900-26-126046-index.htm",
    "website": ""
   },
-  "0001214659-25-017648": {
-   "acc": "0001214659-25-017648",
-   "assets": 4000.0,
-   "audited": "Audited",
-   "auditor": "Assurance Dimensions",
-   "cash": 2000.0,
-   "cik": "2088188",
-   "city": "Scottsdale",
-   "date": "2025-12-05",
-   "debt": 33000.0,
-   "employees": 3.0,
-   "form": "1-A",
-   "inc": "2025",
-   "industry": "Other",
-   "juris": "NV",
-   "kind": "rega",
-   "max": 175000000.0,
-   "name": "Quantum Space Fund,LLC",
-   "net_income": -31000.0,
-   "price": 50.0,
-   "revenue": 0.0,
-   "sec": "Equity (common or preferred stock)",
-   "sic": "7000",
-   "state": "AZ",
-   "tier": "Tier 2",
-   "url": "https://www.sec.gov/Archives/edgar/data/2088188/000121465925017648/0001214659-25-017648-index.htm"
-  },
   "0001214659-25-018074": {
    "acc": "0001214659-25-018074",
    "cik": "1349706",
@@ -31562,58 +31330,6 @@
    "state": "FL",
    "tier": "Tier 2",
    "url": "https://www.sec.gov/Archives/edgar/data/1697831/000147793226007150/0001477932-26-007150-index.htm"
-  },
-  "0001493152-25-026347": {
-   "acc": "0001493152-25-026347",
-   "cik": "2082847",
-   "city": "Greenwich",
-   "country": "",
-   "date": "2025-12-05",
-   "exchanges": [
-    "NYSE",
-    "NYSE",
-    "NYSE"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Blue Water Acquisition Corp. IV",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "CT",
-   "tickers": [
-    "BWIV",
-    "BWIV-UN",
-    "BWIV-WT"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2082847/000149315225026347/0001493152-25-026347-index.htm",
-   "website": ""
-  },
-  "0001493152-25-026443": {
-   "acc": "0001493152-25-026443",
-   "cik": "1858685",
-   "city": "Woburn",
-   "country": "",
-   "date": "2025-12-05",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Biofrontera Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "MA",
-   "tickers": [
-    "BFRI"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1858685/000149315225026443/0001493152-25-026443-index.htm",
-   "website": ""
   },
   "0001493152-25-026481": {
    "acc": "0001493152-25-026481",
@@ -45356,33 +45072,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1815192/000181519226000008/0001815192-26-000008-index.htm",
    "website": "https://www.tapville.com"
   },
-  "0001815395-25-000003": {
-   "acc": "0001815395-25-000003",
-   "assets": 14664572.0,
-   "audited": "Audited",
-   "auditor": "Taxulo LLC",
-   "cash": 208635.0,
-   "cik": "1815395",
-   "city": "San Francisco",
-   "date": "2025-12-05",
-   "debt": 5246955.0,
-   "employees": 0,
-   "form": "1-A",
-   "inc": "2018",
-   "industry": "Other",
-   "juris": "DE",
-   "kind": "rega",
-   "max": 5566655.1,
-   "name": "Ark7 Properties LLC",
-   "net_income": -299628.0,
-   "price": 57.1531,
-   "revenue": 785481.0,
-   "sec": "Equity (common or preferred stock)",
-   "sic": "6510",
-   "state": "CA",
-   "tier": "Tier 2",
-   "url": "https://www.sec.gov/Archives/edgar/data/1815395/000181539525000003/0001815395-25-000003-index.htm"
-  },
   "0001818452-26-000003": {
    "acc": "0001818452-26-000003",
    "assets": 4530025.0,
@@ -49093,34 +48782,6 @@
    "target": 10006.66,
    "url": "https://www.sec.gov/Archives/edgar/data/1838432/000187285626000370/0001872856-26-000370-index.htm",
    "website": "www.atombeamtech.com"
-  },
-  "0001877066-25-000003": {
-   "acc": "0001877066-25-000003",
-   "assets": 63393269.0,
-   "cash": 25800341.0,
-   "cik": "1877066",
-   "city": "Boston",
-   "date": "2025-12-05",
-   "deadline": "2026-04-30",
-   "debt": 17177008.0,
-   "employees": 0.0,
-   "form": "C",
-   "inc": "2021-07-16",
-   "juris": "MD",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 5000000.0,
-   "name": "Groma NAV REIT, Inc.",
-   "net_income": -1216654.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 1.04,
-   "revenue": 1627008.0,
-   "revenue_prior": 860841.0,
-   "sec": "Common Stock",
-   "state": "MA",
-   "target": 50000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/1877066/000187706625000003/0001877066-25-000003-index.htm",
-   "website": "https://groma.com/"
   },
   "0001878972-26-000003": {
    "acc": "0001878972-26-000003",
@@ -54481,34 +54142,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2098003/000209800325000001/0002098003-25-000001-index.htm",
    "website": "https://afterschoolhq.com"
-  },
-  "0002098004-25-000001": {
-   "acc": "0002098004-25-000001",
-   "assets": 0.0,
-   "cash": 0.0,
-   "cik": "2098004",
-   "city": "Palatine",
-   "date": "2025-12-05",
-   "deadline": "2026-04-30",
-   "debt": 2650.0,
-   "employees": 2.0,
-   "form": "C",
-   "inc": "2024-11-12",
-   "juris": "IL",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 1100000.0,
-   "name": "Shieldwise, Inc.",
-   "net_income": -2650.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 1.0,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Simple Agreement for Future Equity (SAFE)",
-   "state": "IL",
-   "target": 50000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2098004/000209800425000001/0002098004-25-000001-index.htm",
-   "website": "https://shieldwise.co"
   },
   "0002098004-26-000003": {
    "acc": "0002098004-26-000003",
@@ -67440,5 +67073,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-10"
+ "updated": "2026-12-11"
 }

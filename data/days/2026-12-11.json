@@ -1,0 +1,23 @@
+{
+ "date": "2026-12-11",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-11",
+   "description": "One browser login for the factory parts catalogs you license. Open oeds.me/login, sign in once, and each licensed catalog opens as its own tab with nothing to install. Catalogs start at $25 a month on a fixed term, no auto-renewal.",
+   "email": "",
+   "id": "ystartups-oeds",
+   "industry": "Other",
+   "kind": "YStartUps",
+   "name": "OEDS",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "One browser login for the factory parts catalogs you license",
+   "type": "launch",
+   "url": "https://ystartups.com/products/oeds",
+   "usa": false,
+   "website": ""
+  }
+ ],
+ "formd_published": false
+}

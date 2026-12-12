@@ -1,0 +1,42 @@
+{
+ "date": "2026-12-12",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-12",
+   "description": "Hi HN! I built this because I had an old 2013 iPad mini 2 stuck on iOS 12.5.7 that still had a great Retina screen. The blog post walks through the open-source web version (Glance — Preact compiled down to ~127 KB ES5 with Safari 12-safe CSS so it runs 24&#x2F;7 on 1 GB RAM without reloading tabs). It&#x27;s designed as a PWA so works full screen by &quot;Adding to home screen&quot; from Safari.…",
+   "email": "",
+   "id": "hn-50863119",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Turning an old iPad into an always-on wall dashboard",
+   "points": 14,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50863119",
+   "usa": false,
+   "website": "https://hzqtc.github.io/2026/11/turn-an-old-ipad-into-a-wall-dashboard-with-glance.html"
+  },
+  {
+   "city": "",
+   "date": "2026-12-12",
+   "description": "",
+   "email": "",
+   "id": "hn-50864434",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Building a Peer to Peer \"Internet\"",
+   "points": 10,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50864434",
+   "usa": false,
+   "website": "https://github.com/plainprince/pwb"
+  }
+ ],
+ "formd_published": false
+}

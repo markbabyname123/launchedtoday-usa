@@ -10,7 +10,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "I found a dead Microsoft URL on a $3 shirt and registered it",
-   "points": 546,
+   "points": 552,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -369,7 +369,7 @@
   {
    "city": "",
    "date": "2026-12-07",
-   "description": "Curated free and open source AI tools for indie makers.",
+   "description": "OpenFree is a curated directory of high-quality free and open source AI tools for indie makers — search, categories, tags, and reviewed submissions so useful OSS AI is easier to find.",
    "email": "",
    "id": "foundrlist-openfree",
    "industry": "AI",
@@ -381,7 +381,7 @@
    "type": "launch",
    "url": "https://foundrlist.com/product/openfree",
    "usa": false,
-   "website": ""
+   "website": "https://openfree.tools/"
   },
   {
    "city": "",
@@ -1219,7 +1219,7 @@
   {
    "city": "",
    "date": "2026-12-07",
-   "description": "Free US landscaping and DIY material calculators",
+   "description": "HomeYardMath offers free US material and cost calculators for homeowners, landscapers, and contractors. Estimate exact cubic yards, tonnage, and bag counts for gravel, mulch, topsoil, concrete, pavers, sod, paint, and more — plus compare bagged vs. bulk delivery costs. 100% free, no account needed.",
    "email": "",
    "id": "foundrlist-homeyardmath",
    "industry": "Family & Home",
@@ -1231,7 +1231,7 @@
    "type": "launch",
    "url": "https://foundrlist.com/product/homeyardmath",
    "usa": false,
-   "website": ""
+   "website": "https://homeyardmath.com/gravel-stone/pea-gravel-calculator"
   },
   {
    "city": "",
@@ -1304,7 +1304,7 @@
   {
    "city": "",
    "date": "2026-12-07",
-   "description": "Your private journal safespace",
+   "description": "Quiet Hours is a private daily reflection journal for iPhone and Android. A calm daily prompt helps you reflect, and you can add photo and video moments, voice memos, and mood tracking with weekly story recaps. There's a daily tarot pull from a 78-card deck, a map of your memories, and a Quote of the Day widget, with thoughtful gratitude prompts woven through. It works fully offline, collects no…",
    "email": "",
    "id": "foundrlist-quiethours",
    "industry": "Health & Wellness",
@@ -1316,7 +1316,7 @@
    "type": "launch",
    "url": "https://foundrlist.com/product/quiethours",
    "usa": false,
-   "website": ""
+   "website": "https://quiethours.lovable.app/"
   },
   {
    "city": "",

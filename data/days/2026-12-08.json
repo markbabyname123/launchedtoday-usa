@@ -28,7 +28,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "Minimail",
-   "points": 54,
+   "points": 58,
    "source": "hn",
    "state": "",
    "tagline": "A Gmail client for multiple accounts and AI agents",
@@ -36,6 +36,24 @@
    "url": "https://news.ycombinator.com/item?id=50807502",
    "usa": false,
    "website": "https://github.com/riseandignite/minimail"
+  },
+  {
+   "city": "",
+   "date": "2026-12-08",
+   "description": "Since the popular proofreading apps are moving to the cloud, turning into keyloggers, and getting more expensive, I decided to build my own on-device alternative. I trained a 2B LLM based on Qwen3.5 for context-aware grammar and spell checking, and it works surprisingly well ! I&#x27;ll write a blog post about it soon. The app is written in Rust with libadwaita (underrated design system imo) to…",
+   "email": "",
+   "id": "hn-50807740",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Trained a 2B LLM for multilingual grammar checking",
+   "points": 22,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50807740",
+   "usa": false,
+   "website": "https://github.com/arnaudsm/Relecture"
   },
   {
    "city": "",
@@ -90,24 +108,6 @@
    "url": "https://news.ycombinator.com/item?id=50812062",
    "usa": false,
    "website": "https://yikes.sh"
-  },
-  {
-   "city": "",
-   "date": "2026-12-08",
-   "description": "Since the popular proofreading apps are moving to the cloud, turning into keyloggers, and getting more expensive, I decided to build my own on-device alternative. I trained a 2B LLM based on Qwen3.5 for context-aware grammar and spell checking, and it works surprisingly well ! I&#x27;ll write a blog post about it soon. The app is written in Rust with libadwaita (underrated design system imo) to…",
-   "email": "",
-   "id": "hn-50807740",
-   "industry": "Product launch",
-   "kind": "Show HN",
-   "name": "Trained a 2B LLM for multilingual grammar checking",
-   "points": 10,
-   "source": "hn",
-   "state": "",
-   "tagline": "",
-   "type": "launch",
-   "url": "https://news.ycombinator.com/item?id=50807740",
-   "usa": false,
-   "website": "https://github.com/arnaudsm/Relecture"
   },
   {
    "city": "",

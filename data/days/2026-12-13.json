@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-13",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-13",
+   "description": "",
+   "email": "",
+   "id": "hn-50885345",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Just Dashboard",
+   "points": 23,
+   "source": "hn",
+   "state": "",
+   "tagline": "a self-hosted control panel for a single Linux server",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50885345",
+   "usa": false,
+   "website": "https://github.com/JustDashboard/Just-Dashboard"
+  },
+  {
+   "city": "",
+   "date": "2026-12-13",
+   "description": "",
+   "email": "",
+   "id": "hn-50884028",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "A robot that physically operate an iPhone",
+   "points": 18,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50884028",
+   "usa": false,
+   "website": "https://github.com/physiclaw/PhysiClaw"
+  },
+  {
+   "city": "",
+   "date": "2026-12-13",
+   "description": "",
+   "email": "",
+   "id": "hn-50877124",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Technomachina",
+   "points": 13,
+   "source": "hn",
+   "state": "",
+   "tagline": "A techno music generator running in the browser",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50877124",
+   "usa": false,
+   "website": "https://technomachina.surge.sh/"
+  }
+ ],
+ "formd_published": false
+}

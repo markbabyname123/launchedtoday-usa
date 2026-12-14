@@ -3921,10 +3921,6 @@
   "2015697": [
    [
     "qualified",
-    "2025-12-08"
-   ],
-   [
-    "qualified",
     "2026-02-09"
    ],
    [
@@ -5482,12 +5478,6 @@
    [
     "progress",
     "2026-09-17"
-   ]
-  ],
-  "2076148": [
-   [
-    "qualified",
-    "2025-12-08"
    ]
   ],
   "2076561": [
@@ -9243,10 +9233,6 @@
   "794998": [
    [
     "qualified",
-    "2025-12-08"
-   ],
-   [
-    "qualified",
     "2025-12-19"
    ]
   ],
@@ -9947,30 +9933,6 @@
     "NNUP"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/888981/000107997326001368/0001079973-26-001368-index.htm",
-   "website": ""
-  },
-  "0001096906-25-001987": {
-   "acc": "0001096906-25-001987",
-   "cik": "1755101",
-   "city": "Santa Barbara",
-   "country": "",
-   "date": "2025-12-08",
-   "exchanges": [
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Retail-Auto & Home Supply Stores",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "APPlife Digital Solutions Inc",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "5531",
-   "state": "CA",
-   "tickers": [
-    "ALDS"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1755101/000109690625001987/0001096906-25-001987-index.htm",
    "website": ""
   },
   "0001096906-25-002059": {
@@ -19435,74 +19397,6 @@
     "ILLUW"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
-   "website": ""
-  },
-  "0001213900-25-118896": {
-   "acc": "0001213900-25-118896",
-   "cik": "2099656",
-   "city": "Boston",
-   "country": "",
-   "date": "2025-12-08",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Helix Acquisition Corp. III",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "MA",
-   "tickers": [
-    "HLXC"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2099656/000121390025118896/0001213900-25-118896-index.htm",
-   "website": ""
-  },
-  "0001213900-25-118913": {
-   "acc": "0001213900-25-118913",
-   "cik": "2081737",
-   "city": "George Town",
-   "country": "Cayman Islands",
-   "date": "2025-12-08",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Services-Prepackaged Software",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "CyberScope Web3 Security Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "7372",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2081737/000121390025118913/0001213900-25-118913-index.htm",
-   "website": ""
-  },
-  "0001213900-25-119290": {
-   "acc": "0001213900-25-119290",
-   "cik": "2039273",
-   "city": "Ontario",
-   "country": "Canada (Federal Level)",
-   "date": "2025-12-08",
-   "exchanges": [
-    "NYSE"
-   ],
-   "form": "S-1",
-   "industry": "Metal Mining",
-   "juris": "A1",
-   "kind": "ipo",
-   "name": "Jaguar Uranium Corp.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "1000",
-   "state": "",
-   "tickers": [
-    "JAGU"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2039273/000121390025119290/0001213900-25-119290-index.htm",
    "website": ""
   },
   "0001213900-25-119325": {
@@ -29745,30 +29639,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1419208/000141920826000005/0001419208-26-000005-index.htm",
    "website": "https://www.clearpower.energy"
   },
-  "0001437749-25-037057": {
-   "acc": "0001437749-25-037057",
-   "cik": "2099103",
-   "city": "San Francisco",
-   "country": "",
-   "date": "2025-12-08",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Commodity Contracts Brokers & Dealers",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "iShares Staked Ethereum Trust ETF",
-   "ptype": "fund",
-   "reporting": false,
-   "sic": "6221",
-   "state": "CA",
-   "tickers": [
-    "ETHB"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2099103/000143774925037057/0001437749-25-037057-index.htm",
-   "website": ""
-  },
   "0001437749-25-037757": {
    "acc": "0001437749-25-037757",
    "cik": "832489",
@@ -31330,104 +31200,6 @@
    "state": "FL",
    "tier": "Tier 2",
    "url": "https://www.sec.gov/Archives/edgar/data/1697831/000147793226007150/0001477932-26-007150-index.htm"
-  },
-  "0001493152-25-026481": {
-   "acc": "0001493152-25-026481",
-   "cik": "2099232",
-   "city": "San Francisco",
-   "country": "",
-   "date": "2025-12-08",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Future Money Acquisition Corp",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "CA",
-   "tickers": [
-    "FMAC",
-    "FMACR",
-    "FMACU"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2099232/000149315225026481/0001493152-25-026481-index.htm",
-   "website": ""
-  },
-  "0001493152-25-026495": {
-   "acc": "0001493152-25-026495",
-   "assets": 110543.0,
-   "cash": 100170.0,
-   "cik": "2070943",
-   "city": "Rockville",
-   "date": "2025-12-08",
-   "deadline": "2026-04-30",
-   "debt": 432852.0,
-   "employees": 14.0,
-   "form": "C",
-   "inc": "2025-02-04",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 4300000.0,
-   "name": "UgenticAI, Inc.",
-   "net_income": -322309.0,
-   "portal": "Jumpstart Micro, Inc dba Issuance Express",
-   "price": 0.1,
-   "revenue": 67294.0,
-   "revenue_prior": 0.0,
-   "sec": "Common Stock",
-   "state": "MD",
-   "target": 10000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2070943/000149315225026495/0001493152-25-026495-index.htm",
-   "website": "www.ugenticai.com"
-  },
-  "0001493152-25-026522": {
-   "acc": "0001493152-25-026522",
-   "cik": "2050183",
-   "city": "Singapore",
-   "country": "Singapore",
-   "date": "2025-12-08",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Services-Offices & Clinics of  Doctors of  Medicine",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Lyc Healthcare (cayman) LTD",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "8011",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2050183/000149315225026522/0001493152-25-026522-index.htm",
-   "website": ""
-  },
-  "0001493152-25-026667": {
-   "acc": "0001493152-25-026667",
-   "cik": "2087035",
-   "city": "Singapore",
-   "country": "Singapore",
-   "date": "2025-12-08",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "AfterNext Acquisition I Corp.",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "",
-   "tickers": [
-    "AFNX"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2087035/000149315225026667/0001493152-25-026667-index.htm",
-   "website": ""
   },
   "0001493152-25-026734": {
    "acc": "0001493152-25-026734",
@@ -39807,30 +39579,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1611174/000161117425000004/0001611174-25-000004-index.htm",
    "website": "https://www.synovationmedicalgroup.com/"
   },
-  "0001628280-25-055716": {
-   "acc": "0001628280-25-055716",
-   "cik": "1824293",
-   "city": "La Jolla",
-   "country": "",
-   "date": "2025-12-08",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "GRI Bio, Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "CA",
-   "tickers": [
-    "GRI"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1824293/000162828025055716/0001628280-25-055716-index.htm",
-   "website": ""
-  },
   "0001628280-25-055961": {
    "acc": "0001628280-25-055961",
    "cik": "1693736",
@@ -42141,30 +41889,6 @@
    "target": 19998.0,
    "url": "https://www.sec.gov/Archives/edgar/data/1674519/000167451926000013/0001674519-26-000013-index.htm",
    "website": "https://www.olabrewco.com/"
-  },
-  "0001683168-25-008989": {
-   "acc": "0001683168-25-008989",
-   "cik": "1590418",
-   "city": "West Covina",
-   "country": "",
-   "date": "2025-12-08",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Industrial Instruments For Measurement, Display, and Control",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "Focus Universal INC.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3823",
-   "state": "CA",
-   "tickers": [
-    "FCUV"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1590418/000168316825008989/0001683168-25-008989-index.htm",
-   "website": ""
   },
   "0001683168-25-009164": {
    "acc": "0001683168-25-009164",
@@ -51433,34 +51157,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2040505/000204050526000003/0002040505-26-000003-index.htm",
    "website": "https://simplifygenomics.com/"
   },
-  "0002042609-25-000007": {
-   "acc": "0002042609-25-000007",
-   "assets": 738015.0,
-   "cash": 32814.0,
-   "cik": "2042609",
-   "city": "Santa Rosa",
-   "date": "2025-12-08",
-   "deadline": "2026-03-09",
-   "debt": 6234271.0,
-   "employees": 5.0,
-   "form": "C",
-   "inc": "2015-09-17",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 2490574.2,
-   "name": "Eliaz Therapeutics, Inc.",
-   "net_income": -954869.0,
-   "portal": "StartEngine Primary, LLC",
-   "price": 5.56,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Class B Common Stock",
-   "state": "CA",
-   "target": 19999.32,
-   "url": "https://www.sec.gov/Archives/edgar/data/2042609/000204260925000007/0002042609-25-000007-index.htm",
-   "website": "https://www.eliaztherapeutics.com/"
-  },
   "0002046923-26-000002": {
    "acc": "0002046923-26-000002",
    "assets": 2145.0,
@@ -51621,34 +51317,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2054901/000205490126000002/0002054901-26-000002-index.htm",
    "website": "www.redhenapp.com"
-  },
-  "0002056053-25-000004": {
-   "acc": "0002056053-25-000004",
-   "assets": 2066617.0,
-   "cash": 28826.0,
-   "cik": "2056053",
-   "city": "Goshen",
-   "date": "2025-12-08",
-   "deadline": "2026-04-30",
-   "debt": 2708549.0,
-   "employees": 30.0,
-   "form": "C",
-   "inc": "2011-12-02",
-   "juris": "IN",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 999999.0,
-   "name": "Paragon Motorcycles, Inc.",
-   "net_income": -899391.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 33.0,
-   "revenue": 4057702.0,
-   "revenue_prior": 3082031.0,
-   "sec": "Common Stock",
-   "state": "IN",
-   "target": 99990.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2056053/000205605325000004/0002056053-25-000004-index.htm",
-   "website": "https://www.janusmotorcycles.com"
   },
   "0002058306-26-000003": {
    "acc": "0002058306-26-000003",
@@ -53150,34 +52818,6 @@
    "target": 19998.85,
    "url": "https://www.sec.gov/Archives/edgar/data/2091564/000209156426000012/0002091564-26-000012-index.htm",
    "website": "https://www.etherdyne.net/"
-  },
-  "0002091776-25-000001": {
-   "acc": "0002091776-25-000001",
-   "assets": 132.0,
-   "cash": 132.0,
-   "cik": "2091776",
-   "city": "Miami",
-   "date": "2025-12-08",
-   "deadline": "2026-04-30",
-   "debt": 510.0,
-   "employees": 2.0,
-   "form": "C",
-   "inc": "2023-02-15",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 1235000.0,
-   "name": "Karyoo, Inc.",
-   "net_income": -378.0,
-   "portal": "OpenDeal Portal LLC",
-   "price": 1.0,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "SAFE (Simple Agreement for Future Equity)",
-   "state": "FL",
-   "target": 50000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2091776/000209177625000001/0002091776-25-000001-index.htm",
-   "website": "https://karyoo.ai"
   },
   "0002092079-26-000001": {
    "acc": "0002092079-26-000001",
@@ -67073,5 +66713,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-13"
+ "updated": "2026-12-14"
 }

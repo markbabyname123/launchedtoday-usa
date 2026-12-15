@@ -6,8 +6,8 @@ preview_urls = false
 
 [vars]
 # Share-reward panel switch (Dec 8, 2026). "true" (or unset) hides the "Give $5, get $5" card, sign-up reward banner,
-# post-link claim and reward-email endpoints. "false" = rewards ON (enabled Dec 12, 2026 for the Tremendous test; payouts need manual approval).
-REWARDS_OFF = "false"
+# post-link claim and reward-email endpoints. "false" = rewards ON (enabled Dec 12, 2026 for the Tremendous test; payouts need manual approval). Hidden again Dec 14, 2026 at Daniel's request.
+REWARDS_OFF = "true"
 APP_URL = "https://launchedtodayusa.com"
 CONTACT_EMAIL = "daniel@drvstaffing.com"
 STRIPE_MODE = "test"

@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-15",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-15",
+   "description": "OtterAPI — Pay-as-you-go AI API gateway",
+   "email": "",
+   "id": "ystartups-otterapi",
+   "industry": "Other",
+   "kind": "YStartUps",
+   "name": "OtterAPI",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Pay-as-you-go AI API gateway",
+   "type": "launch",
+   "url": "https://ystartups.com/products/otterapi",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-15",
+   "description": "One WhatsApp inbox for the whole team, an AI chatbot that answers in Arabic and English around the clock, bulk campaigns, and a built-in CRM. Runs on your own WhatsApp number.",
+   "email": "",
+   "id": "ystartups-whats360",
+   "industry": "Developer Tools",
+   "kind": "YStartUps",
+   "name": "Whats360",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "WhatsApp shared inbox, AI chatbot and campaigns in one tool",
+   "type": "launch",
+   "url": "https://ystartups.com/products/whats360",
+   "usa": false,
+   "website": ""
+  }
+ ],
+ "formd_published": false
+}

@@ -2,6 +2,2721 @@
  "date": "2026-12-08",
  "entries": [
   {
+   "amount": "50000000",
+   "cik": "2163023",
+   "city": "Philadelphia",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2163023/000216302326000001/0002163023-26-000001-index.htm",
+   "first_sale": "2026-11-23",
+   "id": "formd-0002163023-26-000001",
+   "industry": "Residential",
+   "jurisdiction": "Delaware",
+   "name": "1785 GSBN INVESTOR, LLC",
+   "officers": [
+    {
+     "name": "N/A 1785 GSBN Sponsor, LLC",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Craig Allen Spencer",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Joseph Santo Caruso",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Brian John Collins",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Maxwell Grant Spencer",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Brian Nath",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "215-735-1313",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "27600000",
+   "source": "formd",
+   "state": "PA",
+   "street": "1600 Market Street, Suite 2600",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2163023/000216302326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "19103"
+  },
+  {
+   "amount": "9800000",
+   "cik": "2168774",
+   "city": "Hollywood",
+   "date": "2026-12-08",
+   "entity_type": "Other",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168774/000216877426000001/0002168774-26-000001-index.htm",
+   "first_sale": "2022-07-12",
+   "id": "formd-0002168774-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Florida",
+   "name": "3100 COLLEGE RD HOLDINGS LLLP",
+   "officers": [
+    {
+     "name": "Guy Arie Levintin",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Sharon Abraham Sharaby",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "9549556222",
+   "revenue": "$1 - $1,000,000",
+   "securities": [
+    "Debt"
+   ],
+   "sold": "9800000",
+   "source": "formd",
+   "state": "FL",
+   "street": "2790 Stirling, Ste 10",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168774/000216877426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2022",
+   "zip": "33020"
+  },
+  {
+   "amount": "24500000",
+   "cik": "2168054",
+   "city": "Miami",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168054/000216805426000001/0002168054-26-000001-index.htm",
+   "first_sale": "2026-12-04",
+   "id": "formd-0002168054-26-000001",
+   "industry": "Other Real Estate",
+   "jurisdiction": "Delaware",
+   "name": "AUGUSTA 20.2 ACRES HOLDCO LLC",
+   "officers": [
+    {
+     "name": "Jeronimo Hirschfeld",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "7867770060",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "4000000",
+   "source": "formd",
+   "state": "FL",
+   "street": "1200 Brickell Ave., PH2020",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168054/000216805426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "33131"
+  },
+  {
+   "amount": "10972500",
+   "cik": "2169034",
+   "city": "Dedham",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169034/000216903426000001/0002169034-26-000001-index.htm",
+   "first_sale": "2026-08-31",
+   "id": "formd-0002169034-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Delaware",
+   "name": "Albany Road-Kennebunk Investor LLC",
+   "officers": [
+    {
+     "name": "Christopher Knisley",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "N/A Albany Road-Kennebunk Manager LLC",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "(617) 279-2361",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "10972500",
+   "source": "formd",
+   "state": "MA",
+   "street": "460 Legacy Place, Suite 460",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169034/000216903426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "02026"
+  },
+  {
+   "amount": "5000000",
+   "cik": "2078892",
+   "city": "New York",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2078892/000207889226000003/0002078892-26-000003-index.htm",
+   "first_sale": "2026-11-24",
+   "id": "formd-0002078892-26-000003",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Andel Co-op, Inc.",
+   "officers": [
+    {
+     "name": "Jay Bregman",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "(833) 962 6335",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant"
+   ],
+   "sold": "560000",
+   "source": "formd",
+   "state": "NY",
+   "street": "40 Wall Street, Suite 2834",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2078892/000207889226000003/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "10005"
+  },
+  {
+   "amount": "11000000",
+   "cik": "2134998",
+   "city": "Houston",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2134998/000213499826000001/0002134998-26-000001-index.htm",
+   "first_sale": "2026-12-07",
+   "id": "formd-0002134998-26-000001",
+   "industry": "Oil and Gas",
+   "jurisdiction": "Texas",
+   "name": "Aquaerial III LLC",
+   "officers": [
+    {
+     "name": "Rebecca Cantrell Stehle",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "713-364-4123",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "2350000",
+   "source": "formd",
+   "state": "TX",
+   "street": "3800 Piping Rock Ln",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2134998/000213499826000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "77027"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166482",
+   "city": "Henderson",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166482/000216648226000001/0002166482-26-000001-index.htm",
+   "first_sale": "2026-10-16",
+   "id": "formd-0002166482-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Assembly I, a series of Wefunds LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "434575",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166482/000216648226000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166483",
+   "city": "Henderson",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166483/000216648326000001/0002166483-26-000001-index.htm",
+   "first_sale": "2026-10-16",
+   "id": "formd-0002166483-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Assembly QP I, a series of Wefunds LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "1882716",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166483/000216648326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "1200000",
+   "cik": "2167355",
+   "city": "West Des Moines",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167355/000216735526000001/0002167355-26-000001-index.htm",
+   "first_sale": "2026-11-23",
+   "id": "formd-0002167355-26-000001",
+   "industry": "Investing",
+   "jurisdiction": "Iowa",
+   "name": "Asymmetria Investors IV, LLC - Erie (PS)",
+   "officers": [
+    {
+     "name": "Greg Carstensen",
+     "roles": [
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Chad P. Carstensen",
+     "roles": [
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Asymmetria Capital Partners LLC",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "DJ G. Stewart",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "8446944675",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "960000",
+   "source": "formd",
+   "state": "IA",
+   "street": "1200 Office Plaza Dr.",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167355/000216735526000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "50266"
+  },
+  {
+   "amount": "2000000",
+   "cik": "2167533",
+   "city": "West Des Moines",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167533/000216753326000001/0002167533-26-000001-index.htm",
+   "first_sale": "2026-11-23",
+   "id": "formd-0002167533-26-000001",
+   "industry": "Investing",
+   "jurisdiction": "Iowa",
+   "name": "Asymmetria Investors IV, LLC - Erie Loan (PS)",
+   "officers": [
+    {
+     "name": "Greg Carstensen",
+     "roles": [
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Chad P. Carstensen",
+     "roles": [
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Asymmetria Capital Partners LLC",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "DJ G. Stewart",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "8446944675",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Debt"
+   ],
+   "sold": "1675000",
+   "source": "formd",
+   "state": "IA",
+   "street": "1200 Office Plaza Dr.",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167533/000216753326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "50266"
+  },
+  {
+   "amount": "1250000",
+   "cik": "2020104",
+   "city": "San Jose",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2020104/000202010426000003/0002020104-26-000003-index.htm",
+   "first_sale": "2025-05-27",
+   "id": "formd-0002020104-26-000003",
+   "industry": "Manufacturing",
+   "jurisdiction": "Delaware",
+   "name": "BANIQL CORP.",
+   "officers": [
+    {
+     "name": "Eric Cristian Januar",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Willy Sandi Halim",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Seung Wan Kim",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Yeojin Lee",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Yuriko Ishihara",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "253-880-8636",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired",
+    "Other"
+   ],
+   "sold": "1250000",
+   "source": "formd",
+   "state": "CA",
+   "street": "1151 Ringwood Ct Ste 40",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2020104/000202010426000003/primary_doc.xml",
+   "usa": true,
+   "year": "2023",
+   "zip": "95131"
+  },
+  {
+   "amount": "3000000",
+   "cik": "2168064",
+   "city": "Austin",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168064/000216806426000002/0002168064-26-000002-index.htm",
+   "first_sale": "2026-11-24",
+   "id": "formd-0002168064-26-000002",
+   "industry": "Business Services",
+   "jurisdiction": "Texas",
+   "name": "Budner Performance Group, LLC",
+   "officers": [
+    {
+     "name": "Craig William Budner",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "William Ryan Budner",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "737-214-0844",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Debt",
+    "Option or warrant",
+    "Security to be acquired"
+   ],
+   "sold": "3000000",
+   "source": "formd",
+   "state": "TX",
+   "street": "5900 Balcones Drive, Suite 100",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168064/000216806426000002/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "78731"
+  },
+  {
+   "amount": "2778000",
+   "cik": "2169003",
+   "city": "Vancouver",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169003/000216900326000001/0002169003-26-000001-index.htm",
+   "first_sale": "2026-11-24",
+   "id": "formd-0002169003-26-000001",
+   "industry": "Residential",
+   "jurisdiction": "Delaware",
+   "name": "CC-Mountain View MHC, LLC",
+   "officers": [
+    {
+     "name": "Jonathan J Bond",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Jacob D Bond",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "7146092836",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "2778000",
+   "source": "formd",
+   "state": "WA",
+   "street": "13023 Ne Hwy 99, Suite 7, #764",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169003/000216900326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "98686"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166698",
+   "city": "Henderson",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166698/000216669826000001/0002166698-26-000001-index.htm",
+   "first_sale": "2026-11-11",
+   "id": "formd-0002166698-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Citizens Holdings II, a series of Capitalize Investments LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "166000",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166698/000216669826000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "2350000",
+   "cik": "2168371",
+   "city": "Broomfield",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168371/000216837126000001/0002168371-26-000001-index.htm",
+   "first_sale": "2026-11-23",
+   "id": "formd-0002168371-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Constructured, Inc.",
+   "officers": [
+    {
+     "name": "Gary McBride",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Corey Klaasmeyer",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "303-625-9487",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "2350000",
+   "source": "formd",
+   "state": "CO",
+   "street": "11001 W. 120th Ave., Ste. 400",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168371/000216837126000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "80021"
+  },
+  {
+   "amount": "5000",
+   "cik": "2168981",
+   "city": "Redwood City",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168981/000216898126000001/0002168981-26-000001-index.htm",
+   "first_sale": "2026-11-18",
+   "id": "formd-0002168981-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Deterministic Machines, Inc.",
+   "officers": [
+    {
+     "name": "Xiangpeng Hao",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "412-626-4173",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "5000",
+   "source": "formd",
+   "state": "CA",
+   "street": "101 Maple Street, Apt 3105",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168981/000216898126000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "94063"
+  },
+  {
+   "amount": "30000000",
+   "cik": "2099127",
+   "city": "Dover",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2099127/000118518526005838/0001185185-26-005838-index.htm",
+   "first_sale": "",
+   "id": "formd-0001185185-26-005838",
+   "industry": "Other Banking and Financial Services",
+   "jurisdiction": "Delaware",
+   "name": "EssentaTor Inc.",
+   "officers": [
+    {
+     "name": "Chih-Hao Howard Chang",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "646-579-3213",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "DE",
+   "street": "850 New Burton Road, Suite 201",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2099127/000118518526005838/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "19904"
+  },
+  {
+   "amount": "62750000",
+   "cik": "1964095",
+   "city": "San Diego",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/1964095/000196409526000003/0001964095-26-000003-index.htm",
+   "first_sale": "2026-11-24",
+   "id": "formd-0001964095-26-000003",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Firestorm Labs, Inc.",
+   "officers": [
+    {
+     "name": "Daniel Magy",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Ian Muceus",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Aaron Jacobson",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Mina Faltas",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "7752005490",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant"
+   ],
+   "sold": "8132150",
+   "source": "formd",
+   "state": "CA",
+   "street": "9431 Dowdy Drive",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/1964095/000196409526000003/primary_doc.xml",
+   "usa": true,
+   "year": "2022",
+   "zip": "92126"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166699",
+   "city": "Henderson",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166699/000216669926000001/0002166699-26-000001-index.htm",
+   "first_sale": "2026-12-05",
+   "id": "formd-0002166699-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Foray Bioscience I, a series of Capitalize Investments LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "291500",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166699/000216669926000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "6071429",
+   "cik": "1973111",
+   "city": "San Francisco",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/1973111/000197311126000004/0001973111-26-000004-index.htm",
+   "first_sale": "2026-11-23",
+   "id": "formd-0001973111-26-000004",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Freckle.io, Inc.",
+   "officers": [
+    {
+     "name": "Nathan Alex Merzvinskis",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "415-361-1823",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant"
+   ],
+   "sold": "2473400",
+   "source": "formd",
+   "state": "CA",
+   "street": "1301 Sansome St., Suite 207",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/1973111/000197311126000004/primary_doc.xml",
+   "usa": true,
+   "year": "2023",
+   "zip": "94111"
+  },
+  {
+   "amount": "2500000",
+   "cik": "2168593",
+   "city": "Portland",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168593/000216859326000001/0002168593-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002168593-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Oregon",
+   "name": "GL-Carroll's Creek LLC",
+   "officers": [
+    {
+     "name": "Mark N.R. Desbrow",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "360-461-3437",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "OR",
+   "street": "3462 Ne Sandy Blvd.",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168593/000216859326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "97232"
+  },
+  {
+   "amount": "2400000",
+   "cik": "2168383",
+   "city": "Garden City",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168383/000216838326000001/0002168383-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002168383-26-000001",
+   "industry": "Residential",
+   "jurisdiction": "Kentucky",
+   "name": "Grant MHP LLC",
+   "officers": [
+    {
+     "name": "Cory Harelson",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Celia Truong",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Thomas Ngo",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Stacy Conkey",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Ian Noble",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "208-213-1500",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "ID",
+   "street": "9169 W State St #2000",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168383/000216838326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "83714"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166647",
+   "city": "Henderson",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166647/000216664726000001/0002166647-26-000001-index.htm",
+   "first_sale": "2026-11-11",
+   "id": "formd-0002166647-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Green Mountain Biotech Solutions I, a series of Capitalize Investments LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "15000",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166647/000216664726000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "6500000",
+   "cik": "2168921",
+   "city": "Berwyn",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168921/000216892126000001/0002168921-26-000001-index.htm",
+   "first_sale": "2026-11-12",
+   "id": "formd-0002168921-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Delaware",
+   "name": "HSS PHL 4002 Ridge LLC",
+   "officers": [
+    {
+     "name": "LLC Hearthfire PHL 4002 Ridge GP",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "9724608353",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "475000",
+   "source": "formd",
+   "state": "PA",
+   "street": "850 Cassatt Road, Suite 100",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168921/000216892126000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "19312"
+  },
+  {
+   "amount": "11410000",
+   "cik": "2167948",
+   "city": "Dallas",
+   "date": "2026-12-08",
+   "entity_type": "Limited Partnership",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167948/000216794826000001/0002167948-26-000001-index.htm",
+   "first_sale": "2026-11-24",
+   "id": "formd-0002167948-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Texas",
+   "name": "IC-SB CS III, LP",
+   "officers": [
+    {
+     "name": "Andreas Konrad Bremer",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "N/a Ic-sb Cs III Gp, LLC",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Victoria Ingeborg Leonore Shaneyfelt",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Sandra Bauer",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Michael Koval",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "4696872500",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "5990000",
+   "source": "formd",
+   "state": "TX",
+   "street": "5151 Belt Line Rd, Ste 715",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167948/000216794826000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "75254"
+  },
+  {
+   "amount": "50000",
+   "cik": "2168602",
+   "city": "Cambridge",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168602/000216860226000002/0002168602-26-000002-index.htm",
+   "first_sale": "2026-11-26",
+   "id": "formd-0002168602-26-000002",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Isle Worlds, Inc.",
+   "officers": [
+    {
+     "name": "Anjali Giovanna Nath",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "9177277069",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired"
+   ],
+   "sold": "50000",
+   "source": "formd",
+   "state": "MA",
+   "street": "381 Harvard Street, #21",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168602/000216860226000002/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "02138"
+  },
+  {
+   "amount": "300000",
+   "cik": "2169104",
+   "city": "Great Falls",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169104/000216910426000001/0002169104-26-000001-index.htm",
+   "first_sale": "2026-11-30",
+   "id": "formd-0002169104-26-000001",
+   "industry": "Investing",
+   "jurisdiction": "Montana",
+   "name": "Lautenschlager Strategic Capital, LLC",
+   "officers": [
+    {
+     "name": "James Lautenschlager",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "4068682260",
+   "revenue": "$1 - $1,000,000",
+   "securities": [
+    "Debt"
+   ],
+   "sold": "300000",
+   "source": "formd",
+   "state": "MT",
+   "street": "3901 14th Ave S",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169104/000216910426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "59405"
+  },
+  {
+   "amount": "377744",
+   "cik": "2168967",
+   "city": "Beverly Hills",
+   "date": "2026-12-08",
+   "entity_type": "Other",
+   "exemptions": [
+    "Rule 506(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168967/000216896726000001/0002168967-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002168967-26-000001",
+   "industry": "Business Services",
+   "jurisdiction": "California",
+   "name": "Map Marketing & Consulting",
+   "officers": [
+    {
+     "name": "Michael Allen Palmer",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "3104350494",
+   "revenue": "$1 - $1,000,000",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "CA",
+   "street": "325 N Maple Dr, General Delivery",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168967/000216896726000001/primary_doc.xml",
+   "usa": true,
+   "year": "Not yet formed",
+   "zip": "90210"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166619",
+   "city": "Henderson",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166619/000216661926000001/0002166619-26-000001-index.htm",
+   "first_sale": "2026-10-22",
+   "id": "formd-0002166619-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Maxwell Biosciences I, a series of Capitalize Investments LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "383500",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166619/000216661926000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "15000000",
+   "cik": "2167328",
+   "city": "Atlanta",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167328/000216732826000001/0002167328-26-000001-index.htm",
+   "first_sale": "2026-11-24",
+   "id": "formd-0002167328-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Delaware",
+   "name": "Mgr Deal 7 LLC",
+   "officers": [
+    {
+     "name": "Salem VanderStel",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Andrew Goldberger",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Mark DeMonaco",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Steve Lyman",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "616-308-5125",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "2125000",
+   "source": "formd",
+   "state": "GA",
+   "street": "1000 Williams Mill Rd Ne",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167328/000216732826000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "30306"
+  },
+  {
+   "amount": "2700000",
+   "cik": "2167136",
+   "city": "Worthington",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167136/000216713626000001/0002167136-26-000001-index.htm",
+   "first_sale": "2026-11-26",
+   "id": "formd-0002167136-26-000001",
+   "industry": "Residential",
+   "jurisdiction": "Ohio",
+   "name": "Miller Farm 1, LLC",
+   "officers": [
+    {
+     "name": "Jonathan A Wilcox",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "James C Wilcox",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "James R Wilcox",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "(614) 340-1040",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "270000",
+   "source": "formd",
+   "state": "OH",
+   "street": "7000 N. High Street",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167136/000216713626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "43085"
+  },
+  {
+   "amount": "60000000",
+   "cik": "2106994",
+   "city": "San Diego",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2106994/000210699426000004/0002106994-26-000004-index.htm",
+   "first_sale": "2026-12-01",
+   "id": "formd-0002106994-26-000004",
+   "industry": "Manufacturing",
+   "jurisdiction": "Delaware",
+   "name": "Monarch Quantum, Inc.",
+   "officers": [
+    {
+     "name": "Timothy Day",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Bryan Taylor",
+     "roles": [
+      "Executive Officer",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Chris Galvin",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Jeffrey Harper",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Michael Pushkarsky",
+     "roles": [
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Eric Takeuchi",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "(858) 231-9446",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Debt",
+    "Other"
+   ],
+   "sold": "60000000",
+   "source": "formd",
+   "state": "CA",
+   "street": "10150 Meanley Drive",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2106994/000210699426000004/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "92131"
+  },
+  {
+   "amount": "800000",
+   "cik": "2165285",
+   "city": "Hayward",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2165285/000216528526000001/0002165285-26-000001-index.htm",
+   "first_sale": "2024-09-24",
+   "id": "formd-0002165285-26-000001",
+   "industry": "Biotechnology",
+   "jurisdiction": "Delaware",
+   "name": "NVI Therapeutics, Inc.",
+   "officers": [
+    {
+     "name": "Chih Wen Ni",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Songtao Ye",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "2096351964",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "800000",
+   "source": "formd",
+   "state": "CA",
+   "street": "25801 Industrial Blvd, Suite 100",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2165285/000216528526000001/primary_doc.xml",
+   "usa": true,
+   "year": "2024",
+   "zip": "94545"
+  },
+  {
+   "amount": "500000",
+   "cik": "2168863",
+   "city": "Philadelphia",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168863/000216886326000001/0002168863-26-000001-index.htm",
+   "first_sale": "2026-11-23",
+   "id": "formd-0002168863-26-000001",
+   "industry": "Biotechnology",
+   "jurisdiction": "Delaware",
+   "name": "Ossura Medical Device Co.",
+   "officers": [
+    {
+     "name": "Mark Hedgeland",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Lauren McGinley",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Zach Wallace",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Allan Silber",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "607-742-8722",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "500000",
+   "source": "formd",
+   "state": "PA",
+   "street": "1435 South 5th Street",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168863/000216886326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2024",
+   "zip": "19147"
+  },
+  {
+   "amount": "3665000",
+   "cik": "2166506",
+   "city": "Kansas City",
+   "date": "2026-12-08",
+   "entity_type": "Limited Partnership",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166506/000216650626000001/0002166506-26-000001-index.htm",
+   "first_sale": "2026-12-04",
+   "id": "formd-0002166506-26-000001",
+   "industry": "Business Services",
+   "jurisdiction": "Delaware",
+   "name": "PCM GL Holdings, LP",
+   "officers": [
+    {
+     "name": "Stephen Smith",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Steve Faraone",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Joseph Kaprielian",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Bob Mann",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Michael Jantzi",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Mark Makepeace",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Rana Yared",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Nora Nestor",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "415-678-4256",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "3665000",
+   "source": "formd",
+   "state": "MO",
+   "street": "2323 Grand Boulevard, Suite 1101",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166506/000216650626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2021",
+   "zip": "64108"
+  },
+  {
+   "amount": "6317681",
+   "cik": "2168971",
+   "city": "Houston",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)",
+    "Investment Company Act 3(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168971/000216897126000001/0002168971-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002168971-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Texas",
+   "name": "PenDraco Aviation Holdings LLC",
+   "officers": [
+    {
+     "name": "Steve Onoja",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "832-800-4979",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Pooled fund interest"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "4900 Travis St., Unit 203",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168971/000216897126000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "77002"
+  },
+  {
+   "amount": "1500000",
+   "cik": "2167995",
+   "city": "Dallas",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167995/000216799526000001/0002167995-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002167995-26-000001",
+   "industry": "Investing",
+   "jurisdiction": "Texas",
+   "name": "Permian Water Investors, LLC",
+   "officers": [
+    {
+     "name": "Richard Slaven",
+     "roles": [
+      "Executive Officer",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Dan Slaven",
+     "roles": [
+      "Executive Officer",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "214-521-3481",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "3604 Beverly Drive",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167995/000216799526000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "75205"
+  },
+  {
+   "amount": "60000",
+   "cik": "2168123",
+   "city": "Del Mar",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168123/000216812326000001/0002168123-26-000001-index.htm",
+   "first_sale": "2026-03-16",
+   "id": "formd-0002168123-26-000001",
+   "industry": "Investing",
+   "jurisdiction": "Delaware",
+   "name": "RTP-BlueNalu-2026",
+   "officers": [
+    {
+     "name": "Neal Brandon Bloom",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "8186206764",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "60000",
+   "source": "formd",
+   "state": "CA",
+   "street": "2683 Via De La Valle, G226",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168123/000216812326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "92014"
+  },
+  {
+   "amount": "70000",
+   "cik": "2168126",
+   "city": "Del Mar",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168126/000216812626000001/0002168126-26-000001-index.htm",
+   "first_sale": "2026-10-27",
+   "id": "formd-0002168126-26-000001",
+   "industry": "Investing",
+   "jurisdiction": "Delaware",
+   "name": "RTP-Cannula-2026",
+   "officers": [
+    {
+     "name": "Neal Brandon Bloom",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "8186206764",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "70000",
+   "source": "formd",
+   "state": "CA",
+   "street": "2683 Via De La Valle, G226",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168126/000216812626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "92014"
+  },
+  {
+   "amount": "10000",
+   "cik": "2168392",
+   "city": "Del Mar",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168392/000216839226000001/0002168392-26-000001-index.htm",
+   "first_sale": "2025-12-15",
+   "id": "formd-0002168392-26-000001",
+   "industry": "Investing",
+   "jurisdiction": "Delaware",
+   "name": "RTP-Eventship-2025",
+   "officers": [
+    {
+     "name": "Neal Brandon Bloom",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "8186206764",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "10000",
+   "source": "formd",
+   "state": "CA",
+   "street": "2683 Via De La Valle, G226",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168392/000216839226000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "92014"
+  },
+  {
+   "amount": "358000",
+   "cik": "2168723",
+   "city": "Del Mar",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168723/000216872326000001/0002168723-26-000001-index.htm",
+   "first_sale": "2026-07-28",
+   "id": "formd-0002168723-26-000001",
+   "industry": "Investing",
+   "jurisdiction": "Delaware",
+   "name": "RTP-Firestorm-2026",
+   "officers": [
+    {
+     "name": "Neal Brandon Bloom",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "8186206764",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "358000",
+   "source": "formd",
+   "state": "CA",
+   "street": "2683 Via De La Valle, G226",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168723/000216872326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "92014"
+  },
+  {
+   "amount": "66500",
+   "cik": "2168114",
+   "city": "Del Mar",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168114/000216811426000001/0002168114-26-000001-index.htm",
+   "first_sale": "2026-07-19",
+   "id": "formd-0002168114-26-000001",
+   "industry": "Investing",
+   "jurisdiction": "Delaware",
+   "name": "RTP-Omnitron-2026",
+   "officers": [
+    {
+     "name": "Neal Brandon Bloom",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "8186206764",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "66500",
+   "source": "formd",
+   "state": "CA",
+   "street": "2683 Via De La Valle, G226",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168114/000216811426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "92014"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2058020",
+   "city": "Wilmington",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2058020/000205802026000002/0002058020-26-000002-index.htm",
+   "first_sale": "2026-11-13",
+   "id": "formd-0002058020-26-000002",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Robotic Actuators Co",
+   "officers": [
+    {
+     "name": "Serra Tommaso",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "00393517143195",
+   "revenue": "No Revenues",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired"
+   ],
+   "sold": "636000",
+   "source": "formd",
+   "state": "DE",
+   "street": "251 Little Falls Drive",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2058020/000205802026000002/primary_doc.xml",
+   "usa": true,
+   "year": "2024",
+   "zip": "19808"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2168916",
+   "city": "Holland",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168916/000216891626000001/0002168916-26-000001-index.htm",
+   "first_sale": "2026-11-30",
+   "id": "formd-0002168916-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "STADIUMTREK Investco LLC",
+   "officers": [
+    {
+     "name": "N/a K&c LLC",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Keegan Grant Ensing",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Christopher Michael DeClercq",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "6162980424",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "50000",
+   "source": "formd",
+   "state": "MI",
+   "street": "794 Bayshore Dr",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168916/000216891626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "49424"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166624",
+   "city": "Henderson",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166624/000216662426000001/0002166624-26-000001-index.htm",
+   "first_sale": "2026-12-08",
+   "id": "formd-0002166624-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Saunalounge Group I, a series of Capitalize Investments LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "35000",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166624/000216662426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "1500000",
+   "cik": "2169048",
+   "city": "Austin",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169048/000216904826000002/0002169048-26-000002-index.htm",
+   "first_sale": "2026-11-25",
+   "id": "formd-0002169048-26-000002",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "SemGrav Inc.",
+   "officers": [
+    {
+     "name": "Christophor Ryan Sharkey",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Glenn Curtis Siemens",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Devin Lee Hargrove",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Jonathan Allen Raybon",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "8065772018",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant",
+    "Other"
+   ],
+   "sold": "300000",
+   "source": "formd",
+   "state": "TX",
+   "street": "5900 Balcones Drive, Ste 100",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169048/000216904826000002/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78731"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166620",
+   "city": "Henderson",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166620/000216662026000001/0002166620-26-000001-index.htm",
+   "first_sale": "2026-10-26",
+   "id": "formd-0002166620-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Smalltalk Fam II, a series of Capitalize Investments LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "29000",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166620/000216662026000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "37500",
+   "cik": "2167042",
+   "city": "Sacramento",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167042/000216704226000001/0002167042-26-000001-index.htm",
+   "first_sale": "2026-11-06",
+   "id": "formd-0002167042-26-000001",
+   "industry": "Other",
+   "jurisdiction": "California",
+   "name": "SocratesXR LLC",
+   "officers": [
+    {
+     "name": "Jesse Ackles",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "2314991178",
+   "revenue": "$1 - $1,000,000",
+   "securities": [
+    "Other"
+   ],
+   "sold": "37500",
+   "source": "formd",
+   "state": "CA",
+   "street": "2108 N St, 15976",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167042/000216704226000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "95816"
+  },
+  {
+   "amount": "1200000",
+   "cik": "2163750",
+   "city": "Houston",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2163750/000216375026000002/0002163750-26-000002-index.htm",
+   "first_sale": "2026-11-27",
+   "id": "formd-0002163750-26-000002",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Stealth Critical Metals Inc",
+   "officers": [
+    {
+     "name": "Timur Kuru",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Luis Arbulu",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Mike Anglin",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Kristi Palmer",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "4694712481",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Other"
+   ],
+   "sold": "1200000",
+   "source": "formd",
+   "state": "TX",
+   "street": "540 Heights Blvd., #226",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2163750/000216375026000002/primary_doc.xml",
+   "usa": true,
+   "year": "2024",
+   "zip": "77007"
+  },
+  {
+   "amount": "150000",
+   "cik": "2168949",
+   "city": "Providence",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168949/000216894926000001/0002168949-26-000001-index.htm",
+   "first_sale": "2026-12-04",
+   "id": "formd-0002168949-26-000001",
+   "industry": "Computers",
+   "jurisdiction": "Delaware",
+   "name": "SynaptixSchedule INC",
+   "officers": [
+    {
+     "name": "Cameron James Owen",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "4049353295",
+   "revenue": "No Revenues",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired",
+    "Other"
+   ],
+   "sold": "1500",
+   "source": "formd",
+   "state": "UT",
+   "street": "625 S 530 E, Providence, Ut, USA",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168949/000216894926000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "84332"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2166697",
+   "city": "Henderson",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166697/000216669726000001/0002166697-26-000001-index.htm",
+   "first_sale": "2026-12-08",
+   "id": "formd-0002166697-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Tampon Tribe II, a series of Capitalize Investments LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "39720",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166697/000216669726000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "1000000",
+   "cik": "2168650",
+   "city": "Newcastle",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168650/000216865026000001/0002168650-26-000001-index.htm",
+   "first_sale": "2026-11-23",
+   "id": "formd-0002168650-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "ThoughtLead Technologies Inc.",
+   "officers": [
+    {
+     "name": "Michael David Stevens",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Jake Michael James Stevens",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Maxwell Peter Brennan van de Kamp",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "206-491-0026",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired",
+    "Other"
+   ],
+   "sold": "525000",
+   "source": "formd",
+   "state": "WA",
+   "street": "8121 120th Pl Se",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168650/000216865026000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "98056"
+  },
+  {
+   "amount": "2000000",
+   "cik": "2168866",
+   "city": "West Chester",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168866/000216886626000001/0002168866-26-000001-index.htm",
+   "first_sale": "2026-11-06",
+   "id": "formd-0002168866-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "True North 450, Inc.",
+   "officers": [
+    {
+     "name": "John Rawlings",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "William James Moisan",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "860-716-0647",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "350000",
+   "source": "formd",
+   "state": "PA",
+   "street": "15 Katie Way",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168866/000216886626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "19380"
+  },
+  {
+   "amount": "12000000",
+   "cik": "2169009",
+   "city": "Vienna",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169009/000216900926000001/0002169009-26-000001-index.htm",
+   "first_sale": "2026-12-02",
+   "id": "formd-0002169009-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Velatur Inc.",
+   "officers": [
+    {
+     "name": "Christopher Ryan Sink",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Eric Lee Statzer",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Mina Faltas",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "(540) 230-1371",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "12000000",
+   "source": "formd",
+   "state": "VA",
+   "street": "909 Lauren Ln SE",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169009/000216900926000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "22180"
+  },
+  {
+   "amount": "900000",
+   "cik": "2168898",
+   "city": "Roaming Shores",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168898/000216889826000001/0002168898-26-000001-index.htm",
+   "first_sale": "2026-11-18",
+   "id": "formd-0002168898-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Vinetic, Inc.",
+   "officers": [
+    {
+     "name": "Robert R Brakeman",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Anthony Muraco",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Jeff Debrosse",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "5103846403",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "900000",
+   "source": "formd",
+   "state": "OH",
+   "street": "1077 Evening Star Drive",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168898/000216889826000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "44085"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2168724",
+   "city": "New York",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168724/000216872426000001/0002168724-26-000001-index.htm",
+   "first_sale": "2026-12-04",
+   "id": "formd-0002168724-26-000001",
+   "industry": "Other Energy",
+   "jurisdiction": "Delaware",
+   "name": "Virtus Power Holdings II, LLC",
+   "officers": [
+    {
+     "name": "Wilson Handler",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Jenna Young",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Paul Bloemsma",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Kevin Donlin",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "(914) 523-0648",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "150030006",
+   "source": "formd",
+   "state": "NY",
+   "street": "9 WEST 57TH STREET, 42nd Floor",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168724/000216872426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "10019"
+  },
+  {
+   "amount": "250000",
+   "cik": "2164092",
+   "city": "Claymont",
+   "date": "2026-12-08",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2164092/000216409226000001/0002164092-26-000001-index.htm",
+   "first_sale": "2026-12-05",
+   "id": "formd-0002164092-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Whirring, Inc.",
+   "officers": [
+    {
+     "name": "Michael Sheridan Rockey",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Megan Rae Wooley",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "720-675-9837",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Debt"
+   ],
+   "sold": "125000",
+   "source": "formd",
+   "state": "DE",
+   "street": "2093 Philadelphia Pike, Suite #7833",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2164092/000216409226000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "19703"
+  },
+  {
+   "amount": "4400000",
+   "cik": "2169026",
+   "city": "Mahwah",
+   "date": "2026-12-08",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169026/000216902626000001/0002169026-26-000001-index.htm",
+   "first_sale": "2026-11-23",
+   "id": "formd-0002169026-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Wraggemamma, LLC",
+   "officers": [
+    {
+     "name": "Sarah Wragge",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "917-526-0825",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "4400000",
+   "source": "formd",
+   "state": "NJ",
+   "street": "1000 Wyckoff Avenue",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169026/000216902626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "07430"
+  },
+  {
    "city": "",
    "date": "2026-12-08",
    "description": "Setup: https:&#x2F;&#x2F;x.com&#x2F;DanyBittel&#x2F;status&#x2F;2097631968401777102 Morpho Achilles: https:&#x2F;&#x2F;superspl.at&#x2F;scene&#x2F;f51d32be Morpho Rhetenor: Helena: https:&#x2F;&#x2F;superspl.at&#x2F;scene&#x2F;e9214ff8 Morpho Telemachus: https:&#x2F;&#x2F;superspl.at&#x2F;scene&#x2F;f01c6926 Morpho Peleides: https:&#x2F;&#x2F;superspl.at&#x2F;scene&#x2F;baaae044",
@@ -28,7 +2743,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "A mashup between array-oriented lang and Korean Hangul",
-   "points": 110,
+   "points": 113,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -64,7 +2779,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "I built a Simulink alternative that runs in the browser",
-   "points": 42,
+   "points": 43,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -181,5 +2896,5 @@
    "website": "https://www.gradedprompts.com/"
   }
  ],
- "formd_published": false
+ "formd_published": true
 }

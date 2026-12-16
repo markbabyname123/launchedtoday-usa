@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-16",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-16",
+   "description": "Otter Shop (水獭小铺) is a Chinese digital-goods storefront for AI memberships and accounts. It sells ChatGPT, Gemini, Claude and related account top-ups, ready-made accounts and digital items, with public prices, automatic delivery for most items, order lookup and after-sales support.",
+   "email": "",
+   "id": "ystartups-otter-shop",
+   "industry": "E-commerce",
+   "kind": "YStartUps",
+   "name": "Otter Shop",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Chinese digital-goods storefront for AI memberships and account top-ups",
+   "type": "launch",
+   "url": "https://ystartups.com/products/otter-shop",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-16",
+   "description": "OpenPond is a post-training platform for managed GRPO/SFT fine-tuning of open models, from your data or agent traces, with held-out evaluation and serving.",
+   "email": "",
+   "id": "ystartups-openpond",
+   "industry": "AI",
+   "kind": "YStartUps",
+   "name": "OpenPond",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "GRPO/SFT fine-tuning for open models, from your agent traces",
+   "type": "launch",
+   "url": "https://ystartups.com/products/openpond",
+   "usa": false,
+   "website": ""
+  }
+ ],
+ "formd_published": false
+}

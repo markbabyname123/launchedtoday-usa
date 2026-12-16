@@ -78,6 +78,12 @@
     "2026-08-26"
    ]
   ],
+  "1083468": [
+   [
+    "qualified",
+    "2026-12-14"
+   ]
+  ],
   "1084937": [
    [
     "qualified",
@@ -818,6 +824,12 @@
     "2026-05-19"
    ]
   ],
+  "1602508": [
+   [
+    "withdrawn",
+    "2026-12-15"
+   ]
+  ],
   "1603707": [
    [
     "progress",
@@ -828,12 +840,6 @@
    [
     "withdrawn",
     "2026-03-17"
-   ]
-  ],
-  "1604821": [
-   [
-    "withdrawn",
-    "2025-12-10"
    ]
   ],
   "1605888": [
@@ -1148,6 +1154,10 @@
    [
     "progress",
     "2026-11-04"
+   ],
+   [
+    "progress",
+    "2026-12-15"
    ]
   ],
   "1676163": [
@@ -1302,6 +1312,12 @@
     "2026-06-18"
    ]
   ],
+  "1713210": [
+   [
+    "withdrawn",
+    "2026-12-15"
+   ]
+  ],
   "1714781": [
    [
     "progress",
@@ -1434,12 +1450,6 @@
    [
     "withdrawn",
     "2026-06-09"
-   ]
-  ],
-  "1736653": [
-   [
-    "withdrawn",
-    "2025-12-10"
    ]
   ],
   "1739410": [
@@ -2460,6 +2470,12 @@
     "2026-06-24"
    ]
   ],
+  "1867949": [
+   [
+    "withdrawn",
+    "2026-12-15"
+   ]
+  ],
   "1868275": [
    [
     "priced",
@@ -2601,10 +2617,6 @@
    ]
   ],
   "1890225": [
-   [
-    "progress",
-    "2025-12-10"
-   ],
    [
     "qualified",
     "2026-03-03"
@@ -3066,12 +3078,6 @@
     "2026-04-22"
    ]
   ],
-  "1947016": [
-   [
-    "qualified",
-    "2025-12-10"
-   ]
-  ],
   "1947088": [
    [
     "qualified",
@@ -3173,10 +3179,6 @@
    ]
   ],
   "1956601": [
-   [
-    "qualified",
-    "2025-12-10"
-   ],
    [
     "qualified",
     "2026-01-12"
@@ -3350,12 +3352,6 @@
     "2026-11-30"
    ]
   ],
-  "1975188": [
-   [
-    "qualified",
-    "2025-12-10"
-   ]
-  ],
   "1977837": [
    [
     "withdrawn",
@@ -3363,10 +3359,6 @@
    ]
   ],
   "1978057": [
-   [
-    "priced",
-    "2025-12-10"
-   ],
    [
     "withdrawn",
     "2026-02-23"
@@ -3558,12 +3550,6 @@
     "2026-04-10"
    ]
   ],
-  "1991519": [
-   [
-    "qualified",
-    "2025-12-10"
-   ]
-  ],
   "1991605": [
    [
     "withdrawn",
@@ -3572,12 +3558,6 @@
    [
     "withdrawn",
     "2026-03-25"
-   ]
-  ],
-  "1991899": [
-   [
-    "qualified",
-    "2025-12-10"
    ]
   ],
   "1992001": [
@@ -4000,12 +3980,6 @@
     "2026-11-20"
    ]
   ],
-  "2017801": [
-   [
-    "progress",
-    "2025-12-10"
-   ]
-  ],
   "2018222": [
    [
     "priced",
@@ -4370,12 +4344,6 @@
    [
     "qualified",
     "2026-04-29"
-   ]
-  ],
-  "2036784": [
-   [
-    "progress",
-    "2025-12-10"
    ]
   ],
   "2036866": [
@@ -5152,12 +5120,6 @@
     "2026-05-14"
    ]
   ],
-  "2067222": [
-   [
-    "progress",
-    "2025-12-10"
-   ]
-  ],
   "2067652": [
    [
     "progress",
@@ -5446,6 +5408,10 @@
    [
     "qualified",
     "2026-11-18"
+   ],
+   [
+    "qualified",
+    "2026-12-14"
    ]
   ],
   "2074973": [
@@ -5655,10 +5621,6 @@
   "2079999": [
    [
     "priced",
-    "2025-12-10"
-   ],
-   [
-    "priced",
     "2026-06-25"
    ]
   ],
@@ -5792,12 +5754,6 @@
    [
     "priced",
     "2026-01-29"
-   ]
-  ],
-  "2082149": [
-   [
-    "priced",
-    "2025-12-10"
    ]
   ],
   "2082243": [
@@ -7756,6 +7712,12 @@
     "2026-04-07"
    ]
   ],
+  "2113098": [
+   [
+    "withdrawn",
+    "2026-12-14"
+   ]
+  ],
   "2113210": [
    [
     "progress",
@@ -9461,7 +9423,7 @@
    ]
   ]
  },
- "last_day": "2026-12-14",
+ "last_day": "2026-12-15",
  "records": {
   "0000038723-26-000017": {
    "acc": "0000038723-26-000017",
@@ -13275,34 +13237,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1115436/000111543626000004/0001115436-26-000004-index.htm",
    "website": "https://handmade.com/"
   },
-  "0001140361-25-045160": {
-   "acc": "0001140361-25-045160",
-   "assets": 1120.0,
-   "cash": 1120.0,
-   "cik": "1769595",
-   "city": "North Branch",
-   "date": "2025-12-10",
-   "deadline": "2026-12-10",
-   "debt": 0,
-   "employees": 1.0,
-   "form": "C",
-   "inc": "2018-11-13",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 1200000.0,
-   "name": "CREX Agent, Inc.",
-   "net_income": -3958.0,
-   "portal": "Silicon Prairie Online LLC",
-   "price": 1.81,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Common Stock",
-   "state": "MN",
-   "target": 2500.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/1769595/000114036125045160/0001140361-25-045160-index.htm",
-   "website": "https://crexagent.com"
-  },
   "0001140361-25-046231": {
    "acc": "0001140361-25-046231",
    "cik": "1781162",
@@ -15454,6 +15388,30 @@
    "state": "",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2163649/000118518526005904/0001185185-26-005904-index.htm",
+   "website": ""
+  },
+  "0001185185-26-006056": {
+   "acc": "0001185185-26-006056",
+   "cik": "1916241",
+   "city": "Kfar Saba",
+   "country": "Israel",
+   "date": "2026-12-15",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "F-1",
+   "industry": "Aircraft Parts & Auxiliary Equipment, NEC",
+   "juris": "L3",
+   "kind": "ipo",
+   "name": "ParaZero Technologies Ltd.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "3728",
+   "state": "",
+   "tickers": [
+    "PRZO"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1916241/000118518526006056/0001185185-26-006056-index.htm",
    "website": ""
   },
   "0001193125-25-317753": {
@@ -19487,6 +19445,33 @@
    "tier": "Tier 1",
    "url": "https://www.sec.gov/Archives/edgar/data/2126221/000119983526000186/0001199835-26-000186-index.htm"
   },
+  "0001199835-26-000437": {
+   "acc": "0001199835-26-000437",
+   "assets": 3690769.0,
+   "audited": "Unaudited",
+   "auditor": "Not applicable",
+   "cash": 125928.0,
+   "cik": "841533",
+   "city": "Irvine",
+   "date": "2026-12-15",
+   "debt": 1733378.0,
+   "employees": 9.0,
+   "form": "1-A",
+   "inc": "1988",
+   "industry": "Other",
+   "juris": "UT",
+   "kind": "rega",
+   "max": 300000.0,
+   "name": "Saddle Ranch Media, INC.",
+   "net_income": -942885.0,
+   "price": 0.0001,
+   "revenue": 107857.0,
+   "sec": "Equity (common or preferred stock)",
+   "sic": "3640",
+   "state": "CA",
+   "tier": "Tier 1",
+   "url": "https://www.sec.gov/Archives/edgar/data/841533/000119983526000437/0001199835-26-000437-index.htm"
+  },
   "0001206774-25-000813": {
    "acc": "0001206774-25-000813",
    "cik": "2101135",
@@ -19513,26 +19498,6 @@
     "ILLUW"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
-   "website": ""
-  },
-  "0001213900-25-119964": {
-   "acc": "0001213900-25-119964",
-   "cik": "2080803",
-   "city": "Singapore",
-   "country": "Singapore",
-   "date": "2025-12-10",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Services-Computer Integrated Systems Design",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Evvolutions LeadTech Inc",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "7373",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2080803/000121390025119964/0001213900-25-119964-index.htm",
    "website": ""
   },
   "0001213900-25-120206": {
@@ -29663,6 +29628,30 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2016221/000121390026129058/0001213900-26-129058-index.htm",
    "website": ""
   },
+  "0001213900-26-129421": {
+   "acc": "0001213900-26-129421",
+   "cik": "1888014",
+   "city": "New Romney",
+   "country": "United Kingdom",
+   "date": "2026-12-15",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "F-1",
+   "industry": "Communications Services, NEC",
+   "juris": "A6",
+   "kind": "ipo",
+   "name": "Akanda CORP.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "4899",
+   "state": "",
+   "tickers": [
+    "AKAN"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1888014/000121390026129421/0001213900-26-129421-index.htm",
+   "website": ""
+  },
   "0001214659-25-018074": {
    "acc": "0001214659-25-018074",
    "cik": "1349706",
@@ -30892,6 +30881,30 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1879403/000143774926039155/0001437749-26-039155-index.htm",
    "website": ""
   },
+  "0001437749-26-039840": {
+   "acc": "0001437749-26-039840",
+   "cik": "1621672",
+   "city": "Santa Monica",
+   "country": "",
+   "date": "2026-12-15",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Services-Computer Integrated Systems Design",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Superplanet, Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "7373",
+   "state": "CA",
+   "tickers": [
+    "SUPA"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1621672/000143774926039840/0001437749-26-039840-index.htm",
+   "website": ""
+  },
   "0001446275-26-000005": {
    "acc": "0001446275-26-000005",
    "assets": 37686528.0,
@@ -31627,54 +31640,6 @@
    "state": "",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2108275/000147793226007542/0001477932-26-007542-index.htm",
-   "website": ""
-  },
-  "0001493152-25-027067": {
-   "acc": "0001493152-25-027067",
-   "cik": "1701478",
-   "city": "Branford",
-   "country": "",
-   "date": "2025-12-10",
-   "exchanges": [
-    "NYSE"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Azitra, Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "CT",
-   "tickers": [
-    "AZTR"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1701478/000149315225027067/0001493152-25-027067-index.htm",
-   "website": ""
-  },
-  "0001493152-25-027081": {
-   "acc": "0001493152-25-027081",
-   "cik": "1760903",
-   "city": "Jupiter",
-   "country": "",
-   "date": "2025-12-10",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Finance Services",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Bonk, INC.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "6199",
-   "state": "FL",
-   "tickers": [
-    "BNKK"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1760903/000149315225027081/0001493152-25-027081-index.htm",
    "website": ""
   },
   "0001493152-25-027123": {
@@ -39476,6 +39441,30 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2098395/000149315226056435/0001493152-26-056435-index.htm",
    "website": ""
   },
+  "0001493152-26-056865": {
+   "acc": "0001493152-26-056865",
+   "cik": "1756064",
+   "city": "Boston",
+   "country": "",
+   "date": "2026-12-15",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Communications Services, NEC",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Our Bond, Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "4899",
+   "state": "MA",
+   "tickers": [
+    "OBAI"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226056865/0001493152-26-056865-index.htm",
+   "website": ""
+  },
   "0001520138-26-000041": {
    "acc": "0001520138-26-000041",
    "cik": "2070577",
@@ -44973,6 +44962,34 @@
    "state": "OH",
    "target": 10600.47,
    "url": "https://www.sec.gov/Archives/edgar/data/1787792/000178779226000016/0001787792-26-000016-index.htm",
+   "website": "fisherwallace.com"
+  },
+  "0001787792-26-000020": {
+   "acc": "0001787792-26-000020",
+   "assets": 144634.0,
+   "cash": 48142.0,
+   "cik": "1787792",
+   "city": "Brooklyn",
+   "date": "2026-12-15",
+   "deadline": "2027-01-05",
+   "debt": 1284923.0,
+   "employees": 2.0,
+   "form": "C",
+   "inc": "2019-08-23",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 3664107.0,
+   "name": "Fisher Wallace Laboratories, Inc.",
+   "net_income": -1447538.0,
+   "portal": "Dealmaker Securities LLC",
+   "price": 11.42,
+   "revenue": 34261.0,
+   "revenue_prior": 47412.0,
+   "sec": "Common Stock",
+   "state": "NY",
+   "target": 10637.73,
+   "url": "https://www.sec.gov/Archives/edgar/data/1787792/000178779226000020/0001787792-26-000020-index.htm",
    "website": "fisherwallace.com"
   },
   "0001788777-26-000004": {
@@ -66910,6 +66927,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2163006/000216300626000001/0002163006-26-000001-index.htm",
    "website": "https://www.harlin.house"
   },
+  "0002163144-26-000001": {
+   "acc": "0002163144-26-000001",
+   "assets": 40000.0,
+   "cash": 621.0,
+   "cik": "2163144",
+   "city": "Akron",
+   "date": "2026-12-15",
+   "deadline": "2027-04-30",
+   "debt": 0,
+   "employees": 1.0,
+   "form": "C",
+   "inc": "2024-12-03",
+   "juris": "OH",
+   "kind": "cf",
+   "legal": "Limited Liability Company",
+   "max": 1235000.0,
+   "name": "Candy the Film, LLC",
+   "net_income": 0.0,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.0,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Waterfall Film Financing Agreement",
+   "state": "OH",
+   "target": 50000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2163144/000216314426000001/0002163144-26-000001-index.htm",
+   "website": "candy-film.com"
+  },
   "0002163324-26-000001": {
    "acc": "0002163324-26-000001",
    "assets": 3865.36,
@@ -67531,5 +67576,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-15"
+ "updated": "2026-12-16"
 }

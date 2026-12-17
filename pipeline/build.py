@@ -10,7 +10,7 @@ from html import escape as h, unescape
 from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (CONTACT_EMAIL, FORMSUBMIT_ID, DATA, ROOT, SITE_URL, STATES, load_all_days, load_json,  # noqa: E402
+from common import (CONTACT_EMAIL, FORMSUBMIT_ID, DATA, ROOT, SITE_URL, STATES, apply_street_suppressions, load_all_days, load_json,  # noqa: E402
                     now_et, slugify)
 from registry_pages import add_registry_pages
 from freedata import add_freedata_pages, company_links_html, funding_menu, footer_funding_links, funding_row, prepare_freedata, section_counts
@@ -739,6 +739,9 @@ class Site:
                     kept.append(c)
             if kept:
                 self.days[d] = kept
+        # Removal requests (data/address-suppressions.json): drop the street and ZIP before anything is rendered.
+        for entries in self.days.values():
+            apply_street_suppressions(entries)
         self.companies = []
         used = {}
         for d in sorted(self.days):
@@ -749,6 +752,7 @@ class Site:
                     slug = f'{base}-{c.get("cik") or c["id"].split("-")[-1]}'
                 used[slug] = True
                 c["slug"] = slug
+                apply_street_suppressions([c])  # also honor rules keyed by the final slug
                 self.companies.append(c)
         self.companies.sort(key=lambda c: (c["date"], c["name"].lower()), reverse=True)
         self.companies = self.companies[:MAX_COMPANY_PAGES]
@@ -1296,6 +1300,9 @@ class Site:
                        else '<dt>Phone</dt><dd class="small">No phone was in the public record.</dd>')
         if c.get("street"):
             contact.append(f'<dt>Address</dt><dd>{h(c["street"])}, {h(c["city"])}, {h(c["state"])} {h(c.get("zip", ""))} <span class="small">{src}</span></dd>')
+        elif c.get("street_suppressed") and (c.get("city") or c.get("state")):
+            # Street removed on request; keep the city and state.
+            contact.append(f'<dt>Address</dt><dd>{", ".join(h(x) for x in (c.get("city"), c.get("state")) if x)} <span class="small">{src}</span></dd>')
         contact.append(f'<dt>Email</dt><dd>{h(c["email"])} <span class="small">{src}</span></dd>' if c.get("email")
                        else '<dt>Email</dt><dd class="small">No generic company email was published in the source.</dd>')
         contact.append(f'<dt>Website</dt><dd><a href="{h(c["website"])}" rel="nofollow noopener">{h(c["website"])}</a></dd>' if c.get("website")

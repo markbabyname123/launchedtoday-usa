@@ -22,7 +22,7 @@ from datetime import date, datetime, timedelta
 from urllib.parse import urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import (DAYS, ET, STATES, http_get, load_json, now_et, save_json)  # noqa: E402
+from common import (DAYS, ET, STATES, apply_street_suppressions, http_get, load_json, now_et, save_json)  # noqa: E402
 from registries import fetch_new_companies  # noqa: E402
 from deals import fetch_deals  # noqa: E402
 from sba import fetch_sba  # noqa: E402
@@ -708,12 +708,25 @@ def main():
             d += timedelta(days=1)
             continue
         merged = (entries or []) + day_launches
+        apply_street_suppressions(merged)  # removal requests: never store a suppressed street address
         if existing is None or existing.get("entries") != merged:
             save_json(path, {"date": d.isoformat(), "entries": merged,
                              "formd_published": entries is not None})
             changed += 1
         d += timedelta(days=1)
     print(f"Days written: {changed}")
+    # Removal requests also cover saved days outside the fetch window: strip suppressed streets from every day file.
+    scrubbed = 0
+    for name in sorted(os.listdir(DAYS)) if os.path.isdir(DAYS) else []:
+        if not name.endswith(".json"):
+            continue
+        path = os.path.join(DAYS, name)
+        day = load_json(path, None)
+        if day and apply_street_suppressions(day.get("entries", [])):
+            save_json(path, day)
+            scrubbed += 1
+    if scrubbed:
+        print(f"Street-address suppressions applied to {scrubbed} saved day file(s)")
     try:
         fetch_new_companies()
     except Exception as ex:

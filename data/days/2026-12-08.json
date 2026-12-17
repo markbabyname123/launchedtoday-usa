@@ -1192,12 +1192,13 @@
    "sold": "50000",
    "source": "formd",
    "state": "MA",
-   "street": "381 Harvard Street, #21",
+   "street": "",
+   "street_suppressed": true,
    "type": "raise",
    "url": "https://www.sec.gov/Archives/edgar/data/2168602/000216860226000002/primary_doc.xml",
    "usa": true,
    "year": "2026",
-   "zip": "02138"
+   "zip": ""
   },
   {
    "amount": "300000",

@@ -1,0 +1,12 @@
+{
+  "_comment": "Street addresses that must not be published, e.g. at a company's request. Matched by company slug (the /company/<slug>/ URL), SEC CIK, record id, or exact legal name. The street and ZIP are removed when data is fetched and again when the site is built, so daily refreshes cannot bring them back. City and state stay. Add an entry per company; do not delete entries.",
+  "suppress_street": [
+    {
+      "slug": "isle-worlds",
+      "cik": "2168602",
+      "id": "formd-0002168602-26-000002",
+      "name": "Isle Worlds, Inc.",
+      "reason": "Founder request, Dec 16 2026: the Form D street address is a residential address. Keep Cambridge, MA."
+    }
+  ]
+}

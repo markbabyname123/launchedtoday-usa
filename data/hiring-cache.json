@@ -390,6 +390,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "getolmi.com": {
+  "checked": "2026-12-17T11:51:05+00:00",
+  "detail": "homepage HTTP 0",
+  "status": "error"
+ },
  "getwonderfall.com": {
   "checked": "2026-12-14T12:55:17+00:00",
   "detail": "no careers page found",
@@ -623,6 +628,11 @@
  },
  "math2.tamnd.com": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "math3.tamnd.com": {
+  "checked": "2026-12-17T11:51:05+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -881,6 +891,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "prvctice.com": {
+  "checked": "2026-12-17T11:51:05+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "pryzmera.com": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -1081,6 +1096,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "tactile.earth": {
+  "checked": "2026-12-17T11:51:05+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "talhabashir.com": {
   "checked": "2026-12-14T12:55:17+00:00",
   "detail": "no careers page found",
@@ -1103,6 +1123,11 @@
  },
  "technomachina.surge.sh": {
   "checked": "2026-12-15T12:48:07+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "television.wiki": {
+  "checked": "2026-12-17T11:51:05+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -1309,6 +1334,11 @@
  },
  "wideband.dev": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "wisdomtable.ai": {
+  "checked": "2026-12-17T11:51:05+00:00",
   "detail": "no careers page found",
   "status": "none"
  },

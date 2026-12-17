@@ -132,6 +132,12 @@
     "2026-07-31"
    ]
   ],
+  "1115436": [
+   [
+    "progress",
+    "2026-12-16"
+   ]
+  ],
   "1130713": [
    [
     "withdrawn",
@@ -245,10 +251,6 @@
    ]
   ],
   "1342916": [
-   [
-    "qualified",
-    "2025-12-11"
-   ],
    [
     "withdrawn",
     "2026-11-02"
@@ -432,22 +434,10 @@
     "2026-11-23"
    ]
   ],
-  "1429764": [
-   [
-    "priced",
-    "2025-12-11"
-   ]
-  ],
   "1429819": [
    [
     "progress",
     "2026-03-02"
-   ]
-  ],
-  "1435617": [
-   [
-    "withdrawn",
-    "2025-12-11"
    ]
   ],
   "1438472": [
@@ -718,6 +708,10 @@
    [
     "priced",
     "2026-04-27"
+   ],
+   [
+    "priced",
+    "2026-12-16"
    ]
   ],
   "1555127": [
@@ -2494,6 +2488,12 @@
     "2026-08-31"
    ]
   ],
+  "1869467": [
+   [
+    "withdrawn",
+    "2026-12-16"
+   ]
+  ],
   "1869754": [
    [
     "progress",
@@ -2632,10 +2632,6 @@
   ],
   "1891121": [
    [
-    "progress",
-    "2025-12-11"
-   ],
-   [
     "withdrawn",
     "2026-03-18"
    ]
@@ -2728,12 +2724,6 @@
    [
     "qualified",
     "2026-07-06"
-   ]
-  ],
-  "1903382": [
-   [
-    "priced",
-    "2025-12-11"
    ]
   ],
   "1903508": [
@@ -2858,6 +2848,12 @@
    [
     "progress",
     "2026-01-08"
+   ]
+  ],
+  "1917637": [
+   [
+    "qualified",
+    "2026-12-15"
    ]
   ],
   "1918102": [
@@ -3101,10 +3097,6 @@
    ]
   ],
   "1951067": [
-   [
-    "priced",
-    "2025-12-11"
-   ],
    [
     "priced",
     "2026-07-28"
@@ -3560,6 +3552,12 @@
     "2026-03-25"
    ]
   ],
+  "1991899": [
+   [
+    "withdrawn",
+    "2026-12-16"
+   ]
+  ],
   "1992001": [
    [
     "qualified",
@@ -3952,6 +3950,12 @@
     "2026-06-25"
    ]
   ],
+  "2016678": [
+   [
+    "qualified",
+    "2026-12-15"
+   ]
+  ],
   "2016816": [
    [
     "progress",
@@ -4123,10 +4127,6 @@
    ]
   ],
   "2025795": [
-   [
-    "qualified",
-    "2025-12-11"
-   ],
    [
     "qualified",
     "2025-12-23"
@@ -4766,12 +4766,6 @@
     "2025-12-31"
    ]
   ],
-  "2049717": [
-   [
-    "priced",
-    "2025-12-11"
-   ]
-  ],
   "2050645": [
    [
     "withdrawn",
@@ -4990,12 +4984,6 @@
     "2026-03-06"
    ]
   ],
-  "2063609": [
-   [
-    "progress",
-    "2025-12-11"
-   ]
-  ],
   "2064124": [
    [
     "priced",
@@ -5112,6 +5100,12 @@
    [
     "progress",
     "2026-05-14"
+   ]
+  ],
+  "2067106": [
+   [
+    "withdrawn",
+    "2026-12-16"
    ]
   ],
   "2067129": [
@@ -5706,12 +5700,6 @@
    [
     "priced",
     "2025-12-16"
-   ]
-  ],
-  "2081468": [
-   [
-    "priced",
-    "2025-12-11"
    ]
   ],
   "2081515": [
@@ -8890,6 +8878,12 @@
     "2026-08-25"
    ]
   ],
+  "2142501": [
+   [
+    "withdrawn",
+    "2026-12-16"
+   ]
+  ],
   "2142534": [
    [
     "withdrawn",
@@ -9184,6 +9178,12 @@
     "2026-10-14"
    ]
   ],
+  "2160422": [
+   [
+    "priced",
+    "2026-12-16"
+   ]
+  ],
   "2161737": [
    [
     "withdrawn",
@@ -9423,7 +9423,7 @@
    ]
   ]
  },
- "last_day": "2026-12-15",
+ "last_day": "2026-12-16",
  "records": {
   "0000038723-26-000017": {
    "acc": "0000038723-26-000017",
@@ -13185,6 +13185,26 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2168935/000110465926136591/0001104659-26-136591-index.htm",
    "website": ""
   },
+  "0001104659-26-137717": {
+   "acc": "0001104659-26-137717",
+   "cik": "2163655",
+   "city": "New York",
+   "country": "",
+   "date": "2026-12-16",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "",
+   "juris": "E9",
+   "kind": "ipo",
+   "name": "Rainier Acquisition Corp II",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "",
+   "state": "NY",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2163655/000110465926137717/0001104659-26-137717-index.htm",
+   "website": ""
+  },
   "0001108205-26-000109": {
    "acc": "0001108205-26-000109",
    "cik": "1108205",
@@ -13712,30 +13732,6 @@
    "state": "WY",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2158764/000117152026000318/0001171520-26-000318-index.htm",
-   "website": ""
-  },
-  "0001171843-25-007895": {
-   "acc": "0001171843-25-007895",
-   "cik": "1943421",
-   "city": "Athens",
-   "country": "Greece",
-   "date": "2025-12-11",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "F-1",
-   "industry": "Water Transportation",
-   "juris": "1T",
-   "kind": "ipo",
-   "name": "Rubico Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "4400",
-   "state": "",
-   "tickers": [
-    "RUBI"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1943421/000117184325007895/0001171843-25-007895-index.htm",
    "website": ""
   },
   "0001171843-26-002573": {
@@ -19498,70 +19494,6 @@
     "ILLUW"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
-   "website": ""
-  },
-  "0001213900-25-120206": {
-   "acc": "0001213900-25-120206",
-   "cik": "2049977",
-   "city": "Paramus",
-   "country": "",
-   "date": "2025-12-11",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Starton Holdings, Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "2834",
-   "state": "NJ",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2049977/000121390025120206/0001213900-25-120206-index.htm",
-   "website": ""
-  },
-  "0001213900-25-120265": {
-   "acc": "0001213900-25-120265",
-   "cik": "1892292",
-   "city": "Monterey Park",
-   "country": "",
-   "date": "2025-12-11",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Retail-Grocery Stores",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Maison Solutions Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "5411",
-   "state": "CA",
-   "tickers": [
-    "MSS"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1892292/000121390025120265/0001213900-25-120265-index.htm",
-   "website": ""
-  },
-  "0001213900-25-120770": {
-   "acc": "0001213900-25-120770",
-   "cik": "2057673",
-   "city": "Hong Kong",
-   "country": "Hong Kong",
-   "date": "2025-12-11",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Wholesale-Medical, Dental & Hospital Equipment & Supplies",
-   "juris": "",
-   "kind": "ipo",
-   "name": "Brand Meditech Ltd",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "5047",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2057673/000121390025120770/0001213900-25-120770-index.htm",
    "website": ""
   },
   "0001213900-25-121239": {
@@ -29652,6 +29584,32 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1888014/000121390026129421/0001213900-26-129421-index.htm",
    "website": ""
   },
+  "0001213900-26-129951": {
+   "acc": "0001213900-26-129951",
+   "cik": "1946563",
+   "city": "Washington",
+   "country": "",
+   "date": "2026-12-16",
+   "exchanges": [
+    "Nasdaq",
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Pharmaceutical Preparations",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "60 Degrees Pharmaceuticals, INC.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2834",
+   "state": "DC",
+   "tickers": [
+    "SXTP",
+    "SXTPW"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1946563/000121390026129951/0001213900-26-129951-index.htm",
+   "website": ""
+  },
   "0001214659-25-018074": {
    "acc": "0001214659-25-018074",
    "cik": "1349706",
@@ -31642,55 +31600,32 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2108275/000147793226007542/0001477932-26-007542-index.htm",
    "website": ""
   },
-  "0001493152-25-027123": {
-   "acc": "0001493152-25-027123",
-   "cik": "1817511",
-   "city": "Singapore",
-   "country": "Singapore",
-   "date": "2025-12-11",
-   "exchanges": [
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Services-Business Services, NEC",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "Society Pass Incorporated.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "7389",
-   "state": "",
-   "tickers": [
-    "SOPAQ"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1817511/000149315225027123/0001493152-25-027123-index.htm",
-   "website": ""
-  },
-  "0001493152-25-027210": {
-   "acc": "0001493152-25-027210",
-   "cik": "1862463",
-   "city": "Cornelius",
-   "country": "",
-   "date": "2025-12-11",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Patent Owners & Lessors",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Alpha Modus Holdings, INC.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "6794",
-   "state": "NC",
-   "tickers": [
-    "AMOD",
-    "AMODW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1862463/000149315225027210/0001493152-25-027210-index.htm",
-   "website": ""
+  "0001477932-26-007578": {
+   "acc": "0001477932-26-007578",
+   "assets": 7132462.0,
+   "audited": "Unaudited",
+   "auditor": "Unaudited",
+   "cash": 14343.0,
+   "cik": "1917993",
+   "city": "Seminole",
+   "date": "2026-12-16",
+   "debt": 22665.0,
+   "employees": 2.0,
+   "form": "1-A",
+   "inc": "2021",
+   "industry": "Other",
+   "juris": "OK",
+   "kind": "rega",
+   "max": 20000000.0,
+   "name": "Cyphaira Corp.",
+   "net_income": -1625139.0,
+   "price": 0.5,
+   "revenue": 364660.0,
+   "sec": "Equity (common or preferred stock)",
+   "sic": "100",
+   "state": "OK",
+   "tier": "Tier 1",
+   "url": "https://www.sec.gov/Archives/edgar/data/1917993/000147793226007578/0001477932-26-007578-index.htm"
   },
   "0001493152-25-027319": {
    "acc": "0001493152-25-027319",
@@ -39465,6 +39400,32 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1756064/000149315226056865/0001493152-26-056865-index.htm",
    "website": ""
   },
+  "0001493152-26-056909": {
+   "acc": "0001493152-26-056909",
+   "cik": "1648087",
+   "city": "Nashville",
+   "country": "",
+   "date": "2026-12-16",
+   "exchanges": [
+    "OTC",
+    "OTC"
+   ],
+   "form": "S-1",
+   "industry": "Miscellaneous Fabricated Metal Products",
+   "juris": "NV",
+   "kind": "ipo",
+   "name": "American Rebel Holdings INC",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "3490",
+   "state": "TN",
+   "tickers": [
+    "AREB",
+    "AREBW"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1648087/000149315226056909/0001493152-26-056909-index.htm",
+   "website": ""
+  },
   "0001520138-26-000041": {
    "acc": "0001520138-26-000041",
    "cik": "2070577",
@@ -44259,6 +44220,34 @@
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/1873454/000173112226001464/0001731122-26-001464-index.htm",
    "website": ""
+  },
+  "0001732710-26-000003": {
+   "acc": "0001732710-26-000003",
+   "assets": 3246152.0,
+   "cash": 3045890.0,
+   "cik": "1732710",
+   "city": "Redmond",
+   "date": "2026-12-16",
+   "deadline": "2027-03-16",
+   "debt": 160614.0,
+   "employees": 3.0,
+   "form": "C",
+   "inc": "2017-09-22",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 4000003.0,
+   "name": "TriAgenics, Inc.",
+   "net_income": -2242946.0,
+   "portal": "StartEngine Primary, LLC",
+   "price": 3.5,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Series B-2 Preferred Stock",
+   "state": "OR",
+   "target": 19999.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/1732710/000173271026000003/0001732710-26-000003-index.htm",
+   "website": "www.TriAgenics.com"
   },
   "0001736388-26-000003": {
    "acc": "0001736388-26-000003",
@@ -49314,34 +49303,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1887037/000188703726000002/0001887037-26-000002-index.htm",
    "website": "https://bobapops.com"
   },
-  "0001887700-25-000007": {
-   "acc": "0001887700-25-000007",
-   "assets": 2676716.0,
-   "cash": 679671.0,
-   "cik": "1887700",
-   "city": "Daytona Beach",
-   "date": "2025-12-11",
-   "deadline": "2026-04-30",
-   "debt": 5727323.0,
-   "employees": 31.0,
-   "form": "C",
-   "inc": "2018-12-26",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 3200000.0,
-   "name": "WeatherFlow-Tempest Inc.",
-   "net_income": -1969477.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 4.0,
-   "revenue": 13268379.0,
-   "revenue_prior": 11970554.0,
-   "sec": "Preferred Stock",
-   "state": "FL",
-   "target": 50000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/1887700/000188770025000007/0001887700-25-000007-index.htm",
-   "website": "https://tempest.earth/"
-  },
   "0001888682-26-000006": {
    "acc": "0001888682-26-000006",
    "assets": 5248707.0,
@@ -52460,34 +52421,6 @@
    "target": 150000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2071246/000207124626000013/0002071246-26-000013-index.htm",
    "website": "https://www.brightsaver.org/"
-  },
-  "0002072570-25-000001": {
-   "acc": "0002072570-25-000001",
-   "assets": 6044168.0,
-   "cash": 258777.0,
-   "cik": "2072570",
-   "city": "Minneapolis",
-   "date": "2025-12-11",
-   "deadline": "2026-03-10",
-   "debt": 4769435.0,
-   "employees": 5.0,
-   "form": "C",
-   "inc": "2021-09-28",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 500000.0,
-   "name": "Enterprise Energy LLC",
-   "net_income": -561414.0,
-   "portal": "Climatize Earth Securities LLC",
-   "price": 1.0,
-   "revenue": 783548.0,
-   "revenue_prior": 301162.0,
-   "sec": "Debt",
-   "state": "MN",
-   "target": 400000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2072570/000207257025000001/0002072570-25-000001-index.htm",
-   "website": "https://enterpriseenergy.com/"
   },
   "0002072570-26-000002": {
    "acc": "0002072570-26-000002",
@@ -67576,5 +67509,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-16"
+ "updated": "2026-12-17"
 }

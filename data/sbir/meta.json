@@ -1,9 +1,9 @@
 {
- "companies": 3382,
- "count": 5304,
- "fetched": "2026-12-16",
+ "companies": 3366,
+ "count": 5260,
+ "fetched": "2026-12-17",
  "last_modified": "Tue, 01 Dec 2026 05:47:23 GMT",
  "newest": "2026-09-01",
- "since": "2024-12-16",
+ "since": "2024-12-17",
  "source": "https://www.sbir.gov/data-resources"
 }

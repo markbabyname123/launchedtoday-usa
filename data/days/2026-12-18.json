@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-18",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-18",
+   "description": "",
+   "email": "",
+   "id": "hn-50948678",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Fredrin.com",
+   "points": 23,
+   "source": "hn",
+   "state": "",
+   "tagline": "The Multiplayer Software Factory",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50948678",
+   "usa": false,
+   "website": "https://www.fredrin.com"
+  },
+  {
+   "city": "",
+   "date": "2026-12-18",
+   "description": "",
+   "email": "",
+   "id": "hn-50949129",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Linear Algebra book (with Lean proofs)",
+   "points": 19,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50949129",
+   "usa": false,
+   "website": "https://math3.tamnd.com/read/a1/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-18",
+   "description": "",
+   "email": "",
+   "id": "hn-50949528",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Interactive map of who's funding whom in AI boom. Rabbit hole goes deep",
+   "points": 12,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50949528",
+   "usa": false,
+   "website": "https://valuationvertigo.com"
+  }
+ ],
+ "formd_published": false
+}

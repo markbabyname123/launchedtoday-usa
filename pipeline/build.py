@@ -864,7 +864,7 @@ class Site:
 {'' if path in ("/", "/signup", "/signup/", "/login/", "/register/", "/app/", "/reset/", "/verify/") else '<div class="signup-bar" role="navigation" aria-label="Sign up"><p class="note">Free account. No card needed.</p><a class="btn" href="/signup">Sign up free</a></div>'}
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
 <div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">Investors hub (funders with emails, directory, X)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
-<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li>{footer_funding_links()}<li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
+<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li>{footer_funding_links()}<li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/nyc-startups/">NYC startups</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">Startup jobs (Startup Jobs USA)</p><ul>{sj_hub_links(("/alerts", "/locations/remote", "/locations", "/locations/california", "/locations/new-york", "/locations/texas", "/roles/engineering", "/roles/sales", "/roles/legal", "/guides/startup-internships"))}</ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
@@ -1013,6 +1013,7 @@ class Site:
         self.app_pages()
         self.write_app_data()
         self.search_and_browse()
+        self.nyc_startups_page()
         add_registry_pages(self)
         add_freedata_pages(self)
         self.sitemap()
@@ -1442,6 +1443,8 @@ class Site:
             if sj_path in (getattr(self, "sj_hubs", None) or set()):
                 intro += (f'<p class="small"><strong>Hiring in {h(n)}:</strong> <a href="{JOBS_BOARD_URL}{sj_path}">Startup jobs in {h(n)}</a> '
                           'on Startup Jobs USA, linked to official employer postings and updated daily.</p>')
+            if s == "NY" and os.path.exists(os.path.join(DATA, "nyc-startups.json")):
+                intro += '<p class="small"><strong>NYC startups:</strong> <a href="/nyc-startups/">NYC Startups directory</a>, a list of New York City startups with industry, founders, stage, investors, and website.</p>'
             self.page(path, f"Startups in {n}: New Launches and Form D Filings",
                       self.crumbs_html(crumbs) + f'<h1>Startups in {h(n)}</h1>' + intro + self.filter_list(v, ["city", "ind", "type", "date"]),
                       desc=f"{len(v)} young startups in {n}: recent product launches and SEC Form D offering notices with a stated {n} place, with city, industry and date filters. Updated daily.",
@@ -2333,6 +2336,82 @@ out.innerHTML='<p class="small">'+res.length+(res.length===300?'+':'')+' results
                   '<div style="display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))"><input type="search" id="q" placeholder="Name"><select id="st"><option value="">All states</option></select><select id="ind"><option value="">All industries</option></select></div>'
                   '<div id="out">Loading the directory…</div>' + js,
                   desc="Browse new websites launched today and new companies launched today in the USA. Filter the free directory by name, state, or industry.")
+
+    # ---------- NYC startups (The New York Startup Map, added Dec 19, 2026) ----------
+    def nyc_startups_page(self):
+        """Static, crawlable directory of NYC startups from data/nyc-startups.json. Rebuilt on every run, so daily refreshes keep it."""
+        src = os.path.join(DATA, "nyc-startups.json")
+        if not os.path.exists(src):
+            return
+        d = json.loads(open(src, encoding="utf-8").read())
+        items = [i for i in d.get("items") or [] if i.get("name")]
+        if not items:
+            return
+        from collections import Counter
+        inds = Counter(i.get("industry") or "" for i in items if i.get("industry"))
+        stages = Counter(i.get("stage") or "" for i in items if i.get("stage"))
+        n_vc = sum(1 for i in items if i.get("vc") == "Yes")
+        n_em = sum(1 for i in items if i.get("email"))
+        stage_order = ["Pre-Seed", "Seed", "Series A", "Series B", "Series C", "Growth"]
+
+        def opts(counter, label, order=None):
+            keys = [k for k in order if k in counter] if order else sorted(counter, key=str.lower)
+            return f'<option value="">{label}</option>' + "".join(f'<option value="{h(k)}">{h(k)} ({counter[k]})</option>' for k in keys)
+
+        lis = []
+        for i in items:
+            name, web = h(i["name"]), h(i.get("website") or "")
+            title = f'<a href="{web}" rel="nofollow noopener" target="_blank">{name}</a>' if web else name
+            meta = " · ".join(h(x) for x in ["New York City", i.get("industry"), i.get("stage"),
+                                             "VC backed" if i.get("vc") == "Yes" else ("Not VC backed" if i.get("vc") == "No" else "")] if x)
+            bits = []
+            if i.get("founders"):
+                bits.append(f'<strong>Founders:</strong> {h(i["founders"])}')
+            if web:
+                bits.append(f'<strong>Website:</strong> <a href="{web}" rel="nofollow noopener" target="_blank">{h(re.sub(r"^https?://(www\.)?", "", i["website"]).rstrip("/"))}</a>')
+            if i.get("email"):
+                bits.append(f'<strong>Company email:</strong> <a href="mailto:{h(i["email"])}">{h(i["email"])}</a>')
+            if i.get("backed_by"):
+                bits.append(f'<strong>Backed by:</strong> {h(i["backed_by"])}')
+            extra = ""
+            if i.get("existing"):
+                extra = f'<p class="small">Also on LaunchedToday USA: <a href="{h(i["existing"])}">Form D filing page for {name}</a></p>'
+            search = " ".join(str(i.get(k) or "") for k in ("name", "industry", "founders", "website", "backed_by", "stage")).lower()
+            lis.append(f'<li data-ind="{h(i.get("industry") or "")}" data-stage="{h(i.get("stage") or "")}" data-vc="{h(i.get("vc") or "")}" data-t="{h(search)}">'
+                       f'<h3>{title}</h3><p class="meta">{meta}</p>'
+                       + (f'<p class="small">{" · ".join(bits)}</p>' if bits else "") + extra + "</li>")
+        n = len(items)
+        top_inds = ", ".join(f"{h(k)} ({v})" for k, v in inds.most_common(3))
+        controls = f"""<div data-nyc-filter><div class="filters">
+<label class="sr" for="nyc-q">Search NYC startups</label><input type="search" id="nyc-q" placeholder="Search name, founder, investor, or website" autocomplete="off">
+<select id="nyc-ind" data-key="ind" aria-label="All industries">{opts(inds, "All industries")}</select>
+<select id="nyc-stage" data-key="stage" aria-label="All stages">{opts(stages, "All stages", stage_order)}</select>
+<select id="nyc-vc" data-key="vc" aria-label="VC backed"><option value="">VC backed: any</option><option value="Yes">VC backed ({n_vc})</option><option value="No">Not VC backed ({n - n_vc})</option></select>
+</div><p class="small fcount" aria-live="polite">{n} startups</p>
+<ul class="list" id="nyc-list">{"".join(lis)}</ul></div>
+<script>(function(){{var box=document.querySelector('[data-nyc-filter]');if(!box)return;var items=[].slice.call(box.querySelectorAll('#nyc-list>li'));
+var q=document.getElementById('nyc-q'),sels=[].slice.call(box.querySelectorAll('select[data-key]')),count=box.querySelector('.fcount');
+function run(){{var words=(q.value||'').toLowerCase().split(/\\s+/).filter(Boolean),n=0;items.forEach(function(li){{var ok=true,t=li.dataset.t||'';
+for(var i=0;ok&&i<words.length;i++)if(t.indexOf(words[i])<0)ok=false;
+sels.forEach(function(s){{if(s.value&&li.dataset[s.dataset.key]!==s.value)ok=false}});li.hidden=!ok;if(ok)n++}});
+count.textContent=n+' of '+items.length+' startups shown';}}
+q.addEventListener('input',run);sels.forEach(function(s){{s.addEventListener('change',run)}});}})();</script>"""
+        crumbs = [("Today", "/"), ("States", "/states/"), ("New York", "/state/ny/"), ("NYC startups", "/nyc-startups/")]
+        body = (self.crumbs_html(crumbs) + '<p class="kicker">New York City startup directory</p><h1>NYC Startups</h1>'
+                f'<p class="lead">{n} startups based in New York City, with industry, founders, funding stage, investors, website, and company email where listed. '
+                f'{n_vc} are marked VC backed, and {n_em} list a company email. The largest industries are {top_inds}. '
+                'Search by name, founder, investor, or website, or filter by industry, stage, and VC backing.</p>'
+                '<p class="small">Source: The New York Startup Map, added Dec 19, 2026. Details are shown as listed in that source and can change. '
+                'These listings are separate from the SEC Form D filings and launch posts elsewhere on this site. '
+                'See also <a href="/state/ny/">Startups in New York</a>.</p>'
+                + controls +
+                f'<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>')
+        ld = [{"@type": "ItemList", "name": "NYC Startups", "numberOfItems": n,
+               "itemListElement": [{"@type": "ListItem", "position": k + 1, "name": i["name"], **({"url": i["website"]} if i.get("website") else {})}
+                                   for k, i in enumerate(items)]}]
+        self.page("/nyc-startups/", "NYC Startups: New York City Startup Directory", body,
+                  desc=f"{n} New York City startups with industry, founders, funding stage, investors, website, and company email where listed. Search and filter by industry, stage, and VC backing.",
+                  ld=ld, crumbs_ld=crumbs, lastmod=d.get("updated") or "2026-12-19")
 
     def sitemap(self):
         """sitemap.xml with lastmod; becomes a sitemap index with sitemap-N.xml files above 45,000 URLs."""

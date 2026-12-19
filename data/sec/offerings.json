@@ -1310,6 +1310,10 @@
    [
     "withdrawn",
     "2026-12-15"
+   ],
+   [
+    "withdrawn",
+    "2026-12-18"
    ]
   ],
   "1714781": [
@@ -2498,6 +2502,10 @@
    [
     "progress",
     "2026-04-10"
+   ],
+   [
+    "progress",
+    "2026-12-18"
    ]
   ],
   "1875994": [
@@ -4520,6 +4528,12 @@
    [
     "withdrawn",
     "2026-06-24"
+   ]
+  ],
+  "2044241": [
+   [
+    "priced",
+    "2026-12-18"
    ]
   ],
   "2044817": [
@@ -8684,6 +8698,12 @@
     "2026-12-02"
    ]
   ],
+  "2137869": [
+   [
+    "progress",
+    "2026-12-18"
+   ]
+  ],
   "2137965": [
    [
     "priced",
@@ -8730,6 +8750,12 @@
    [
     "progress",
     "2026-08-04"
+   ]
+  ],
+  "2139596": [
+   [
+    "withdrawn",
+    "2026-12-18"
    ]
   ],
   "2139773": [
@@ -9415,7 +9441,7 @@
    ]
   ]
  },
- "last_day": "2026-12-17",
+ "last_day": "2026-12-18",
  "records": {
   "0000038723-26-000017": {
    "acc": "0000038723-26-000017",
@@ -19378,6 +19404,70 @@
     "MWH"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2065636/000119312526488937/0001193125-26-488937-index.htm",
+   "website": ""
+  },
+  "0001193125-26-501706": {
+   "acc": "0001193125-26-501706",
+   "cik": "1787297",
+   "city": "Watertown",
+   "country": "",
+   "date": "2026-12-18",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "juris": "",
+   "kind": "ipo",
+   "name": "Remix Therapeutics, Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2836",
+   "state": "MA",
+   "tickers": [
+    "RMTX"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1787297/000119312526501706/0001193125-26-501706-index.htm",
+   "website": ""
+  },
+  "0001193125-26-502935": {
+   "acc": "0001193125-26-502935",
+   "cik": "1871923",
+   "city": "Cambridge",
+   "country": "United Kingdom",
+   "date": "2026-12-18",
+   "exchanges": [],
+   "form": "F-1",
+   "industry": "Pharmaceutical Preparations",
+   "juris": "X0",
+   "kind": "ipo",
+   "name": "Artios Pharma Ltd",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "2834",
+   "state": "",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/1871923/000119312526502935/0001193125-26-502935-index.htm",
+   "website": ""
+  },
+  "0001193125-26-503343": {
+   "acc": "0001193125-26-503343",
+   "cik": "2153984",
+   "city": "Watertown",
+   "country": "",
+   "date": "2026-12-18",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Diagonal Therapeutics, Inc.",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "2836",
+   "state": "MA",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2153984/000119312526503343/0001193125-26-503343-index.htm",
    "website": ""
   },
   "0001199835-26-000186": {
@@ -43411,6 +43501,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2057930/000168316826009399/0001683168-26-009399-index.htm",
    "website": ""
   },
+  "0001683168-26-009680": {
+   "acc": "0001683168-26-009680",
+   "assets": 2079390.0,
+   "cash": 0.0,
+   "cik": "2008780",
+   "city": "Lexington",
+   "date": "2026-12-18",
+   "deadline": "2027-04-30",
+   "debt": 7603.0,
+   "employees": 0.0,
+   "form": "C",
+   "inc": "2026-12-11",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Limited Liability Company",
+   "max": 905000.0,
+   "name": "Mrh Cf, LLC",
+   "net_income": -2186683.0,
+   "portal": "Rialto Markets LLC",
+   "price": 181.0,
+   "revenue": 364301.0,
+   "revenue_prior": 29562.0,
+   "sec": "Series LLC Interests",
+   "state": "KY",
+   "target": 226250.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2008780/000168316826009680/0001683168-26-009680-index.htm",
+   "website": "https://myracehorse.rialtomarkets.com/bourbon-neat/"
+  },
   "0001684283-26-000005": {
    "acc": "0001684283-26-000005",
    "assets": 13928136.0,
@@ -45679,6 +45797,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2164893/000182198226000050/0001821982-26-000050-index.htm",
    "website": "https://salemcityfc.com/"
   },
+  "0001821982-26-000052": {
+   "acc": "0001821982-26-000052",
+   "assets": 26987.0,
+   "cash": 23384.0,
+   "cik": "2168781",
+   "city": "Alexandria",
+   "date": "2026-12-18",
+   "deadline": "2027-01-28",
+   "debt": 142109.0,
+   "employees": 1.0,
+   "form": "C",
+   "inc": "2024-08-29",
+   "juris": "VA",
+   "kind": "cf",
+   "legal": "Limited Liability Company",
+   "max": 124000.0,
+   "name": "GoSocialize LLC",
+   "net_income": -95818.0,
+   "portal": "Vicinity LLC",
+   "price": 100.0,
+   "revenue": 5198.0,
+   "revenue_prior": 0.0,
+   "sec": "Revenue Sharing Units",
+   "state": "VA",
+   "target": 50000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2168781/000182198226000052/0001821982-26-000052-index.htm",
+   "website": "https://chorosapp.com"
+  },
   "0001825460-25-000002": {
    "acc": "0001825460-25-000002",
    "assets": 14374744.0,
@@ -46784,6 +46930,26 @@
     "NXL"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/1527352/000182912626013243/0001829126-26-013243-index.htm",
+   "website": ""
+  },
+  "0001829126-26-013617": {
+   "acc": "0001829126-26-013617",
+   "cik": "2116411",
+   "city": "Chiyoda",
+   "country": "Japan",
+   "date": "2026-12-18",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "Services-Prepackaged Software",
+   "juris": "E9",
+   "kind": "ipo",
+   "name": "Neksai Inc.",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "7372",
+   "state": "",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2116411/000182912626013617/0001829126-26-013617-index.htm",
    "website": ""
   },
   "0001831322-26-000003": {
@@ -50688,6 +50854,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1993142/000199314226000005/0001993142-26-000005-index.htm",
    "website": "https://www.expectlace.com"
   },
+  "0001993159-26-000002": {
+   "acc": "0001993159-26-000002",
+   "assets": 4636811.0,
+   "cash": 2888.0,
+   "cik": "1993159",
+   "city": "New York",
+   "date": "2026-12-18",
+   "deadline": "2026-12-18",
+   "debt": 5081.0,
+   "employees": 5.0,
+   "form": "C",
+   "inc": "2022-10-25",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 1235000.0,
+   "name": "Circuit City Holdings Inc.",
+   "net_income": -385262.0,
+   "portal": "PicMii Crowdfunding LLC",
+   "price": 1.0,
+   "revenue": 4912894.0,
+   "revenue_prior": 8654568.0,
+   "sec": "Class C Non-Voting Common Stock",
+   "state": "NY",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/1993159/000199315926000002/0001993159-26-000002-index.htm",
+   "website": "https://circuitcity.com/"
+  },
   "0001993844-25-000004": {
    "acc": "0001993844-25-000004",
    "assets": 737886.0,
@@ -51754,6 +51948,34 @@
    "target": 10000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2040505/000204050526000003/0002040505-26-000003-index.htm",
    "website": "https://simplifygenomics.com/"
+  },
+  "0002040953-26-000001": {
+   "acc": "0002040953-26-000001",
+   "assets": 277752.0,
+   "cash": 48012.0,
+   "cik": "2040953",
+   "city": "Oakland Park",
+   "date": "2026-12-18",
+   "deadline": "2027-04-30",
+   "debt": 540338.0,
+   "employees": 6.0,
+   "form": "C",
+   "inc": "1991-12-11",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 5000000.0,
+   "name": "EndoUVTech, Inc.",
+   "net_income": -1028698.0,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.0,
+   "revenue": 0.0,
+   "revenue_prior": 20400.0,
+   "sec": "Common Stock",
+   "state": "FL",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2040953/000204095326000001/0002040953-26-000001-index.htm",
+   "website": "https://www.endouvtech.com"
   },
   "0002046923-26-000002": {
    "acc": "0002046923-26-000002",
@@ -65808,6 +66030,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2155269/000215526926000001/0002155269-26-000001-index.htm",
    "website": "https://levelupsports.com"
   },
+  "0002155269-26-000005": {
+   "acc": "0002155269-26-000005",
+   "assets": 0.0,
+   "cash": 0.0,
+   "cik": "2155269",
+   "city": "Niceville",
+   "date": "2026-12-18",
+   "deadline": "2027-02-06",
+   "debt": 0,
+   "employees": 0.0,
+   "form": "C",
+   "inc": "2026-08-28",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Limited Liability Company",
+   "max": 25000.0,
+   "name": "Level Up Collectibles, LLC",
+   "net_income": 0.0,
+   "portal": "OpenDeal Portal LLC",
+   "price": 1.0,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Revenue Participation Interests",
+   "state": "FL",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2155269/000215526926000005/0002155269-26-000005-index.htm",
+   "website": "https://levelupsports.com"
+  },
   "0002155644-26-000002": {
    "acc": "0002155644-26-000002",
    "assets": 14100.82,
@@ -67417,11 +67667,39 @@
    "target": 10000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2169052/000216905226000001/0002169052-26-000001-index.htm",
    "website": "https://monokrew.com"
+  },
+  "0002170955-26-000001": {
+   "acc": "0002170955-26-000001",
+   "assets": 87356.0,
+   "cash": 0.0,
+   "cik": "2170955",
+   "city": "Wausau",
+   "date": "2026-12-18",
+   "deadline": "2027-04-30",
+   "debt": 104169.0,
+   "employees": 1.0,
+   "form": "C",
+   "inc": "2025-10-10",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 2000000.0,
+   "name": "Minocqua Marketplace Inc.",
+   "net_income": -16893.0,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.0,
+   "revenue": 15779.0,
+   "revenue_prior": 0.0,
+   "sec": "Simple Agreement for Future Equity (SAFE)",
+   "state": "WI",
+   "target": 50000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2170955/000217095526000001/0002170955-26-000001-index.htm",
+   "website": "https://minocquamarketplace.com"
   }
  },
  "skipped": {
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-18"
+ "updated": "2026-12-19"
 }

@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-20",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-20",
+   "description": "Structura researches what already ranks, writes SEO-optimized posts in your voice and publishes them to your website on schedule. Set it up once and walk away.",
+   "email": "",
+   "id": "foundrlist-structura",
+   "industry": "SEO & Content Marketing",
+   "kind": "FoundrList",
+   "name": "Structura",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "The blog that researches, writes and publishes itself.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/structura",
+   "usa": false,
+   "website": "https://www.structurawp.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-20",
+   "description": "PRAKTIK helps workshop teams configure six workbench series in 3D on Windows. Compare up to three layouts, save projects locally and export an illustrated PDF parts list. The free app has a Russian interface and works offline for planning.",
+   "email": "",
+   "id": "ystartups-praktik-by-metbox",
+   "industry": "Design Tool",
+   "kind": "YStartUps",
+   "name": "PRAKTIK by Metbox",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Configure a workbench in 3D and export a PDF parts list",
+   "type": "launch",
+   "url": "https://ystartups.com/products/praktik-by-metbox",
+   "usa": false,
+   "website": ""
+  }
+ ],
+ "formd_published": false
+}

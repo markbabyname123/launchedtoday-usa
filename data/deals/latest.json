@@ -1,7 +1,7 @@
 {
  "acquired": 59,
  "count": 345,
- "generated_at": "2026-12-19T06:43:44.629189-05:00",
+ "generated_at": "2026-12-20T06:42:46.298295-05:00",
  "lookback_days": 14,
  "merged": 286,
  "records": [
@@ -5526,8 +5526,8 @@
    "target": ""
   }
  ],
- "since": "2026-12-05",
+ "since": "2026-12-06",
  "source": "SEC EDGAR full-text search and filing archives",
  "source_page": "https://www.sec.gov/search-filings",
- "until": "2026-12-19"
+ "until": "2026-12-20"
 }

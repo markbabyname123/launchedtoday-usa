@@ -440,12 +440,6 @@
     "2026-03-02"
    ]
   ],
-  "1438472": [
-   [
-    "priced",
-    "2025-12-15"
-   ]
-  ],
   "1446275": [
    [
     "progress",
@@ -544,12 +538,6 @@
    [
     "qualified",
     "2026-09-03"
-   ]
-  ],
-  "1495648": [
-   [
-    "qualified",
-    "2025-12-15"
    ]
   ],
   "1497253": [
@@ -884,12 +872,6 @@
     "2026-06-05"
    ]
   ],
-  "1615727": [
-   [
-    "withdrawn",
-    "2025-12-15"
-   ]
-  ],
   "1619174": [
    [
     "qualified",
@@ -994,12 +976,6 @@
    [
     "priced",
     "2026-03-04"
-   ]
-  ],
-  "1644963": [
-   [
-    "withdrawn",
-    "2025-12-15"
    ]
   ],
   "1646681": [
@@ -1475,10 +1451,6 @@
    ]
   ],
   "1744448": [
-   [
-    "qualified",
-    "2025-12-15"
-   ],
    [
     "qualified",
     "2026-02-06"
@@ -4098,12 +4070,6 @@
     "2026-11-20"
    ]
   ],
-  "2024283": [
-   [
-    "withdrawn",
-    "2025-12-15"
-   ]
-  ],
   "2024876": [
    [
     "priced",
@@ -4307,10 +4273,6 @@
    ]
   ],
   "2035321": [
-   [
-    "qualified",
-    "2025-12-15"
-   ],
    [
     "qualified",
     "2026-06-30"
@@ -4797,10 +4759,6 @@
    ]
   ],
   "2052568": [
-   [
-    "priced",
-    "2025-12-15"
-   ],
    [
     "priced",
     "2026-04-08"
@@ -5670,12 +5628,6 @@
    [
     "priced",
     "2026-02-13"
-   ]
-  ],
-  "2080985": [
-   [
-    "priced",
-    "2025-12-15"
    ]
   ],
   "2081108": [
@@ -10504,34 +10456,6 @@
    "state": "",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2095898/000109991026000317/0001099910-26-000317-index.htm",
-   "website": ""
-  },
-  "0001104659-25-121217": {
-   "acc": "0001104659-25-121217",
-   "cik": "2100125",
-   "city": "Boston",
-   "country": "",
-   "date": "2025-12-15",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Cambridge Acquisition Corp.",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "MA",
-   "tickers": [
-    "CAQ",
-    "CAQUU",
-    "CAQUW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2100125/000110465925121217/0001104659-25-121217-index.htm",
    "website": ""
   },
   "0001104659-25-121266": {
@@ -19550,80 +19474,6 @@
     "ILLUW"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
-   "website": ""
-  },
-  "0001213900-25-121387": {
-   "acc": "0001213900-25-121387",
-   "cik": "1906425",
-   "city": "Guilford",
-   "country": "",
-   "date": "2025-12-15",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Invea Therapeutics, Inc",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "2834",
-   "state": "CT",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/1906425/000121390025121387/0001213900-25-121387-index.htm",
-   "website": ""
-  },
-  "0001213900-25-121608": {
-   "acc": "0001213900-25-121608",
-   "cik": "2087361",
-   "city": "Cranberry Twp",
-   "country": "",
-   "date": "2025-12-15",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "M Evo Global Acquisition Corp II",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "PA",
-   "tickers": [
-    "MEVO",
-    "MEVOU",
-    "MEVOW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2087361/000121390025121608/0001213900-25-121608-index.htm",
-   "website": ""
-  },
-  "0001213900-25-121753": {
-   "acc": "0001213900-25-121753",
-   "cik": "1894693",
-   "city": "Petah Tikvah",
-   "country": "Israel",
-   "date": "2025-12-15",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "F-1",
-   "industry": "Services-Computer Programming Services",
-   "juris": "L3",
-   "kind": "ipo",
-   "name": "SaverOne 2014 Ltd.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "7371",
-   "state": "",
-   "tickers": [
-    "SVRE",
-    "SVREW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1894693/000121390025121753/0001213900-25-121753-index.htm",
    "website": ""
   },
   "0001213900-25-121827": {
@@ -31635,80 +31485,6 @@
    "tier": "Tier 1",
    "url": "https://www.sec.gov/Archives/edgar/data/1917993/000147793226007578/0001477932-26-007578-index.htm"
   },
-  "0001493152-25-027610": {
-   "acc": "0001493152-25-027610",
-   "cik": "1886894",
-   "city": "Culver City",
-   "country": "",
-   "date": "2025-12-15",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Services-Prepackaged Software",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Snail, Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "7372",
-   "state": "CA",
-   "tickers": [
-    "SNAL"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1886894/000149315225027610/0001493152-25-027610-index.htm",
-   "website": ""
-  },
-  "0001493152-25-027671": {
-   "acc": "0001493152-25-027671",
-   "cik": "2020027",
-   "city": "Tsim Sha Tsui, Kowloon",
-   "country": "Hong Kong",
-   "date": "2025-12-15",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "F-1",
-   "industry": "Services-Employment Agencies",
-   "juris": "D8",
-   "kind": "ipo",
-   "name": "Click Holdings Ltd.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "7361",
-   "state": "",
-   "tickers": [
-    "CLIK"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2020027/000149315225027671/0001493152-25-027671-index.htm",
-   "website": ""
-  },
-  "0001493152-25-027810": {
-   "acc": "0001493152-25-027810",
-   "cik": "1940674",
-   "city": "Dublin 4",
-   "country": "Ireland",
-   "date": "2025-12-15",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "F-1",
-   "industry": "Misc Industrial & Commercial Machinery & Equipment",
-   "juris": "L2",
-   "kind": "ipo",
-   "name": "SMX (Security Matters) Public Ltd Co",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3590",
-   "state": "",
-   "tickers": [
-    "SMX",
-    "SMXWW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1940674/000149315225027810/0001493152-25-027810-index.htm",
-   "website": ""
-  },
   "0001493152-25-028107": {
    "acc": "0001493152-25-028107",
    "cik": "2099188",
@@ -42256,30 +42032,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1674519/000167451926000013/0001674519-26-000013-index.htm",
    "website": "https://www.olabrewco.com/"
   },
-  "0001683168-25-009164": {
-   "acc": "0001683168-25-009164",
-   "cik": "811222",
-   "city": "Lexington",
-   "country": "",
-   "date": "2025-12-15",
-   "exchanges": [
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Services-Offices & Clinics of  Doctors of  Medicine",
-   "juris": "FL",
-   "kind": "ipo",
-   "name": "Cardiff Lexington Corp",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "8011",
-   "state": "KY",
-   "tickers": [
-    "CDIX"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/811222/000168316825009164/0001683168-25-009164-index.htm",
-   "website": ""
-  },
   "0001683168-25-009284": {
    "acc": "0001683168-25-009284",
    "cik": "1626644",
@@ -45825,34 +45577,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2168781/000182198226000052/0001821982-26-000052-index.htm",
    "website": "https://chorosapp.com"
   },
-  "0001825460-25-000002": {
-   "acc": "0001825460-25-000002",
-   "assets": 14374744.0,
-   "cash": 3821241.0,
-   "cik": "1825460",
-   "city": "New York",
-   "date": "2025-12-15",
-   "deadline": "2026-06-11",
-   "debt": 15950741.0,
-   "employees": 11.0,
-   "form": "C",
-   "inc": "2019-08-16",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 618000.0,
-   "name": "Solgaard Design Inc.",
-   "net_income": -2123775.0,
-   "portal": "Dealmaker Securities LLC",
-   "price": 0.8,
-   "revenue": 47246499.0,
-   "revenue_prior": 54319914.0,
-   "sec": "Common Stock",
-   "state": "NY",
-   "target": 100000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/1825460/000182546025000002/0001825460-25-000002-index.htm",
-   "website": "www.solgaard.co"
-  },
   "0001825460-26-000002": {
    "acc": "0001825460-26-000002",
    "assets": 14333508.0,
@@ -45936,30 +45660,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/1827698/000182769826000001/0001827698-26-000001-index.htm",
    "website": "https://solarroadways.com"
-  },
-  "0001829126-25-009965": {
-   "acc": "0001829126-25-009965",
-   "cik": "1979414",
-   "city": "Calabasas",
-   "country": "",
-   "date": "2025-12-15",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Neonc Technologies Holdings, INC.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "CA",
-   "tickers": [
-    "NTHI"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1979414/000182912625009965/0001829126-25-009965-index.htm",
-   "website": ""
   },
   "0001829126-25-010198": {
    "acc": "0001829126-25-010198",
@@ -53639,34 +53339,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2092079/000209207926000001/0002092079-26-000001-index.htm",
    "website": "www.topple-movie.com"
   },
-  "0002092455-25-000001": {
-   "acc": "0002092455-25-000001",
-   "assets": 0.0,
-   "cash": 0.0,
-   "cik": "2092455",
-   "city": "New York",
-   "date": "2025-12-15",
-   "deadline": "2026-04-30",
-   "debt": 464.0,
-   "employees": 0.0,
-   "form": "C",
-   "inc": "2025-05-27",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 5000000.0,
-   "name": "Noyack LLC",
-   "net_income": -464.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 1.0,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Simple Agreement for Future Equity (SAFE)",
-   "state": "NY",
-   "target": 50000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2092455/000209245525000001/0002092455-25-000001-index.htm",
-   "website": "https://wearenoyack.com"
-  },
   "0002092749-25-000002": {
    "acc": "0002092749-25-000002",
    "assets": 544449.0,
@@ -54659,34 +54331,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2098897/000209889726000001/0002098897-26-000001-index.htm",
    "website": "https://www.riseupatwork.com"
   },
-  "0002099251-25-000001": {
-   "acc": "0002099251-25-000001",
-   "assets": 296690.0,
-   "cash": 71168.0,
-   "cik": "2099251",
-   "city": "Gaithersburg",
-   "date": "2025-12-15",
-   "deadline": "2026-03-16",
-   "debt": 511171.0,
-   "employees": 5.0,
-   "form": "C",
-   "inc": "2021-06-28",
-   "juris": "MD",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 1000000.0,
-   "name": "Cyberbike LLC",
-   "net_income": 21060.0,
-   "portal": "Microventure Marketplace INC.",
-   "price": 1.0,
-   "revenue": 1480265.0,
-   "revenue_prior": 309300.0,
-   "sec": "CROWD NOTES",
-   "state": "MD",
-   "target": 25000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2099251/000209925125000001/0002099251-25-000001-index.htm",
-   "website": "https://cyberbike.com/"
-  },
   "0002099263-25-000001": {
    "acc": "0002099263-25-000001",
    "assets": 57504.0,
@@ -54902,34 +54546,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2100489/000210048926000001/0002100489-26-000001-index.htm",
    "website": "https://www.synapzproductions.com/"
-  },
-  "0002100570-25-000001": {
-   "acc": "0002100570-25-000001",
-   "assets": 0.0,
-   "cash": 0.0,
-   "cik": "2100570",
-   "city": "Pittsburgh",
-   "date": "2025-12-15",
-   "deadline": "2026-01-15",
-   "debt": 0,
-   "employees": 3.0,
-   "form": "C",
-   "inc": "2025-01-01",
-   "juris": "PA",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 100000.0,
-   "name": "Monica LLC",
-   "net_income": 0.0,
-   "portal": "Honeycomb Portal LLC",
-   "price": 1.0,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Debt",
-   "state": "PA",
-   "target": 10000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2100570/000210057025000001/0002100570-25-000001-index.htm",
-   "website": "https://puddlepools.com"
   },
   "0002100860-25-000001": {
    "acc": "0002100860-25-000001",
@@ -67701,5 +67317,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-20"
+ "updated": "2026-12-21"
 }

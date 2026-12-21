@@ -415,6 +415,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "getbuckapp.com": {
+  "checked": "2026-12-21T11:55:22+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "getolmi.com": {
   "checked": "2026-12-17T11:51:05+00:00",
   "detail": "homepage HTTP 0",
@@ -1081,6 +1086,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "sitedaftar.com": {
+  "checked": "2026-12-21T11:55:22+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "skegdb.com": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -1231,6 +1241,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "toolsped.com": {
+  "checked": "2026-12-21T11:55:22+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "tourofpython.dev": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -1323,6 +1338,11 @@
  },
  "vcarl.com": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "vespin.dev": {
+  "checked": "2026-12-21T11:55:22+00:00",
   "detail": "no careers page found",
   "status": "none"
  },

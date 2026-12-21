@@ -1,0 +1,40 @@
+{
+ "date": "2026-12-21",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "ClientQuote OS is a 60-second quote generator for freelancers and solo studios. One HTML file runs 100% offline in any browser to export client-ready quote or invoice PDFs — no account, no cloud. $29 one-time; $0+ free mini-version on Gumroad.",
+   "email": "",
+   "id": "ystartups-clientquote-os",
+   "industry": "Productivity",
+   "kind": "YStartUps",
+   "name": "ClientQuote OS",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Offline quote & invoice PDFs in 60 seconds. One HTML file.",
+   "type": "launch",
+   "url": "https://ystartups.com/products/clientquote-os",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Create stunning presentations in seconds with SlidesDone, the free AI presentation maker. No design skills needed: type a topic or add a PDF or YouTube link.",
+   "email": "",
+   "id": "ystartups-slidesdone",
+   "industry": "Design Tool",
+   "kind": "YStartUps",
+   "name": "SlidesDone",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Create stunning presentations in seconds with SlidesDone…",
+   "type": "launch",
+   "url": "https://ystartups.com/products/slidesdone",
+   "usa": false,
+   "website": ""
+  }
+ ],
+ "formd_published": false
+}

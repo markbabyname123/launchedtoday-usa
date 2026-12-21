@@ -2251,7 +2251,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "Grad",
-   "points": 231,
+   "points": 232,
    "source": "hn",
    "state": "",
    "tagline": "open-source post-training stack for developers",
@@ -2599,6 +2599,23 @@
   {
    "city": "",
    "date": "2026-12-14",
+   "description": "Wispim is a teleprompter whose script follows your voice. In Voice mode it scrolls to the words you say, waits when you pause and scrolls back when you repeat a line. Sound moves the text while it hears you, in any language. Constant scrolls at a fixed speed. On iPhone and iPad the script can sit in a floating window over Camera, Instagram or TikTok while they record, and five voice commands run…",
+   "email": "",
+   "id": "foundrlist-wispim",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "Wispim",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "A teleprompter whose script follows your voice.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/wispim",
+   "usa": false,
+   "website": "https://wispim.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-14",
    "description": "Image to GIF AI transforms a single still photo into a short looping GIF tailored for specific uses. Users upload one image, select the intended platform or purpose, choose a motion effect, and download a GIF that is already sized and formatted to fit platform requirements such as Discord emojis, animated profile pictures, stickers for WhatsApp or Telegram, and email signatures. The tool uses…",
    "email": "",
    "id": "foundrlist-imagetogifai",
@@ -2633,23 +2650,6 @@
   {
    "city": "",
    "date": "2026-12-14",
-   "description": "Wispim is a teleprompter whose script follows your voice. In Voice mode it scrolls to the words you say, waits when you pause and scrolls back when you repeat a line. Sound moves the text while it hears you, in any language. Constant scrolls at a fixed speed. On iPhone and iPad the script can sit in a floating window over Camera, Instagram or TikTok while they record, and five voice commands run…",
-   "email": "",
-   "id": "foundrlist-wispim",
-   "industry": "Productivity",
-   "kind": "FoundrList",
-   "name": "Wispim",
-   "source": "foundrlist",
-   "state": "",
-   "tagline": "A teleprompter whose script follows your voice.",
-   "type": "launch",
-   "url": "https://foundrlist.com/product/wispim",
-   "usa": false,
-   "website": "https://wispim.com/"
-  },
-  {
-   "city": "",
-   "date": "2026-12-14",
    "description": "CalDesk AI is a calorie counter that works from a photo: snap your plate, get a calorie and macro breakdown in seconds, review and adjust before saving. Scan a barcode for a nutrition label plus a 0-100 Health Score, or search the USDA database (400,000+ foods). You can also log by text. Free: 5 AI photo scans a day, unlimited manual, barcode and text logging, streaks and progress charts, and no…",
    "email": "",
    "id": "foundrlist-caldeskai",
@@ -2667,7 +2667,7 @@
   {
    "city": "",
    "date": "2026-12-14",
-   "description": "Every construction site, in one place",
+   "description": "daftar gives construction companies one place for every jobsite. Site teams share updates, photos stamped with date, time and location, tasks and reports like site diaries, change orders and punch lists, so owners and executives get an accountable record of what happens on each site",
    "email": "",
    "id": "foundrlist-daftar",
    "industry": "Collaboration",
@@ -2679,7 +2679,7 @@
    "type": "launch",
    "url": "https://foundrlist.com/product/daftar",
    "usa": false,
-   "website": ""
+   "website": "https://sitedaftar.com/"
   },
   {
    "city": "",
@@ -2752,7 +2752,7 @@
   {
    "city": "",
    "date": "2026-12-14",
-   "description": "Free library of 800+ calculators, converters and everyday to",
+   "description": "Toolsped offers 800+ free online calculators, converters and everyday tools, including finance, mortgage, math, health, home and unit-conversion tools. Every tool runs instantly in the browser with no sign-up, no download and no cost, giving clear step-by-step results for everyday questions — from converting ml to oz to working out a monthly mortgage payment.",
    "email": "",
    "id": "foundrlist-toolsped",
    "industry": "Finance",
@@ -2764,7 +2764,7 @@
    "type": "launch",
    "url": "https://foundrlist.com/product/toolsped",
    "usa": false,
-   "website": ""
+   "website": "https://toolsped.com/"
   },
   {
    "city": "",

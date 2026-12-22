@@ -840,6 +840,10 @@
    [
     "progress",
     "2026-09-28"
+   ],
+   [
+    "progress",
+    "2026-12-21"
    ]
   ],
   "1610590": [
@@ -1478,6 +1482,10 @@
    [
     "qualified",
     "2026-11-10"
+   ],
+   [
+    "qualified",
+    "2026-12-18"
    ]
   ],
   "1744757": [
@@ -1638,10 +1646,6 @@
   ],
   "1781973": [
    [
-    "progress",
-    "2025-12-16"
-   ],
-   [
     "withdrawn",
     "2026-03-26"
    ]
@@ -1788,12 +1792,6 @@
     "2026-11-16"
    ]
   ],
-  "1803986": [
-   [
-    "qualified",
-    "2025-12-16"
-   ]
-  ],
   "1804181": [
    [
     "progress",
@@ -1827,10 +1825,6 @@
    ]
   ],
   "1805526": [
-   [
-    "withdrawn",
-    "2025-12-16"
-   ],
    [
     "withdrawn",
     "2026-08-31"
@@ -2184,12 +2178,6 @@
    [
     "progress",
     "2026-01-29"
-   ]
-  ],
-  "1842368": [
-   [
-    "progress",
-    "2025-12-16"
    ]
   ],
   "1845509": [
@@ -3664,6 +3652,10 @@
    [
     "withdrawn",
     "2026-10-13"
+   ],
+   [
+    "withdrawn",
+    "2026-12-21"
    ]
   ],
   "2000775": [
@@ -3960,6 +3952,10 @@
    [
     "withdrawn",
     "2026-11-20"
+   ],
+   [
+    "progress",
+    "2026-12-21"
    ]
   ],
   "2018222": [
@@ -4226,12 +4222,6 @@
    [
     "qualified",
     "2026-05-28"
-   ]
-  ],
-  "2033071": [
-   [
-    "progress",
-    "2025-12-16"
    ]
   ],
   "2033610": [
@@ -5450,6 +5440,10 @@
    [
     "qualified",
     "2026-12-10"
+   ],
+   [
+    "qualified",
+    "2026-12-18"
    ]
   ],
   "2076561": [
@@ -5462,6 +5456,12 @@
    [
     "priced",
     "2026-02-02"
+   ]
+  ],
+  "2077302": [
+   [
+    "progress",
+    "2026-12-21"
    ]
   ],
   "2077709": [
@@ -5646,12 +5646,6 @@
    [
     "priced",
     "2026-02-06"
-   ]
-  ],
-  "2081358": [
-   [
-    "priced",
-    "2025-12-16"
    ]
   ],
   "2081515": [
@@ -6884,12 +6878,6 @@
    [
     "progress",
     "2026-01-29"
-   ]
-  ],
-  "2098516": [
-   [
-    "progress",
-    "2025-12-16"
    ]
   ],
   "2098669": [
@@ -8746,6 +8734,12 @@
     "2026-08-06"
    ]
   ],
+  "2140589": [
+   [
+    "priced",
+    "2026-12-21"
+   ]
+  ],
   "2140597": [
    [
     "progress",
@@ -9142,6 +9136,12 @@
     "2026-10-14"
    ]
   ],
+  "2160342": [
+   [
+    "priced",
+    "2026-12-21"
+   ]
+  ],
   "2160422": [
    [
     "priced",
@@ -9238,18 +9238,6 @@
    [
     "withdrawn",
     "2026-04-14"
-   ]
-  ],
-  "801961": [
-   [
-    "withdrawn",
-    "2025-12-16"
-   ]
-  ],
-  "809173": [
-   [
-    "withdrawn",
-    "2025-12-16"
    ]
   ],
   "811222": [
@@ -9393,7 +9381,7 @@
    ]
   ]
  },
- "last_day": "2026-12-18",
+ "last_day": "2026-12-21",
  "records": {
   "0000038723-26-000017": {
    "acc": "0000038723-26-000017",
@@ -9943,26 +9931,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/888981/000107997326001368/0001079973-26-001368-index.htm",
    "website": ""
   },
-  "0001096906-25-002059": {
-   "acc": "0001096906-25-002059",
-   "cik": "2034161",
-   "city": "Irvine",
-   "country": "",
-   "date": "2025-12-16",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Search, Detection, Navigation, Guidance, Aeronautical Sys",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Boumarang Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "3812",
-   "state": "CA",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2034161/000109690625002059/0001096906-25-002059-index.htm",
-   "website": ""
-  },
   "0001096906-25-002187": {
    "acc": "0001096906-25-002187",
    "assets": 394858.0,
@@ -10456,32 +10424,6 @@
    "state": "",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2095898/000109991026000317/0001099910-26-000317-index.htm",
-   "website": ""
-  },
-  "0001104659-25-121266": {
-   "acc": "0001104659-25-121266",
-   "cik": "1429260",
-   "city": "Bay Harbor Islands",
-   "country": "",
-   "date": "2025-12-16",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Fortress Biotech, Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "FL",
-   "tickers": [
-    "FBIO",
-    "FBIOP"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1429260/000110465925121266/0001104659-25-121266-index.htm",
    "website": ""
   },
   "0001104659-25-124089": {
@@ -15352,32 +15294,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1916241/000118518526006056/0001185185-26-006056-index.htm",
    "website": ""
   },
-  "0001193125-25-319720": {
-   "acc": "0001193125-25-319720",
-   "cik": "1820190",
-   "city": "Palo Alto",
-   "country": "",
-   "date": "2025-12-16",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Biological Products, (No Diagnostic Substances)",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Scilex Holding Co",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2836",
-   "state": "CA",
-   "tickers": [
-    "SCLX",
-    "SCLXW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1820190/000119312525319720/0001193125-25-319720-index.htm",
-   "website": ""
-  },
   "0001193125-25-325826": {
    "acc": "0001193125-25-325826",
    "cik": "2080921",
@@ -19474,26 +19390,6 @@
     "ILLUW"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
-   "website": ""
-  },
-  "0001213900-25-121827": {
-   "acc": "0001213900-25-121827",
-   "cik": "2085024",
-   "city": "Grand Cayman",
-   "country": "Cayman Islands",
-   "date": "2025-12-16",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "One Universe Acquisition Corp",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2085024/000121390025121827/0001213900-25-121827-index.htm",
    "website": ""
   },
   "0001213900-25-122771": {
@@ -29492,30 +29388,50 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1877971/000121390026130216/0001213900-26-130216-index.htm",
    "website": ""
   },
-  "0001214659-25-018074": {
-   "acc": "0001214659-25-018074",
-   "cik": "1349706",
-   "city": "San Jose",
+  "0001213900-26-131070": {
+   "acc": "0001213900-26-131070",
+   "cik": "2145371",
+   "city": "Rockville",
    "country": "",
-   "date": "2025-12-16",
+   "date": "2026-12-21",
    "exchanges": [
-    "OTC",
-    "OTC"
+    "NYSE",
+    "NYSE"
    ],
    "form": "S-1",
-   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
-   "juris": "",
+   "industry": "Guided Missiles & Space Vehicles & Parts",
+   "juris": "DE",
    "kind": "ipo",
-   "name": "TurnOnGreen, Inc.",
+   "name": "Quantum Space, Inc.",
    "ptype": "company",
-   "reporting": true,
-   "sic": "3690",
-   "state": "CA",
+   "reporting": false,
+   "sic": "3760",
+   "state": "MD",
    "tickers": [
-    "TOGI",
-    "TOGIW"
+    "QSPC",
+    "QSPC-WT"
    ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1349706/000121465925018074/0001214659-25-018074-index.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026131070/0001213900-26-131070-index.htm",
+   "website": ""
+  },
+  "0001213900-26-131464": {
+   "acc": "0001213900-26-131464",
+   "cik": "2005295",
+   "city": "Silverwater",
+   "country": "Australia",
+   "date": "2026-12-21",
+   "exchanges": [],
+   "form": "F-1",
+   "industry": "Semiconductors & Related Devices",
+   "juris": "C3",
+   "kind": "ipo",
+   "name": "BluGlass Ltd",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "3674",
+   "state": "",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2005295/000121390026131464/0001213900-26-131464-index.htm",
    "website": ""
   },
   "0001214659-26-008591": {
@@ -41444,6 +41360,30 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000370/0001663577-26-000370-index.htm",
    "website": ""
   },
+  "0001663577-26-000423": {
+   "acc": "0001663577-26-000423",
+   "cik": "1795851",
+   "city": "Lauderhill",
+   "country": "",
+   "date": "2026-12-21",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Short-Term Business Credit Institutions",
+   "juris": "NV",
+   "kind": "ipo",
+   "name": "Stewards, Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "6153",
+   "state": "FL",
+   "tickers": [
+    "SWRD"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/0001663577-26-000423-index.htm",
+   "website": ""
+  },
   "0001669191-25-000574": {
    "acc": "0001669191-25-000574",
    "assets": 0.0,
@@ -43280,6 +43220,30 @@
    "target": 226250.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2008780/000168316826009680/0001683168-26-009680-index.htm",
    "website": "https://myracehorse.rialtomarkets.com/bourbon-neat/"
+  },
+  "0001683168-26-009695": {
+   "acc": "0001683168-26-009695",
+   "cik": "1949478",
+   "city": "Singapore",
+   "country": "Singapore",
+   "date": "2026-12-21",
+   "exchanges": [
+    "OTC"
+   ],
+   "form": "F-1",
+   "industry": "Wholesale-Farm Product Raw Materials",
+   "juris": "E9",
+   "kind": "ipo",
+   "name": "DAVIS COMMODITIES Ltd",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "5150",
+   "state": "",
+   "tickers": [
+    "DTCKF"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1949478/000168316826009695/0001683168-26-009695-index.htm",
+   "website": ""
   },
   "0001684283-26-000005": {
    "acc": "0001684283-26-000005",
@@ -52202,6 +52166,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2008780/000207002426000034/0002070024-26-000034-index.htm",
    "website": "https://myracehorse.dalmoredirect.com/smokinghot-justice/"
   },
+  "0002070024-26-000043": {
+   "acc": "0002070024-26-000043",
+   "assets": 296463.0,
+   "cash": 113226.0,
+   "cik": "2018816",
+   "city": "San Diego",
+   "date": "2026-12-21",
+   "deadline": "2027-04-30",
+   "debt": 748894.0,
+   "employees": 0.0,
+   "form": "C",
+   "inc": "2023-08-22",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Limited Liability Company",
+   "max": 3000000.0,
+   "name": "Lytng, LLC",
+   "net_income": -947647.0,
+   "portal": "Equifund Crowd Funding Portal Inc.",
+   "price": 14.06,
+   "revenue": 255141.0,
+   "revenue_prior": 43662.0,
+   "sec": "Class B-3 Units",
+   "state": "CA",
+   "target": 20000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2018816/000207002426000043/0002070024-26-000043-index.htm",
+   "website": "www.vitawild.co"
+  },
   "0002070290-26-000003": {
    "acc": "0002070290-26-000003",
    "assets": 954284.73,
@@ -54087,26 +54079,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2146369/000209757026000028/0002097570-26-000028-index.htm",
    "website": ""
   },
-  "0002097953-25-000002": {
-   "acc": "0002097953-25-000002",
-   "cik": "2097953",
-   "city": "Valencia",
-   "country": "Spain",
-   "date": "2025-12-16",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Services-Computer Processing & Data Preparation",
-   "juris": "WY",
-   "kind": "ipo",
-   "name": "Mira Qon Corp",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "7374",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2097953/000209795325000002/0002097953-25-000002-index.htm",
-   "website": ""
-  },
   "0002097984-25-000001": {
    "acc": "0002097984-25-000001",
    "assets": 50000.0,
@@ -54546,34 +54518,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2100489/000210048926000001/0002100489-26-000001-index.htm",
    "website": "https://www.synapzproductions.com/"
-  },
-  "0002100860-25-000001": {
-   "acc": "0002100860-25-000001",
-   "assets": 93662.0,
-   "cash": 15853.0,
-   "cik": "2100860",
-   "city": "Beverly Hills",
-   "date": "2025-12-16",
-   "deadline": "2026-02-28",
-   "debt": 2765468.0,
-   "employees": 3.0,
-   "form": "C",
-   "inc": "2013-08-13",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 1000000.0,
-   "name": "Sambrosa Care, Inc.",
-   "net_income": -2691293.0,
-   "portal": "Cultivate Capital Group, LLC",
-   "price": 5.0,
-   "revenue": 203591.0,
-   "revenue_prior": 80729.0,
-   "sec": "Preferred Stock",
-   "state": "CA",
-   "target": 10000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2100860/000210086025000001/0002100860-25-000001-index.htm",
-   "website": "www.sambrosa.com"
   },
   "0002101273-26-000001": {
    "acc": "0002101273-26-000001",
@@ -67116,6 +67060,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2166356/000216635626000001/0002166356-26-000001-index.htm",
    "website": "https://brothbomb.store"
   },
+  "0002166368-26-000001": {
+   "acc": "0002166368-26-000001",
+   "assets": 1514465.98,
+   "cash": 123823.76,
+   "cik": "2166368",
+   "city": "Durango",
+   "date": "2026-12-21",
+   "deadline": "2027-04-30",
+   "debt": 3423041.8200000003,
+   "employees": 16.0,
+   "form": "C",
+   "inc": "2018-01-13",
+   "juris": "CO",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 124000.0,
+   "name": "Timber Age Systems, Inc.",
+   "net_income": -1054966.54,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.0,
+   "revenue": 419979.43,
+   "revenue_prior": 34084.17,
+   "sec": "Simple Agreement for Future Equity (SAFE)",
+   "state": "CO",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2166368/000216636826000001/0002166368-26-000001-index.htm",
+   "website": "https://www.timberage.com"
+  },
   "0002166377-26-000001": {
    "acc": "0002166377-26-000001",
    "assets": 175338.26,
@@ -67256,6 +67228,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2168918/000216891826000001/0002168918-26-000001-index.htm",
    "website": "https://scripturetoscreen.com"
   },
+  "0002168922-26-000001": {
+   "acc": "0002168922-26-000001",
+   "assets": 0.0,
+   "cash": 0.0,
+   "cik": "2168922",
+   "city": "Van Nuys",
+   "date": "2026-12-21",
+   "deadline": "2027-04-25",
+   "debt": 0,
+   "employees": 1.0,
+   "form": "C",
+   "inc": "2026-06-28",
+   "juris": "CA",
+   "kind": "cf",
+   "legal": "Limited Liability Company",
+   "max": 1235000.0,
+   "name": "BernieZule Films LLC",
+   "net_income": 0.0,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.0,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Film Financing Agreement",
+   "state": "CA",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2168922/000216892226000001/0002168922-26-000001-index.htm",
+   "website": "zulemamovie.com"
+  },
   "0002169052-26-000001": {
    "acc": "0002169052-26-000001",
    "assets": 0.0,
@@ -67284,6 +67284,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2169052/000216905226000001/0002169052-26-000001-index.htm",
    "website": "https://monokrew.com"
   },
+  "0002170723-26-000001": {
+   "acc": "0002170723-26-000001",
+   "assets": 0.0,
+   "cash": 0.0,
+   "cik": "2170723",
+   "city": "Carlstadt",
+   "date": "2026-12-21",
+   "deadline": "2027-04-30",
+   "debt": 0,
+   "employees": 3.0,
+   "form": "C",
+   "inc": "2026-05-06",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 124000.0,
+   "name": "Ayna Health, Inc.",
+   "net_income": -3991.73,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.0,
+   "revenue": 25.0,
+   "revenue_prior": 0.0,
+   "sec": "Simple Agreement for Future Equity (SAFE)",
+   "state": "NJ",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2170723/000217072326000001/0002170723-26-000001-index.htm",
+   "website": "https://www.aynahealth.co"
+  },
   "0002170955-26-000001": {
    "acc": "0002170955-26-000001",
    "assets": 87356.0,
@@ -67311,11 +67339,67 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2170955/000217095526000001/0002170955-26-000001-index.htm",
    "website": "https://minocquamarketplace.com"
+  },
+  "0002170957-26-000001": {
+   "acc": "0002170957-26-000001",
+   "assets": 2061.3,
+   "cash": 1321.28,
+   "cik": "2170957",
+   "city": "Long Beach",
+   "date": "2026-12-21",
+   "deadline": "2027-04-30",
+   "debt": 1600.0,
+   "employees": 1.0,
+   "form": "C",
+   "inc": "2024-09-13",
+   "juris": "CA",
+   "kind": "cf",
+   "legal": "Limited Liability Company",
+   "max": 124000.0,
+   "name": "Floating in Riverview LLC",
+   "net_income": 1130.16,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.0,
+   "revenue": 2089.27,
+   "revenue_prior": 0.0,
+   "sec": "Film Financing Agreement",
+   "state": "CA",
+   "target": 20000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2170957/000217095726000001/0002170957-26-000001-index.htm",
+   "website": "https://floatinginriverview.com"
+  },
+  "0002170971-26-000001": {
+   "acc": "0002170971-26-000001",
+   "assets": 69389.46,
+   "cash": 59389.46,
+   "cik": "2170971",
+   "city": "Milpitas",
+   "date": "2026-12-21",
+   "deadline": "2027-04-30",
+   "debt": 0,
+   "employees": 1.0,
+   "form": "C",
+   "inc": "2025-04-24",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 124000.0,
+   "name": "Tadhana.io Inc.",
+   "net_income": -41710.54,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.0,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Simple Agreement for Future Equity (SAFE)",
+   "state": "CA",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2170971/000217097126000001/0002170971-26-000001-index.htm",
+   "website": "https://tadhana.io"
   }
  },
  "skipped": {
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-21"
+ "updated": "2026-12-22"
 }

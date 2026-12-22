@@ -2,6 +2,4468 @@
  "date": "2026-12-21",
  "entries": [
   {
+   "amount": "600000",
+   "cik": "2170773",
+   "city": "Jonestown",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2170773/000217077326000001/0002170773-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002170773-26-000001",
+   "industry": "Residential",
+   "jurisdiction": "Texas",
+   "name": "4901 Timberline, LLC",
+   "officers": [
+    {
+     "name": "Mike Lawrence",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Liana Leordeanu",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "512-680-7885",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "17470 E Reed Parks Rd",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2170773/000217077326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78645"
+  },
+  {
+   "amount": "500000",
+   "cik": "2169963",
+   "city": "Englewood Cliffs",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169963/000216996326000001/0002169963-26-000001-index.htm",
+   "first_sale": "2026-12-10",
+   "id": "formd-0002169963-26-000001",
+   "industry": "Retailing",
+   "jurisdiction": "Delaware",
+   "name": "ARAME, Inc.",
+   "officers": [
+    {
+     "name": "Brittany Lea Arnett",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "516-270-4179",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired",
+    "Other"
+   ],
+   "sold": "100000",
+   "source": "formd",
+   "state": "NJ",
+   "street": "65 Rock Rd",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169963/000216996326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2023",
+   "zip": "07632"
+  },
+  {
+   "amount": "1057500",
+   "cik": "2170043",
+   "city": "Newark",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2170043/000217004326000002/0002170043-26-000002-index.htm",
+   "first_sale": "2023-12-29",
+   "id": "formd-0002170043-26-000002",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Ability.AI Inc.",
+   "officers": [
+    {
+     "name": "Ievgen Vyborov",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "(929) 237-1166",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Option or warrant",
+    "Security to be acquired",
+    "Other"
+   ],
+   "sold": "1057500",
+   "source": "formd",
+   "state": "DE",
+   "street": "254 Chapman Road, Suite 209",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2170043/000217004326000002/primary_doc.xml",
+   "usa": true,
+   "year": "2023",
+   "zip": "19702"
+  },
+  {
+   "amount": "819000",
+   "cik": "2166304",
+   "city": "Fayetteville",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166304/000216630426000001/0002166304-26-000001-index.htm",
+   "first_sale": "2026-12-18",
+   "id": "formd-0002166304-26-000001",
+   "industry": "Other Real Estate",
+   "jurisdiction": "Nebraska",
+   "name": "Acretrader 301 LLC",
+   "officers": [
+    {
+     "name": "Robert Thomas Moore",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "479-335-5660",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "819000",
+   "source": "formd",
+   "state": "AR",
+   "street": "112 West Center Street, Suite 600",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166304/000216630426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "72701"
+  },
+  {
+   "amount": "1250016",
+   "cik": "2080584",
+   "city": "Austin",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2080584/000208058426000002/0002080584-26-000002-index.htm",
+   "first_sale": "2026-12-11",
+   "id": "formd-0002080584-26-000002",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Arrellio, Inc.",
+   "officers": [
+    {
+     "name": "Jared Noble",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Jeffrey Kleban",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Megan Molony",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "T. Scott Law",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "614-390-4321",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "1249984",
+   "source": "formd",
+   "state": "TX",
+   "street": "2400 Webberville Rd, Suite B",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2080584/000208058426000002/primary_doc.xml",
+   "usa": true,
+   "year": "2023",
+   "zip": "78702"
+  },
+  {
+   "amount": "2000000",
+   "cik": "2166401",
+   "city": "Navasota",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166401/000121390026131427/0001213900-26-131427-index.htm",
+   "first_sale": "",
+   "id": "formd-0001213900-26-131427",
+   "industry": "Other",
+   "jurisdiction": "Texas",
+   "name": "Biophage, Inc.",
+   "officers": [
+    {
+     "name": "Benjamin Buchanan",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "(936) 727-0067",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "6999 Highway 6",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166401/000121390026131427/primary_doc.xml",
+   "usa": true,
+   "year": "2024",
+   "zip": "77868"
+  },
+  {
+   "amount": "100000000",
+   "cik": "2087432",
+   "city": "New York",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2087432/000208743226000003/0002087432-26-000003-index.htm",
+   "first_sale": "2026-12-21",
+   "id": "formd-0002087432-26-000003",
+   "industry": "Investing",
+   "jurisdiction": "New York",
+   "name": "BlueStone Quant Capital INC.",
+   "officers": [
+    {
+     "name": "Christopher Carlyle Bowen Jr",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "1 (718) 954-6349",
+   "revenue": "Over $100,000,000",
+   "securities": [
+    "Equity",
+    "Pooled fund interest"
+   ],
+   "sold": "30000000",
+   "source": "formd",
+   "state": "NY",
+   "street": "350 5th Ave",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2087432/000208743226000003/primary_doc.xml",
+   "usa": true,
+   "year": "2022",
+   "zip": "10118"
+  },
+  {
+   "amount": "2000000",
+   "cik": "2027982",
+   "city": "Boca Raton",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2027982/000149315226057661/0001493152-26-057661-index.htm",
+   "first_sale": "2026-12-11",
+   "id": "formd-0001493152-26-057661",
+   "industry": "Other",
+   "jurisdiction": "Nevada",
+   "name": "C2 Capital Group, Inc.",
+   "officers": [
+    {
+     "name": "Jonathan Honig",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Lamont Wilcott",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Melony Valleau",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Geoff Kendall",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Muntasir Mohiuddin",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Adam Berk",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Sari Gabay",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Maxine Hochhauser",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "561-482-9336",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Debt",
+    "Security to be acquired"
+   ],
+   "sold": "1100000",
+   "source": "formd",
+   "state": "FL",
+   "street": "7700 Congress Avenue, Suite 3105",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2027982/000149315226057661/primary_doc.xml",
+   "usa": true,
+   "year": "2024",
+   "zip": "33487"
+  },
+  {
+   "amount": "450000",
+   "cik": "2171276",
+   "city": "New York",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171276/000217127626000001/0002171276-26-000001-index.htm",
+   "first_sale": "2026-12-02",
+   "id": "formd-0002171276-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "COMPLEXE, INC.",
+   "officers": [
+    {
+     "name": "Julia Van Orden Delaney",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "2066693362",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "200000",
+   "source": "formd",
+   "state": "NY",
+   "street": "161 Water Street, 2129",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171276/000217127626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "10038"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2171025",
+   "city": "Los Angeles",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171025/000217102526000001/0002171025-26-000001-index.htm",
+   "first_sale": "2026-12-01",
+   "id": "formd-0002171025-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Cadenza AI, Inc.",
+   "officers": [
+    {
+     "name": "Meir Alelov",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4242292402",
+   "revenue": "No Revenues",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired",
+    "Other"
+   ],
+   "sold": "100000",
+   "source": "formd",
+   "state": "CA",
+   "street": "1801 Century Park East, 24th Floor",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171025/000217102526000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "90067"
+  },
+  {
+   "amount": "75000000",
+   "cik": "2001452",
+   "city": "Boston",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2001452/000200145226000003/0002001452-26-000003-index.htm",
+   "first_sale": "2026-11-06",
+   "id": "formd-0002001452-26-000003",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Code Metal, Inc.",
+   "officers": [
+    {
+     "name": "Peter Morales",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "William Meris",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Richard Alexander Showalter-Bucher",
+     "roles": [
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Michael Brown",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Alexander Harstrick",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Steve Loughlin",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Ryan Aytay",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "302-295-1112",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "64700000",
+   "source": "formd",
+   "state": "MA",
+   "street": "201 Washington Street, #1700",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2001452/000200145226000003/primary_doc.xml",
+   "usa": true,
+   "year": "2023",
+   "zip": "02108"
+  },
+  {
+   "amount": "100000",
+   "cik": "2171326",
+   "city": "Claymont",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171326/000217132626000001/0002171326-26-000001-index.htm",
+   "first_sale": "2026-12-07",
+   "id": "formd-0002171326-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Corvus Corax Inc.",
+   "officers": [
+    {
+     "name": "David Michael Ewalt",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "5187678551",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "5000",
+   "source": "formd",
+   "state": "DE",
+   "street": "2093 Philadelphia Pike #1103",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171326/000217132626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "19703"
+  },
+  {
+   "amount": "1200000",
+   "cik": "2170636",
+   "city": "Midlothian",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2170636/000217063626000001/0002170636-26-000001-index.htm",
+   "first_sale": "2026-12-18",
+   "id": "formd-0002170636-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Doogo Research, Inc.",
+   "officers": [
+    {
+     "name": "Azarakhsh Keipour",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "202-967-7659",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "25000",
+   "source": "formd",
+   "state": "VA",
+   "street": "13624 Paigewood Road",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2170636/000217063626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "23114"
+  },
+  {
+   "amount": "5000000",
+   "cik": "2171128",
+   "city": "Los Angeles",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171128/000217112826000001/0002171128-26-000001-index.htm",
+   "first_sale": "2026-12-06",
+   "id": "formd-0002171128-26-000001",
+   "industry": "Biotechnology",
+   "jurisdiction": "Delaware",
+   "name": "Eubiosis Labs Inc.",
+   "officers": [
+    {
+     "name": "David Meriwether III",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Jay Wohlgemuth",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Julie Burrage",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "302-730-8212",
+   "revenue": "No Revenues",
+   "securities": [
+    "Security to be acquired"
+   ],
+   "sold": "1250000",
+   "source": "formd",
+   "state": "CA",
+   "street": "888 Hilgard Ave, #215",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171128/000217112826000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "90024"
+  },
+  {
+   "amount": "150000",
+   "cik": "2166634",
+   "city": "Boca Raton",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166634/000216663426000001/0002166634-26-000001-index.htm",
+   "first_sale": "2026-12-12",
+   "id": "formd-0002166634-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Evolve Veterinary Care, Inc",
+   "officers": [
+    {
+     "name": "Jay Katz",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "David Walker",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "6178773518",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "20000",
+   "source": "formd",
+   "state": "FL",
+   "street": "4836 Fox Hunt Trl",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166634/000216663426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "33487"
+  },
+  {
+   "amount": "7700300",
+   "cik": "2166827",
+   "city": "Atlanta",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166827/000216682726000001/0002166827-26-000001-index.htm",
+   "first_sale": "2026-12-09",
+   "id": "formd-0002166827-26-000001",
+   "industry": "Other Real Estate",
+   "jurisdiction": "Georgia",
+   "name": "Flipside 38, LLC",
+   "officers": [
+    {
+     "name": "Seed InvestCo, LLC",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Larry Dorfman",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Daniel Dorfman",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "404-732-5910",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "5794705",
+   "source": "formd",
+   "state": "GA",
+   "street": "1344 La France Street Ne",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166827/000216682726000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "30307"
+  },
+  {
+   "amount": "5000000",
+   "cik": "2170979",
+   "city": "Miami Beach",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2170979/000090514826005412/0000905148-26-005412-index.htm",
+   "first_sale": "2026-11-25",
+   "id": "formd-0000905148-26-005412",
+   "industry": "Manufacturing",
+   "jurisdiction": "Delaware",
+   "name": "Fodere Inc.",
+   "officers": [
+    {
+     "name": "Jeffry N. Quinn",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Nicholas Cella",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "John Omitogun",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Daniel Cousins",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "314-825-4842",
+   "revenue": "No Revenues",
+   "securities": [
+    "Debt",
+    "Option or warrant",
+    "Security to be acquired"
+   ],
+   "sold": "250000",
+   "source": "formd",
+   "state": "FL",
+   "street": "10 Venetian Way, Apt 1704",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2170979/000090514826005412/primary_doc.xml",
+   "usa": true,
+   "year": "2022",
+   "zip": "33139"
+  },
+  {
+   "amount": "198057",
+   "cik": "2155293",
+   "city": "Burlington",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)",
+    "Investment Company Act 3(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2155293/000215529326000001/0002155293-26-000001-index.htm",
+   "first_sale": "2026-12-10",
+   "id": "formd-0002155293-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Vermont",
+   "name": "Gaingels Bharat Semi LLC",
+   "officers": [
+    {
+     "name": "Paul Grossinger",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "773 837 1889",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Pooled fund interest"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "VT",
+   "street": "C/o Gaingels Management Llc, 3 Main Street - Suite 214",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2155293/000215529326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "05401"
+  },
+  {
+   "amount": "65067",
+   "cik": "2166533",
+   "city": "Burlington",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)",
+    "Investment Company Act 3(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2166533/000216653326000001/0002166533-26-000001-index.htm",
+   "first_sale": "2026-12-10",
+   "id": "formd-0002166533-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Vermont",
+   "name": "Gaingels Marble LLC",
+   "officers": [
+    {
+     "name": "Paul Grossinger",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "773 837 1889",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Pooled fund interest"
+   ],
+   "sold": "65067",
+   "source": "formd",
+   "state": "VT",
+   "street": "C/o Gaingels Management Llc, 3 Main Street - Suite 214",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2166533/000216653326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "05401"
+  },
+  {
+   "amount": "2000000",
+   "cik": "2171180",
+   "city": "Wilmington",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171180/000217118026000001/0002171180-26-000001-index.htm",
+   "first_sale": "2026-11-16",
+   "id": "formd-0002171180-26-000001",
+   "industry": "Other Health Care",
+   "jurisdiction": "Delaware",
+   "name": "Grace Care Navigation Services, Inc",
+   "officers": [
+    {
+     "name": "Yishai Knobel",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Kfir Eyal",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "(623) 226-4953",
+   "revenue": "$1 - $1,000,000",
+   "securities": [
+    "Option or warrant",
+    "Other"
+   ],
+   "sold": "1324286",
+   "source": "formd",
+   "state": "DE",
+   "street": "251 Little Falls Drive",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171180/000217118026000001/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "19808"
+  },
+  {
+   "amount": "4500000",
+   "cik": "2151831",
+   "city": "Wailuku",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2151831/000215183126000001/0002151831-26-000001-index.htm",
+   "first_sale": "2026-09-01",
+   "id": "formd-0002151831-26-000001",
+   "industry": "Other",
+   "jurisdiction": "New York",
+   "name": "HI'IAKA PRODUCTIONS LLC",
+   "officers": [
+    {
+     "name": "Michael Jackowitz",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "(917) 701-3303",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "1753647",
+   "source": "formd",
+   "state": "HI",
+   "street": "144 Keoneloa St",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2151831/000215183126000001/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "96793"
+  },
+  {
+   "amount": "33399980",
+   "cik": "2088360",
+   "city": "Santa Clara",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2088360/000092963826004760/0000929638-26-004760-index.htm",
+   "first_sale": "2026-12-04",
+   "id": "formd-0000929638-26-004760",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "HYFIX SPATIAL INTELLIGENCE INC",
+   "officers": [
+    {
+     "name": "Michael Horton",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Jeffrey Fluhr",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Melissa Horton",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Kenneth Safar",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "4083138497",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "33399980",
+   "source": "formd",
+   "state": "CA",
+   "street": "3052 Bunker Hill Lane, Suite 150",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2088360/000092963826004760/primary_doc.xml",
+   "usa": true,
+   "year": "2024",
+   "zip": "95054"
+  },
+  {
+   "amount": "500000",
+   "cik": "2171332",
+   "city": "Boston",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171332/000217133226000001/0002171332-26-000001-index.htm",
+   "first_sale": "2026-12-14",
+   "id": "formd-0002171332-26-000001",
+   "industry": "Retailing",
+   "jurisdiction": "Massachusetts",
+   "name": "Hammad LLC",
+   "officers": [
+    {
+     "name": "Hammad Ahmed",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "6172977616",
+   "revenue": "$1 - $1,000,000",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "50000",
+   "source": "formd",
+   "state": "MA",
+   "street": "38 Melville Ave",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171332/000217133226000001/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "02124-2106"
+  },
+  {
+   "amount": "50000000",
+   "cik": "2168668",
+   "city": "Austin",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168668/000137647426000756/0001376474-26-000756-index.htm",
+   "first_sale": "2026-11-01",
+   "id": "formd-0001376474-26-000756",
+   "industry": "Other Technology",
+   "jurisdiction": "Wyoming",
+   "name": "Honorcore Impact Investments (01-25) LLC",
+   "officers": [
+    {
+     "name": "Nurdin Jesani",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "844-439-2309",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "1005 Congress Ave Suite 925, Attn: Avington Investment Management LLC",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168668/000137647426000756/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78701"
+  },
+  {
+   "amount": "50000000",
+   "cik": "2168671",
+   "city": "Austin",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168671/000137647426000757/0001376474-26-000757-index.htm",
+   "first_sale": "2026-11-01",
+   "id": "formd-0001376474-26-000757",
+   "industry": "Other Technology",
+   "jurisdiction": "Wyoming",
+   "name": "Honorfirst Impact Investments (01-25) LLC",
+   "officers": [
+    {
+     "name": "Nurdin Jesani",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "844-439-2309",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "1005 Congress Ave Suite 925, Attn: Avington Investment Management LLC",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168671/000137647426000757/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78701"
+  },
+  {
+   "amount": "500000",
+   "cik": "2170664",
+   "city": "Frenchtown",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2170664/000217066426000001/0002170664-26-000001-index.htm",
+   "first_sale": "2026-12-09",
+   "id": "formd-0002170664-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Huckleberry Signals, Inc.",
+   "officers": [
+    {
+     "name": "Joseph Andrew Vargas",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Amanda Kuelker",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "(406) 802-0077",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant"
+   ],
+   "sold": "500000",
+   "source": "formd",
+   "state": "MT",
+   "street": "15316 Savik Lane",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2170664/000217066426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "59834"
+  },
+  {
+   "amount": "724175",
+   "cik": "2171250",
+   "city": "Henderson",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171250/000217125026000001/0002171250-26-000001-index.htm",
+   "first_sale": "2026-12-07",
+   "id": "formd-0002171250-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Kara I, a series of Capitalize Investments LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "724175",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171250/000217125026000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "1000000",
+   "cik": "2083681",
+   "city": "Plymouth Meeting",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2083681/000208368126000002/0002083681-26-000002-index.htm",
+   "first_sale": "2026-12-17",
+   "id": "formd-0002083681-26-000002",
+   "industry": "Other Health Care",
+   "jurisdiction": "Delaware",
+   "name": "Koko-V, Inc.",
+   "officers": [
+    {
+     "name": "Korin Korman",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "215-341-1713",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Debt",
+    "Option or warrant"
+   ],
+   "sold": "50000",
+   "source": "formd",
+   "state": "PA",
+   "street": "580 West Germantown Pike, Ste. 200",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2083681/000208368126000002/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "19462"
+  },
+  {
+   "amount": "200000",
+   "cik": "2165424",
+   "city": "Denver",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2165424/000213471826000138/0002134718-26-000138-index.htm",
+   "first_sale": "",
+   "id": "formd-0002134718-26-000138",
+   "industry": "Retailing",
+   "jurisdiction": "Delaware",
+   "name": "LUMENEARZ, Inc.",
+   "officers": [
+    {
+     "name": "John Maxwell Dennis",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "7205078375",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "CO",
+   "street": "2806 N. Speer Blvd",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2165424/000213471826000138/primary_doc.xml",
+   "usa": true,
+   "year": "2022",
+   "zip": "80211"
+  },
+  {
+   "amount": "150000",
+   "cik": "2167566",
+   "city": "Middletown",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 504"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167566/000216756626000001/0002167566-26-000001-index.htm",
+   "first_sale": "2026-12-04",
+   "id": "formd-0002167566-26-000001",
+   "industry": "Manufacturing",
+   "jurisdiction": "Delaware",
+   "name": "Laevon Holdings, Inc.",
+   "officers": [
+    {
+     "name": "Hai Li",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "3477676388",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "30000",
+   "source": "formd",
+   "state": "NY",
+   "street": "680 Route 211 E, 3B-118",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167566/000216756626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "10941"
+  },
+  {
+   "amount": "50000",
+   "cik": "2171315",
+   "city": "Saco",
+   "date": "2026-12-21",
+   "entity_type": "Other",
+   "exemptions": [
+    "Rule 504"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171315/000217131526000001/0002171315-26-000001-index.htm",
+   "first_sale": "2026-12-11",
+   "id": "formd-0002171315-26-000001",
+   "industry": "Manufacturing",
+   "jurisdiction": "Delaware",
+   "name": "Latis Materials PBC",
+   "officers": [
+    {
+     "name": "Aidan Salisbury",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "2077513687",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant"
+   ],
+   "sold": "50000",
+   "source": "formd",
+   "state": "ME",
+   "street": "122 Pleasant St, Apt B",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171315/000217131526000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "04072"
+  },
+  {
+   "amount": "125000",
+   "cik": "2167030",
+   "city": "Jeannete",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167030/000216703026000001/0002167030-26-000001-index.htm",
+   "first_sale": "2026-12-17",
+   "id": "formd-0002167030-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Pennsylvania",
+   "name": "Missing Piece Guardian, LLC",
+   "officers": [
+    {
+     "name": "Veronica Michleski",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "412-965-4054",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "75000",
+   "source": "formd",
+   "state": "PA",
+   "street": "503 Highland Ave",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167030/000216703026000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "15644"
+  },
+  {
+   "amount": "100000",
+   "cik": "2169052",
+   "city": "Saint Charles",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 504",
+    "Rule 506(b)",
+    "04.1",
+    "04.2",
+    "04.3"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169052/000216905226000003/0002169052-26-000003-index.htm",
+   "first_sale": "2026-11-24",
+   "id": "formd-0002169052-26-000003",
+   "industry": "Other Technology",
+   "jurisdiction": "Missouri",
+   "name": "Monokrew, Inc",
+   "officers": [
+    {
+     "name": "Subbarao Siddabattula",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "3146094093",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "100000",
+   "source": "formd",
+   "state": "MO",
+   "street": "836 Mccauley Way",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169052/000216905226000003/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "63303"
+  },
+  {
+   "amount": "300000",
+   "cik": "2044572",
+   "city": "Boston",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2044572/000204457226000005/0002044572-26-000005-index.htm",
+   "first_sale": "2026-12-11",
+   "id": "formd-0002044572-26-000005",
+   "industry": "Other Health Care",
+   "jurisdiction": "Delaware",
+   "name": "Overstory Health, Inc.",
+   "officers": [
+    {
+     "name": "Alon Kranshinsky",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Mary Tolan",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Robert Pahlavan",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "617-202-3530",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "300000",
+   "source": "formd",
+   "state": "MA",
+   "street": "580 Harrison Ave., Suite B",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2044572/000204457226000005/primary_doc.xml",
+   "usa": true,
+   "year": "2022",
+   "zip": "02118"
+  },
+  {
+   "amount": "10285714",
+   "cik": "2171374",
+   "city": "Atlanta",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171374/000217137426000001/0002171374-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002171374-26-000001",
+   "industry": "Other Real Estate",
+   "jurisdiction": "Delaware",
+   "name": "PSSF I Seattle Side Car, LLC",
+   "officers": [
+    {
+     "name": "-- DF Capital II, LLC",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "-- DF Capital TR, LLC",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Gregory M. Friedman",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Jatin Desai",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Mitul Patel",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Kevin M. Cadin",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "404-497-4111",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "GA",
+   "street": "3500 Lenox Road, Suite 625",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171374/000217137426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "30326"
+  },
+  {
+   "amount": "45000000",
+   "cik": "2171373",
+   "city": "New York",
+   "date": "2026-12-21",
+   "entity_type": "Limited Partnership",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171373/000217137326000001/0002171373-26-000001-index.htm",
+   "first_sale": "2026-12-11",
+   "id": "formd-0002171373-26-000001",
+   "industry": "Business Services",
+   "jurisdiction": "Delaware",
+   "name": "Pathway RMS Holdings, LP",
+   "officers": [
+    {
+     "name": "Eric Kogan",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Ajit Bopalkar",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Jonathan Haas",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "John Till",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "212-821-0011",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "45000000",
+   "source": "formd",
+   "state": "NY",
+   "street": "C/o Clarion Capital Partners, Llc, 527 Madison Avenue, 10th Floor",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171373/000217137326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "10022"
+  },
+  {
+   "amount": "5550000",
+   "cik": "2169434",
+   "city": "Brookline",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169434/000216943426000001/0002169434-26-000001-index.htm",
+   "first_sale": "2026-12-09",
+   "id": "formd-0002169434-26-000001",
+   "industry": "Residential",
+   "jurisdiction": "Delaware",
+   "name": "Phoros OGD LLC",
+   "officers": [
+    {
+     "name": "Matthew Ross Gottesdiener",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Rebecca Rose Roberts Krumholz",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "617-651-1873",
+   "revenue": "No Revenues",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "5550000",
+   "source": "formd",
+   "state": "MA",
+   "street": "202 Washington Street, Suite 325",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169434/000216943426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "02445"
+  },
+  {
+   "amount": "175000",
+   "cik": "2171290",
+   "city": "Coronado",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171290/000217129026000001/0002171290-26-000001-index.htm",
+   "first_sale": "2026-12-15",
+   "id": "formd-0002171290-26-000001",
+   "industry": "Other Banking and Financial Services",
+   "jurisdiction": "Delaware",
+   "name": "Plutos Savings, Inc.",
+   "officers": [
+    {
+     "name": "Ramy Jaibaji",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Callum Jack Arnaudy",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Julius Alexander Salem",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "619-865-3712",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "175000",
+   "source": "formd",
+   "state": "CA",
+   "street": "920 Balboa Ave",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171290/000217129026000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "92118"
+  },
+  {
+   "amount": "385000",
+   "cik": "2163214",
+   "city": "Armonk",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2163214/000216321426000001/0002163214-26-000001-index.htm",
+   "first_sale": "2026-11-03",
+   "id": "formd-0002163214-26-000001",
+   "industry": "Retailing",
+   "jurisdiction": "Delaware",
+   "name": "RECO Technologies, Inc.",
+   "officers": [
+    {
+     "name": "Doron Pakravan",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Nolan Laub Weiss",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "9143650565",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired"
+   ],
+   "sold": "385000",
+   "source": "formd",
+   "state": "NY",
+   "street": "1 Hallock Place",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2163214/000216321426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2023",
+   "zip": "10504"
+  },
+  {
+   "amount": "1000000",
+   "cik": "2169834",
+   "city": "Wayne",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169834/000216983426000002/0002169834-26-000002-index.htm",
+   "first_sale": "2026-12-07",
+   "id": "formd-0002169834-26-000002",
+   "industry": "Other Banking and Financial Services",
+   "jurisdiction": "Delaware",
+   "name": "Radix Capital Management LLC",
+   "officers": [
+    {
+     "name": "Wingate Webster Grim",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Joseph Witthohn",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Peter Rafferty",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "610-755-7772",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "150000",
+   "source": "formd",
+   "state": "PA",
+   "street": "100 W Matsonford Rd, Suite 2-104",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169834/000216983426000002/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "19087-4541"
+  },
+  {
+   "amount": "22000000",
+   "cik": "2163201",
+   "city": "Englewood",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2163201/000216320126000001/0002163201-26-000001-index.htm",
+   "first_sale": "2026-09-30",
+   "id": "formd-0002163201-26-000001",
+   "industry": "Oil and Gas",
+   "jurisdiction": "Colorado",
+   "name": "Rado Royalties III, LLC",
+   "officers": [
+    {
+     "name": "Chad Michael Isaacs",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "970-695-2600",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "19425000",
+   "source": "formd",
+   "state": "CO",
+   "street": "5 Inverness Drive East",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2163201/000216320126000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "80112"
+  },
+  {
+   "amount": "350000",
+   "cik": "2167779",
+   "city": "Upper Marlboro",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2167779/000216777926000001/0002167779-26-000001-index.htm",
+   "first_sale": "2026-12-16",
+   "id": "formd-0002167779-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "RoadGame, Inc.",
+   "officers": [
+    {
+     "name": "Corey Benjamin Daugherty",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "(401) 644-5618",
+   "revenue": "$1 - $1,000,000",
+   "securities": [
+    "Option or warrant",
+    "Security to be acquired",
+    "Other"
+   ],
+   "sold": "100000",
+   "source": "formd",
+   "state": "MD",
+   "street": "11155 Meridian Hill Way",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2167779/000216777926000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "20772"
+  },
+  {
+   "amount": "2275000",
+   "cik": "2164273",
+   "city": "Charlotte",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2164273/000216427326000001/0002164273-26-000001-index.htm",
+   "first_sale": "2026-12-10",
+   "id": "formd-0002164273-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "North Carolina",
+   "name": "SGP - Cramerton, LLC",
+   "officers": [
+    {
+     "name": "George A Morgan III",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Derek Lee Copeland",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "704-909-4500",
+   "revenue": "$1,000,001 - $5,000,000",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "NC",
+   "street": "4521 Sharon Road Suite 275",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2164273/000216427326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "28211"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2170870",
+   "city": "Walnut Creek",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2170870/000217087026000001/0002170870-26-000001-index.htm",
+   "first_sale": "2026-12-10",
+   "id": "formd-0002170870-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Sabrina Inc.",
+   "officers": [
+    {
+     "name": "Jeffrey Neal McCracken",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "9252394832",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "10000",
+   "source": "formd",
+   "state": "CA",
+   "street": "12a Winship Lane",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2170870/000217087026000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "94595"
+  },
+  {
+   "amount": "100000",
+   "cik": "2171142",
+   "city": "Champaign",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171142/000217114226000001/0002171142-26-000001-index.htm",
+   "first_sale": "2026-12-10",
+   "id": "formd-0002171142-26-000001",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Save Hivemind, Inc.",
+   "officers": [
+    {
+     "name": "Andrew Miller",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Xinyuan Sun",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "3023034290",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "5000",
+   "source": "formd",
+   "state": "IL",
+   "street": "407 W University Avenue, Apt 504",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171142/000217114226000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "61820"
+  },
+  {
+   "amount": "50000000",
+   "cik": "2168672",
+   "city": "Austin",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168672/000137647426000761/0001376474-26-000761-index.htm",
+   "first_sale": "2026-11-01",
+   "id": "formd-0001376474-26-000761",
+   "industry": "Other Technology",
+   "jurisdiction": "Wyoming",
+   "name": "Servicepath Impact Investments (01-25) LLC",
+   "officers": [
+    {
+     "name": "Nurdin Jesani",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "844-439-2309",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "1005 Congress Ave Suite 925, Attn: Avington Investment Management LLC",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168672/000137647426000761/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78701"
+  },
+  {
+   "amount": "3000000",
+   "cik": "2170983",
+   "city": "Torrance",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2170983/000217098326000001/0002170983-26-000001-index.htm",
+   "first_sale": "2026-12-04",
+   "id": "formd-0002170983-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "SiTera Inc.",
+   "officers": [
+    {
+     "name": "Timothy LaRocca",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Daquan Huang",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "310-428-7571",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "1024999",
+   "source": "formd",
+   "state": "CA",
+   "street": "4427 Newton Street",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2170983/000217098326000001/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "90505"
+  },
+  {
+   "amount": "3645000",
+   "cik": "2170431",
+   "city": "Maggie Valley,",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2170431/000149315226057568/0001493152-26-057568-index.htm",
+   "first_sale": "2026-12-10",
+   "id": "formd-0001493152-26-057568",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Strategic Moving Partners Holdings, LLC",
+   "officers": [
+    {
+     "name": "Peter S. Warhurst",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "David Schmeltz",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Jeff Hacker",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Robert Vespa",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Robert Behr",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Jonathan Cover",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "813-363-7803",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Option or warrant",
+    "Security to be acquired"
+   ],
+   "sold": "3045000",
+   "source": "formd",
+   "state": "NC",
+   "street": "1188 Sheep Pasture Road,",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2170431/000149315226057568/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "28751"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2162828",
+   "city": "Houston",
+   "date": "2026-12-21",
+   "entity_type": "Limited Partnership",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2162828/000216282826000001/0002162828-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002162828-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Delaware",
+   "name": "TDC Opportunity Fund V, L.P.",
+   "officers": [
+    {
+     "name": "(none) TDC Opportunity FV, LLC",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Brian Dinerstein",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "John Caltagirone",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Jack Dinerstein",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Tom Caltagirone",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Brad Dinerstein",
+     "roles": [
+      "Executive Officer"
+     ]
+    },
+    {
+     "name": "Ryan Sims",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "888-610-1200",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Pooled fund interest"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "3411 Richmond Avenue, Suite 500",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2162828/000216282826000001/primary_doc.xml",
+   "usa": true,
+   "year": "2024",
+   "zip": "77046"
+  },
+  {
+   "amount": "1000000",
+   "cik": "2165762",
+   "city": "Austin",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2165762/000216576226000001/0002165762-26-000001-index.htm",
+   "first_sale": "2026-12-10",
+   "id": "formd-0002165762-26-000001",
+   "industry": "Biotechnology",
+   "jurisdiction": "Delaware",
+   "name": "Telesti Labs Inc.",
+   "officers": [
+    {
+     "name": "Graham Pilger",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Uros Laban",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "413-320-9556",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "175000",
+   "source": "formd",
+   "state": "TX",
+   "street": "7219 Auburn Blaze Lane",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2165762/000216576226000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78744"
+  },
+  {
+   "amount": "325000",
+   "cik": "2165762",
+   "city": "Austin",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2165762/000216576226000002/0002165762-26-000002-index.htm",
+   "first_sale": "2026-06-19",
+   "id": "formd-0002165762-26-000002",
+   "industry": "Biotechnology",
+   "jurisdiction": "Delaware",
+   "name": "Telesti Labs Inc.",
+   "officers": [
+    {
+     "name": "Graham Pilger",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Uros Laban",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    }
+   ],
+   "phone": "413-320-9556",
+   "revenue": "No Revenues",
+   "securities": [
+    "Other"
+   ],
+   "sold": "325000",
+   "source": "formd",
+   "state": "TX",
+   "street": "7219 Auburn Blaze Lane",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2165762/000216576226000002/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78744"
+  },
+  {
+   "amount": "38226258",
+   "cik": "2169988",
+   "city": "Southlake",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2169988/000216998826000001/0002169988-26-000001-index.htm",
+   "first_sale": "2026-11-20",
+   "id": "formd-0002169988-26-000001",
+   "industry": "Retailing",
+   "jurisdiction": "Delaware",
+   "name": "Tops Foods Inc.",
+   "officers": [
+    {
+     "name": "Sameer Mehta",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Sean Kane",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "Andrew Montgomery",
+     "roles": [
+      "Director"
+     ]
+    },
+    {
+     "name": "Federico Bolnick Muyshondt",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "404-841-4221",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity"
+   ],
+   "sold": "38226251",
+   "source": "formd",
+   "state": "TX",
+   "street": "2600 E. Southlake Blvd., Ste 120 #268",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2169988/000216998826000001/primary_doc.xml",
+   "usa": true,
+   "year": "2024",
+   "zip": "76092"
+  },
+  {
+   "amount": "318000",
+   "cik": "2171257",
+   "city": "Henderson",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2171257/000217125726000001/0002171257-26-000001-index.htm",
+   "first_sale": "2026-11-19",
+   "id": "formd-0002171257-26-000001",
+   "industry": "Other",
+   "jurisdiction": "Delaware",
+   "name": "Unrivaled III, a series of Capitalize Investments LLC",
+   "officers": [
+    {
+     "name": "Nicholas Tommarello",
+     "roles": [
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "4152095902",
+   "revenue": "Not Applicable",
+   "securities": [
+    "Pooled fund interest"
+   ],
+   "sold": "318000",
+   "source": "formd",
+   "state": "NV",
+   "street": "1887 Whitney Mesa Dr #8885",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2171257/000217125726000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "89014"
+  },
+  {
+   "amount": "50000000",
+   "cik": "2168679",
+   "city": "Austin",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168679/000137647426000758/0001376474-26-000758-index.htm",
+   "first_sale": "2026-11-01",
+   "id": "formd-0001376474-26-000758",
+   "industry": "Other Technology",
+   "jurisdiction": "Wyoming",
+   "name": "Valorcore Impact Investments (01-25) LLC",
+   "officers": [
+    {
+     "name": "Nurdin Jesani",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "844-439-2309",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "1005 Congress Ave Suite 925, Attn: Avington Investment Management LLC",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168679/000137647426000758/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78701"
+  },
+  {
+   "amount": "50000000",
+   "cik": "2168687",
+   "city": "Austin",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168687/000137647426000759/0001376474-26-000759-index.htm",
+   "first_sale": "2026-11-01",
+   "id": "formd-0001376474-26-000759",
+   "industry": "Other Technology",
+   "jurisdiction": "Wyoming",
+   "name": "Valorfield Impact Investments (01-25) LLC",
+   "officers": [
+    {
+     "name": "Nurdin Jesani",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "844-439-2309",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "1005 Congress Ave Suite 925, Attn: Avington Investment Management LLC",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168687/000137647426000759/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78701"
+  },
+  {
+   "amount": "50000000",
+   "cik": "2168694",
+   "city": "Austin",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2168694/000137647426000760/0001376474-26-000760-index.htm",
+   "first_sale": "2026-11-01",
+   "id": "formd-0001376474-26-000760",
+   "industry": "Other Technology",
+   "jurisdiction": "Wyoming",
+   "name": "Valorfirst Impact Investments (01-25) LLC",
+   "officers": [
+    {
+     "name": "Nurdin Jesani",
+     "roles": [
+      "Executive Officer"
+     ]
+    }
+   ],
+   "phone": "844-439-2309",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "TX",
+   "street": "1005 Congress Ave Suite 925, Attn: Avington Investment Management LLC",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2168694/000137647426000760/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "78701"
+  },
+  {
+   "amount": "200000",
+   "cik": "2145414",
+   "city": "Newark",
+   "date": "2026-12-21",
+   "entity_type": "Corporation",
+   "exemptions": [
+    "Rule 506(b)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2145414/000214541426000002/0002145414-26-000002-index.htm",
+   "first_sale": "2026-08-24",
+   "id": "formd-0002145414-26-000002",
+   "industry": "Other Technology",
+   "jurisdiction": "Delaware",
+   "name": "Vault Funeral Technology, Inc.",
+   "officers": [
+    {
+     "name": "Spencer Haik",
+     "roles": [
+      "Executive Officer",
+      "Director"
+     ]
+    },
+    {
+     "name": "George Miao",
+     "roles": [
+      "Director"
+     ]
+    }
+   ],
+   "phone": "212-262-9823",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Other"
+   ],
+   "sold": "200000",
+   "source": "formd",
+   "state": "DE",
+   "street": "131 Continental Drive, Suite 305",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2145414/000214541426000002/primary_doc.xml",
+   "usa": true,
+   "year": "2025",
+   "zip": "19713"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2152507",
+   "city": "Arlington Hts",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)",
+    "Investment Company Act 3(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2152507/000215250726000001/0002152507-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002152507-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Delaware",
+   "name": "Vintage Butner SRP, LLC",
+   "officers": [
+    {
+     "name": "n/a Vintage Capital Manager, LLC",
+     "roles": [
+      "Executive Officer",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Ian Fisher",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Brad Johnson",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "(646) 431-8783",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Pooled fund interest",
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "IL",
+   "street": "3400 W Stonegate Blvd Ste 101",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2152507/000215250726000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "60005"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2152504",
+   "city": "Arlington Hts",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)",
+    "Investment Company Act 3(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2152504/000215250426000001/0002152504-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002152504-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Delaware",
+   "name": "Vintage HCCG CB Capital, LLC",
+   "officers": [
+    {
+     "name": "n/a Vintage Capital Manager, LLC",
+     "roles": [
+      "Executive Officer",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Ian Fisher",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Brad Johnson",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "(646) 431-8783",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Pooled fund interest",
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "IL",
+   "street": "3400 W Stonegate Blvd Ste 101",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2152504/000215250426000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "60005"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2152506",
+   "city": "Arlington Hts",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)",
+    "Investment Company Act 3(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2152506/000215250626000001/0002152506-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002152506-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Delaware",
+   "name": "Vintage South Texas Gulfstream, LLC",
+   "officers": [
+    {
+     "name": "n/a Vintage Capital Manager, LLC",
+     "roles": [
+      "Executive Officer",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Ian Fisher",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Brad Johnson",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "(646) 431-8783",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Pooled fund interest",
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "IL",
+   "street": "3400 W Stonegate Blvd Ste 101",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2152506/000215250626000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "60005"
+  },
+  {
+   "amount": "Indefinite",
+   "cik": "2150810",
+   "city": "Arlington Hts",
+   "date": "2026-12-21",
+   "entity_type": "Limited Liability Company",
+   "exemptions": [
+    "Rule 506(c)",
+    "Investment Company Act 3(c)"
+   ],
+   "filing_index": "https://www.sec.gov/Archives/edgar/data/2150810/000215081026000001/0002150810-26-000001-index.htm",
+   "first_sale": "",
+   "id": "formd-0002150810-26-000001",
+   "industry": "Commercial",
+   "jurisdiction": "Delaware",
+   "name": "Vintage Sun Valley SRP, LLC",
+   "officers": [
+    {
+     "name": "n/a Vintage Capital Manager, LLC",
+     "roles": [
+      "Executive Officer",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Ian Fisher",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    },
+    {
+     "name": "Brad Johnson",
+     "roles": [
+      "Executive Officer",
+      "Director",
+      "Promoter"
+     ]
+    }
+   ],
+   "phone": "(646) 431-8783",
+   "revenue": "Decline to Disclose",
+   "securities": [
+    "Equity",
+    "Pooled fund interest",
+    "Other"
+   ],
+   "sold": "0",
+   "source": "formd",
+   "state": "IL",
+   "street": "3400 W Stonegate Blvd Ste 101",
+   "type": "raise",
+   "url": "https://www.sec.gov/Archives/edgar/data/2150810/000215081026000001/primary_doc.xml",
+   "usa": true,
+   "year": "2026",
+   "zip": "60005"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "",
+   "email": "",
+   "id": "hn-51000025",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "600-1200x realtime TTS, 0.7 MB. Distilled KokoroTTS",
+   "points": 178,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=51000025",
+   "usa": false,
+   "website": "https://mesmer.tools/free-tools/tts-generator"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "",
+   "email": "",
+   "id": "hn-51001491",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Pi, Claude Code and OpenCode plugin that switches when you hit refusals",
+   "points": 89,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=51001491",
+   "usa": false,
+   "website": "https://github.com/day50-dev/unrefuse"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Agentivity (agentivity.io) is the AI factory: one place to build, run and govern your AI workforce. AI agents, AI teams, automations and AI apps: build them, run them and see what they do, all in one place. Start with one agent. Give an AI agent a role, the knowledge it needs and access to your apps: it reads, sorts, writes and acts in them, every day. Grow to AI teams. A manager agent shares the…",
+   "email": "",
+   "id": "foundrlist-agentivity",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "Agentivity",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "The AI factory: build, run and govern your AI workforce.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/agentivity",
+   "usa": false,
+   "website": "https://www.agentivity.io/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "42min is a free meeting scheduling platform for people and teams who want more control over how bookings work. Users link Google, Outlook, or iCloud calendars, and 42min detects conflicts automatically. They then set availability, add questions, configure routing, and share a booking link. Invitees book, and reminders, follow-ups, and webhooks fire automatically. Features include round robin…",
+   "email": "",
+   "id": "foundrlist-42min",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "42min",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "The most customizable free meeting scheduler",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/42min",
+   "usa": false,
+   "website": "https://42min.us/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Casily turns recorded customer calls into approved proof. It finds the best moments in each call, cuts captioned video clips, and drafts testimonials and case studies, with every number checked against the source. Customers can approve written proof with one click, by name or anonymously. It works with a call recorder or uploaded video, and video clips need a video source. Casily connects with…",
+   "email": "",
+   "id": "foundrlist-casily",
+   "industry": "Marketing",
+   "kind": "FoundrList",
+   "name": "Casily",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Customer calls turned into clips, testimonials, case studies",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/casily",
+   "usa": false,
+   "website": "https://casily.ai/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Webcam Effects is a Chrome extension that enhances your online video streaming experience by allowing you to replace, blur, or remove your webcam background in real-time. It supports switching to solid colors, personalized images, or dynamic video backgrounds. The extension also optimizes video layouts and presentations to improve viewer engagement by strategically positioning your face and…",
+   "email": "",
+   "id": "foundrlist-webcameffects",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "AI Webcam Effects",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI-powered virtual backgrounds and webcam enhancements",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/webcameffects",
+   "usa": false,
+   "website": "https://webcameffects.app/en/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Learn Spanish For Real helps learners practice Spanish with spaced repetition flashcards, interactive Voice Study with Avo, quizzes, and saved progress. A free account includes core vocabulary practice and a public library of guides, videos, and practice tools. Optional Premium tools include guided lessons, phrasebook study cards, and custom decks. The web app works in desktop and mobile browsers.",
+   "email": "",
+   "id": "foundrlist-learnspanishforreal",
+   "industry": "Education & Learning",
+   "kind": "FoundrList",
+   "name": "Learn Spanish For Real",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Spanish vocabulary, voice practice and spaced repetition",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/learnspanishforreal",
+   "usa": false,
+   "website": "https://learnspanishforreal.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Photos can carry GPS coordinates, camera and device details, dates and creator information, and PDFs can carry author names, software identifiers and timestamps. Pixurity is a web tool that shows what supported metadata a file contains, removes it on request, and re-scans the cleaned file so you can verify the result before downloading it. It supports JPG, PNG and WebP photos and PDF documents…",
+   "email": "",
+   "id": "foundrlist-pixurity-2",
+   "industry": "Cybersecurity & Privacy",
+   "kind": "FoundrList",
+   "name": "Pixurity",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Remove hidden metadata from photos and PDFs locally",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/pixurity-2",
+   "usa": false,
+   "website": "https://pixurity.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "VoutFlow is a technical stock alert tool built for people who pick stocks and don't want to scan thousands of charts by hand. It runs 20 weighted models across Daily, Weekly, and Monthly timeframes on 2,500+ tickers and surfaces technical shifts as they develop. Instead of raw indicators, users get a shorter, ranked and tiered shortlist of tickers (with bull and bear tiering) with technical…",
+   "email": "",
+   "id": "foundrlist-voutflow",
+   "industry": "Finance",
+   "kind": "FoundrList",
+   "name": "VoutFlow",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Daily Technical Stock Alerts & Swing Trading Tools",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/voutflow",
+   "usa": false,
+   "website": "https://voutflow.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "GoneBG is an AI-powered background remover designed specifically for Etsy and online marketplace sellers. It automatically removes backgrounds from product photos, turning messy phone images into professional, clean, transparent PNGs suitable for listings. Users can get one free image processed instantly without signup or payment, with options to receive HD downloads and bonus credits via email.…",
+   "email": "",
+   "id": "foundrlist-gonebg",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "GoneBG",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI background remover for Etsy sellers",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/gonebg",
+   "usa": false,
+   "website": "https://gonebg.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "CapyLaunch is a small, hand-reviewed launch directory for new software made by indie makers and small teams: SaaS, AI tools, apps, extensions and open-source projects. Submitting is free, a person checks every product, and makers can pick a launch date for the weekly launches. New sites with a low Domain Rating are welcome. There's also a free guide comparing Product Hunt alternatives, and an MCP…",
+   "email": "",
+   "id": "foundrlist-capylaunch",
+   "industry": "Marketing",
+   "kind": "FoundrList",
+   "name": "CapyLaunch",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "The free Product Hunt alternative for indie makers",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/capylaunch",
+   "usa": false,
+   "website": "https://capylaunch.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AmosVid is an AI whiteboard animation video generator that turns your script into a hand-drawn explainer video in one click. Paste your text and AmosVid plans the scenes, draws a sketch for every line, and records the voiceover in the language of your script, English or Chinese. You can use a preset voice or clone your own with permission. Don't like a scene? Swap the image or fix that one scene…",
+   "email": "",
+   "id": "foundrlist-amosvid",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "AmosVid",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Turn any text into a whiteboard explainer video",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/amosvid",
+   "usa": false,
+   "website": "https://amosvid.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "About BillSensor BillSensor finds the recurring charges hiding in your email, tells you before each one hits, and hands you the cancel link. Most people don't lose money on the subscriptions they remember — they lose it to a free trial that converted quietly, an annual renewal they agreed to a year ago, a domain they forgot they owned, or a charge that landed after they cancelled. The evidence is…",
+   "email": "",
+   "id": "foundrlist-billsensor",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "BillSensor",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Know what's renewing before the money moves.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/billsensor",
+   "usa": false,
+   "website": "https://billsensor.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Bedside is a nursing school app for practicing patient conversations out loud before clinicals. Pick a scenario and talk. An AI patient answers in real time, and what it says depends on what you just said. Sessions run five to seven minutes, with no audio recordings, no preceptor watching and no academic grade. About 30 seconds after you finish, you get feedback on what worked and what to try…",
+   "email": "",
+   "id": "foundrlist-hellobedside",
+   "industry": "Education & Learning",
+   "kind": "FoundrList",
+   "name": "Hello Bedside",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Practice nursing conversations out loud with an AI patient",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/hellobedside",
+   "usa": false,
+   "website": "https://hellobedside.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "The operating system your business runs on",
+   "email": "",
+   "id": "foundrlist-magistry",
+   "industry": "E-Commerce",
+   "kind": "FoundrList",
+   "name": "Magistry",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "The operating system your business runs on",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/magistry",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AI, Technology and Digital Marketing, Clearly Explained",
+   "email": "",
+   "id": "foundrlist-nexvolu",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "Nexvolu",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI, Technology and Digital Marketing, Clearly Explained",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/nexvolu",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AI workspace for images, video, voice, music, and ads",
+   "email": "",
+   "id": "foundrlist-oakgen",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "Oakgen",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI workspace for images, video, voice, music, and ads",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/oakgen",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Omnitwine is an AI-powered professional networking platform that helps you discover the right people, not just more people. Whether you’re looking for a co-founder, business partner, advisor, collaborator, potential hire, or simply someone who shares your interests and ambitions, Omnitwine helps you find meaningful professional connections you might otherwise never encounter. Unlike traditional…",
+   "email": "",
+   "id": "foundrlist-omnitwine-2",
+   "industry": "AI Chatbot",
+   "kind": "FoundrList",
+   "name": "Omnitwine",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Professional networking without manual search",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/omnitwine-2",
+   "usa": false,
+   "website": "https://omnitwine.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Your market view. Your next move. Opportunity brings digital-asset options, strategy exploration and practical guides into one place. Whether you follow crypto markets or stocks, start with the outcome you want to understand: expressing a price view, managing downside exposure or collecting option premiums. Crypto traders and stock traders Explore calls and puts, compare strike prices and…",
+   "email": "",
+   "id": "foundrlist-opportunity",
+   "industry": "Finance",
+   "kind": "FoundrList",
+   "name": "Opportunity",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "On-chain options for your next move",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/opportunity",
+   "usa": false,
+   "website": "https://opportunitytrade.com/?utm_source=foundrlist&utm_medium=launch-directory&utm_campaign=opportunity-launch"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Practical AI agent runtime security, tool permissions, and OWASP readiness checks. Model guardrail latency and evaluate agent risks before deployment with free self-assessment tools. The free tools need no sign-up. The guardrail latency calculator lets you pick gates such as PII redaction, an injection classifier, output moderation or a tool-call allowlist and shows the modelled added latency and…",
+   "email": "",
+   "id": "foundrlist-runtimeguardrailsai",
+   "industry": "AI Compliance",
+   "kind": "FoundrList",
+   "name": "RuntimeGuardrails.ai",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Runtime Guardrails for AI Agents",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/runtimeguardrailsai",
+   "usa": false,
+   "website": "https://runtimeguardrails.ai/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "SettleBuddy is the relocation engine: one AI for your whole move abroad. Your home, your language, your visa and your career, in one app. Scam check: before you pay anyone, share the advert link, the chat or screenshots. SettleBuddy shows which documented warning signs of rental fraud appear, quoted word for word, warns you when an offer has already been met by other members in a suspicious…",
+   "email": "",
+   "id": "foundrlist-settlebuddy",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "SettleBuddy",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "One AI for your entire move abroad",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/settlebuddy",
+   "usa": false,
+   "website": "https://settlebuddy.io/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "ZeroTabs is a free new tab extension for Chrome and Chromium browsers. It replaces the default new tab page with a quieter place to begin, keeping the useful things from your browser day close at hand. Each new tab shows a new photograph every day, a greeting, the time, the weather and today's intention. You can also choose a gradient, generative art, or just the clock as the background. Built-in…",
+   "email": "",
+   "id": "foundrlist-zerotabs",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "ZeroTabs",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "A calm, free new tab dashboard for Chrome",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/zerotabs",
+   "usa": false,
+   "website": "https://zerotabs.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "1RM Calculator is a free web tool designed to estimate your one rep max (1RM) from the weight lifted and number of repetitions performed. It uses established formulas such as Epley and Brzycki to provide estimates and allows users to compare results between these methods. The tool also calculates training percentages in kilograms or pounds and helps determine appropriate training weights based on…",
+   "email": "",
+   "id": "foundrlist-1rmcalculator",
+   "industry": "Fitness",
+   "kind": "FoundrList",
+   "name": "1RM Calculator",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Estimate your one rep max with trusted formulas",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/1rmcalculator",
+   "usa": false,
+   "website": "https://1rmtools.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "The 7 Deadly Sins Test is a free online personality quiz designed to measure how the seven deadly sins—Pride, Greed, Lust, Envy, Gluttony, Wrath, and Sloth—manifest in your daily habits. Users answer 35 behavioral statements or opt for a quicker 14-question mode to generate an instant 7-axis radar chart and counter-virtue profile directly in their browser without any sign-up or data upload. The…",
+   "email": "",
+   "id": "foundrlist-7deadlysinstest",
+   "industry": "Education & Learning",
+   "kind": "FoundrList",
+   "name": "7 Deadly Sins Test",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Testing the free launch queue first before deciding on paid promotions.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/7deadlysinstest",
+   "usa": false,
+   "website": "https://7deadlysins-test.app/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "The 7 Deadly Sins Test is an engaging, AI-driven psychological exploration designed for individuals curious about their personality traits and behavioral tendencies. By analyzing your responses, this tool offers a modern reflection on the classic moral concepts of pride, greed, lust, envy, gluttony, wrath, and sloth. It is perfect for anyone seeking self-discovery or a fun, interactive way to…",
+   "email": "",
+   "id": "foundrlist-7deadlysinstest-2",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "7 Deadly Sins Test",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "The 7 Deadly Sins Test",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/7deadlysinstest-2",
+   "usa": false,
+   "website": "https://7deadlysinstest.ai/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "ACT Score Calculator is a free, independent tool designed for students, families, and educators to calculate and understand ACT composite scores. It allows users to explore the current three-section ACT scoring system, compare it with the legacy four-section rule, and map a realistic path to their target score. The tool provides clarity by showing how each section contributes equally to the…",
+   "email": "",
+   "id": "foundrlist-actscorecalculator",
+   "industry": "Education & Learning",
+   "kind": "FoundrList",
+   "name": "ACT Score Calculator",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Calculate and plan your ACT composite score",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/actscorecalculator",
+   "usa": false,
+   "website": "https://actscorecalc.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AgentBadge helps businesses make their APIs agent-ready by auditing them with 156 deterministic checks across 25 categories. It measures AI agent readiness from discovery and documentation to authentication and execution, providing evidence-backed scores and actionable fixes. The platform ensures APIs are discoverable and usable by AI agents through machine-readable signals like OpenAPI specs…",
+   "email": "",
+   "id": "foundrlist-agentbadge",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "AgentBadge",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Scan APIs for AI agent readiness with evidence-based scoring",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/agentbadge",
+   "usa": false,
+   "website": "https://agentbadge.xyz/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AgentMailbox gives each AI agent its own email address on your domain and an ephemeral workspace behind it. Borrowed inboxes were built for people, with send caps and history that belongs to someone else. With AgentMailbox, inbound mail becomes a signed event (HMAC verified) with the full thread attached and is pushed to your code as a webhook. The work runs on your laptop or in AgentMailbox…",
+   "email": "",
+   "id": "foundrlist-agentmailbox",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "AgentMailbox",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Email inbox and cloud workspace for every AI agent",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/agentmailbox",
+   "usa": false,
+   "website": "https://agentmailbox.app/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AGUNA is an AI-powered gym workout planner that creates personalized workouts, weights, and meal plans based on your fitness goals. Users pick up to three goals such as losing weight, building muscle, or growing glutes, and AGUNA generates a full week of training with rest days included. The app allows you to edit workouts, exercises, sets, reps, and starting weights. It tracks every set and…",
+   "email": "",
+   "id": "foundrlist-aguna",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "AGUNA",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI gym workout planner with meals and tracking",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/aguna",
+   "usa": false,
+   "website": "https://aguna.app/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AI Paralegal is an innovative productivity tool designed specifically for modern law firms looking to streamline their daily operations. It serves as a virtual legal assistant, enabling attorneys and staff to manage administrative tasks directly within the communication platforms they already use, such as Slack, Microsoft Teams, and email. This powerful tool automates critical workflows including…",
+   "email": "",
+   "id": "foundrlist-aiparalegal",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "AI Paralegal",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI Paralegal for law firms.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/aiparalegal",
+   "usa": false,
+   "website": "https://aiparalegal.co/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Edit photos by typing what you want",
+   "email": "",
+   "id": "foundrlist-aiphotoeditor-3",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "AI Photo Editor",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Edit photos by typing what you want",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/aiphotoeditor-3",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Real AI side hustle case studies with linked sources",
+   "email": "",
+   "id": "foundrlist-aisidehustles",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "AI Side Hustles",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Real AI side hustle case studies with linked sources",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/aisidehustles",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AmbiGen is a free ambigram generator that runs entirely in your browser. Type two words of the same length and it shows them reading upright and upside down — for example, love upright and hate upside down, or sam becoming wes. You can compare seven complete pair alphabets side by side and pick the version that reads best both ways, then download a clean PNG with a white background to hand to…",
+   "email": "",
+   "id": "foundrlist-ambigen",
+   "industry": "Design Tools",
+   "kind": "FoundrList",
+   "name": "AmbiGen",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Free ambigram maker: two words, one design, read both ways.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/ambigen",
+   "usa": false,
+   "website": "https://ambigen.org/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Adding Google, GitHub, or email sign-in to each new app usually means creating provider developer apps, registering callback URLs, and managing client secrets. AnyOAuth removes that setup. One AnyOAuth account covers every app you build, with Google, GitHub, passwordless email, and other providers handled under it. You give your coding agent the AnyOAuth skill and MCP server. The agent creates or…",
+   "email": "",
+   "id": "foundrlist-anyoauth",
+   "industry": "Developer Tools",
+   "kind": "FoundrList",
+   "name": "AnyOAuth",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Zero-setup sign-in for every app you build",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/anyoauth",
+   "usa": false,
+   "website": "https://anyoauth.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "BabaPic is a native macOS app that covers the whole image workflow: compression, format conversion, resizing and renaming — for single files or entire batches, in one pass. Drop a batch of images and BabaPic compresses, converts, resizes and renames them all at once. A single source image can produce multiple output groups with different formats, sizes and file naming in one pass — web, social…",
+   "email": "",
+   "id": "foundrlist-babapic",
+   "industry": "Photography",
+   "kind": "FoundrList",
+   "name": "BabaPic",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "BabaPic: native macOS batch image compression & conversion",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/babapic",
+   "usa": false,
+   "website": "https://www.babapic.cc/?utm_source=foundrlist&utm_medium=referral&utm_campaign=launch"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Convert bank statements into spreadsheet-ready data",
+   "email": "",
+   "id": "foundrlist-bankfiletool",
+   "industry": "Accounting",
+   "kind": "FoundrList",
+   "name": "BankFileTool",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Convert bank statements into spreadsheet-ready data",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/bankfiletool",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "BiasChecker is a Chrome extension that gives an expert reading of any article, YouTube video or TikTok. In a side panel beside the page, 13 lenses look at its slant, its substance and its context: what it steers you to think, what it leaves out, whether its argument holds. Two stand out: Historical Parallels (past episodes the story echoes and how they ended) and Roast (a comic take on its…",
+   "email": "",
+   "id": "foundrlist-biascheckerai",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "BiasChecker.ai",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "An expert reading of any article or video",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/biascheckerai",
+   "usa": false,
+   "website": "https://biaschecker.ai/?utm_source=foundrlist&utm_medium=directory&utm_campaign=directories"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Private subscription tracker for iPhone",
+   "email": "",
+   "id": "foundrlist-blips",
+   "industry": "Personal Finance",
+   "kind": "FoundrList",
+   "name": "Blips",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Private subscription tracker for iPhone",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/blips",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Chatic turns your website into an AI chat assistant that answers only from your own content and links every answer to the page it came from, so visitors can check what they are told and you can stand behind it. Most chatbots sound certain without showing where an answer came from; Chatic shows its work. How it works: import a URL, upload a document, or write a note. Chatic indexes the text in a…",
+   "email": "",
+   "id": "foundrlist-chatic",
+   "industry": "AI Chatbot",
+   "kind": "FoundrList",
+   "name": "Chatic",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Website chat that shows its sources.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/chatic",
+   "usa": false,
+   "website": "https://chatic.ai/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "CodeAgent Mobile offers a feed of live apps you can use instantly on the web or your phone. You can remix any app by text or voice commands to create your own customized version, usually within a minute. No account or installation is needed to try apps. Your remixed app opens in any browser and can be turned into a real Android or iOS app published on Google Play or the App Store without coding…",
+   "email": "",
+   "id": "foundrlist-codeagentmobile",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "CodeAgent Mobile",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Remix live apps and run AI coding agents",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/codeagentmobile",
+   "usa": false,
+   "website": "https://www.codeagent-mobile.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "CryptoBolt is a free, independent crypto trading terminal that provides live spot and futures prices for Bitcoin, Ethereum, Solana, and altcoins sourced from Binance and CoinGecko. It offers professional-grade charting with indicators like RSI, MACD, Bollinger Bands, EMA/MA crossovers, and VWAP, all streaming live without requiring an account or download. Users can track portfolio holdings…",
+   "email": "",
+   "id": "foundrlist-cryptobolt",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "CryptoBolt",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Free crypto trading terminal with live prices and AI researc",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/cryptobolt",
+   "usa": false,
+   "website": "https://cryptobolt.io/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "CupMeasure is a free web tool designed to convert grams to cups for 11 specific baking ingredients including flour, sugars, cocoa, and oats. Users select their ingredient and preferred cup size (US or metric) to get accurate volume conversions tailored to that ingredient. The tool provides practical cup-and-spoon measures and source-linked reference charts to help with recipe measurements. It…",
+   "email": "",
+   "id": "foundrlist-cupmeasure",
+   "industry": "Food & Travel",
+   "kind": "FoundrList",
+   "name": "CupMeasure",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Convert grams to cups for 11 baking ingredients",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/cupmeasure",
+   "usa": false,
+   "website": "https://cupmeasure.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Cursometer is a minimalist cursor odometer for macOS. Living right in your menu bar next to the clock, it translates mouse and trackpad movements into real-world meters and kilometers by accounting for the physical size of your display. Unlike typical background trackers, the app only runs while your pointer is actually moving—using 0% CPU at rest and only a few dozen megabytes of memory. All…",
+   "email": "",
+   "id": "foundrlist-cursometer",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "Cursometer",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Measure how far your mouse cursor travels each day",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/cursometer",
+   "usa": false,
+   "website": "https://cursometer.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Picks gratis diarios de carreras de caballos en EE. UU.",
+   "email": "",
+   "id": "foundrlist-datosamericanas",
+   "industry": "Sports",
+   "kind": "FoundrList",
+   "name": "Datos Americanas",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Picks gratis diarios de carreras de caballos en EE. UU.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/datosamericanas",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "DPS AIREM is an advanced workforce management solution designed for businesses looking to streamline daily operations and optimize team productivity. Whether you manage a remote crew or an office-based staff, this intuitive platform offers the perfect tools for administrators and employees alike to stay connected and organized through a unified digital interface. The system features precise…",
+   "email": "",
+   "id": "foundrlist-dpsairem",
+   "industry": "Business Automation",
+   "kind": "FoundrList",
+   "name": "DPS AIREM",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "MANAGEMENT EMPLOYEES TRACKING",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/dpsairem",
+   "usa": false,
+   "website": "https://www.dpsairem.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Everygen AI is a browser-based AI video generator for creating AI influencer videos, product-selling shorts, commercial ads, and viral video effects. Users describe the subject, action, camera, and mood, or pick a preset, and see an upfront credit quote before each generation. The product pairs products with 23 hooks and scene settings to produce UGC-style selling clips and Shorts. Users can…",
+   "email": "",
+   "id": "foundrlist-everygenai-6",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "Everygen AI",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI influencer, product-selling and ad videos in your browser",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/everygenai-6",
+   "usa": false,
+   "website": "https://everygen.pro/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Filepeek is a free web app that opens over 900 file types in your browser. It’s for the file your device can’t show, play or open: an iPhone photo on a Windows PC, a Photoshop file without Photoshop, an AutoCAD drawing, a winmail.dat attachment, a RAR archive or an old WordPerfect document. Without Filepeek, the usual ways out are installing software you’ll use once, or uploading the file to a…",
+   "email": "",
+   "id": "foundrlist-filepeek",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "Filepeek",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "View any file in your browser",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/filepeek",
+   "usa": false,
+   "website": "https://filepeek.io/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "FirstSEOTools is an independent directory that compares more than 150 SEO and GEO (generative engine optimization) tools on price, features and tested scores. It aims to help people choose tools through real tests and a transparent methodology rather than marketing copy. The site also lists 264 checked directories where you can submit a site for a backlink or citation, ranked by Domain Authority…",
+   "email": "",
+   "id": "foundrlist-firstseotools",
+   "industry": "SEO & Content Marketing",
+   "kind": "FoundrList",
+   "name": "FirstSEOTools",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Every SEO & GEO tool, tested and ranked",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/firstseotools",
+   "usa": false,
+   "website": "https://firstseotools.com/en"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "FLUX 3 Max video generator with sound, from text or a photo",
+   "email": "",
+   "id": "foundrlist-flux3maxio",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "Flux3Max.io",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "FLUX 3 Max video generator with sound, from text or a photo",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/flux3maxio",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Get a WhatsApp message for every website form submission",
+   "email": "",
+   "id": "foundrlist-formbeep",
+   "industry": "Communication",
+   "kind": "FoundrList",
+   "name": "FormBeep",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Get a WhatsApp message for every website form submission",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/formbeep",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "FreeToolZones offers 500 free online tools across 25 categories — image, PDF, text, calculators, converters, SEO, developer, video, audio, color, CSS, HTML, JavaScript, social media, AI, business, finance, math, date & time, random, file, network, security, education and utility. Every tool runs free in the browser, no sign-up needed. FreeToolZones is a free collection of 500 online tools across…",
+   "email": "",
+   "id": "foundrlist-freetoolzones",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "FreeToolZones",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Free Online Tools",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/freetoolzones",
+   "usa": false,
+   "website": "https://freetoolzones.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "HireContractorFinder is a US contractor directory built on a simple idea: homeowners contact contractors directly, and no contractor ever has to buy the same lead as four competitors. The directory lists 5,200+ contractors across 17 trades — including plumbers, electricians, roofers, HVAC technicians, general contractors, remodelers, painters, landscapers and pest control — searchable by state…",
+   "email": "",
+   "id": "foundrlist-hirecontractorfinder",
+   "industry": "Real Estate",
+   "kind": "FoundrList",
+   "name": "HireContractorFinder",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Free contractor directory. One inquiry, one contractor.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/hirecontractorfinder",
+   "usa": false,
+   "website": "https://hirecontractorfinder.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Image to Pixel Art is a free browser-based converter that turns photos and images into pixel art without drawing skills or software installation. Users select a PNG, JPG, or static WebP image, or drag and drop it into the editor, and a live preview appears after processing. They can set the pixel size with larger blocks for a bold retro look or smaller blocks for more detail, or enter exact…",
+   "email": "",
+   "id": "foundrlist-imagetopixelart",
+   "industry": "Design Tools",
+   "kind": "FoundrList",
+   "name": "Image to Pixel Art",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Turn photos into pixel art free, right in your browser",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/imagetopixelart",
+   "usa": false,
+   "website": "https://imgtopixel.art/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Sharpen blurry photos online with AI",
+   "email": "",
+   "id": "foundrlist-imageunblur",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "Image Unblur",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Sharpen blurry photos online with AI",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/imageunblur",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "InstaX is a studio for creating a virtual influencer: one consistent AI character with their own look, personality and world. Creators shape the character, then build story worlds such as everyday stories, street style and the weekend edit, so the same character can move between different moods and chapters. Wardrobe references help keep outfits and styling consistent across scenes, and the…",
+   "email": "",
+   "id": "foundrlist-instax",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "InstaX",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Build a virtual influencer worth following",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/instax",
+   "usa": false,
+   "website": "https://instax.ai/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Jobs Every Hour is a free job search engine that indexes about 645,446 open jobs from over 20,000 companies by reading their official career pages every hour. It eliminates ghost jobs by linking directly to the employer's own job postings on platforms like Greenhouse, Lever, Ashby, Workday, and iCIMS. Users can search jobs by title, skill, location, salary, and remote options without needing an…",
+   "email": "",
+   "id": "foundrlist-jobseveryhour",
+   "industry": "Career",
+   "kind": "FoundrList",
+   "name": "Jobs Every Hour",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Job search updated hourly from employer career pages",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/jobseveryhour",
+   "usa": false,
+   "website": "https://jobseveryhour.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Kerox is a pay-as-you-go service for generating AI images and videos with models such as Seedance, Seedream, Wan, Kling and GPT Image, either in the browser or through one API. The site shows its price next to the official price for each model, and says its rates are below the official ones. There is no subscription: you top up a USD balance (from $5) by card or Alipay and spend it as you…",
+   "email": "",
+   "id": "foundrlist-kerox",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "Kerox",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI image and video models, pay per generation",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/kerox",
+   "usa": false,
+   "website": "https://kerox.ai/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "KnowMan is an AI-powered knowledge management tool for people who save more articles than they can remember. Saved articles and bookmarks tend to pile up unread, and what you collected never compounds. With KnowMan, you save an article with one click. The AI reads it, tags it, summarizes it and connects it to the rest of your library. You can search by meaning instead of only by keyword, and ask…",
+   "email": "",
+   "id": "foundrlist-knowman",
+   "industry": "Productivity & Notes",
+   "kind": "FoundrList",
+   "name": "KnowMan",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Now launch ZeroTabs — zerotabs.com — a calm free Chrome new",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/knowman",
+   "usa": false,
+   "website": "https://www.knowman.io/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Language Lab is the AI language app built for people moving abroad. Instead of tourist phrases, it teaches the language you need when you arrive: talking to landlords, doctors, banks and the registration office. It covers 51 languages with 190,000+ lessons from A1 to C2, plus 1,000+ voiced Street Smart scenarios where you play out real situations, like opening a bank account, renting a flat or…",
+   "email": "",
+   "id": "foundrlist-languagelab",
+   "industry": "Education & Learning",
+   "kind": "FoundrList",
+   "name": "Language Lab",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "The AI language app for moving abroad",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/languagelab",
+   "usa": false,
+   "website": "https://language-lab.io/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "LarkVeo is an AI-powered tool designed to transform long videos such as podcasts, interviews, or talks into engaging vertical clips optimized for social media platforms like TikTok, Instagram Reels, and YouTube Shorts. Users paste a link or upload a video file (up to 4 GB) from sources including YouTube, Vimeo, TikTok, and X. LarkVeo analyzes the entire transcript, identifies the strongest…",
+   "email": "",
+   "id": "foundrlist-larkveo-2",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "LarkVeo",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI video clipper with word-by-word captions",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/larkveo-2",
+   "usa": false,
+   "website": "https://larkveo.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Find Products and Tools for Your Next Launch",
+   "email": "",
+   "id": "foundrlist-launchoutpost",
+   "industry": "Marketing",
+   "kind": "FoundrList",
+   "name": "Launch Outpost",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Find Products and Tools for Your Next Launch",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/launchoutpost",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Split any image into editable layers",
+   "email": "",
+   "id": "foundrlist-layersplit",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "LayerSplit",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Split any image into editable layers",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/layersplit",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "LegalProofKit (https://legalproofkit.com) is a 100% browser-local, zero-upload online Bates stamping and Bates numbering tool built for legal discovery, litigation productions, M&A due diligence, insurance claim files, and public records workflows. Unlike cloud-based PDF tools that send sensitive files to remote servers or restrict free use with task caps and sign-up gates, LegalProofKit runs…",
+   "email": "",
+   "id": "foundrlist-legalproofkit",
+   "industry": "Legal & Compliance",
+   "kind": "FoundrList",
+   "name": "LegalProofKit",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Free in-browser Bates stamping for PDFs, no uploads",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/legalproofkit",
+   "usa": false,
+   "website": "https://legalproofkit.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Real-time AI face swap for live video",
+   "email": "",
+   "id": "foundrlist-liveswapface",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "LiveSwapFace",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Real-time AI face swap for live video",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/liveswapface",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AI video generator for text-to-video and image-to-video",
+   "email": "",
+   "id": "foundrlist-magiaivideogenerator",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "Magi AI Video Generator",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI video generator for text-to-video and image-to-video",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/magiaivideogenerator",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Send files between phones and computers with no internet",
+   "email": "",
+   "id": "foundrlist-magicalshare",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "Magical Share",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Send files between phones and computers with no internet",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/magicalshare",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "MailKite is an inbound-first email platform for developers. Every inbound message is parsed and delivered as clean JSON (body, headers, attachments) to your webhook, so there is no mail server to run or IMAP polling to maintain. Outbound mail leaves with a single API call, authenticated with SPF, DKIM and DMARC over Cloudflare and Amazon SES. The platform also includes a shared inbox for your…",
+   "email": "",
+   "id": "foundrlist-mailkite",
+   "industry": "Developer Tools",
+   "kind": "FoundrList",
+   "name": "MailKite",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Receive email as JSON at every product you ship",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/mailkite",
+   "usa": false,
+   "website": "https://mailkite.dev/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "50+ free online tools that run in your browser — no sign-up",
+   "email": "",
+   "id": "foundrlist-mamatool",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "MamaTool",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "50+ free online tools that run in your browser — no sign-up",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/mamatool",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Marketplace Payments Lab is a reference site for founders, product managers and engineers choosing payments infrastructure for a marketplace or platform. The provider that takes buyers' payments and pays sellers is hard to switch later, and fee schedules, regulatory models and vendor documentation are hard to line up. The site asks every provider the same questions and answers them in plain…",
+   "email": "",
+   "id": "foundrlist-marketplacepaymentslab",
+   "industry": "Payments",
+   "kind": "FoundrList",
+   "name": "Marketplace Payments Lab",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Marketplace payment providers, compared",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/marketplacepaymentslab",
+   "usa": false,
+   "website": "https://marketplacepaymentslab.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "MetricRaven is privacy-friendly web and app analytics that links every payment to the visit that brought the customer. Connect Stripe, Paddle, Lemon Squeezy, Polar, Dodo Payments, Shopify or WooCommerce (or RevenueCat, Superwall and Adapty for mobile apps) and see revenue by channel, referrer, campaign, page and keyword. It also tracks AI crawlers such as GPTBot, ClaudeBot and PerplexityBot…",
+   "email": "",
+   "id": "foundrlist-metricraven",
+   "industry": "Analytics & Monitoring",
+   "kind": "FoundrList",
+   "name": "MetricRaven",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Privacy-friendly analytics that show which traffic actually",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/metricraven",
+   "usa": false,
+   "website": "https://metricraven.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Free SEO Audit Tool | No Signup Required",
+   "email": "",
+   "id": "foundrlist-mintshovels",
+   "industry": "SEO & Content Marketing",
+   "kind": "FoundrList",
+   "name": "MintShovels",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Free SEO Audit Tool | No Signup Required",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/mintshovels",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Free Online Tools — No Sign-up Needed",
+   "email": "",
+   "id": "foundrlist-napizo",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "Napizo",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Free Online Tools — No Sign-up Needed",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/napizo",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "NexusAi Technology is an Australian AI product discovery and comparison platform operated by DStudio Technology Pty Ltd. It helps individuals and businesses explore, compare, and understand AI products with greater clarity and confidence. Users can discover AI tools across various categories such as text, coding, data, image, video, automation, and productivity. The platform offers structured…",
+   "email": "",
+   "id": "foundrlist-nexusai-2",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "NexusAi",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Discover and compare AI tools and software",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/nexusai-2",
+   "usa": false,
+   "website": "https://www.nexusai-tech.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Octopos runs a restaurant, café or shop from one system: point of sale, kitchen display, QR menu, online store and delivery, with inventory, fiscal receipts and reports built in. Sales keep going when the internet drops. Free plan, live in 1–3 days.",
+   "email": "",
+   "id": "foundrlist-octopos",
+   "industry": "Accounting",
+   "kind": "FoundrList",
+   "name": "Octopos",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "All-in-one POS for restaurants, cafés and shops.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/octopos",
+   "usa": false,
+   "website": "https://octopos.uz/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Never lose an important conversation again. Orvillo turns meetings, interviews, lectures and everyday conversations into searchable transcripts and useful AI-powered summaries. • Record audio or import existing recordings • Automatically detect spoken languages • Identify different speakers • Generate structured AI summaries • Translate transcripts into multiple languages • Get 60 free…",
+   "email": "",
+   "id": "foundrlist-orvillo",
+   "industry": "AI",
+   "kind": "FoundrList",
+   "name": "Orvillo",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Turn conversations into useful notes with AI",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/orvillo",
+   "usa": false,
+   "website": "https://orvillo.app/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Outpower is a US-focused calculator and decision-support platform that turns dense US money rules into calculators people can use to estimate, compare, and decide. It offers 26 free US calculators covering paycheck, overtime and take-home estimates, mortgage, rent vs buy and affordability, and a Social Security retirement calculator, plus salary, tax, retirement, housing, debt, and everyday…",
+   "email": "",
+   "id": "foundrlist-outpower",
+   "industry": "Finance",
+   "kind": "FoundrList",
+   "name": "Outpower",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Free US financial calculators with transparent math",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/outpower",
+   "usa": false,
+   "website": "https://outpower.si/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Packeri is a packaging structure and dieline engineering platform for folding cartons, corrugated cases, mailers, trays, sleeves and inserts. Instead of redrawing a flat for every job, users enter finished dimensions, material caliper and closure choices, and Packeri generates editable, mechanism-specific dielines with cuts and creases. Tuck ends, auto bottoms, mailers, trays and telescope boxes…",
+   "email": "",
+   "id": "foundrlist-packeri",
+   "industry": "Design Tools",
+   "kind": "FoundrList",
+   "name": "Packeri",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Parametric packaging dielines from your dimensions",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/packeri",
+   "usa": false,
+   "website": "https://packeri.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Paper Animator is a browser-based tool that transforms photos or typed text into stop-motion paper animations. Users can upload JPG, PNG, or WebP images that appear as crumpled paper balls which then unfold into torn-edge stickers with customizable edges, shadows, and backgrounds. Alternatively, users can type phrases that animate as cut-out paper letters unfolding one by one, ideal for social…",
+   "email": "",
+   "id": "foundrlist-paperanimator",
+   "industry": "Video & Audio Tools",
+   "kind": "FoundrList",
+   "name": "Paper Animator",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Create stop-motion paper animations from photos or text",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/paperanimator",
+   "usa": false,
+   "website": "https://paperanimator.org/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Pensec is a cybersecurity research and agentic pentesting company building intelligent agents that uncover vulnerabilities and help businesses defend against a new generation of AI-powered attacks. The agents work alongside human operators to find vulnerabilities before attackers do. Agents propose each step, and intrusive actions wait for the operator's approval. Every finding is logged with the…",
+   "email": "",
+   "id": "foundrlist-pensec",
+   "industry": "Cybersecurity & Privacy",
+   "kind": "FoundrList",
+   "name": "Pensec",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Agentic AI pentesting with operators in the loop",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/pensec",
+   "usa": false,
+   "website": "https://pensec.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "PentestLynx is an AI-driven penetration testing service. Hackers use AI to find vulnerabilities, and PentestLynx aims to find them first. Attack Surface Discovery finds every domain, service and staging box you expose, including forgotten ones. AI Pentest then attacks the apps that matter the way a person would, and proves every finding before you see it. Findings, owners and alert rules live in…",
+   "email": "",
+   "id": "foundrlist-pentestlynx",
+   "industry": "Security",
+   "kind": "FoundrList",
+   "name": "PentestLynx",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI pentests that find your vulnerabilities before hackers",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/pentestlynx",
+   "usa": false,
+   "website": "https://pentestlynx.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Find your next physician job, with the pay up front",
+   "email": "",
+   "id": "foundrlist-physicianroles",
+   "industry": "HR & Recruiting",
+   "kind": "FoundrList",
+   "name": "Physician Roles",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Find your next physician job, with the pay up front",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/physicianroles",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Proveny is an AI ad studio for ecommerce sellers who need many different video ads for each product. Paste a product link, or upload product photos. Proveny reads the listing, learns what the product is and how people use it, then suggests selling angles and writes the script. You approve the angle, the script and the price before any video renders. No prompts, no filming, no editing. One product…",
+   "email": "",
+   "id": "foundrlist-proveny",
+   "industry": "Video",
+   "kind": "FoundrList",
+   "name": "Proveny",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI ad studio that makes any ad type from one product link",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/proveny",
+   "usa": false,
+   "website": "https://proveny.ai/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Quiet File Team is a free, MIT-licensed local Bash kit for AI bots and scheduled routines that share one Linux computer. It uses plain files as the bus: pair notes, an append-only task queue, a board, and an early-exit check. There is no server, chat bus or LLM inside. The problem it addresses is idle routines spending tokens when there is nothing to do. Every routine starts with has-work.sh . If…",
+   "email": "",
+   "id": "foundrlist-quietfileteam",
+   "industry": "Automation & Workflow",
+   "kind": "FoundrList",
+   "name": "Quiet File Team",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Let bots share one computer through plain files",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/quietfileteam",
+   "usa": false,
+   "website": "https://pandafederation.com/quiet-file-team/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "AI-first SEO agency for small businesses: SEO, eCommerce SEO",
+   "email": "",
+   "id": "foundrlist-rankvelt",
+   "industry": "SEO & Content Marketing",
+   "kind": "FoundrList",
+   "name": "RankVelt",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI-first SEO agency for small businesses: SEO, eCommerce SEO",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/rankvelt",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Remote jobs in every field, with the pay up front",
+   "email": "",
+   "id": "foundrlist-remoteroles",
+   "industry": "Career",
+   "kind": "FoundrList",
+   "name": "Remote Roles",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Remote jobs in every field, with the pay up front",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/remoteroles",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "ReplyTrace turns company websites into a reviewable customer shortlist. Prospect research usually ends up scattered across browser tabs: one for the company, another for the contact page, and a spreadsheet to remember it all. ReplyTrace brings that research into one workspace that keeps the useful details together. It finds public contact routes, meaning published emails and discovered contact…",
+   "email": "",
+   "id": "foundrlist-replytrace",
+   "industry": "Sales",
+   "kind": "FoundrList",
+   "name": "ReplyTrace",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Find your next customers. Keep the evidence.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/replytrace",
+   "usa": false,
+   "website": "https://replytrace.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Seedess is peer-assisted video delivery that reduces CDN egress costs by up to 40%. Instead of every viewer pulling every segment from the CDN, viewers share the HLS/CMAF segments they are already watching with nearby viewers over WebRTC. The first viewer pulls from origin through your CDN, and later viewers can fetch the same segments from a nearby peer, so fewer bytes appear on the invoice. It…",
+   "email": "",
+   "id": "foundrlist-seedess",
+   "industry": "Developer Tools",
+   "kind": "FoundrList",
+   "name": "Seedess",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Cut your video CDN bill by up to 40% with peers",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/seedess",
+   "usa": false,
+   "website": "https://seedess.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Sendburg is a B2B contact database and intelligence platform for sales and marketing teams who want to find the right buyers without paying for a costly enterprise data contract. It positions itself as an alternative to ZoomInfo and Apollo. Users search across 250M+ professional profiles and unlock verified work emails, with credits refunded on undeliverable results. Mobile and direct office…",
+   "email": "",
+   "id": "foundrlist-sendburg",
+   "industry": "Sales",
+   "kind": "FoundrList",
+   "name": "Sendburg",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "250M+ verified B2B contacts with AI briefings and signals",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/sendburg",
+   "usa": false,
+   "website": "https://send-burg.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "SendHog is a managed application email service for teams that want to send through Amazon SES without operating their own AWS sending stack. It removes the need to manage an AWS email account, IAM policies or an SES production-access request. You add a sending domain you own and publish the SPF, DKIM and DMARC DNS records SendHog generates for that domain. Sending is automatically approved after…",
+   "email": "",
+   "id": "foundrlist-sendhog",
+   "industry": "Email",
+   "kind": "FoundrList",
+   "name": "SendHog",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Application email at SES rates, no AWS setup",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/sendhog",
+   "usa": false,
+   "website": "https://sendhog.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "SendHub is AI-powered WhatsApp automation for businesses. It answers customer messages using your own website, docs and product catalog, scores each reply for confidence, drafts anything below your threshold for a human, and hands off to your team with the full conversation when needed. Every conversation lands in a unified inbox, and automation flows, scheduled follow-ups and event triggers let…",
+   "email": "",
+   "id": "foundrlist-sendhub",
+   "industry": "AI Chatbot",
+   "kind": "FoundrList",
+   "name": "SendHub",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "AI WhatsApp automation with human handoff",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/sendhub",
+   "usa": false,
+   "website": "https://sendhub.ai/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Face Lookup lets you check where your own or an authorized portrait shows up online. Upload a photo, review visually similar faces found on public pages, and open the available source links. Matches reflect visual resemblance, not verified identity.",
+   "email": "",
+   "id": "ystartups-face-lookup",
+   "industry": "AI",
+   "kind": "YStartUps",
+   "name": "Face Lookup",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Search the public web for pages showing a face photo.",
+   "type": "launch",
+   "url": "https://ystartups.com/products/face-lookup",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Transform LinkedIn into your personal CRM with private notes, lead statuses, tags, and job application tracking. Connect Claude, ChatGPT or any MCP client so your AI assistant remembers and recalls what matters about your contacts.",
+   "email": "",
+   "id": "ystartups-innotes",
+   "industry": "Communication",
+   "kind": "YStartUps",
+   "name": "InNotes",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Transform LinkedIn into your personal CRM with private…",
+   "type": "launch",
+   "url": "https://ystartups.com/products/innotes",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
+   "description": "Track flights. Build your aviation identity. Stay close to the people who fly.",
+   "email": "",
+   "id": "ystartups-trackmywings",
+   "industry": "AI",
+   "kind": "YStartUps",
+   "name": "TrackMyWings",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Track flights. Build your aviation identity. Stay close to…",
+   "type": "launch",
+   "url": "https://ystartups.com/products/trackmywings",
+   "usa": false,
+   "website": ""
+  },
+  {
    "city": "",
    "date": "2026-12-21",
    "description": "ClientQuote OS is a 60-second quote generator for freelancers and solo studios. One HTML file runs 100% offline in any browser to export client-ready quote or invoice PDFs — no account, no cloud. $29 one-time; $0+ free mini-version on Gumroad.",
@@ -36,5 +4498,5 @@
    "website": ""
   }
  ],
- "formd_published": false
+ "formd_published": true
 }

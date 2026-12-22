@@ -10,7 +10,7 @@
    "industry": "Product launch",
    "kind": "Show HN",
    "name": "ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
-   "points": 153,
+   "points": 157,
    "source": "hn",
    "state": "",
    "tagline": "",
@@ -76,6 +76,24 @@
   {
    "city": "",
    "date": "2026-12-19",
+   "description": "Hi HN! I&#x27;ve always been curious about how close we can get to a target color just by eye. So I made this little browser game where you pick different paints, mix them together with a palette knife, and see how closely your result matches the target color. Everyone gets the same color to match each day. You can also mix your own color and send it to a friend to see who can get closer. One…",
+   "email": "",
+   "id": "hn-50972852",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Color Matching Game",
+   "points": 17,
+   "source": "hn",
+   "state": "",
+   "tagline": "How accurately can you mix colors by eye?",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=50972852",
+   "usa": false,
+   "website": "https://colormatchinggame.app/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-19",
    "description": "",
    "email": "",
    "id": "hn-50970661",
@@ -90,24 +108,6 @@
    "url": "https://news.ycombinator.com/item?id=50970661",
    "usa": false,
    "website": "https://antoinemopa.github.io/tree-2026/?m=eyJ0IjoiTWVycnkgQ2hyaXN0bWFzIEhOISIsImIiOiIifQ"
-  },
-  {
-   "city": "",
-   "date": "2026-12-19",
-   "description": "Hi HN! I&#x27;ve always been curious about how close we can get to a target color just by eye. So I made this little browser game where you pick different paints, mix them together with a palette knife, and see how closely your result matches the target color. Everyone gets the same color to match each day. You can also mix your own color and send it to a friend to see who can get closer. One…",
-   "email": "",
-   "id": "hn-50972852",
-   "industry": "Product launch",
-   "kind": "Show HN",
-   "name": "Color Matching Game",
-   "points": 16,
-   "source": "hn",
-   "state": "",
-   "tagline": "How accurately can you mix colors by eye?",
-   "type": "launch",
-   "url": "https://news.ycombinator.com/item?id=50972852",
-   "usa": false,
-   "website": "https://colormatchinggame.app/"
   }
  ],
  "formd_published": false

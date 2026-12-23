@@ -546,12 +546,6 @@
     "2026-04-02"
    ]
   ],
-  "1499961": [
-   [
-    "withdrawn",
-    "2025-12-17"
-   ]
-  ],
   "1500412": [
    [
     "priced",
@@ -1925,10 +1919,6 @@
    ]
   ],
   "1815395": [
-   [
-    "qualified",
-    "2025-12-17"
-   ],
    [
     "qualified",
     "2026-07-20"
@@ -4072,12 +4062,6 @@
     "2026-07-28"
    ]
   ],
-  "2025049": [
-   [
-    "withdrawn",
-    "2025-12-17"
-   ]
-  ],
   "2025051": [
    [
     "qualified",
@@ -4148,18 +4132,6 @@
    [
     "withdrawn",
     "2026-08-13"
-   ]
-  ],
-  "2029761": [
-   [
-    "withdrawn",
-    "2025-12-17"
-   ]
-  ],
-  "2029768": [
-   [
-    "withdrawn",
-    "2025-12-17"
    ]
   ],
   "2030337": [
@@ -5010,11 +4982,13 @@
     "2026-04-28"
    ]
   ],
-  "2065708": [
+  "2065707": [
    [
-    "priced",
-    "2025-12-17"
-   ],
+    "withdrawn",
+    "2026-12-22"
+   ]
+  ],
+  "2065708": [
    [
     "priced",
     "2026-08-20"
@@ -5042,12 +5016,6 @@
    [
     "withdrawn",
     "2026-06-11"
-   ]
-  ],
-  "2067016": [
-   [
-    "withdrawn",
-    "2025-12-17"
    ]
   ],
   "2067041": [
@@ -5354,12 +5322,6 @@
    [
     "qualified",
     "2026-12-14"
-   ]
-  ],
-  "2074973": [
-   [
-    "priced",
-    "2025-12-17"
    ]
   ],
   "2075036": [
@@ -7650,6 +7612,10 @@
    [
     "progress",
     "2026-10-30"
+   ],
+   [
+    "progress",
+    "2026-12-22"
    ]
   ],
   "2113914": [
@@ -9316,6 +9282,12 @@
     "2026-03-23"
    ]
   ],
+  "885462": [
+   [
+    "withdrawn",
+    "2026-12-22"
+   ]
+  ],
   "886982": [
    [
     "priced",
@@ -9381,7 +9353,7 @@
    ]
   ]
  },
- "last_day": "2026-12-21",
+ "last_day": "2026-12-22",
  "records": {
   "0000038723-26-000017": {
    "acc": "0000038723-26-000017",
@@ -19310,6 +19282,56 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2153984/000119312526503343/0001193125-26-503343-index.htm",
    "website": ""
   },
+  "0001193125-26-505865": {
+   "acc": "0001193125-26-505865",
+   "cik": "2102713",
+   "city": "Burlington",
+   "country": "",
+   "date": "2026-12-22",
+   "exchanges": [
+    "NYSE",
+    "NYSE"
+   ],
+   "form": "S-1",
+   "industry": "Industrial Inorganic Chemicals",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Nth Cycle Holdings, INC.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2810",
+   "state": "MA",
+   "tickers": [
+    "NTH",
+    "NTH-WT"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526505865/0001193125-26-505865-index.htm",
+   "website": ""
+  },
+  "0001193125-26-506235": {
+   "acc": "0001193125-26-506235",
+   "cik": "2140859",
+   "city": "Waltham",
+   "country": "",
+   "date": "2026-12-22",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Biological Products, (No Diagnostic Substances)",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Talawar Tx Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2836",
+   "state": "MA",
+   "tickers": [
+    "TLWR"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/2140859/000119312526506235/0001193125-26-506235-index.htm",
+   "website": ""
+  },
   "0001199835-26-000186": {
    "acc": "0001199835-26-000186",
    "assets": 906754.0,
@@ -19390,82 +19412,6 @@
     "ILLUW"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
-   "website": ""
-  },
-  "0001213900-25-122771": {
-   "acc": "0001213900-25-122771",
-   "cik": "1997201",
-   "city": "Hong Kong",
-   "country": "China",
-   "date": "2025-12-17",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "F-1",
-   "industry": "Arrangement of  Transportation of  Freight & Cargo",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "PS International Group Ltd.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "4731",
-   "state": "",
-   "tickers": [
-    "PSIG"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1997201/000121390025122771/0001213900-25-122771-index.htm",
-   "website": ""
-  },
-  "0001213900-25-122876": {
-   "acc": "0001213900-25-122876",
-   "cik": "1787518",
-   "city": "New York",
-   "country": "",
-   "date": "2025-12-17",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Services-Management Consulting Services",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "T3 Defense Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "8742",
-   "state": "NY",
-   "tickers": [
-    "DFNS",
-    "DFNSW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025122876/0001213900-25-122876-index.htm",
-   "website": ""
-  },
-  "0001213900-25-122877": {
-   "acc": "0001213900-25-122877",
-   "cik": "1787518",
-   "city": "New York",
-   "country": "",
-   "date": "2025-12-17",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Services-Management Consulting Services",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "T3 Defense Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "8742",
-   "state": "NY",
-   "tickers": [
-    "DFNS",
-    "DFNSW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000121390025122877/0001213900-25-122877-index.htm",
    "website": ""
   },
   "0001213900-25-123024": {
@@ -29434,6 +29380,50 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2005295/000121390026131464/0001213900-26-131464-index.htm",
    "website": ""
   },
+  "0001213900-26-131505": {
+   "acc": "0001213900-26-131505",
+   "cik": "2165147",
+   "city": "Singapore",
+   "country": "Singapore",
+   "date": "2026-12-22",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "Services-Motion Picture & Video Tape Distribution",
+   "juris": "NV",
+   "kind": "ipo",
+   "name": "Beauty Star Inc.",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "7822",
+   "state": "",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2165147/000121390026131505/0001213900-26-131505-index.htm",
+   "website": ""
+  },
+  "0001213900-26-131957": {
+   "acc": "0001213900-26-131957",
+   "cik": "1898722",
+   "city": "Vancouver",
+   "country": "British Columbia, Canada",
+   "date": "2026-12-22",
+   "exchanges": [
+    "NYSE"
+   ],
+   "form": "F-1",
+   "industry": "Refuse Systems",
+   "juris": "A1",
+   "kind": "ipo",
+   "name": "Modern Mining Technology Corp.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "4953",
+   "state": "",
+   "tickers": [
+    "MDRN"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1898722/000121390026131957/0001213900-26-131957-index.htm",
+   "website": ""
+  },
   "0001214659-26-008591": {
    "acc": "0001214659-26-008591",
    "cik": "1643918",
@@ -31400,50 +31390,6 @@
    "state": "OK",
    "tier": "Tier 1",
    "url": "https://www.sec.gov/Archives/edgar/data/1917993/000147793226007578/0001477932-26-007578-index.htm"
-  },
-  "0001493152-25-028107": {
-   "acc": "0001493152-25-028107",
-   "cik": "2099188",
-   "city": "Ontario",
-   "country": "",
-   "date": "2025-12-17",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Spectre Acquisition Corp",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "CA",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2099188/000149315225028107/0001493152-25-028107-index.htm",
-   "website": ""
-  },
-  "0001493152-25-028163": {
-   "acc": "0001493152-25-028163",
-   "cik": "1417926",
-   "city": "Sarasota",
-   "country": "",
-   "date": "2025-12-17",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Surgical & Medical Instruments & Apparatus",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "INVO Fertility, Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3841",
-   "state": "FL",
-   "tickers": [
-    "IVF"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1417926/000149315225028163/0001493152-25-028163-index.htm",
-   "website": ""
   },
   "0001493152-25-028562": {
    "acc": "0001493152-25-028562",
@@ -41384,34 +41330,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000423/0001663577-26-000423-index.htm",
    "website": ""
   },
-  "0001669191-25-000574": {
-   "acc": "0001669191-25-000574",
-   "assets": 0.0,
-   "cash": 0.0,
-   "cik": "2092869",
-   "city": "Lewes",
-   "date": "2025-12-17",
-   "deadline": "2026-03-20",
-   "debt": 0,
-   "employees": 3.0,
-   "form": "C",
-   "inc": "2024-10-16",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 250000.1,
-   "name": "Van der BILT Labs LLC",
-   "net_income": 0.0,
-   "portal": "NetCapital Funding Portal Inc.",
-   "price": 0.7,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Membership Units",
-   "state": "DE",
-   "target": 10000.2,
-   "url": "https://www.sec.gov/Archives/edgar/data/2092869/000166919125000574/0001669191-25-000574-index.htm",
-   "website": "https://bilt-groupe.com/"
-  },
   "0001669191-26-000013": {
    "acc": "0001669191-26-000013",
    "assets": 294500.0,
@@ -43245,6 +43163,33 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1949478/000168316826009695/0001683168-26-009695-index.htm",
    "website": ""
   },
+  "0001683168-26-009733": {
+   "acc": "0001683168-26-009733",
+   "assets": 654662.0,
+   "audited": "Unaudited",
+   "auditor": "None. The financial statements are prepared by management and are unaudited.",
+   "cash": 200000.0,
+   "cik": "2170891",
+   "city": "Las Vegas",
+   "date": "2026-12-22",
+   "debt": 50000.0,
+   "employees": 1.0,
+   "form": "1-A",
+   "inc": "2025",
+   "industry": "Other",
+   "juris": "WY",
+   "kind": "rega",
+   "max": 19999995.11,
+   "name": "BLAQclouds Global Technology, Inc.",
+   "net_income": -1185338.0,
+   "price": 5.63,
+   "revenue": 699527.0,
+   "sec": "Equity (common or preferred stock)",
+   "sic": "7372",
+   "state": "NV",
+   "tier": "Tier 1",
+   "url": "https://www.sec.gov/Archives/edgar/data/2170891/000168316826009733/0001683168-26-009733-index.htm"
+  },
   "0001684283-26-000005": {
    "acc": "0001684283-26-000005",
    "assets": 13928136.0,
@@ -43913,6 +43858,30 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1873454/000173112226001464/0001731122-26-001464-index.htm",
    "website": ""
   },
+  "0001731122-26-001541": {
+   "acc": "0001731122-26-001541",
+   "cik": "1553788",
+   "city": "Fort Lauderdale",
+   "country": "",
+   "date": "2026-12-22",
+   "exchanges": [
+    "NYSE"
+   ],
+   "form": "S-1",
+   "industry": "Beverages",
+   "juris": "NV",
+   "kind": "ipo",
+   "name": "Endovia Health Sciences, Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2080",
+   "state": "FL",
+   "tickers": [
+    "EDVA"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1553788/000173112226001541/0001731122-26-001541-index.htm",
+   "website": ""
+  },
   "0001732710-26-000003": {
    "acc": "0001732710-26-000003",
    "assets": 3246152.0,
@@ -44364,34 +44333,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/1761468/000176146826000004/0001761468-26-000004-index.htm",
    "website": "https://axiombio.co"
-  },
-  "0001764417-25-000002": {
-   "acc": "0001764417-25-000002",
-   "assets": 369719.0,
-   "cash": 46425.0,
-   "cik": "1764417",
-   "city": "New York",
-   "date": "2025-12-17",
-   "deadline": "2026-04-30",
-   "debt": 1968362.0,
-   "employees": 13.0,
-   "form": "C",
-   "inc": "2011-04-06",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 1999995.72,
-   "name": "Koios Medical, Inc.",
-   "net_income": -4761652.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 4.6998,
-   "revenue": 637331.0,
-   "revenue_prior": 293350.0,
-   "sec": "Preferred Stock",
-   "state": "NY",
-   "target": 50001.25,
-   "url": "https://www.sec.gov/Archives/edgar/data/1764417/000176441725000002/0001764417-25-000002-index.htm",
-   "website": "https://koiosmedical.com/"
   },
   "0001765061-26-000003": {
    "acc": "0001765061-26-000003",
@@ -53546,34 +53487,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2094490/000209449026000002/0002094490-26-000002-index.htm",
    "website": "https://www.repurpose.energy/"
   },
-  "0002094898-25-000002": {
-   "acc": "0002094898-25-000002",
-   "assets": 946758.0,
-   "cash": 13339.0,
-   "cik": "2094898",
-   "city": "Los Angeles",
-   "date": "2025-12-17",
-   "deadline": "2026-03-17",
-   "debt": 1706718.0,
-   "employees": 1.0,
-   "form": "C",
-   "inc": "2018-08-15",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 1234998.58,
-   "name": "Tequila Cabal, Inc.",
-   "net_income": -337997.0,
-   "portal": "StartEngine Primary, LLC",
-   "price": 1.06,
-   "revenue": 709792.0,
-   "revenue_prior": 622422.0,
-   "sec": "Common Stock",
-   "state": "CA",
-   "target": 19999.02,
-   "url": "https://www.sec.gov/Archives/edgar/data/2094898/000209489825000002/0002094898-25-000002-index.htm",
-   "website": "https://www.tequilacabal.com/"
-  },
   "0002095078-26-000002": {
    "acc": "0002095078-26-000002",
    "assets": 8530343.0,
@@ -61926,6 +61839,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2137687/000213768726000013/0002137687-26-000013-index.htm",
    "website": "esa-solar.com"
   },
+  "0002137687-26-000015": {
+   "acc": "0002137687-26-000015",
+   "assets": 24674560.0,
+   "cash": 4213536.0,
+   "cik": "2137687",
+   "city": "Maitland",
+   "date": "2026-12-22",
+   "deadline": "2027-03-22",
+   "debt": 3975864.0,
+   "employees": 42.0,
+   "form": "C",
+   "inc": "2019-01-01",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Limited Liability Company",
+   "max": 395000.0,
+   "name": "Solar Development Group, LLC",
+   "net_income": 3495252.0,
+   "portal": "Climatize Earth Securities LLC",
+   "price": 1.0,
+   "revenue": 17651862.0,
+   "revenue_prior": 17499638.0,
+   "sec": "Debt",
+   "state": "FL",
+   "target": 350000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2137687/000213768726000015/0002137687-26-000015-index.htm",
+   "website": "esa-solar.com"
+  },
   "0002138111-26-000001": {
    "acc": "0002138111-26-000001",
    "assets": 0.0,
@@ -63810,6 +63751,34 @@
    "target": 10000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2145404/000214540426000001/0002145404-26-000001-index.htm",
    "website": "https://www.beyondbrix.com/"
+  },
+  "0002145453-26-000002": {
+   "acc": "0002145453-26-000002",
+   "assets": 0.0,
+   "cash": 0.0,
+   "cik": "2145453",
+   "city": "San Antonio",
+   "date": "2026-12-22",
+   "deadline": "2027-04-01",
+   "debt": 0,
+   "employees": 3.0,
+   "form": "C",
+   "inc": "2025-09-02",
+   "juris": "TX",
+   "kind": "cf",
+   "legal": "Limited Liability Company",
+   "max": 1235000.0,
+   "name": "Less2Close LLC",
+   "net_income": 0.0,
+   "portal": "Texture Capital, INC.",
+   "price": 50.0,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Class A Units of LLC membership interests",
+   "state": "TX",
+   "target": 50000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2145453/000214545326000002/0002145453-26-000002-index.htm",
+   "website": "less2close.com"
   },
   "0002145526-26-000001": {
    "acc": "0002145526-26-000001",
@@ -67004,6 +66973,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2165345/000216534526000001/0002165345-26-000001-index.htm",
    "website": "https://clikyo.com"
   },
+  "0002166351-26-000001": {
+   "acc": "0002166351-26-000001",
+   "assets": 9990.0,
+   "cash": 9990.0,
+   "cik": "2166351",
+   "city": "Wrightsville Beach",
+   "date": "2026-12-22",
+   "deadline": "2027-04-30",
+   "debt": 128.0,
+   "employees": 4.0,
+   "form": "C",
+   "inc": "2026-09-04",
+   "juris": "NC",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 5000000.0,
+   "name": "Adaptiv Labs Holdings Corp.",
+   "net_income": -128.0,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.5,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Preferred Stock",
+   "state": "NC",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2166351/000216635126000001/0002166351-26-000001-index.htm",
+   "website": "https://theadaptivschool.com"
+  },
   "0002166352-26-000001": {
    "acc": "0002166352-26-000001",
    "assets": 2014171.0,
@@ -67368,6 +67365,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2170957/000217095726000001/0002170957-26-000001-index.htm",
    "website": "https://floatinginriverview.com"
   },
+  "0002170970-26-000001": {
+   "acc": "0002170970-26-000001",
+   "assets": 28340.0,
+   "cash": 28340.0,
+   "cik": "2170970",
+   "city": "Newport Beach",
+   "date": "2026-12-22",
+   "deadline": "2027-04-30",
+   "debt": 76575.0,
+   "employees": 4.0,
+   "form": "C",
+   "inc": "2025-08-25",
+   "juris": "CA",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 1200000.0,
+   "name": "More & More Marketing USA, Inc.",
+   "net_income": -49235.0,
+   "portal": "Wefunder Portal LLC",
+   "price": 1.0,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Simple Agreement for Future Equity (SAFE)",
+   "state": "CA",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2170970/000217097026000001/0002170970-26-000001-index.htm",
+   "website": "https://www.morein1.com"
+  },
   "0002170971-26-000001": {
    "acc": "0002170971-26-000001",
    "assets": 69389.46,
@@ -67395,11 +67420,59 @@
    "target": 10000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2170971/000217097126000001/0002170971-26-000001-index.htm",
    "website": "https://tadhana.io"
+  },
+  "0002170976-26-000001": {
+   "acc": "0002170976-26-000001",
+   "assets": 0.0,
+   "cash": 0.0,
+   "cik": "2170976",
+   "city": "Cooper City",
+   "date": "2026-12-22",
+   "deadline": "2027-04-30",
+   "debt": 0,
+   "employees": 0.0,
+   "form": "C",
+   "inc": "2026-07-12",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 165000.0,
+   "name": "My Campus Health, Incorporated",
+   "net_income": 0.0,
+   "portal": "Wefunder Portal LLC",
+   "price": 0.3811,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Common Stock",
+   "state": "FL",
+   "target": 50000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2170976/000217097626000001/0002170976-26-000001-index.htm",
+   "website": "https://www.mycampushealth.com"
+  },
+  "0002171217-26-000002": {
+   "acc": "0002171217-26-000002",
+   "cik": "2171217",
+   "city": "Changchun",
+   "country": "China",
+   "date": "2026-12-22",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "",
+   "juris": "NV",
+   "kind": "ipo",
+   "name": "Yijia Holdings INC.",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "",
+   "state": "",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2171217/000217121726000002/0002171217-26-000002-index.htm",
+   "website": ""
   }
  },
  "skipped": {
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-22"
+ "updated": "2026-12-23"
 }

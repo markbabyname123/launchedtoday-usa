@@ -29,6 +29,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "akool.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "aligncanvas.com": {
   "checked": "2026-12-06T11:58:54+00:00",
   "detail": "no careers page found",
@@ -44,13 +49,28 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "ambigen.org": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "amni-scient.com": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
+ "amosvid.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "ant-lang.org": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "anyoauth.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -124,8 +144,18 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "biaschecker.ai": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "bifura.ai": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "billsensor.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -169,6 +199,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "btcwire.io": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "bytespdf.com": {
   "checked": "2026-12-09T12:50:25+00:00",
   "detail": "no careers page found",
@@ -184,8 +219,18 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "capylaunch.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "carry.md": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "casily.ai": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -206,6 +251,11 @@
  },
  "changemyfile.com": {
   "checked": "2026-12-15T12:48:07+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "chatic.ai": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -234,8 +284,23 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "cryptobolt.io": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "cupidwish.com": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "cupmeasure.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "cursometer.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -316,6 +381,11 @@
  },
  "euler.dawei7.com": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "everygen.pro": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -421,6 +491,11 @@
  },
  "friso.id": {
   "checked": "2026-12-09T12:50:25+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "games.appbrain.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -551,6 +626,12 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "hn-wrapped.kadoa.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "method": "/careers page on the company's own domain",
+  "status": "verified",
+  "url": "https://hn-wrapped.kadoa.com/careers"
+ },
  "hnpredictions.com": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -623,6 +704,11 @@
  },
  "jpgtosvg.io": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "karimmaassen.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -863,6 +949,11 @@
  },
  "myzucoins.org": {
   "checked": "2026-12-07T12:48:11+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "napizotools.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -1298,6 +1389,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "singularityrecord.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "sitedaftar.com": {
   "checked": "2026-12-21T11:55:22+00:00",
   "detail": "no careers page found",
@@ -1664,6 +1760,16 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "www.adriankrebs.ch": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "www.babapic.cc": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "www.business-plan-locatif.fr": {
   "checked": "2026-12-09T12:50:25+00:00",
   "detail": "no careers page found",
@@ -1681,6 +1787,11 @@
  },
  "www.clawdtime.com": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "www.codeagent-mobile.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -1706,6 +1817,11 @@
  },
  "www.directorygems.com": {
   "checked": "2026-12-18T11:52:09+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "www.dpsairem.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -1861,6 +1977,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "www.toolboro.com": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "www.unipile.com": {
   "checked": "2026-12-08T12:16:46+00:00",
   "method": "careers page linked from the company homepage",
@@ -1895,6 +2016,11 @@
  "www.wordpopup.com": {
   "checked": "2026-12-08T12:16:46+00:00",
   "detail": "homepage HTTP 402",
+  "status": "none"
+ },
+ "xpresswire.net": {
+  "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
   "status": "none"
  },
  "yikes.sh": {

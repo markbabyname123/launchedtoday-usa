@@ -1,4 +1,34 @@
 {
+ "1rmtools.com": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "42min.us": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "7deadlysins-test.app": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "7deadlysinstest.ai": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "actscorecalc.com": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "adam.am": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "adeindex.com": {
   "checked": "2026-12-04T14:02:58+00:00",
   "detail": "no careers page found",
@@ -9,8 +39,24 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "agentbadge.xyz": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "method": "careers page linked from the company homepage",
+  "status": "verified",
+  "url": "https://agentbadge.xyz/work-with-us"
+ },
  "agentcenter.sh": {
   "checked": "2026-12-06T11:58:54+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "agentmailbox.app": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "aguna.app": {
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -26,6 +72,11 @@
  },
  "aimakevideo.com": {
   "checked": "2026-12-15T12:48:07+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "aiparalegal.co": {
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -141,6 +192,11 @@
  },
  "bar.snowtarn.dev": {
   "checked": "2026-12-23T11:55:33+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "bencad.com": {
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -474,6 +530,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "forkscript.com": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "frameinvite.com": {
   "checked": "2026-12-09T12:50:25+00:00",
   "detail": "no careers page found",
@@ -521,7 +582,7 @@
   "status": "none"
  },
  "getolmi.com": {
-  "checked": "2026-12-17T11:51:05+00:00",
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "homepage HTTP 0",
   "status": "error"
  },
@@ -577,6 +638,11 @@
  },
  "hackertubes.com": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "hacklab.so": {
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -699,6 +765,11 @@
  },
  "joonoo.art": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "joshhummel.com": {
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -894,6 +965,11 @@
  },
  "merrai.co": {
   "checked": "2026-12-11T12:38:49+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "mesmer.tools": {
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -1155,6 +1231,11 @@
  },
  "pistograph.com": {
   "checked": "2026-12-11T12:38:49+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "pixelart.studio": {
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -1599,6 +1680,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "tryrumio.com": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "turaen.com": {
   "checked": "2026-12-04T14:33:14+00:00",
   "detail": "no careers page found",
@@ -1724,6 +1810,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "webcameffects.app": {
+  "checked": "2026-12-25T17:45:47+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "wheretoretire.app": {
   "checked": "2026-12-10T12:44:25+00:00",
   "detail": "no careers page found",
@@ -1762,6 +1853,11 @@
  },
  "www.adriankrebs.ch": {
   "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "www.agentivity.io": {
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -1822,6 +1918,11 @@
  },
  "www.dpsairem.com": {
   "checked": "2026-12-24T17:47:44+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "www.elarisbrowser.com": {
+  "checked": "2026-12-25T17:45:47+00:00",
   "detail": "no careers page found",
   "status": "none"
  },

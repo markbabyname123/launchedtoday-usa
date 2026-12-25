@@ -1,0 +1,60 @@
+{
+ "date": "2026-12-25",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-25",
+   "description": "visual reciepes, fast rust game engine, logic in lua, publish on click, plugin store, free, no-license model. The AI is instructed to label the game and check if the game is a clone and mark it. Clones are hidden on the community page. The idea is incentivize uniqueness.",
+   "email": "",
+   "id": "hn-51048456",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Open-source Pixel Art games harness",
+   "points": 61,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=51048456",
+   "usa": false,
+   "website": "https://pixelart.studio/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-25",
+   "description": "Small PoC of SwiftUI-like framework running on iOS and Android using Fabric, React Native&#x27;s renderer, with Hot reload. Inspired from Blood Native, built by Claude Code. Not sure if it is worth it to push further in the current AI agent age. Probably a long way from SwiftUI feature parity.",
+   "email": "",
+   "id": "hn-51049676",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Swift Native",
+   "points": 32,
+   "source": "hn",
+   "state": "",
+   "tagline": "iOS and Android apps in Swift with hot reload",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=51049676",
+   "usa": false,
+   "website": "https://github.com/cl3m/swift-native"
+  },
+  {
+   "city": "",
+   "date": "2026-12-25",
+   "description": "I wanted to have a place where I can see all the amazing things people are building over Christmas so here it is. I would love to see what u guys are working on and get any feedback about it. eventually I would like to have a single place where I can checkout the most mindblowing things that are happening when we enter singularity",
+   "email": "",
+   "id": "hn-51050450",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Pinterest for Sideprojects",
+   "points": 14,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=51050450",
+   "usa": false,
+   "website": "https://hacklab.so"
+  }
+ ],
+ "formd_published": false
+}

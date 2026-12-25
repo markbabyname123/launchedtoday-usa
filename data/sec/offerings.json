@@ -162,12 +162,6 @@
     "2026-04-28"
    ]
   ],
-  "1141284": [
-   [
-    "priced",
-    "2025-12-19"
-   ]
-  ],
   "1173313": [
    [
     "priced",
@@ -271,10 +265,6 @@
    ]
   ],
   "1363598": [
-   [
-    "qualified",
-    "2025-12-19"
-   ],
    [
     "qualified",
     "2026-01-28"
@@ -960,12 +950,6 @@
    [
     "qualified",
     "2026-08-19"
-   ]
-  ],
-  "1643918": [
-   [
-    "priced",
-    "2025-12-19"
    ]
   ],
   "1644903": [
@@ -1890,12 +1874,6 @@
    [
     "progress",
     "2026-04-30"
-   ]
-  ],
-  "1813783": [
-   [
-    "priced",
-    "2025-12-19"
    ]
   ],
   "1814215": [
@@ -5500,12 +5478,6 @@
     "2026-03-19"
    ]
   ],
-  "2079933": [
-   [
-    "priced",
-    "2025-12-19"
-   ]
-  ],
   "2079999": [
    [
     "priced",
@@ -5666,12 +5638,6 @@
    [
     "progress",
     "2026-10-22"
-   ]
-  ],
-  "2083002": [
-   [
-    "priced",
-    "2025-12-19"
    ]
   ],
   "2083106": [
@@ -5894,12 +5860,6 @@
    [
     "priced",
     "2026-01-08"
-   ]
-  ],
-  "2086264": [
-   [
-    "priced",
-    "2025-12-19"
    ]
   ],
   "2086438": [
@@ -6268,12 +6228,6 @@
     "2026-01-29"
    ]
   ],
-  "2092195": [
-   [
-    "qualified",
-    "2025-12-19"
-   ]
-  ],
   "2092260": [
    [
     "withdrawn",
@@ -6568,12 +6522,6 @@
    [
     "withdrawn",
     "2026-05-14"
-   ]
-  ],
-  "2096047": [
-   [
-    "progress",
-    "2025-12-19"
    ]
   ],
   "2096201": [
@@ -9172,12 +9120,6 @@
     "2026-04-01"
    ]
   ],
-  "794998": [
-   [
-    "qualified",
-    "2025-12-19"
-   ]
-  ],
   "797542": [
    [
     "withdrawn",
@@ -9240,12 +9182,6 @@
    [
     "withdrawn",
     "2026-03-13"
-   ]
-  ],
-  "868671": [
-   [
-    "withdrawn",
-    "2025-12-19"
    ]
   ],
   "87347": [
@@ -13125,30 +13061,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1115436/000111543626000018/0001115436-26-000018-index.htm",
    "website": "https://handmade.com/"
   },
-  "0001140361-25-046231": {
-   "acc": "0001140361-25-046231",
-   "cik": "1781162",
-   "city": "San Jose",
-   "country": "",
-   "date": "2025-12-19",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Guided Missiles & Space Vehicles & Parts",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Momentus Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3760",
-   "state": "CA",
-   "tickers": [
-    "MNTS"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1781162/000114036125046231/0001140361-25-046231-index.htm",
-   "website": ""
-  },
   "0001140361-26-000997": {
    "acc": "0001140361-26-000997",
    "cik": "2082119",
@@ -13910,26 +13822,6 @@
     "BLRX"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/1498403/000117891326004612/0001178913-26-004612-index.htm",
-   "website": ""
-  },
-  "0001185185-25-002139": {
-   "acc": "0001185185-25-002139",
-   "cik": "2080335",
-   "city": "Kowloon",
-   "country": "Hong Kong",
-   "date": "2025-12-19",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Services-Management Consulting Services",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "TY AM Group (Holdings) Ltd",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "8742",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2080335/000118518525002139/0001185185-25-002139-index.htm",
    "website": ""
   },
   "0001185185-25-002172": {
@@ -15280,78 +15172,6 @@
     "PRZO"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/1916241/000118518526006056/0001185185-26-006056-index.htm",
-   "website": ""
-  },
-  "0001193125-25-325826": {
-   "acc": "0001193125-25-325826",
-   "cik": "2080921",
-   "city": "Richmond",
-   "country": "",
-   "date": "2025-12-19",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Wholesale-Petroleum & Petroleum Products (No Bulk Stations)",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "ARKO Petroleum Corp.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "5172",
-   "state": "VA",
-   "tickers": [
-    "APC"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2080921/000119312525325826/0001193125-25-325826-index.htm",
-   "website": ""
-  },
-  "0001193125-25-326780": {
-   "acc": "0001193125-25-326780",
-   "cik": "2035832",
-   "city": "Boston",
-   "country": "",
-   "date": "2025-12-19",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Aktis Oncology, Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "2834",
-   "state": "MA",
-   "tickers": [
-    "AKTS"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2035832/000119312525326780/0001193125-25-326780-index.htm",
-   "website": ""
-  },
-  "0001193125-25-326984": {
-   "acc": "0001193125-25-326984",
-   "cik": "1075880",
-   "city": "Sydney Nsw",
-   "country": "Australia",
-   "date": "2025-12-19",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "F-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "C3",
-   "kind": "ipo",
-   "name": "Kazia Therapeutics LTD",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "",
-   "tickers": [
-    "KZIA"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1075880/000119312525326984/0001193125-25-326984-index.htm",
    "website": ""
   },
   "0001193125-25-328848": {
@@ -19452,66 +19272,6 @@
     "ILLUW"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
-   "website": ""
-  },
-  "0001213900-25-123767": {
-   "acc": "0001213900-25-123767",
-   "cik": "2036444",
-   "city": "Singapore",
-   "country": "Singapore",
-   "date": "2025-12-19",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Search, Detection, Navigation, Guidance, Aeronautical Sys",
-   "juris": "",
-   "kind": "ipo",
-   "name": "Neo Aeronautics, Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "3812",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2036444/000121390025123767/0001213900-25-123767-index.htm",
-   "website": ""
-  },
-  "0001213900-25-123811": {
-   "acc": "0001213900-25-123811",
-   "cik": "2078871",
-   "city": "Grande-synthe",
-   "country": "France",
-   "date": "2025-12-19",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Oil & Gas Field Services, NEC",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "EUPEC International Group Ltd",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "1389",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2078871/000121390025123811/0001213900-25-123811-index.htm",
-   "website": ""
-  },
-  "0001213900-25-123838": {
-   "acc": "0001213900-25-123838",
-   "cik": "2102072",
-   "city": "New York",
-   "country": "",
-   "date": "2025-12-19",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Brookline Capital Acquisition Corp II",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "NY",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2102072/000121390025123838/0001213900-25-123838-index.htm",
    "website": ""
   },
   "0001213900-25-124017": {
@@ -30717,62 +30477,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1474232/000147423226000013/0001474232-26-000013-index.htm",
    "website": "https://innovega.io/"
   },
-  "0001477932-25-009097": {
-   "acc": "0001477932-25-009097",
-   "cik": "2076561",
-   "city": "Cayman Island",
-   "country": "Cayman Islands",
-   "date": "2025-12-19",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Pine Tree Acquisition Corp.",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "",
-   "tickers": [
-    "PAXG",
-    "PAXGR",
-    "PAXGU"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2076561/000147793225009097/0001477932-25-009097-index.htm",
-   "website": ""
-  },
-  "0001477932-25-009103": {
-   "acc": "0001477932-25-009103",
-   "cik": "2080087",
-   "city": "Las Vegas",
-   "country": "",
-   "date": "2025-12-19",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Maywood Acquisition Corp. 2",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "NV",
-   "tickers": [
-    "MYX",
-    "MYXXR",
-    "MYXXU"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2080087/000147793225009103/0001477932-25-009103-index.htm",
-   "website": ""
-  },
   "0001477932-26-000187": {
    "acc": "0001477932-26-000187",
    "cik": "1425627",
@@ -31368,76 +31072,6 @@
    "state": "OK",
    "tier": "Tier 1",
    "url": "https://www.sec.gov/Archives/edgar/data/1917993/000147793226007578/0001477932-26-007578-index.htm"
-  },
-  "0001493152-25-028562": {
-   "acc": "0001493152-25-028562",
-   "cik": "1752828",
-   "city": "Florham Park",
-   "country": "",
-   "date": "2025-12-19",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Celularity Inc",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "NJ",
-   "tickers": [
-    "CELU"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1752828/000149315225028562/0001493152-25-028562-index.htm",
-   "website": ""
-  },
-  "0001493152-25-028587": {
-   "acc": "0001493152-25-028587",
-   "cik": "2078037",
-   "city": "Kowloon",
-   "country": "Hong Kong",
-   "date": "2025-12-19",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Cement, Hydraulic",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "GreenVector Holdings Ltd",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "3241",
-   "state": "",
-   "tickers": [
-    "GRVT"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2078037/000149315225028587/0001493152-25-028587-index.htm",
-   "website": ""
-  },
-  "0001493152-25-028614": {
-   "acc": "0001493152-25-028614",
-   "cik": "1630113",
-   "city": "Redwood City",
-   "country": "",
-   "date": "2025-12-19",
-   "exchanges": [
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Surgical & Medical Instruments & Apparatus",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "Biotricity INC.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3841",
-   "state": "CA",
-   "tickers": [
-    "BTCY"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1630113/000149315225028614/0001493152-25-028614-index.htm",
-   "website": ""
   },
   "0001493152-25-028615": {
    "acc": "0001493152-25-028615",
@@ -39679,30 +39313,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1610315/000161031526000002/0001610315-26-000002-index.htm",
    "website": "https://www.oxeiabiopharma.com/"
   },
-  "0001628280-25-058231": {
-   "acc": "0001628280-25-058231",
-   "cik": "2062583",
-   "city": "Northridge",
-   "country": "",
-   "date": "2025-12-19",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Surgical & Medical Instruments & Apparatus",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "MiniMed Group, Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "3841",
-   "state": "CA",
-   "tickers": [
-    "MMED"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2062583/000162828025058231/0001628280-25-058231-index.htm",
-   "website": ""
-  },
   "0001628280-25-058773": {
    "acc": "0001628280-25-058773",
    "cik": "1646681",
@@ -41910,30 +41520,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1674519/000167451926000013/0001674519-26-000013-index.htm",
    "website": "https://www.olabrewco.com/"
   },
-  "0001683168-25-009284": {
-   "acc": "0001683168-25-009284",
-   "cik": "1626644",
-   "city": "Las Vegas",
-   "country": "",
-   "date": "2025-12-19",
-   "exchanges": [
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Surgical & Medical Instruments & Apparatus",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "Odyssey Health, Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3841",
-   "state": "NV",
-   "tickers": [
-    "ODYY"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1626644/000168316825009284/0001683168-25-009284-index.htm",
-   "website": ""
-  },
   "0001683168-25-009296": {
    "acc": "0001683168-25-009296",
    "assets": 845381.0,
@@ -43989,34 +43575,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/1743321/000174332125000002/0001743321-25-000002-index.htm",
    "website": "freelandspirits.com"
-  },
-  "0001744757-25-000003": {
-   "acc": "0001744757-25-000003",
-   "assets": 3132599.0,
-   "cash": 146477.0,
-   "cik": "1744757",
-   "city": "Chapel Hill",
-   "date": "2025-12-19",
-   "deadline": "2026-03-19",
-   "debt": 1665569.0,
-   "employees": 10.0,
-   "form": "C",
-   "inc": "2017-12-14",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 3999999.0,
-   "name": "KingsCrowd, Inc.",
-   "net_income": -2382859.0,
-   "portal": "StartEngine Primary, LLC",
-   "price": 0.29,
-   "revenue": 608431.0,
-   "revenue_prior": 716965.0,
-   "sec": "Class A Common Stock",
-   "state": "NC",
-   "target": 9999.78,
-   "url": "https://www.sec.gov/Archives/edgar/data/1744757/000174475725000003/0001744757-25-000003-index.htm",
-   "website": "https://kingscrowd.com/"
   },
   "0001749594-26-000004": {
    "acc": "0001749594-26-000004",
@@ -46996,34 +46554,6 @@
    "target": 19987.0,
    "url": "https://www.sec.gov/Archives/edgar/data/1872421/000187242126000011/0001872421-26-000011-index.htm",
    "website": "https://www.globalaircylinderwheels.com/"
-  },
-  "0001872856-25-000063": {
-   "acc": "0001872856-25-000063",
-   "assets": 1184839.0,
-   "cash": 392443.0,
-   "cik": "1966710",
-   "city": "New York",
-   "date": "2025-12-19",
-   "deadline": "2026-04-30",
-   "debt": 605969.0,
-   "employees": 36.0,
-   "form": "C",
-   "inc": "2022-04-25",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 2000002.61,
-   "name": "Musaffa, Inc.",
-   "net_income": -2534975.0,
-   "portal": "Dealmaker Securities LLC",
-   "price": 2.87,
-   "revenue": 171295.0,
-   "revenue_prior": 34091.0,
-   "sec": "Class B Common Stock",
-   "state": "NY",
-   "target": 10001.95,
-   "url": "https://www.sec.gov/Archives/edgar/data/1966710/000187285625000063/0001872856-25-000063-index.htm",
-   "website": "https://musaffa.com/"
   },
   "0001872856-25-000067": {
    "acc": "0001872856-25-000067",
@@ -50483,34 +50013,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1993159/000199315926000002/0001993159-26-000002-index.htm",
    "website": "https://circuitcity.com/"
   },
-  "0001993844-25-000004": {
-   "acc": "0001993844-25-000004",
-   "assets": 737886.0,
-   "cash": 402854.0,
-   "cik": "1993844",
-   "city": "Spokane Valley",
-   "date": "2025-12-19",
-   "deadline": "2026-04-30",
-   "debt": 397269.0,
-   "employees": 5.0,
-   "form": "C",
-   "inc": "2023-06-19",
-   "juris": "WY",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 1235000.0,
-   "name": "REtokens USA Inc.",
-   "net_income": -825040.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 2.36,
-   "revenue": 45001.0,
-   "revenue_prior": 0.0,
-   "sec": "Preferred Stock",
-   "state": "WA",
-   "target": 50000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/1993844/000199384425000004/0001993844-25-000004-index.htm",
-   "website": "retokens.com"
-  },
   "0001995929-26-000004": {
    "acc": "0001995929-26-000004",
    "assets": 366762.0,
@@ -53623,34 +53125,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2095527/000209552725000001/0002095527-25-000001-index.htm",
    "website": "https://www.smartweave.xyz/"
   },
-  "0002095537-25-000001": {
-   "acc": "0002095537-25-000001",
-   "assets": 10000.0,
-   "cash": 10000.0,
-   "cik": "2095537",
-   "city": "Chino Hills",
-   "date": "2025-12-19",
-   "deadline": "2026-04-30",
-   "debt": 0,
-   "employees": 1.0,
-   "form": "C",
-   "inc": "2022-03-18",
-   "juris": "CA",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 124000.0,
-   "name": "GoGoIPO, Inc.",
-   "net_income": -800.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 1.0,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Preferred Stock",
-   "state": "CA",
-   "target": 50000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2095537/000209553725000001/0002095537-25-000001-index.htm",
-   "website": "https://www.gogoipo.com"
-  },
   "0002095549-26-000002": {
    "acc": "0002095549-26-000002",
    "assets": 5086281.0,
@@ -54071,34 +53545,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2098004/000209800426000003/0002098004-26-000003-index.htm",
    "website": "https://shieldwise.co"
-  },
-  "0002098032-25-000001": {
-   "acc": "0002098032-25-000001",
-   "assets": 59298.5,
-   "cash": 0.0,
-   "cik": "2098032",
-   "city": "Oak Brook",
-   "date": "2025-12-19",
-   "deadline": "2026-04-30",
-   "debt": 275337.0,
-   "employees": 4.0,
-   "form": "C",
-   "inc": "2017-06-26",
-   "juris": "IL",
-   "kind": "cf",
-   "legal": "Limited Liability Company",
-   "max": 124000.0,
-   "name": "Ava's Pet Palace LLC",
-   "net_income": -29322.0,
-   "portal": "Wefunder Portal LLC",
-   "price": 1.0,
-   "revenue": 141310.0,
-   "revenue_prior": 174867.0,
-   "sec": "Revenue Share Agreement",
-   "state": "IL",
-   "target": 50000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2098032/000209803225000001/0002098032-25-000001-index.htm",
-   "website": "https://www.avaspetpalace.com"
   },
   "0002098128-26-000001": {
    "acc": "0002098128-26-000001",
@@ -67498,5 +66944,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-24"
+ "updated": "2026-12-25"
 }

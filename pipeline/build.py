@@ -144,7 +144,7 @@ def sj_hub_links(paths=None):
     rows = [x for x in SJ_HUBS if paths is None or x[0] in paths]
     return "".join(f'<li><a href="{JOBS_BOARD_URL}{p}">{h(label)}</a></li>' for p, label in rows)
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261227-01"
+CSS_VERSION = "20261227-02"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -883,7 +883,7 @@ class Site:
 {'' if path in ("/", "/signup", "/signup/", "/login/", "/register/", "/app/", "/reset/", "/verify/") else '<div class="signup-bar" role="navigation" aria-label="Sign up"><p class="note">Free account. No card needed.</p><a class="btn" href="/signup">Sign up free</a></div>'}
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
 <div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">Investors hub (funders with emails, directory, X)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
-<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li>{footer_funding_links()}<li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/nyc-startups/">NYC startups</a></li><li><a href="/global-vc-connect/">Global VC Connect directory</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
+<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li>{footer_funding_links()}<li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/#established-startups">Established Startups</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">Startup jobs (Startup Jobs USA)</p><ul>{sj_hub_links(("/alerts", "/locations/remote", "/locations", "/locations/california", "/locations/new-york", "/locations/texas", "/roles/engineering", "/roles/sales", "/roles/legal", "/guides/startup-internships"))}</ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
@@ -1464,7 +1464,7 @@ class Site:
                 intro += (f'<p class="small"><strong>Hiring in {h(n)}:</strong> <a href="{JOBS_BOARD_URL}{sj_path}">Startup jobs in {h(n)}</a> '
                           'on Startup Jobs USA, linked to official employer postings and updated daily.</p>')
             if s == "NY" and os.path.exists(os.path.join(DATA, "nyc-startups.json")):
-                intro += '<p class="small"><strong>NYC startups:</strong> <a href="/nyc-startups/">NYC Startups directory</a>, a list of New York City startups with industry, founders, stage, investors, and website.</p>'
+                intro += '<p class="small"><strong>NYC startups:</strong> <a href="/#established-startups">Established Startups</a>, a list of New York City startups with industry, founders, stage, investors, and website.</p>'
             self.page(path, f"Startups in {n}: New Launches and Form D Filings",
                       self.crumbs_html(crumbs) + f'<h1>Startups in {h(n)}</h1>' + intro + self.filter_list(v, ["city", "ind", "type", "date"]),
                       desc=f"{len(v)} young startups in {n}: recent product launches and SEC Form D offering notices with a stated {n} place, with city, industry and date filters. Updated daily.",
@@ -2360,6 +2360,9 @@ out.innerHTML='<p class="small">'+res.length+(res.length===300?'+':'')+' results
     # ---------- NYC startups (The New York Startup Map, added Dec 19, 2026) ----------
     def nyc_startups_page(self):
         """Static, crawlable directory of NYC startups from data/nyc-startups.json. Rebuilt on every run, so daily refreshes keep it."""
+        # Moved Dec 27, 2026: the NYC startups are listed in the homepage Established Startups section.
+        # /nyc-startups/ redirects there (static/_worker.js), so this page is no longer written.
+        return
         src = os.path.join(DATA, "nyc-startups.json")
         if not os.path.exists(src):
             return

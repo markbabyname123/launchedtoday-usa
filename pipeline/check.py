@@ -51,7 +51,7 @@ try:
     _raw = read("investors/data.json")
     if _re.search(r'"(em|es|ph)":', _raw):
         errors.append("public investors/data.json contains contact fields")
-    if not (500 <= len(_d["items"]) <= 5000):
+    if not (500 <= len(_d["items"]) <= 20000):
         errors.append(f"investors data count out of range: {len(_d['items'])}")
 except Exception as _e:
     errors.append(f"investors/data.json invalid: {_e}")

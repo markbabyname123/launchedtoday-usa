@@ -340,7 +340,7 @@ def _write_new_companies_hubs(site, data, records, detail_ids, matches):
             f'<h1>New companies registered in {h(st_name)}</h1>'
             f'<p class="lead">{len(rows)} newly registered LLCs, corporations, limited partnerships, and nonprofits '
             f'in {h(st_name)} from official state filings in the current window.</p>'
-            + ('<p class="small"><strong>NYC startups:</strong> <a href="/nyc-startups/">NYC Startups directory</a>, a list of New York City startups with industry, founders, stage, investors, and website.</p>'
+            + ('<p class="small"><strong>NYC startups:</strong> <a href="/#established-startups">Established Startups</a>, a list of New York City startups with industry, founders, stage, investors, and website.</p>'
                if st == "NY" and os.path.exists(os.path.join(DATA, "nyc-startups.json")) else "")
             + _cta()
             + ('<h2>By entity type</h2><ul class="list">' + type_bits + "</ul>" if type_bits else "")

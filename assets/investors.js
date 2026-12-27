@@ -12,7 +12,7 @@ function hasEm(r){return !!((r.em&&r.em.length)||r.has_em)}
 function hasPh(r){return !!(r.ph||r.has_ph)}
 function fits(r){if(!r.cs)return false;var lo=r.csmin||0,hi=r.csmax||r.csmin||0;return lo<=250000&&(hi>=10000||hi===0)}
 function hasForm(r){return r.cf.some(function(l){return l.f})}
-function prep(r){r.bg=r.bg||[];r.em=r.em||[];r.cf=r.cf||[];r.geo=r.geo||[];r.src=r.src||[];r.ev=r.ev||{};r._q=[r.n,r.title||'',r.firm||'',r.ci,r.st,r.rg,r.ty.join(' '),r.sec.join(' '),r.stg.join(' '),r.geo.join(' '),r.bg.join(' '),r.cs].join(' ').toLowerCase();r._cs=csb(r);r._form=hasForm(r)}
+function prep(r){r.bg=r.bg||[];r.em=r.em||[];r.cf=r.cf||[];r.geo=r.geo||[];r.src=r.src||[];r.ev=r.ev||{};r._q=[r.n,r.title||'',r.firm||'',r.ci,r.st,r.rg,r.loc||'',r.people||'',r.founders||'',r.ty.join(' '),r.sec.join(' '),r.stg.join(' '),r.geo.join(' '),r.bg.join(' '),r.cs].join(' ').toLowerCase();r._cs=csb(r);r._form=hasForm(r)}
 function pass(r){var s=state;
 if(s.q){var t=s.q.toLowerCase().split(/\s+/);for(var i=0;i<t.length;i++)if(t[i]&&r._q.indexOf(t[i])<0)return false}
 if(s.ent&&r.e!==s.ent)return false;if(s.ty&&r.ty.indexOf(s.ty)<0)return false;
@@ -36,8 +36,8 @@ function fb(){var t=document.createElement('textarea');t.value=txt;document.body
 function card(r){var c=el('li','inv-card');c.dataset.id=r.id;
 var h=el('div','inv-h');h.appendChild(el('h3','',r.n));h.appendChild(tag(r.ty[0]||'Investor','t-type'));c.appendChild(h);
 if(r.title||r.firm){c.appendChild(el('p','inv-role',[r.title,r.firm].filter(Boolean).join(r.title&&r.firm?' at ':'')))}
-var loc=[r.ci,r.st].filter(Boolean).join(', ');
-var meta=el('p','inv-meta small',(loc||'Location unknown')+(r.rg&&r.rg!=='Unknown'?' · '+r.rg:'')+(r.e==='Person'?' · Individual':''));c.appendChild(meta);
+var loc=[r.ci,r.st].filter(Boolean).join(', ')||(r.loc||'');
+var meta=el('p','inv-meta small',(loc||'Location unknown')+(r.rg&&r.rg!=='Unknown'&&r.rg!==loc?' · '+r.rg:'')+(r.e==='Person'?' · Individual':''));c.appendChild(meta);
 var tg=el('div','inv-tags');r.sec.slice(0,6).forEach(function(s){tg.appendChild(tag(s,'t-sec'))});
 if(r.sec.length>6)tg.appendChild(tag('+'+(r.sec.length-6)));
 if(!r.sec.length)tg.appendChild(tag('Sector: Unknown','t-unk'));
@@ -52,6 +52,7 @@ if(ev.length){var d=el('details','inv-ev');d.appendChild(el('summary','','What t
 ev.forEach(function(p){var q=el('p','small');q.appendChild(el('span','',({pr:'Stage / revenue: ',cs:'Check size: ',bf:'Founder fit: '})[p[0]]+'\u201c'+p[1][1]+'\u201d '));q.appendChild(A(p[1][0],'source'));d.appendChild(q)});c.appendChild(d)}
 var b=el('div','inv-btns');
 if(r.w)b.appendChild(A(r.w,'Website','btn-s'));
+if(r.li)b.appendChild(A(r.li,'LinkedIn','btn-s'));
 var seen={};r.cf.forEach(function(l){if(seen[l.u])return;seen[l.u]=1;var lab=l.f?(/pitch|submit|deck|apply/i.test(l.l+l.u)?'Pitch form':'Contact form'):(/apply|pitch|submit/i.test(l.l+l.u)?'Pitch page':'Contact page');
 var a=A(l.u,lab,'btn-s'+(l.f?' btn-form':''));a.title=l.l||lab;b.appendChild(a)});
 if(r.x)b.appendChild(A('https://x.com/'+r.x,'X @'+r.x,'btn-s'));
@@ -60,12 +61,20 @@ if(!r.em.length&&r.has_em){var lk=el('a','btn-s btn-lock',CFG.paid?'Email on fil
 if(!r.ph&&r.has_ph&&!r.has_em){var lp=el('a','btn-s btn-lock','Phone on file: unlock');lp.href='/investor-database/#plans';b.appendChild(lp)}
 if(r.ph){var pa=el('a','btn-s','Call '+r.ph);pa.href='tel:'+r.ph.replace(/[^0-9+]/g,'');b.appendChild(pa);var pb=el('button','btn-s','Copy phone');pb.type='button';pb.onclick=function(){copyText(r.ph,pb)};b.appendChild(pb)}
 c.appendChild(b);
+var extra=[];
+if(r.founders)extra.push('Founders: '+r.founders);
+if(r.people)extra.push('People named in filings: '+r.people);
+if(r.founded)extra.push('Founded '+r.founded);
+if(r.ticket)extra.push('Ticket size: '+r.ticket);
+if(r.form_d)extra.push('Filing date: '+r.form_d);
+if(r.offering)extra.push('Offering amount: '+r.offering);
+if(extra.length)c.appendChild(el('p','inv-extra small',extra.join(' · ')));
 var s=el('p','inv-src small');var parts=[];
 if(r.em.length&&(r.es||r.emsrc)){s.appendChild(document.createTextNode('Email published on '));s.appendChild(A((r.es&&r.es[0])||r.emsrc,r.e==='Person'&&r.firm?'the firm\u2019s own page':'their own page'));s.appendChild(document.createTextNode('. '))}
 if(r.ph&&r.e==='Firm'&&r.id.charAt(0)!=='c'&&r.id.charAt(0)!=='p')s.appendChild(document.createTextNode('Phone is the main-office number the firm reports to the SEC. '));
-s.appendChild(document.createTextNode('Checked '+r.ver+'. Sources: '));
-r.src.slice(0,3).forEach(function(p,i){if(i)s.appendChild(document.createTextNode(', '));s.appendChild(A(p[1],p[0]))});
-c.appendChild(s);return c}
+if(r.src.length){s.appendChild(document.createTextNode('Checked '+r.ver+'. Sources: '));
+r.src.slice(0,3).forEach(function(p,i){if(i)s.appendChild(document.createTextNode(', '));s.appendChild(A(p[1],p[0]))});}
+if(s.childNodes.length)c.appendChild(s);return c}
 function render(){view=DATA.filter(pass).sort(sorter());
 $('inv-count').textContent=view.length+' of '+DATA.length+' investors match';if($('inv-export'))$('inv-export').textContent='Download CSV ('+view.length+' rows)';
 var list=$('inv-list');list.textContent='';var n=Math.min(shown,view.length);

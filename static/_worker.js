@@ -66,6 +66,16 @@ export default {
       const body = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Listing removed · LaunchedToday USA</title></head><body><main><h1>Listing removed</h1><p>This listing was removed from LaunchedToday USA.</p><p><a href="/new-companies/">New companies</a></p></main></body></html>';
       return new Response(request.method === "HEAD" ? null : body, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex, nofollow", "cache-control": "public, max-age=300" } });
     }
+    // 6) Moved directories (Dec 27, 2026): the old Global VC Connect directory and the NYC startups page now live in
+    //    Established Startups on the homepage and in the Full directory on /investors/. Old URLs 301 there.
+    if (request.method === "GET" || request.method === "HEAD") {
+      const p = url.pathname.replace(/\/+$/, "") || "/";
+      let moved = null;
+      if (p === "/nyc-startups") moved = "/#established-startups";
+      else if (p === "/global-vc-connect/investors" || p.startsWith("/global-vc-connect/investors/")) moved = "/investors/#directory";
+      else if (p === "/global-vc-connect" || p.startsWith("/global-vc-connect/")) moved = "/#established-startups";
+      if (moved) return new Response(null, { status: 301, headers: { location: "https://launchedtodayusa.com" + moved, "cache-control": "public, max-age=3600" } });
+    }
     const page = await env.ASSETS.fetch(request);
     if (page.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
       const dest = agedOutCompanyRedirect(url);

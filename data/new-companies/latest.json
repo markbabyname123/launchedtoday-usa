@@ -1,6 +1,6 @@
 {
  "alerts_cta": "https://newbusinessleadalerts.com",
- "count": 40060,
+ "count": 40059,
  "errors": [],
  "generated_at": "2026-12-22T06:52:37.255524-05:00",
  "lookback_days": 14,
@@ -100931,22 +100931,6 @@
    "source_page": "https://data.ny.gov/Economic-Development/Active-Corporations-Beginning-1800/n9v6-gdp6",
    "state": "NY",
    "state_name": "New York",
-   "status": "Active"
-  },
-  {
-   "city": "St. Petersburg",
-   "county": "",
-   "entity_type": "LLC",
-   "entity_type_raw": "FLAL",
-   "filing_date": "2026-12-17",
-   "id": "FL-L26000620093",
-   "name": "LAWSCHOOL PLUS L.L.C.",
-   "registry_url": "https://search.sunbiz.org/Inquiry/CorporationSearch/SearchResultDetail?inquirytype=DocumentNumber&directionType=Initial&searchNameOrder=L26000620093&searchTerm=L26000620093",
-   "slug": "lawschool-plus-l-l-c-fl-l26000620093",
-   "source": "Florida Division of Corporations Sunbiz daily files (dos.fl.gov)",
-   "source_page": "https://dos.fl.gov/sunbiz/other-services/data-downloads/",
-   "state": "FL",
-   "state_name": "Florida",
    "status": "Active"
   },
   {

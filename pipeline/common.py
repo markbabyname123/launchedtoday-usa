@@ -156,3 +156,35 @@ def apply_street_suppressions(records, rules=None):
             rec["street"] = ""
             rec["zip"] = ""
     return n
+
+
+# ---------- listing suppression (removal requests) ----------
+LISTING_SUPPRESSIONS = os.path.join(DATA, "listing-suppressions.json")
+
+
+def load_listing_suppressions():
+    """Entries from data/listing-suppressions.json whose listing must never be published."""
+    return load_json(LISTING_SUPPRESSIONS, {}).get("suppress_listings", []) or []
+
+
+def listing_suppressed(rec, rules=None):
+    """True if rec matches a listing suppression by slug, record id, or exact legal name."""
+    rules = load_listing_suppressions() if rules is None else rules
+    if not isinstance(rec, dict):
+        return False
+    for r in rules:
+        if r.get("slug") and rec.get("slug") and r["slug"] == rec["slug"]:
+            return True
+        if r.get("id") and rec.get("id") and str(r["id"]).upper() == str(rec["id"]).upper():
+            return True
+        if r.get("name") and rec.get("name") and _norm_name(r["name"]) == _norm_name(rec["name"]):
+            return True
+    return False
+
+
+def drop_suppressed_listings(records, rules=None):
+    """Return records without the suppressed listings."""
+    rules = load_listing_suppressions() if rules is None else rules
+    if not rules:
+        return list(records)
+    return [rec for rec in records if not listing_suppressed(rec, rules)]

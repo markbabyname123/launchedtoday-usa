@@ -21,7 +21,7 @@ from datetime import date, timedelta
 from urllib.parse import quote, urlencode
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DATA, STATES, USER_AGENT, http_get, now_et, save_json, slugify  # noqa: E402
+from common import DATA, STATES, USER_AGENT, drop_suppressed_listings, http_get, now_et, save_json, slugify  # noqa: E402
 
 LOOKBACK_DAYS = int(os.environ.get("REGISTRY_LOOKBACK_DAYS", "14"))
 OUT_PATH = os.path.join(DATA, "new-companies", "latest.json")
@@ -432,6 +432,11 @@ def fetch_new_companies(lookback: int = LOOKBACK_DAYS):
         seen.add(r["id"])
         uniq.append(r)
 
+    before = len(uniq)
+    uniq = drop_suppressed_listings(uniq)  # removal requests: never store a suppressed listing
+    if len(uniq) != before:
+        print(f"Listing suppressions removed {before - len(uniq)} new-company record(s)")
+
     payload = {
         "generated_at": now_et().isoformat(),
         "lookback_days": lookback,
@@ -454,7 +459,14 @@ def load_new_companies():
     if not os.path.isfile(path):
         return {"records": [], "sources": [], "skipped": SKIPPED, "count": 0}
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+    # Removal requests: drop suppressed listings even if a saved data file still has them.
+    if isinstance(data, dict) and isinstance(data.get("records"), list):
+        kept = drop_suppressed_listings(data["records"])
+        if len(kept) != len(data["records"]):
+            data["records"] = kept
+            data["count"] = len(kept)
+    return data
 
 
 def main():

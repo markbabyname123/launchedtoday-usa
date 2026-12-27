@@ -1,0 +1,11 @@
+{
+  "_comment": "Company listings that must not be published, e.g. at the company's request. Matched by company slug (the /new-companies/company/<slug>/ URL), record id, or exact legal name. Suppressed records are dropped when new-company data is fetched and again when the site is built, so daily refreshes cannot bring them back. The removed detail URL answers 410 Gone (see static/_worker.js, which must list the same slugs). Add an entry per company; do not delete entries.",
+  "suppress_listings": [
+    {
+      "slug": "lawschool-plus-l-l-c-fl-l26000620093",
+      "id": "FL-L26000620093",
+      "name": "LAWSCHOOL PLUS L.L.C.",
+      "reason": "Company removal request, Dec 27 2026: LawSchool Plus asked for its LaunchedToday USA listing to be removed for privacy. Only this directory; the official Florida registration is unchanged."
+    }
+  ]
+}

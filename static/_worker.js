@@ -58,6 +58,14 @@ export default {
       if (url.pathname === "/api/health") return new Response(JSON.stringify({ ok: false, api: "unreachable" }), { status: 503, headers: { "content-type": "application/json; charset=utf-8" } });
       return new Response(JSON.stringify({ error: "The accounts service is temporarily unavailable." }), { status: 503, headers: { "content-type": "application/json; charset=utf-8" } });
     }
+    // 5) Listings removed at the company's request answer 410 Gone with noindex, instead of the aged-out 301.
+    //    Keep this list in sync with data/listing-suppressions.json.
+    const REMOVED_COMPANY_SLUGS = new Set(["lawschool-plus-l-l-c-fl-l26000620093"]);
+    const removed = /^\/new-companies\/company\/([^/]+)\/?$/.exec(url.pathname);
+    if (removed && REMOVED_COMPANY_SLUGS.has(removed[1].toLowerCase()) && (request.method === "GET" || request.method === "HEAD")) {
+      const body = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Listing removed · LaunchedToday USA</title></head><body><main><h1>Listing removed</h1><p>This listing was removed from LaunchedToday USA.</p><p><a href="/new-companies/">New companies</a></p></main></body></html>';
+      return new Response(request.method === "HEAD" ? null : body, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "x-robots-tag": "noindex, nofollow", "cache-control": "public, max-age=300" } });
+    }
     const page = await env.ASSETS.fetch(request);
     if (page.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
       const dest = agedOutCompanyRedirect(url);

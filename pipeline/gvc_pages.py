@@ -387,21 +387,45 @@ def _write(path, text):
         f.write(text)
 
 
+ESTABLISHED_PATH = "/established-startups/"
+
+
 def add_established_startups(site):
+    """Write Established Startups as its own page and keep the homepage free of the list.
+
+    Old /#established-startups links still reach the list: the homepage sends that hash to the new page.
+    """
     rows, stats = established_startups()
     site.established_stats = stats
+    section = established_section_html(rows, stats).replace(
+        '<section class="block" id="established-startups"><h2>Established Startups</h2>',
+        '<section class="block" id="established-startups"><h1>Established Startups</h1>', 1)
+    if "<h1>Established Startups</h1>" not in section:
+        raise SystemExit("Established Startups section heading not found")
+    n = len(rows)
+    site.page(ESTABLISHED_PATH, "Established Startups",
+              '<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Today</a> › Established Startups</nav>' + section,
+              desc=f"{n:,} established startups, including startups based in New York City, with websites, LinkedIn, founders, and emails where the listing shows them. Search by name, founder, website, investor, or location.",
+              crumbs_ld=[("Home", "/"), ("Established Startups", ESTABLISHED_PATH)])
     path = _site_path("/")
     html = _read(path)
-    if 'id="established-startups"' not in html:
-        section = established_section_html(rows, stats)
-        idx = html.rfind("</main>")
-        if idx == -1:
-            raise SystemExit("homepage has no </main>; cannot place Established Startups")
-        html = html[:idx] + '<div class="wrap">' + section + "</div>" + html[idx:]
-        nav_anchor = '<a href="/new-companies/">New companies</a>'
-        if nav_anchor in html:
-            html = html.replace(nav_anchor, nav_anchor + '<a href="#established-startups">Established Startups</a>', 1)
-        _write(path, html)
+    # Remove the list if an earlier build step put it on the homepage.
+    start = html.find('<div class="wrap"><section class="block" id="established-startups">')
+    if start != -1:
+        end = html.find("</section></div>", start)
+        html = html[:start] + html[end + len("</section></div>"):]
+    html = html.replace('<a href="#established-startups">Established Startups</a>',
+                        f'<a href="{ESTABLISHED_PATH}">Established Startups</a>')
+    if 'id="established-startups"' in html:
+        raise SystemExit("homepage still contains the Established Startups list")
+    if "established-hash-redirect" not in html:
+        redirect = ('<script id="established-hash-redirect">(function(){function go(){if(location.hash==="#established-startups")'
+                    'location.replace("/established-startups/")}'
+                    'window.addEventListener("hashchange",go);go();})();</script>'
+                    '<noscript><p class="small"><a href="/established-startups/">Established Startups</a></p></noscript>')
+        idx = html.rfind("</body>")
+        html = html[:idx] + redirect + html[idx:] if idx != -1 else html + redirect
+    _write(path, html)
     # The NYC list now lives in Established Startups. Drop the old page so /nyc-startups/ can redirect there.
     from build import OUT
     import shutil
@@ -411,8 +435,131 @@ def add_established_startups(site):
         site.files = max(0, site.files - 1)
     site.urls = [u for u in site.urls if u != "/nyc-startups/"]
     print(f"Established Startups: {stats['listed']} listed ({stats['directory_startups']} directory startups, "
-          f"{stats['nyc_total']} NYC startups, {stats['nyc_merged']} of them merged by website, {stats['nyc_added']} added)")
+          f"{stats['nyc_total']} NYC startups, {stats['nyc_merged']} of them merged by website, {stats['nyc_added']} added) at {ESTABLISHED_PATH}")
     return stats
+
+
+def _is_linkedin(url):
+    try:
+        host_ = (urlparse(url or "").hostname or "").lower()
+    except ValueError:
+        return False
+    return (url or "").startswith("https://") and (host_ == "linkedin.com" or host_.endswith(".linkedin.com"))
+
+
+def _linkedin_card(r):
+    """One On LinkedIn card, in the same card style as the investor directory and On X."""
+    typ = (r.get("ty") or ["Investor"])[0] or "Investor"
+    parts = [f'<li class="inv-card" data-ty="{h(typ)}"><div class="inv-h"><h3>{h(r.get("n") or "")}</h3>'
+             f'<span class="tag t-type">{h(typ)}</span></div>']
+    if r.get("title") or r.get("firm"):
+        role = " at ".join(x for x in (r.get("title"), r.get("firm")) if x)
+        parts.append(f'<p class="inv-role">{h(role)}</p>')
+    loc = ", ".join(x for x in (r.get("ci"), r.get("st")) if x) or (r.get("loc") or "")
+    rg = r.get("rg") or ""
+    meta = (loc or "Location unknown") + (f" · {rg}" if rg and rg not in ("Unknown", loc) else "")
+    parts.append(f'<p class="inv-meta small">{h(meta)}</p>')
+    sec = [x for x in (r.get("sec") or []) if x]
+    stg = [x for x in (r.get("stg") or []) if x]
+    tags = "".join(f'<span class="tag t-sec">{h(x)}</span>' for x in sec[:6])
+    if len(sec) > 6:
+        tags += f'<span class="tag">+{len(sec) - 6}</span>'
+    tags += "".join(f'<span class="tag t-stg">{h(x)}</span>' for x in stg)
+    if tags:
+        parts.append(f'<div class="inv-tags">{tags}</div>')
+    facts = []
+    if r.get("cs"):
+        facts.append("Check size: " + r["cs"])
+    if r.get("ticket"):
+        facts.append("Ticket size: " + r["ticket"])
+    if facts:
+        parts.append(f'<p class="inv-facts small">{h(" · ".join(facts))}</p>')
+    btns = []
+    if r.get("w"):
+        btns.append(f'<a class="btn-s" href="{h(r["w"])}" target="_blank" rel="noopener noreferrer nofollow">Website</a>')
+    li = r["li"]
+    btns.append(f'<a class="btn-s xiv-url" href="{h(li)}" target="_blank" rel="noopener noreferrer nofollow">{h(li)}</a>')
+    if r.get("x"):
+        xu = "https://x.com/" + r["x"]
+        btns.append(f'<a class="btn-s" href="{h(xu)}" target="_blank" rel="noopener noreferrer nofollow">X @{h(r["x"])}</a>')
+    parts.append('<div class="inv-btns">' + "".join(btns) + "</div>")
+    extra = []
+    if r.get("founders"):
+        extra.append("Founders: " + r["founders"])
+    if r.get("people"):
+        extra.append("People named in filings: " + r["people"])
+    if r.get("founded"):
+        extra.append("Founded " + str(r["founded"]))
+    if extra:
+        parts.append(f'<p class="inv-extra small">{h(" · ".join(extra))}</p>')
+    parts.append("</li>")
+    return "".join(parts)
+
+
+def add_linkedin_investors_tab(items):
+    """Add an On LinkedIn tab right after On X, listing Full directory investors that have a LinkedIn URL."""
+    from build import OUT, CONTACT_EMAIL
+    page_path = os.path.join(OUT, "investors", "index.html")
+    html = _read(page_path)
+    if 'id="linkedin-investors"' in html:
+        return None
+    rows = sorted((r for r in items if _is_linkedin(r.get("li"))), key=lambda r: (r.get("n") or "").lower())
+    n = len(rows)
+    if not n:
+        return 0
+    x_tab_end = None
+    m = re.search(r'<a class="hub-tab" role="tab" id="tab-x-investors"[^>]*>[^<]*</a>', html)
+    if not m:
+        raise SystemExit("investors hub has no On X tab; cannot place On LinkedIn after it")
+    tab = (f'<a class="hub-tab" role="tab" id="tab-linkedin-investors" href="#linkedin-investors" '
+           f'aria-controls="linkedin-investors" aria-selected="false">On LinkedIn ({n:,})</a>')
+    html = html[:m.end()] + tab + html[m.end():]
+    types = {}
+    for r in rows:
+        t = (r.get("ty") or ["Investor"])[0] or "Investor"
+        types[t] = types.get(t, 0) + 1
+    type_opts = '<option value="">All types</option>' + "".join(
+        f'<option value="{h(t)}">{h(t)} ({c})</option>' for t, c in sorted(types.items(), key=lambda kv: (-kv[1], kv[0])))
+    cards = "\n".join(_linkedin_card(r) for r in rows)
+    script = ("<script>(function(){var root=document.getElementById('linkedin-investors');if(!root)return;"
+              "var list=document.getElementById('li-inv-list'),items=[].slice.call(list.children),q=document.getElementById('li-inv-q'),"
+              "ty=document.getElementById('li-inv-ty'),count=document.getElementById('li-inv-count');"
+              "items.forEach(function(li){li._t=(li.textContent||'').toLowerCase()});"
+              "function run(){var words=(q.value||'').toLowerCase().split(/\\s+/).filter(Boolean),t=ty.value,k=0;"
+              "items.forEach(function(li){var ok=!t||li.dataset.ty===t;for(var i=0;ok&&i<words.length;i++)if(li._t.indexOf(words[i])<0)ok=false;li.hidden=!ok;if(ok)k++});"
+              "count.textContent=k+' of '+items.length+' investors match';document.getElementById('li-inv-empty').hidden=k>0}"
+              "q.addEventListener('input',run);ty.addEventListener('change',run);"
+              "document.getElementById('li-inv-reset').onclick=function(){q.value='';ty.value='';run()};})();</script>")
+    section = (
+        f'<section id="linkedin-investors" class="hub-panel" role="tabpanel" aria-labelledby="tab-linkedin-investors" hidden>\n'
+        f'<h2 id="li-inv-heading">Investors on LinkedIn</h2>\n'
+        f'<p class="lead">{n:,} investors in the Full directory have a LinkedIn page. Each card shows the investor name, its LinkedIn link, and the other public details listed for it in the directory.</p>\n'
+        f'<p class="inv-disc"><strong>Compiled from public sources; verify before contacting.</strong> Only LinkedIn links already listed for an investor in the Full directory are shown. Nothing here is guessed. Not investment advice and not an offer of securities.</p>\n'
+        f'<div class="inv-controls">\n'
+        f'<label class="inv-f inv-q"><span>Search</span><input type="search" id="li-inv-q" placeholder="Name, location, sector, or LinkedIn URL" autocomplete="off"></label>\n'
+        f'<label class="inv-f"><span>Type</span><select id="li-inv-ty">{type_opts}</select></label>\n'
+        f'</div>\n'
+        f'<p class="inv-bar"><strong id="li-inv-count" aria-live="polite">{n:,} of {n:,} investors match</strong> <button type="button" id="li-inv-reset" class="btn-s">Reset filters</button></p>\n'
+        f'<ul id="li-inv-list" class="inv-list">\n{cards}\n</ul>\n'
+        f'<p id="li-inv-empty" class="small" hidden>No investors match these filters. Try removing one.</p>\n'
+        + script + '\n'
+        f'<p class="small">Want a correction or removal? Email <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a>.</p>\n'
+        f'<p class="xiv-jump xiv-back"><a class="btn-s" href="#investors-top">Back to the top of this page</a> <a class="btn-s" href="#directory">US investor directory</a></p>\n'
+        f'</section>\n'
+    )
+    x_start = html.find('<section id="x-investors"')
+    x_end = html.find("</section>", x_start)
+    if x_start == -1 or x_end == -1:
+        raise SystemExit("investors hub has no On X section")
+    x_end += len("</section>")
+    html = html[:x_end] + "\n" + section + html[x_end:]
+    html = html.replace("Three free lists of US investors", "Four free lists of US investors", 1)
+    html = re.sub(r'(<strong>On X</strong> lists [\d,]+ venture investors with verified X profile URLs\.)',
+                  lambda mm: mm.group(1) + f' <strong>On LinkedIn</strong> lists the {n:,} investors in the Full directory that have a LinkedIn page.',
+                  html, count=1)
+    _write(page_path, html)
+    print(f"Investors On LinkedIn: {n} investors with a LinkedIn URL")
+    return n
 
 
 def merge_investor_directory(site):
@@ -441,6 +588,7 @@ def merge_investor_directory(site):
                 for i in items)
             html = html[:start] + "Listed investors: " + listing + html[end:]
     _write(page_path, html)
+    add_linkedin_investors_tab(items)
     site.investor_merge_stats = stats
     print(f"Investor Full directory: {stats['before']} before, {stats['incoming']} incoming, "
           f"{stats['matched']} matched existing ({stats['enriched']} gained details), {stats['added']} added, {stats['after']} after")
@@ -459,9 +607,10 @@ def retarget_links(site):
             html = _read(fp)
             new = html
             new = new.replace('<li><a href="/global-vc-connect/">Global VC Connect directory</a></li>', "")
-            new = new.replace('href="/nyc-startups/"', 'href="/#established-startups"')
+            new = new.replace('href="/nyc-startups/"', 'href="/established-startups/"')
             new = re.sub(r'href="/global-vc-connect/investors[^"]*"', 'href="/investors/#directory"', new)
-            new = re.sub(r'href="/global-vc-connect[^"]*"', 'href="/#established-startups"', new)
+            new = re.sub(r'href="/global-vc-connect[^"]*"', 'href="/established-startups/"', new)
+            new = new.replace('href="/#established-startups"', 'href="/established-startups/"')
             if new != html:
                 _write(fp, new)
                 changed += 1

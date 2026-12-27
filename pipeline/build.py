@@ -184,7 +184,7 @@ header.site{border-bottom:2px solid var(--fg)}
 .navrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem 1rem;padding:.75rem 0 1rem;min-width:0;max-width:100%}
 .nav-destinations{display:flex;flex-wrap:wrap;align-items:stretch;gap:.75rem;flex:1 1 100%;min-width:0;max-width:100%}
 .nav-destinations a.btn{margin:0;min-height:2.5rem;height:auto;padding:.5rem 1rem;font-weight:700;font-size:.95rem;border-radius:.5rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;flex:0 1 auto}
-.nav-destinations a.dest-launch,.nav-destinations a.dest-companies,.nav-destinations a.dest-merged,.nav-destinations a.dest-acquired,.nav-destinations a.dest-hiring,.nav-destinations a.dest-raise,.nav-destinations a.dest-invest{background:var(--fg);color:var(--bg);border:1.5px solid var(--fg)}
+.nav-destinations a.dest-launch,.nav-destinations a.dest-companies,.nav-destinations a.dest-merged,.nav-destinations a.dest-acquired,.nav-destinations a.dest-hiring,.nav-destinations a.dest-raise,.nav-destinations a.dest-established,.nav-destinations a.dest-invest{background:var(--fg);color:var(--bg);border:1.5px solid var(--fg)}
 .nav-destinations a.dest-raise{margin-left:1.5rem}
 .nav-destinations a.dest-invest{margin-left:1.5rem}
 .nav-destinations a.dest-raise,.nav-destinations a.dest-invest{margin-left:0}
@@ -286,8 +286,8 @@ section.block>h2{margin-bottom:.35rem}
 .t-type{background:var(--primary);color:var(--pfg);border-color:var(--primary);white-space:nowrap}.t-stg{background:var(--accent);color:var(--afg)}.t-good{background:#dcefe3;border-color:#9bc7ae}.t-unk{color:var(--muted);font-style:italic}
 .inv-btns{display:flex;flex-wrap:wrap;gap:.35rem}.inv-ev summary{cursor:pointer;font-size:.85rem;color:var(--primary)}.inv-ev p{margin:.3rem 0}
 @media(max-width:600px){.inv-list{grid-template-columns:1fr}.btn-s,.chip{min-height:2.5rem}}
-#x-investors{margin:1.25rem 0 2.5rem;padding:1.5rem 0 2rem;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg);max-width:60rem}
-#x-investors h2{margin:0 0 .5rem}
+#x-investors,#linkedin-investors{margin:1.25rem 0 2.5rem;padding:1.5rem 0 2rem;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg);max-width:60rem}
+#x-investors h2,#linkedin-investors h2{margin:0 0 .5rem}
 .xiv-url{font-size:.9rem;overflow-wrap:anywhere;word-break:break-all}
 .xiv-jump{margin:.75rem 0 1.25rem}
 .xiv-jump a.btn-more{font-size:1rem;min-height:2.75rem;padding:.7rem 1.35rem}
@@ -321,6 +321,7 @@ nav a{font-size:.85rem;padding:.15rem .25rem}
 .nav-actions a.btn{height:2.15rem;flex:1 1 calc(50% - .5rem);font-size:.85rem;padding:0 .7rem}
 .nav-destinations{gap:.4rem}
 .nav-destinations a.btn{min-height:2.15rem;padding:.3rem .5rem;font-size:.85rem;flex:1 1 calc(50% - .4rem)}
+.nav-destinations a.dest-established{flex:1 1 100%;width:100%}
 form.search{max-width:100%}
 form.search input,form.search button{height:2.25rem}
 main{padding:1rem 0}body.has-signup-bar{padding-bottom:3.5rem}
@@ -817,6 +818,7 @@ class Site:
             ("/just-acquired/", "dest-acquired", "Just acquired", "/just-acquired/#listings"),
             ("/startups-hiring/", "dest-hiring", "Just Announced Hiring", "/startups-hiring/#listings"),
             ("/raises/", "dest-raise", "Form D filings (Just Raised)", "/raises/#listings"),
+            ("/established-startups/", "dest-established", "Established Startups", "/established-startups/"),
             ("/investors/", "dest-invest", "Investors", "/investors/#listings"),
         )
         bits = []
@@ -883,7 +885,7 @@ class Site:
 {'' if path in ("/", "/signup", "/signup/", "/login/", "/register/", "/app/", "/reset/", "/verify/") else '<div class="signup-bar" role="navigation" aria-label="Sign up"><p class="note">Free account. No card needed.</p><a class="btn" href="/signup">Sign up free</a></div>'}
 <footer><div class="wrap fgrid"><div><p class="h">LaunchedToday USA</p><p>A side project by {OWNER} of {BRAND}. Public filings and launch posts only. Form D is a fundraising notice, not a product launch. Not an offer of securities and not investment advice.</p></div>
 <div><p class="h">Directory</p><ul><li><a href="/launches/">Just launched</a></li><li><a href="/raises/">New Form D filings (Just Raised)</a></li><li><a href="/browse/">Browse and filter</a></li><li><a href="/new-companies/">New companies (state filings)</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/archive/">Archive by date</a></li><li><a href="/states/">Filter by state</a></li><li><a href="/industries/">Filter by industry</a></li><li><a href="/export/">CSV export</a></li><li><a href="/founders/">Founders directory</a></li><li><a href="/investors/">Investors hub (funders with emails, directory, X)</a></li><li><a href="/investors/#x-investors">Investors on X</a></li><li><a href="/funders/">Funders directory (with emails)</a></li><li><a href="/investor-database/">Investor Database (emails, paid)</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/about/">Sources and method</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul></div>
-<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li>{footer_funding_links()}<li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/#established-startups">Established Startups</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
+<div><p class="h">Hubs</p><ul><li><a href="/recently-funded/">Recently funded startups</a></li>{footer_funding_links()}<li><a href="/new-companies/">New companies</a></li><li><a href="/just-merged/">Just merged</a></li><li><a href="/just-acquired/">Just acquired</a></li><li><a href="/state/ny/">Startups in New York</a></li><li><a href="/established-startups/">Established Startups</a></li><li><a href="/state/ca/">Startups in California</a></li><li><a href="/ai-startups/">New AI startups</a></li><li><a href="/healthcare-startups/">Healthcare startups</a></li><li><a href="/fintech-startups/">Fintech startups</a></li><li><a href="/startups-hiring/">Just announced hiring</a></li><li><a href="/founders/">Startup founders directory</a></li><li><a href="/roundups/">Daily and weekly roundups</a></li></ul></div>
 <div><p class="h">Startup jobs (Startup Jobs USA)</p><ul>{sj_hub_links(("/alerts", "/locations/remote", "/locations", "/locations/california", "/locations/new-york", "/locations/texas", "/roles/engineering", "/roles/sales", "/roles/legal", "/guides/startup-internships"))}</ul></div>
 <div><p class="h">For the owner</p><ul><li><a href="/subscribe/">Daily email list</a></li><li><a href="/advertise/">Advertise or sponsor</a></li><li><a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></li></ul>
 <p class="small">{len(self.launches)} launches · {len(self.raises)} Form D filings in this build · data run {self.run.strftime("%b %-d, %Y")}. SEC requests use the contact above and stay under 10 per second.</p></div></div></footer>
@@ -1464,7 +1466,7 @@ class Site:
                 intro += (f'<p class="small"><strong>Hiring in {h(n)}:</strong> <a href="{JOBS_BOARD_URL}{sj_path}">Startup jobs in {h(n)}</a> '
                           'on Startup Jobs USA, linked to official employer postings and updated daily.</p>')
             if s == "NY" and os.path.exists(os.path.join(DATA, "nyc-startups.json")):
-                intro += '<p class="small"><strong>NYC startups:</strong> <a href="/#established-startups">Established Startups</a>, a list of New York City startups with industry, founders, stage, investors, and website.</p>'
+                intro += '<p class="small"><strong>NYC startups:</strong> <a href="/established-startups/">Established Startups</a>, a list of New York City startups with industry, founders, stage, investors, and website.</p>'
             self.page(path, f"Startups in {n}: New Launches and Form D Filings",
                       self.crumbs_html(crumbs) + f'<h1>Startups in {h(n)}</h1>' + intro + self.filter_list(v, ["city", "ind", "type", "date"]),
                       desc=f"{len(v)} young startups in {n}: recent product launches and SEC Form D offering notices with a stated {n} place, with city, industry and date filters. Updated daily.",

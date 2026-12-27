@@ -71,9 +71,9 @@ export default {
     if (request.method === "GET" || request.method === "HEAD") {
       const p = url.pathname.replace(/\/+$/, "") || "/";
       let moved = null;
-      if (p === "/nyc-startups") moved = "/#established-startups";
+      if (p === "/nyc-startups") moved = "/established-startups/";
       else if (p === "/global-vc-connect/investors" || p.startsWith("/global-vc-connect/investors/")) moved = "/investors/#directory";
-      else if (p === "/global-vc-connect" || p.startsWith("/global-vc-connect/")) moved = "/#established-startups";
+      else if (p === "/global-vc-connect" || p.startsWith("/global-vc-connect/")) moved = "/established-startups/";
       if (moved) return new Response(null, { status: 301, headers: { location: "https://launchedtodayusa.com" + moved, "cache-control": "public, max-age=3600" } });
     }
     const page = await env.ASSETS.fetch(request);

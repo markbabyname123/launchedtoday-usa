@@ -143,7 +143,7 @@ def sj_hub_links(paths=None):
     rows = [x for x in SJ_HUBS if paths is None or x[0] in paths]
     return "".join(f'<li><a href="{JOBS_BOARD_URL}{p}">{h(label)}</a></li>' for p, label in rows)
 GA_MEASUREMENT_ID = "G-YFFJQ7Y29Z"
-CSS_VERSION = "20261207-07"
+CSS_VERSION = "20261227-01"
 HUB_LASTMOD = "2026-12-06"  # date the /investors/ hub went live; keeps sitemap lastmod fresh for /investors/ and /funders/
 
 GA_TAG = (
@@ -335,6 +335,16 @@ p.lead{font-size:1rem;margin:.4rem 0 .8rem}
 .signup-bar a.btn{margin:0 0 0 auto;height:2.25rem;padding:0 1rem;font-size:.9rem;background:var(--primary);color:var(--pfg);border:0;text-decoration:none;white-space:nowrap}
 .signup-bar a.btn:hover,.signup-bar a.btn:focus{color:var(--pfg)}
 }
+/* Listing pages opened from the alert email: on a phone, show the listing name and
+   description first. The shared header and menu stay on the page, below the listing. */
+@media(max-width:720px){
+body.listing-page>main{order:1}
+body.listing-page>header.site{order:2;border-bottom:0;border-top:2px solid var(--fg);margin-top:1.25rem}
+body.listing-page>.signup-bar{order:3}
+body.listing-page>footer{order:4}
+body.listing-page main{padding-top:.75rem}
+}
+
 """
 
 
@@ -842,10 +852,18 @@ class Site:
             f'<p class="tagline"><a href="/investors/#x-investors">Venture investors on X ({n_x} verified handles)</a></p>'
             if n_x else ""
         )
+        classes = []
+        if path not in ("/", "/signup", "/signup/", "/login/", "/register/", "/app/", "/reset/", "/verify/"):
+            classes.append("has-signup-bar")
+        # Product-launch and Form D description pages share /company/. On a phone the
+        # homepage-style header fills the screen, so the listing itself starts below it.
+        if path.startswith("/company/"):
+            classes.append("listing-page")
+        body_class = (' class="' + " ".join(classes) + '"') if classes else ""
         html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(full_title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{SITE_URL}{path}">
 <meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{h(full_title)}"><meta name="twitter:description" content="{h(desc)}">{robots_meta}
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}</head><body{(" class=\"has-signup-bar\"" if path not in ("/", "/signup", "/signup/", "/login/", "/register/", "/app/", "/reset/", "/verify/") else "")}>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}</head><body{body_class}>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <div class="taglines"><p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p>
 <p class="tagline"><a href="/investors/#emails">And a directory of venture backed funders, with emails.</a></p>

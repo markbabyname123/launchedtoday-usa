@@ -3076,6 +3076,23 @@
   {
    "city": "",
    "date": "2026-12-21",
+   "description": "About BillSensor BillSensor finds the recurring charges hiding in your email, tells you before each one hits, and hands you the cancel link. Most people don't lose money on the subscriptions they remember — they lose it to a free trial that converted quietly, an annual renewal they agreed to a year ago, a domain they forgot they owned, or a charge that landed after they cancelled. The evidence is…",
+   "email": "",
+   "id": "foundrlist-billsensor",
+   "industry": "Productivity",
+   "kind": "FoundrList",
+   "name": "BillSensor",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Know what's renewing before the money moves.",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/billsensor",
+   "usa": false,
+   "website": "https://billsensor.com/"
+  },
+  {
+   "city": "",
+   "date": "2026-12-21",
    "description": "Learn Spanish For Real helps learners practice Spanish with spaced repetition flashcards, interactive Voice Study with Avo, quizzes, and saved progress. A free account includes core vocabulary practice and a public library of guides, videos, and practice tools. Optional Premium tools include guided lessons, phrasebook study cards, and custom decks. The web app works in desktop and mobile browsers.",
    "email": "",
    "id": "foundrlist-learnspanishforreal",
@@ -3106,23 +3123,6 @@
    "url": "https://foundrlist.com/product/webcameffects",
    "usa": false,
    "website": "https://webcameffects.app/en/"
-  },
-  {
-   "city": "",
-   "date": "2026-12-21",
-   "description": "About BillSensor BillSensor finds the recurring charges hiding in your email, tells you before each one hits, and hands you the cancel link. Most people don't lose money on the subscriptions they remember — they lose it to a free trial that converted quietly, an annual renewal they agreed to a year ago, a domain they forgot they owned, or a charge that landed after they cancelled. The evidence is…",
-   "email": "",
-   "id": "foundrlist-billsensor",
-   "industry": "Productivity",
-   "kind": "FoundrList",
-   "name": "BillSensor",
-   "source": "foundrlist",
-   "state": "",
-   "tagline": "Know what's renewing before the money moves.",
-   "type": "launch",
-   "url": "https://foundrlist.com/product/billsensor",
-   "usa": false,
-   "website": "https://billsensor.com/"
   },
   {
    "city": "",
@@ -4347,23 +4347,6 @@
    "url": "https://foundrlist.com/product/pensec",
    "usa": false,
    "website": "https://pensec.com/"
-  },
-  {
-   "city": "",
-   "date": "2026-12-21",
-   "description": "PentestLynx is an AI-driven penetration testing service. Hackers use AI to find vulnerabilities, and PentestLynx aims to find them first. Attack Surface Discovery finds every domain, service and staging box you expose, including forgotten ones. AI Pentest then attacks the apps that matter the way a person would, and proves every finding before you see it. Findings, owners and alert rules live in…",
-   "email": "",
-   "id": "foundrlist-pentestlynx",
-   "industry": "Security",
-   "kind": "FoundrList",
-   "name": "PentestLynx",
-   "source": "foundrlist",
-   "state": "",
-   "tagline": "AI pentests that find your vulnerabilities before hackers",
-   "type": "launch",
-   "url": "https://foundrlist.com/product/pentestlynx",
-   "usa": false,
-   "website": "https://pentestlynx.com/"
   },
   {
    "city": "",

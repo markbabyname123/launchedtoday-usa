@@ -1,0 +1,58 @@
+{
+ "date": "2026-12-27",
+ "entries": [
+  {
+   "city": "",
+   "date": "2026-12-27",
+   "description": "I&#x27;m getting pretty tired of all the slop on HN these days, so quickly put together this mirror to crowd source &quot;slop&quot; votes for articles. There&#x27;s also a userscript you can install to get the slop button on HN itself: https:&#x2F;&#x2F;sloppy.news&#x2F;slop.user.js",
+   "email": "",
+   "id": "hn-51071355",
+   "industry": "Product launch",
+   "kind": "Show HN",
+   "name": "Hacker News with the missing slop button",
+   "points": 13,
+   "source": "hn",
+   "state": "",
+   "tagline": "",
+   "type": "launch",
+   "url": "https://news.ycombinator.com/item?id=51071355",
+   "usa": false,
+   "website": "https://sloppy.news"
+  },
+  {
+   "city": "",
+   "date": "2026-12-27",
+   "description": "Done-for-you service that gets businesses recommended by ChatGPT and ranked higher on Google through mentions on trusted websites. Free first website check; plans from $220/mo.",
+   "email": "",
+   "id": "ystartups-rankmention",
+   "industry": "SEO Tool",
+   "kind": "YStartUps",
+   "name": "RankMention",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Get recommended by ChatGPT and ranked higher on Google",
+   "type": "launch",
+   "url": "https://ystartups.com/products/rankmention",
+   "usa": false,
+   "website": ""
+  },
+  {
+   "city": "",
+   "date": "2026-12-27",
+   "description": "A free browser extension for Chrome, Firefox and Edge. It finds the video, images and GIFs on the page and saves the one you pick. HLS and DASH streams are joined into one MP4 with sound. No ads, no watermark. Pro is $19.99 one time.",
+   "email": "",
+   "id": "ystartups-vidhatch",
+   "industry": "Video",
+   "kind": "YStartUps",
+   "name": "VidHatch",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Save streaming video as one MP4, right in your browser",
+   "type": "launch",
+   "url": "https://ystartups.com/products/vidhatch",
+   "usa": false,
+   "website": ""
+  }
+ ],
+ "formd_published": false
+}

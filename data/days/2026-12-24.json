@@ -76,23 +76,6 @@
   {
    "city": "",
    "date": "2026-12-24",
-   "description": "BenCAD is a free 2D CAD tool that runs in the browser on a phone, tablet, laptop or desktop. It is aimed at people who need to sketch a room, communicate a layout or take a quick site measurement without paying for traditional CAD licences or learning a complex interface. It was built for touch screens first, with tools sized for fingers, snapping and pinch to zoom, and it also works with a mouse…",
-   "email": "",
-   "id": "foundrlist-bencad",
-   "industry": "Design Tools",
-   "kind": "FoundrList",
-   "name": "BenCAD",
-   "source": "foundrlist",
-   "state": "",
-   "tagline": "Free online 2D CAD that works on your phone",
-   "type": "launch",
-   "url": "https://foundrlist.com/product/bencad",
-   "usa": false,
-   "website": "https://bencad.com/"
-  },
-  {
-   "city": "",
-   "date": "2026-12-24",
    "description": "Facing a choice or exploring a new idea? Describe your situation by voice or text, consider possible directions and identify one practical next step. OLENRI is available on iOS and Android in 14 languages, with free core features and optional upgrades.",
    "email": "",
    "id": "ystartups-olenri",

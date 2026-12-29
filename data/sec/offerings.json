@@ -949,10 +949,6 @@
   "1644903": [
    [
     "priced",
-    "2025-12-23"
-   ],
-   [
-    "priced",
     "2026-03-04"
    ]
   ],
@@ -2190,12 +2186,6 @@
     "2026-05-20"
    ]
   ],
-  "1852616": [
-   [
-    "qualified",
-    "2025-12-23"
-   ]
-  ],
   "1852657": [
    [
     "withdrawn",
@@ -2970,6 +2960,12 @@
     "2026-07-10"
    ]
   ],
+  "1945278": [
+   [
+    "qualified",
+    "2026-12-23"
+   ]
+  ],
   "1945422": [
    [
     "withdrawn",
@@ -3252,12 +3248,6 @@
    [
     "withdrawn",
     "2026-11-30"
-   ]
-  ],
-  "1977837": [
-   [
-    "withdrawn",
-    "2025-12-23"
    ]
   ],
   "1978057": [
@@ -4039,10 +4029,6 @@
   "2025795": [
    [
     "qualified",
-    "2025-12-23"
-   ],
-   [
-    "qualified",
     "2026-05-01"
    ],
    [
@@ -4238,6 +4224,12 @@
    [
     "progress",
     "2026-05-13"
+   ]
+  ],
+  "2037250": [
+   [
+    "withdrawn",
+    "2026-12-28"
    ]
   ],
   "2037396": [
@@ -5798,12 +5790,6 @@
     "2026-02-27"
    ]
   ],
-  "2085659": [
-   [
-    "priced",
-    "2025-12-23"
-   ]
-  ],
   "2085822": [
    [
     "progress",
@@ -6614,12 +6600,6 @@
    [
     "progress",
     "2026-01-06"
-   ]
-  ],
-  "2097583": [
-   [
-    "progress",
-    "2025-12-23"
    ]
   ],
   "2097592": [
@@ -8574,6 +8554,12 @@
     "2026-08-06"
    ]
   ],
+  "2140358": [
+   [
+    "progress",
+    "2026-12-28"
+   ]
+  ],
   "2140589": [
    [
     "priced",
@@ -8764,6 +8750,12 @@
     "2026-08-25"
    ]
   ],
+  "2145348": [
+   [
+    "withdrawn",
+    "2026-12-28"
+   ]
+  ],
   "2145466": [
    [
     "qualified",
@@ -8946,6 +8938,12 @@
    [
     "qualified",
     "2026-12-16"
+   ]
+  ],
+  "2154893": [
+   [
+    "progress",
+    "2026-12-28"
    ]
   ],
   "2155037": [
@@ -9223,7 +9221,7 @@
    ]
   ]
  },
- "last_day": "2026-12-23",
+ "last_day": "2026-12-28",
  "records": {
   "0000038723-26-000017": {
    "acc": "0000038723-26-000017",
@@ -9343,26 +9341,6 @@
    "state": "NJ",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/777917/000077791726000030/0000777917-26-000030-index.htm",
-   "website": ""
-  },
-  "0000919574-25-007491": {
-   "acc": "0000919574-25-007491",
-   "cik": "2055187",
-   "city": "Athens",
-   "country": "Greece",
-   "date": "2025-12-23",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Deep Sea Foreign Transportation of  Freight",
-   "juris": "",
-   "kind": "ipo",
-   "name": "Oceandriver INC.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "4412",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2055187/000091957425007491/0000919574-25-007491-index.htm",
    "website": ""
   },
   "0000926617-25-000018": {
@@ -10246,85 +10224,6 @@
    "state": "",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2095898/000109991026000317/0001099910-26-000317-index.htm",
-   "website": ""
-  },
-  "0001104659-25-124089": {
-   "acc": "0001104659-25-124089",
-   "cik": "1009759",
-   "city": "Van Nuys",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Engines & Turbines",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Capstone Energy Plus, Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3510",
-   "state": "CA",
-   "tickers": [
-    "CEPL"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1009759/000110465925124089/0001104659-25-124089-index.htm",
-   "website": ""
-  },
-  "0001104659-25-124235": {
-   "acc": "0001104659-25-124235",
-   "assets": 5000.0,
-   "audited": "Audited",
-   "auditor": "Foti, Flynn, Lowen & Co.",
-   "cash": 0.0,
-   "cik": "2098126",
-   "city": "Atlanta",
-   "date": "2025-12-23",
-   "debt": 0.0,
-   "employees": 0,
-   "form": "1-A",
-   "inc": "2025",
-   "industry": "Other",
-   "juris": "DE",
-   "kind": "rega",
-   "max": 75000000.0,
-   "name": "Groundfloor Loans 3 LLC",
-   "net_income": 0.0,
-   "price": 1.0,
-   "revenue": 0.0,
-   "sec": "Equity (common or preferred stock)",
-   "sic": "6798",
-   "state": "GA",
-   "tier": "Tier 2",
-   "url": "https://www.sec.gov/Archives/edgar/data/2098126/000110465925124235/0001104659-25-124235-index.htm"
-  },
-  "0001104659-25-124248": {
-   "acc": "0001104659-25-124248",
-   "cik": "2083989",
-   "city": "Miami",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Aldabra 4 Liquidity Opportunity Vehicle, Inc.",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "FL",
-   "tickers": [
-    "ALOV",
-    "ALOVU",
-    "ALOVW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2083989/000110465925124248/0001104659-25-124248-index.htm",
    "website": ""
   },
   "0001104659-26-000626": {
@@ -13754,26 +13653,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1498403/000117891326004612/0001178913-26-004612-index.htm",
    "website": ""
   },
-  "0001185185-25-002172": {
-   "acc": "0001185185-25-002172",
-   "cik": "2083843",
-   "city": "Kowloon",
-   "country": "Hong Kong",
-   "date": "2025-12-23",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Hotels, Rooming Houses, Camps & Other Lodging Places",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Student Living EduVation (Holdings) Corp",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "7000",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2083843/000118518525002172/0001185185-25-002172-index.htm",
-   "website": ""
-  },
   "0001185185-25-002184": {
    "acc": "0001185185-25-002184",
    "cik": "1864531",
@@ -15104,30 +14983,74 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1916241/000118518526006056/0001185185-26-006056-index.htm",
    "website": ""
   },
-  "0001193125-25-331124": {
-   "acc": "0001193125-25-331124",
-   "cik": "1814215",
-   "city": "Denver",
+  "0001185185-26-006231": {
+   "acc": "0001185185-26-006231",
+   "cik": "1759186",
+   "city": "Fort Lauderdale",
    "country": "",
-   "date": "2025-12-23",
+   "date": "2026-12-28",
    "exchanges": [
-    "NYSE",
-    "OTC"
+    "Nasdaq"
    ],
    "form": "S-1",
-   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "industry": "Finance Services",
    "juris": "DE",
    "kind": "ipo",
-   "name": "Nuburu, Inc.",
+   "name": "Z Squared Inc.",
    "ptype": "company",
    "reporting": true,
-   "sic": "3690",
-   "state": "CO",
+   "sic": "6199",
+   "state": "FL",
    "tickers": [
-    "BURU",
-    "BURUW"
+    "ZSQR"
    ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1814215/000119312525331124/0001193125-25-331124-index.htm",
+   "url": "https://www.sec.gov/Archives/edgar/data/1759186/000118518526006231/0001185185-26-006231-index.htm",
+   "website": ""
+  },
+  "0001185185-26-006243": {
+   "acc": "0001185185-26-006243",
+   "cik": "1787518",
+   "city": "New York",
+   "country": "",
+   "date": "2026-12-28",
+   "exchanges": [
+    "Nasdaq",
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Services-Management Consulting Services",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "T3 Defense Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "8742",
+   "state": "NY",
+   "tickers": [
+    "DFNS",
+    "DFNSW"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1787518/000118518526006243/0001185185-26-006243-index.htm",
+   "website": ""
+  },
+  "0001185185-26-006258": {
+   "acc": "0001185185-26-006258",
+   "cik": "2164352",
+   "city": "Boca Raton",
+   "country": "",
+   "date": "2026-12-28",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "",
+   "juris": "E9",
+   "kind": "ipo",
+   "name": "ClearThink 2 Acquisition Corp.",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "",
+   "state": "FL",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2164352/000118518526006258/0001185185-26-006258-index.htm",
    "website": ""
   },
   "0001193125-25-335992": {
@@ -19098,6 +19021,30 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2118032/000119312526508731/0001193125-26-508731-index.htm",
    "website": ""
   },
+  "0001193125-26-509266": {
+   "acc": "0001193125-26-509266",
+   "cik": "1671584",
+   "city": "Seattle",
+   "country": "",
+   "date": "2026-12-28",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Pharmaceutical Preparations",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Aptevo Therapeutics Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2834",
+   "state": "WA",
+   "tickers": [
+    "APVO"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1671584/000119312526509266/0001193125-26-509266-index.htm",
+   "website": ""
+  },
   "0001199835-26-000186": {
    "acc": "0001199835-26-000186",
    "assets": 906754.0,
@@ -19151,138 +19098,6 @@
    "state": "CA",
    "tier": "Tier 1",
    "url": "https://www.sec.gov/Archives/edgar/data/841533/000119983526000437/0001199835-26-000437-index.htm"
-  },
-  "0001206774-25-000813": {
-   "acc": "0001206774-25-000813",
-   "cik": "2101135",
-   "city": "New York",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Illumination Acquisition Corp. I",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "NY",
-   "tickers": [
-    "ILLU",
-    "ILLUU",
-    "ILLUW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2101135/000120677425000813/0001206774-25-000813-index.htm",
-   "website": ""
-  },
-  "0001213900-25-125307": {
-   "acc": "0001213900-25-125307",
-   "cik": "1735041",
-   "city": "Hangzhou, Zhejiang",
-   "country": "China",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "General Industrial Machinery & Equipment",
-   "juris": "D8",
-   "kind": "ipo",
-   "name": "Greenland Technologies Holding Corp.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "3560",
-   "state": "",
-   "tickers": [
-    "GTEC"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1735041/000121390025125307/0001213900-25-125307-index.htm",
-   "website": ""
-  },
-  "0001213900-25-125410": {
-   "acc": "0001213900-25-125410",
-   "cik": "2097364",
-   "city": "Austin",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Spartacus Acquisition Corp. II",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "TX",
-   "tickers": [
-    "TMTS",
-    "TMTSU",
-    "TMTSW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2097364/000121390025125410/0001213900-25-125410-index.htm",
-   "website": ""
-  },
-  "0001213900-25-125477": {
-   "acc": "0001213900-25-125477",
-   "cik": "1903595",
-   "city": "Miami",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Finance Services",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "House of Doge Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "6199",
-   "state": "FL",
-   "tickers": [
-    "HODO"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1903595/000121390025125477/0001213900-25-125477-index.htm",
-   "website": ""
-  },
-  "0001213900-25-125487": {
-   "acc": "0001213900-25-125487",
-   "cik": "2102041",
-   "city": "Miami Beach",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Inflection Point Acquisition Corp. VI",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "FL",
-   "tickers": [
-    "IPFX",
-    "IPFXU",
-    "IPFXW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2102041/000121390025125487/0001213900-25-125487-index.htm",
-   "website": ""
   },
   "0001213900-25-125526": {
    "acc": "0001213900-25-125526",
@@ -29300,34 +29115,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1419208/000141920826000005/0001419208-26-000005-index.htm",
    "website": "https://www.clearpower.energy"
   },
-  "0001437749-25-038695": {
-   "acc": "0001437749-25-038695",
-   "cik": "2083910",
-   "city": "Claymont",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Archimedes Tech SPAC Partners III Co.",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "DE",
-   "tickers": [
-    "ARCI",
-    "ARCIU",
-    "ARCIW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2083910/000143774925038695/0001437749-25-038695-index.htm",
-   "website": ""
-  },
   "0001437749-25-039073": {
    "acc": "0001437749-25-039073",
    "cik": "2084026",
@@ -30876,124 +30663,6 @@
    "state": "OK",
    "tier": "Tier 1",
    "url": "https://www.sec.gov/Archives/edgar/data/1917993/000147793226007578/0001477932-26-007578-index.htm"
-  },
-  "0001493152-25-028891": {
-   "acc": "0001493152-25-028891",
-   "cik": "1775734",
-   "city": "Dallas",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Finance Services",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "Beneficient",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "6199",
-   "state": "TX",
-   "tickers": [
-    "BENF",
-    "BENFW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1775734/000149315225028891/0001493152-25-028891-index.htm",
-   "website": ""
-  },
-  "0001493152-25-028916": {
-   "acc": "0001493152-25-028916",
-   "cik": "1610820",
-   "city": "West Vancouver",
-   "country": "British Columbia, Canada",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq",
-    "Nasdaq",
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "A1",
-   "kind": "ipo",
-   "name": "BriaCell Therapeutics Corp.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "",
-   "tickers": [
-    "BCTX",
-    "BCTXL",
-    "BCTXZ"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1610820/000149315225028916/0001493152-25-028916-index.htm",
-   "website": ""
-  },
-  "0001493152-25-028950": {
-   "acc": "0001493152-25-028950",
-   "cik": "2083031",
-   "city": "Grand Cayman",
-   "country": "Cayman Islands",
-   "date": "2025-12-23",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Blank Checks",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "ALBERT ORIGIN ACQUISITION Corp",
-   "ptype": "spac",
-   "reporting": false,
-   "sic": "6770",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2083031/000149315225028950/0001493152-25-028950-index.htm",
-   "website": ""
-  },
-  "0001493152-25-029010": {
-   "acc": "0001493152-25-029010",
-   "cik": "1958777",
-   "city": "Houston",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq"
-   ],
-   "form": "S-1",
-   "industry": "Pharmaceutical Preparations",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "FibroBiologics, Inc.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "2834",
-   "state": "TX",
-   "tickers": [
-    "FBLG"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1958777/000149315225029010/0001493152-25-029010-index.htm",
-   "website": ""
-  },
-  "0001493152-25-029129": {
-   "acc": "0001493152-25-029129",
-   "cik": "2048803",
-   "city": "Yingtan City, Jiangxi Province",
-   "country": "China",
-   "date": "2025-12-23",
-   "exchanges": [],
-   "form": "F-1",
-   "industry": "Household Furniture",
-   "juris": "E9",
-   "kind": "ipo",
-   "name": "Aoje INC.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "2510",
-   "state": "",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/2048803/000149315225029129/0001493152-25-029129-index.htm",
-   "website": ""
   },
   "0001493152-25-029305": {
    "acc": "0001493152-25-029305",
@@ -38430,6 +38099,53 @@
    "url": "https://www.sec.gov/Archives/edgar/data/1763950/000149315226058221/0001493152-26-058221-index.htm",
    "website": ""
   },
+  "0001493152-26-058395": {
+   "acc": "0001493152-26-058395",
+   "assets": 5500.0,
+   "audited": "Audited",
+   "auditor": "AGD Legal, S. C.",
+   "cash": 5500.0,
+   "cik": "1956601",
+   "city": "New York",
+   "date": "2026-12-28",
+   "debt": 0.0,
+   "employees": 0,
+   "form": "1-A",
+   "inc": "2022",
+   "industry": "Other",
+   "juris": "DE",
+   "kind": "rega",
+   "max": 4961980.0,
+   "name": "Masterworks Vault 1, LLC",
+   "net_income": 0.0,
+   "price": 20.0,
+   "revenue": 0.0,
+   "sec": "Equity (common or preferred stock)",
+   "sic": "7380",
+   "state": "NY",
+   "tier": "Tier 2",
+   "url": "https://www.sec.gov/Archives/edgar/data/1956601/000149315226058395/0001493152-26-058395-index.htm"
+  },
+  "0001493152-26-058415": {
+   "acc": "0001493152-26-058415",
+   "cik": "2086584",
+   "city": "Arlington",
+   "country": "",
+   "date": "2026-12-28",
+   "exchanges": [],
+   "form": "F-1",
+   "industry": "Services-Prepackaged Software",
+   "juris": "A1",
+   "kind": "ipo",
+   "name": "Edge Total Intelligence Inc.",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "7372",
+   "state": "VA",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2086584/000149315226058415/0001493152-26-058415-index.htm",
+   "website": ""
+  },
   "0001520138-26-000041": {
    "acc": "0001520138-26-000041",
    "cik": "2070577",
@@ -38981,6 +38697,30 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2113640/000157587226000653/0001575872-26-000653-index.htm",
    "website": ""
   },
+  "0001575872-26-000858": {
+   "acc": "0001575872-26-000858",
+   "cik": "1851491",
+   "city": "Los Angeles",
+   "country": "",
+   "date": "2026-12-28",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Beverages",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Amass Brands",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2080",
+   "state": "CA",
+   "tickers": [
+    "AMSS"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1851491/000157587226000858/0001575872-26-000858-index.htm",
+   "website": ""
+  },
   "0001588286-26-000003": {
    "acc": "0001588286-26-000003",
    "assets": 1415623.0,
@@ -39064,26 +38804,6 @@
    "target": 19999.64,
    "url": "https://www.sec.gov/Archives/edgar/data/1610315/000161031526000002/0001610315-26-000002-index.htm",
    "website": "https://www.oxeiabiopharma.com/"
-  },
-  "0001628280-25-058773": {
-   "acc": "0001628280-25-058773",
-   "cik": "1646681",
-   "city": "Dover",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [],
-   "form": "S-1",
-   "industry": "Services-Computer Integrated Systems Design",
-   "juris": "DE",
-   "kind": "ipo",
-   "name": "Motive Technologies, Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "7373",
-   "state": "DE",
-   "tickers": [],
-   "url": "https://www.sec.gov/Archives/edgar/data/1646681/000162828025058773/0001628280-25-058773-index.htm",
-   "website": ""
   },
   "0001628280-26-001227": {
    "acc": "0001628280-26-001227",
@@ -40263,30 +39983,6 @@
     "QNT"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026077513/0001628280-26-077513-index.htm",
-   "website": ""
-  },
-  "0001640334-25-002367": {
-   "acc": "0001640334-25-002367",
-   "cik": "1506929",
-   "city": "St. Louis",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Gold and Silver Ores",
-   "juris": "NV",
-   "kind": "ipo",
-   "name": "Verde Resources, INC.",
-   "ptype": "company",
-   "reporting": true,
-   "sic": "1040",
-   "state": "MO",
-   "tickers": [
-    "VRDR"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/1506929/000164033425002367/0001640334-25-002367-index.htm",
    "website": ""
   },
   "0001640334-26-000331": {
@@ -44765,32 +44461,6 @@
    "target": 50000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/1827698/000182769826000001/0001827698-26-000001-index.htm",
    "website": "https://solarroadways.com"
-  },
-  "0001829126-25-010249": {
-   "acc": "0001829126-25-010249",
-   "cik": "2068385",
-   "city": "Austin",
-   "country": "",
-   "date": "2025-12-23",
-   "exchanges": [
-    "Nasdaq",
-    "OTC"
-   ],
-   "form": "S-1",
-   "industry": "Services-Computer Processing & Data Preparation",
-   "juris": "",
-   "kind": "ipo",
-   "name": "SharonAI Holdings Inc.",
-   "ptype": "company",
-   "reporting": false,
-   "sic": "7374",
-   "state": "TX",
-   "tickers": [
-    "SHAZ",
-    "SHAZW"
-   ],
-   "url": "https://www.sec.gov/Archives/edgar/data/2068385/000182912625010249/0001829126-25-010249-index.htm",
-   "website": ""
   },
   "0001829126-26-000185": {
    "acc": "0001829126-26-000185",
@@ -51446,34 +51116,6 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2075154/000207515426000002/0002075154-26-000002-index.htm",
    "website": "https://www.kaylaan.com/"
   },
-  "0002075217-25-000002": {
-   "acc": "0002075217-25-000002",
-   "assets": 357.0,
-   "cash": 357.0,
-   "cik": "2075217",
-   "city": "Germantown",
-   "date": "2025-12-23",
-   "deadline": "2026-03-23",
-   "debt": 40.0,
-   "employees": 0.0,
-   "form": "C",
-   "inc": "2023-07-04",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 500000.0,
-   "name": "Adaptive Infrastructure, Inc.",
-   "net_income": -73893.0,
-   "portal": "Climatize Earth Securities LLC",
-   "price": 1.0,
-   "revenue": 0.0,
-   "revenue_prior": 0.0,
-   "sec": "Debt",
-   "state": "CA",
-   "target": 250000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2075217/000207521725000002/0002075217-25-000002-index.htm",
-   "website": "https://www.adaptiveinfrastructurepartners.com/"
-  },
   "0002075217-26-000003": {
    "acc": "0002075217-26-000003",
    "assets": 108888.0,
@@ -52025,34 +51667,6 @@
    "target": 450000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/2088395/000208839526000003/0002088395-26-000003-index.htm",
    "website": "https://greenbridge.energy/"
-  },
-  "0002089839-25-000001": {
-   "acc": "0002089839-25-000001",
-   "assets": 122486.06,
-   "cash": 32.0,
-   "cik": "2089839",
-   "city": "Seattle",
-   "date": "2025-12-23",
-   "deadline": "2026-05-21",
-   "debt": 0,
-   "employees": 2.0,
-   "form": "C",
-   "inc": "2025-07-31",
-   "juris": "DE",
-   "kind": "cf",
-   "legal": "Corporation",
-   "max": 124000.0,
-   "name": "Shopstr Markets Inc.",
-   "net_income": -30178.84,
-   "portal": "Timestamp Portal LLC",
-   "price": 1.0,
-   "revenue": 32.0,
-   "revenue_prior": 0.0,
-   "sec": "SAFE",
-   "state": "WA",
-   "target": 63000.0,
-   "url": "https://www.sec.gov/Archives/edgar/data/2089839/000208983925000001/0002089839-25-000001-index.htm",
-   "website": "https://shopstrmarkets.com"
   },
   "0002089980-26-000001": {
    "acc": "0002089980-26-000001",
@@ -65922,6 +65536,26 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2166387/000216638726000001/0002166387-26-000001-index.htm",
    "website": "https://monsterleague.app"
   },
+  "0002166689-26-000003": {
+   "acc": "0002166689-26-000003",
+   "cik": "2166689",
+   "city": "Wyoming",
+   "country": "",
+   "date": "2026-12-28",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "",
+   "juris": "WY",
+   "kind": "ipo",
+   "name": "Lavenzia Corp",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "",
+   "state": "WY",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2166689/000216668926000003/0002166689-26-000003-index.htm",
+   "website": ""
+  },
   "0002167044-26-000001": {
    "acc": "0002167044-26-000001",
    "assets": 183067.0,
@@ -66283,5 +65917,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-28"
+ "updated": "2026-12-29"
 }

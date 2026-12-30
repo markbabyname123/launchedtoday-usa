@@ -866,7 +866,7 @@ class Site:
         html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{h(full_title)}</title><meta name="description" content="{h(desc)}"><link rel="canonical" href="{SITE_URL}{path}">
 <meta property="og:title" content="{h(full_title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{SITE_URL}{path}"><meta property="og:site_name" content="LaunchedToday USA"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="{h(full_title)}"><meta name="twitter:description" content="{h(desc)}">{robots_meta}
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}</head><body{body_class}>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css?v={CSS_VERSION}">{ld_html}{GA_TAG}<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7183370548251120" crossorigin="anonymous"></script><meta name="google-adsense-account" content="ca-pub-7183370548251120"></head><body{body_class}>
 <header class="site"><div class="wrap"><div class="top"><div><p class="kicker">US public record</p><a href="/" class="logo">LaunchedToday <span>USA</span></a></div>
 <div class="taglines"><p class="tagline">Young US startups that just launched, and young US companies that just filed a Form D offering notice.</p>
 <p class="tagline"><a href="/investors/#emails">And a directory of venture backed funders, with emails.</a></p>
@@ -2325,7 +2325,7 @@ sels.forEach(function(s){s.addEventListener('change',run)});run();});})();
 
     def page_html_404(self):
         return ('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-                '<title>Not found · LaunchedToday USA</title><link rel="stylesheet" href="/assets/site.css?v=' + CSS_VERSION + '">' + GA_TAG + '</head><body><main><div class="wrap">'
+                '<title>Not found · LaunchedToday USA</title><link rel="stylesheet" href="/assets/site.css?v=' + CSS_VERSION + '">' + GA_TAG + '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7183370548251120" crossorigin="anonymous"></script><meta name="google-adsense-account" content="ca-pub-7183370548251120">' + '</head><body><main><div class="wrap">'
                 '<h1>Page not found</h1><p class="lead">Older listings roll off after a year, and launches roll off sooner.</p><p><a class="btn" href="/">Go to today</a></p></div></main></body></html>')
 
     def search_and_browse(self):

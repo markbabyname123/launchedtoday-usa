@@ -4842,6 +4842,10 @@
    [
     "priced",
     "2026-01-22"
+   ],
+   [
+    "priced",
+    "2026-12-30"
    ]
   ],
   "2064519": [
@@ -5244,6 +5248,10 @@
    [
     "qualified",
     "2026-12-14"
+   ],
+   [
+    "qualified",
+    "2026-12-29"
    ]
   ],
   "2075036": [
@@ -7152,6 +7160,12 @@
     "2026-03-20"
    ]
   ],
+  "2107814": [
+   [
+    "progress",
+    "2026-12-30"
+   ]
+  ],
   "2107921": [
    [
     "withdrawn",
@@ -8162,6 +8176,12 @@
     "2026-06-26"
    ]
   ],
+  "2132924": [
+   [
+    "withdrawn",
+    "2026-12-29"
+   ]
+  ],
   "2132989": [
    [
     "withdrawn",
@@ -8546,6 +8566,10 @@
    [
     "progress",
     "2026-11-16"
+   ],
+   [
+    "progress",
+    "2026-12-30"
    ]
   ],
   "2140333": [
@@ -8832,6 +8856,12 @@
     "2026-08-27"
    ]
   ],
+  "2147379": [
+   [
+    "progress",
+    "2026-12-30"
+   ]
+  ],
   "2147548": [
    [
     "progress",
@@ -8990,6 +9020,12 @@
    [
     "withdrawn",
     "2026-11-06"
+   ]
+  ],
+  "2167044": [
+   [
+    "progress",
+    "2026-12-30"
    ]
   ],
   "27367": [
@@ -9221,7 +9257,7 @@
    ]
   ]
  },
- "last_day": "2026-12-28",
+ "last_day": "2026-12-30",
  "records": {
   "0000038723-26-000017": {
    "acc": "0000038723-26-000017",
@@ -12808,6 +12844,26 @@
    "state": "NY",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2163655/000110465926137717/0001104659-26-137717-index.htm",
+   "website": ""
+  },
+  "0001104659-26-141341": {
+   "acc": "0001104659-26-141341",
+   "cik": "2146981",
+   "city": "Tokyo",
+   "country": "Japan",
+   "date": "2026-12-29",
+   "exchanges": [],
+   "form": "F-1",
+   "industry": "Services-Medical Laboratories",
+   "juris": "M0",
+   "kind": "ipo",
+   "name": "A.D.A.M. Innovations Corp",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "8071",
+   "state": "",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2146981/000110465926141341/0001104659-26-141341-index.htm",
    "website": ""
   },
   "0001108205-26-000109": {
@@ -19043,6 +19099,30 @@
     "APVO"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/1671584/000119312526509266/0001193125-26-509266-index.htm",
+   "website": ""
+  },
+  "0001193125-26-511076": {
+   "acc": "0001193125-26-511076",
+   "cik": "2048951",
+   "city": "New York",
+   "country": "",
+   "date": "2026-12-29",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Retail-Miscellaneous Retail",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Teamshares Inc",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "5900",
+   "state": "NY",
+   "tickers": [
+    "TMS"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/2048951/000119312526511076/0001193125-26-511076-index.htm",
    "website": ""
   },
   "0001199835-26-000186": {
@@ -28781,6 +28861,46 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2151855/000121390026132543/0001213900-26-132543-index.htm",
    "website": ""
   },
+  "0001213900-26-133301": {
+   "acc": "0001213900-26-133301",
+   "cik": "1807687",
+   "city": "Greenville",
+   "country": "",
+   "date": "2026-12-29",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Soteria Battery Innovation Group Inc.",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "3690",
+   "state": "SC",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/1807687/000121390026133301/0001213900-26-133301-index.htm",
+   "website": ""
+  },
+  "0001213900-26-133632": {
+   "acc": "0001213900-26-133632",
+   "cik": "2167374",
+   "city": "West Palm Beach",
+   "country": "",
+   "date": "2026-12-29",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "Blank Checks",
+   "juris": "E9",
+   "kind": "ipo",
+   "name": "Siris Performance Acquisition Corp.",
+   "ptype": "spac",
+   "reporting": false,
+   "sic": "6770",
+   "state": "FL",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2167374/000121390026133632/0001213900-26-133632-index.htm",
+   "website": ""
+  },
   "0001214659-26-008591": {
    "acc": "0001214659-26-008591",
    "cik": "1643918",
@@ -38146,6 +38266,81 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2086584/000149315226058415/0001493152-26-058415-index.htm",
    "website": ""
   },
+  "0001493152-26-058548": {
+   "acc": "0001493152-26-058548",
+   "cik": "2015691",
+   "city": "Beijing",
+   "country": "China",
+   "date": "2026-12-29",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "F-1",
+   "industry": "Miscellaneous Electrical Machinery, Equipment & Supplies",
+   "juris": "E9",
+   "kind": "ipo",
+   "name": "Elong Power Holding Ltd.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "3690",
+   "state": "",
+   "tickers": [
+    "ELPW"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226058548/0001493152-26-058548-index.htm",
+   "website": ""
+  },
+  "0001493152-26-058865": {
+   "acc": "0001493152-26-058865",
+   "assets": 18777139.0,
+   "audited": "Audited",
+   "auditor": "Artesian CPA, LLC",
+   "cash": 10207589.0,
+   "cik": "1810055",
+   "city": "Venice",
+   "date": "2026-12-30",
+   "debt": 302495.0,
+   "employees": 91.0,
+   "form": "1-A",
+   "inc": "2018",
+   "industry": "Other",
+   "juris": "DE",
+   "kind": "rega",
+   "max": 75000000.0,
+   "name": "RAD Technologies Inc.",
+   "net_income": -20914896.0,
+   "price": 1.2,
+   "revenue": 947780.0,
+   "sec": "Equity (common or preferred stock)",
+   "sic": "7311",
+   "state": "CA",
+   "tier": "Tier 2",
+   "url": "https://www.sec.gov/Archives/edgar/data/1810055/000149315226058865/0001493152-26-058865-index.htm"
+  },
+  "0001493152-26-058887": {
+   "acc": "0001493152-26-058887",
+   "cik": "1752828",
+   "city": "Florham Park",
+   "country": "",
+   "date": "2026-12-30",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Pharmaceutical Preparations",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Celularity Inc",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2834",
+   "state": "NJ",
+   "tickers": [
+    "CELU"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1752828/000149315226058887/0001493152-26-058887-index.htm",
+   "website": ""
+  },
   "0001520138-26-000041": {
    "acc": "0001520138-26-000041",
    "cik": "2070577",
@@ -38370,6 +38565,26 @@
    "state": "FL",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2152849/000152013826000577/0001520138-26-000577-index.htm",
+   "website": ""
+  },
+  "0001520138-26-000605": {
+   "acc": "0001520138-26-000605",
+   "cik": "2169250",
+   "city": "Flushing",
+   "country": "",
+   "date": "2026-12-30",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "",
+   "juris": "NV",
+   "kind": "ipo",
+   "name": "Baigu Yan INC.",
+   "ptype": "company",
+   "reporting": false,
+   "sic": "",
+   "state": "NY",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2169250/000152013826000605/0001520138-26-000605-index.htm",
    "website": ""
   },
   "0001528098-26-000007": {
@@ -42217,6 +42432,30 @@
    "tier": "Tier 1",
    "url": "https://www.sec.gov/Archives/edgar/data/2170891/000168316826009733/0001683168-26-009733-index.htm"
   },
+  "0001683168-26-009811": {
+   "acc": "0001683168-26-009811",
+   "cik": "1787740",
+   "city": "San Antonio",
+   "country": "",
+   "date": "2026-12-29",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Pharmaceutical Preparations",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Valion Bio, Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2834",
+   "state": "TX",
+   "tickers": [
+    "VBIO"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1787740/000168316826009811/0001683168-26-009811-index.htm",
+   "website": ""
+  },
   "0001684283-26-000005": {
    "acc": "0001684283-26-000005",
    "assets": 13928136.0,
@@ -45397,6 +45636,32 @@
    "state": "",
    "tickers": [],
    "url": "https://www.sec.gov/Archives/edgar/data/2116411/000182912626013617/0001829126-26-013617-index.htm",
+   "website": ""
+  },
+  "0001829126-26-013890": {
+   "acc": "0001829126-26-013890",
+   "cik": "2079109",
+   "city": "Zurich",
+   "country": "Switzerland",
+   "date": "2026-12-29",
+   "exchanges": [
+    "Nasdaq",
+    "Nasdaq"
+   ],
+   "form": "F-1",
+   "industry": "Pharmaceutical Preparations",
+   "juris": "V8",
+   "kind": "ipo",
+   "name": "Veraxa Biotech AG - Post de-SPAC",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2834",
+   "state": "",
+   "tickers": [
+    "VRXA",
+    "VRXAW"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/2079109/000182912626013890/0001829126-26-013890-index.htm",
    "website": ""
   },
   "0001831322-26-000003": {
@@ -48827,6 +49092,34 @@
    "target": 20000.0,
    "url": "https://www.sec.gov/Archives/edgar/data/1951099/000195109926000008/0001951099-26-000008-index.htm",
    "website": "http://www.roboburger.com"
+  },
+  "0001951202-26-000002": {
+   "acc": "0001951202-26-000002",
+   "assets": 2928442.0,
+   "cash": 155406.0,
+   "cik": "1951202",
+   "city": "Minneapolis",
+   "date": "2026-12-30",
+   "deadline": "2027-04-29",
+   "debt": 9433413.0,
+   "employees": 35.0,
+   "form": "C",
+   "inc": "2022-12-28",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 5000000.0,
+   "name": "r.World, PBC",
+   "net_income": -5482033.0,
+   "portal": "StartEngine Primary, LLC",
+   "price": 1.0,
+   "revenue": 3358971.0,
+   "revenue_prior": 3344222.0,
+   "sec": "Common Stock",
+   "state": "MN",
+   "target": 20000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/1951202/000195120226000002/0001951202-26-000002-index.htm",
+   "website": "https://rworldreuse.com/"
   },
   "0001952670-26-000026": {
    "acc": "0001952670-26-000026",
@@ -65752,6 +66045,34 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2170832/000217083226000001/0002170832-26-000001-index.htm",
    "website": "https://adastramultiverse.net/"
   },
+  "0002170935-26-000002": {
+   "acc": "0002170935-26-000002",
+   "assets": 138451.0,
+   "cash": 4500.0,
+   "cik": "2170935",
+   "city": "Boca Raton",
+   "date": "2026-12-30",
+   "deadline": "2027-12-30",
+   "debt": 0,
+   "employees": 14.0,
+   "form": "C",
+   "inc": "2026-03-31",
+   "juris": "DE",
+   "kind": "cf",
+   "legal": "Corporation",
+   "max": 3099999.0,
+   "name": "Nava Health Holdings, INC",
+   "net_income": -68232.0,
+   "portal": "Andes Capital Group, LLC",
+   "price": 7.0,
+   "revenue": 0.0,
+   "revenue_prior": 0.0,
+   "sec": "Common Stock",
+   "state": "FL",
+   "target": 10000.0,
+   "url": "https://www.sec.gov/Archives/edgar/data/2170935/000217093526000002/0002170935-26-000002-index.htm",
+   "website": "https://www.NavaCenter.com"
+  },
   "0002170955-26-000001": {
    "acc": "0002170955-26-000001",
    "assets": 87356.0,
@@ -65917,5 +66238,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-30"
+ "updated": "2026-12-31"
 }

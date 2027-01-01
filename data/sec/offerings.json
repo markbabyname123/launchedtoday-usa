@@ -4742,6 +4742,12 @@
     "2026-04-09"
    ]
   ],
+  "2057930": [
+   [
+    "priced",
+    "2026-12-31"
+   ]
+  ],
   "2058584": [
    [
     "priced",
@@ -5066,6 +5072,12 @@
    [
     "progress",
     "2026-05-04"
+   ]
+  ],
+  "2069925": [
+   [
+    "withdrawn",
+    "2026-12-31"
    ]
   ],
   "2070446": [
@@ -8986,6 +8998,12 @@
     "2026-12-02"
    ]
   ],
+  "2155768": [
+   [
+    "withdrawn",
+    "2026-12-31"
+   ]
+  ],
   "2157263": [
    [
     "qualified",
@@ -9257,7 +9275,7 @@
    ]
   ]
  },
- "last_day": "2026-12-30",
+ "last_day": "2026-12-31",
  "records": {
   "0000038723-26-000017": {
    "acc": "0000038723-26-000017",
@@ -28901,6 +28919,76 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2167374/000121390026133632/0001213900-26-133632-index.htm",
    "website": ""
   },
+  "0001213900-26-134625": {
+   "acc": "0001213900-26-134625",
+   "cik": "1894525",
+   "city": "Matawan",
+   "country": "",
+   "date": "2026-12-31",
+   "exchanges": [
+    "NYSE"
+   ],
+   "form": "S-1",
+   "industry": "Pharmaceutical Preparations",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Apimeds Pharmaceuticals US, Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2834",
+   "state": "NJ",
+   "tickers": [
+    "APUS"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1894525/000121390026134625/0001213900-26-134625-index.htm",
+   "website": ""
+  },
+  "0001213900-26-134653": {
+   "acc": "0001213900-26-134653",
+   "cik": "2155936",
+   "city": "Westfield",
+   "country": "",
+   "date": "2026-12-31",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "Blank Checks",
+   "juris": "E9",
+   "kind": "ipo",
+   "name": "JATT IV Acquisition Corp",
+   "ptype": "spac",
+   "reporting": false,
+   "sic": "6770",
+   "state": "NJ",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2155936/000121390026134653/0001213900-26-134653-index.htm",
+   "website": ""
+  },
+  "0001213900-26-134665": {
+   "acc": "0001213900-26-134665",
+   "cik": "2088805",
+   "city": "New York",
+   "country": "",
+   "date": "2026-12-31",
+   "exchanges": [
+    "Nasdaq",
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Aircraft",
+   "juris": "E9",
+   "kind": "ipo",
+   "name": "Elroy Air, Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "3721",
+   "state": "NY",
+   "tickers": [
+    "ELRY",
+    "ELRYW"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026134665/0001213900-26-134665-index.htm",
+   "website": ""
+  },
   "0001214659-26-008591": {
    "acc": "0001214659-26-008591",
    "cik": "1643918",
@@ -30783,6 +30871,30 @@
    "state": "OK",
    "tier": "Tier 1",
    "url": "https://www.sec.gov/Archives/edgar/data/1917993/000147793226007578/0001477932-26-007578-index.htm"
+  },
+  "0001477932-26-007855": {
+   "acc": "0001477932-26-007855",
+   "cik": "1035422",
+   "city": "Tampa",
+   "country": "",
+   "date": "2026-12-31",
+   "exchanges": [
+    "OTC"
+   ],
+   "form": "S-1",
+   "industry": "Pharmaceutical Preparations",
+   "juris": "FL",
+   "kind": "ipo",
+   "name": "Ctt Pharmaceutical Holdings, INC.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2834",
+   "state": "FL",
+   "tickers": [
+    "CTTH"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1035422/000147793226007855/0001477932-26-007855-index.htm",
+   "website": ""
   },
   "0001493152-25-029305": {
    "acc": "0001493152-25-029305",
@@ -38290,6 +38402,30 @@
    "url": "https://www.sec.gov/Archives/edgar/data/2015691/000149315226058548/0001493152-26-058548-index.htm",
    "website": ""
   },
+  "0001493152-26-058854": {
+   "acc": "0001493152-26-058854",
+   "cik": "1022899",
+   "city": "New York",
+   "country": "",
+   "date": "2026-12-30",
+   "exchanges": [
+    "OTC"
+   ],
+   "form": "S-1",
+   "industry": "Pharmaceutical Preparations",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Protagenic Therapeutics, Inc.\\new",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "2834",
+   "state": "NY",
+   "tickers": [
+    "PTIX"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1022899/000149315226058854/0001493152-26-058854-index.htm",
+   "website": ""
+  },
   "0001493152-26-058865": {
    "acc": "0001493152-26-058865",
    "assets": 18777139.0,
@@ -38339,6 +38475,50 @@
     "CELU"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/1752828/000149315226058887/0001493152-26-058887-index.htm",
+   "website": ""
+  },
+  "0001493152-26-059056": {
+   "acc": "0001493152-26-059056",
+   "cik": "1934245",
+   "city": "Camarillo",
+   "country": "",
+   "date": "2026-12-31",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Sporting & Athletic Goods, NEC",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Newton Golf Company, Inc.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "3949",
+   "state": "CA",
+   "tickers": [
+    "NWTG"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1934245/000149315226059056/0001493152-26-059056-index.htm",
+   "website": ""
+  },
+  "0001493152-26-059135": {
+   "acc": "0001493152-26-059135",
+   "cik": "2163666",
+   "city": "Cornelius",
+   "country": "",
+   "date": "2026-12-31",
+   "exchanges": [],
+   "form": "S-1",
+   "industry": "Blank Checks",
+   "juris": "E9",
+   "kind": "ipo",
+   "name": "Cortex Acquisition Corp",
+   "ptype": "spac",
+   "reporting": false,
+   "sic": "6770",
+   "state": "NC",
+   "tickers": [],
+   "url": "https://www.sec.gov/Archives/edgar/data/2163666/000149315226059135/0001493152-26-059135-index.htm",
    "website": ""
   },
   "0001520138-26-000041": {
@@ -43383,6 +43563,30 @@
     "SUGP"
    ],
    "url": "https://www.sec.gov/Archives/edgar/data/1969863/000175392626002255/0001753926-26-002255-index.htm",
+   "website": ""
+  },
+  "0001753926-26-002559": {
+   "acc": "0001753926-26-002559",
+   "cik": "1882198",
+   "city": "The Woodlands",
+   "country": "",
+   "date": "2026-12-31",
+   "exchanges": [
+    "Nasdaq"
+   ],
+   "form": "S-1",
+   "industry": "Hazardous Waste Management",
+   "juris": "DE",
+   "kind": "ipo",
+   "name": "Ace Green Holdings, INC.",
+   "ptype": "company",
+   "reporting": true,
+   "sic": "4955",
+   "state": "TX",
+   "tickers": [
+    "AGXI"
+   ],
+   "url": "https://www.sec.gov/Archives/edgar/data/1882198/000175392626002559/0001753926-26-002559-index.htm",
    "website": ""
   },
   "0001760855-26-000003": {
@@ -66238,5 +66442,5 @@
   "0001062993-26-001770": "non-US",
   "0001493152-26-036688": "non-US"
  },
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }

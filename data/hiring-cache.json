@@ -255,6 +255,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "bigwide.net": {
+  "checked": "2027-01-01T18:55:17+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "billsensor.com": {
   "checked": "2026-12-24T17:47:44+00:00",
   "detail": "no careers page found",
@@ -758,7 +763,7 @@
   "status": "none"
  },
  "getolmi.com": {
-  "checked": "2026-12-25T17:45:47+00:00",
+  "checked": "2027-01-01T18:55:17+00:00",
   "detail": "homepage HTTP 0",
   "status": "error"
  },
@@ -829,6 +834,11 @@
  },
  "guitarist.tools": {
   "checked": "2026-12-04T14:02:58+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "hackaday.io": {
+  "checked": "2027-01-01T18:55:17+00:00",
   "detail": "no careers page found",
   "status": "none"
  },
@@ -2037,6 +2047,11 @@
   "detail": "no careers page found",
   "status": "none"
  },
+ "texto.com.au": {
+  "checked": "2027-01-01T18:55:17+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
  "tgvideodownloader.com": {
   "checked": "2026-12-28T21:34:20+00:00",
   "detail": "no careers page found",
@@ -2315,6 +2330,11 @@
  },
  "wispim.com": {
   "checked": "2026-12-18T11:52:09+00:00",
+  "detail": "no careers page found",
+  "status": "none"
+ },
+ "www.adashape.com": {
+  "checked": "2027-01-01T18:55:17+00:00",
   "detail": "no careers page found",
   "status": "none"
  },

@@ -1,7 +1,7 @@
 {
- "count": 80635,
+ "count": 80522,
  "min_amount": 100000,
- "since": "2025-12-31",
+ "since": "2026-01-01",
  "source": "https://www.usaspending.gov/",
- "through": "2026-12-30"
+ "through": "2026-12-31"
 }

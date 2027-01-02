@@ -1,0 +1,40 @@
+{
+ "date": "2027-01-02",
+ "entries": [
+  {
+   "city": "",
+   "date": "2027-01-02",
+   "description": "Wellfated is a numerology and astrology app. You put in your name and birthday, and it tells you what your numbers and star signs say about you. Here is what you can do: Read something new about your day every morning. See your five numbers and your Sun, Moon and Rising signs. Find out what this month is like for you, or pick any date. Add someone's birthday and see how well you two fit. Look up…",
+   "email": "",
+   "id": "foundrlist-wellfated",
+   "industry": "Personal Development",
+   "kind": "FoundrList",
+   "name": "Wellfated",
+   "source": "foundrlist",
+   "state": "",
+   "tagline": "Find out what your birthday says about you",
+   "type": "launch",
+   "url": "https://foundrlist.com/product/wellfated",
+   "usa": false,
+   "website": "https://wellfated.com/"
+  },
+  {
+   "city": "",
+   "date": "2027-01-02",
+   "description": "Paste a text or upload a picture: AI picks the key words, translates them and makes flashcards with the original sentence. Spaced repetition brings words back in time. Web, iPhone, Android. Free plan: 100 new words a month, no ads.",
+   "email": "",
+   "id": "ystartups-memofluent",
+   "industry": "AI",
+   "kind": "YStartUps",
+   "name": "Memofluent",
+   "source": "ystartups",
+   "state": "",
+   "tagline": "Turn any text or photo into flashcards in 37 languages",
+   "type": "launch",
+   "url": "https://ystartups.com/products/memofluent",
+   "usa": false,
+   "website": ""
+  }
+ ],
+ "formd_published": false
+}
